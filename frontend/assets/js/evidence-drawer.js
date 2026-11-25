@@ -8,6 +8,18 @@
   var API = '/api/evidence';
   var injected = {};
 
+  // 首页有一条硬约束：静态样式只保留 home.css 一个外链。
+  // 所以抽屉样式由脚本动态挂载，既不破坏首页约束，也不把 CSS 复制一份进 JS。
+  function injectCss() {
+    if (document.querySelector('link[data-evidence-css]')) return;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/assets/css/evidence-drawer.css';
+    link.setAttribute('data-evidence-css', '1');
+    document.head.appendChild(link);
+  }
+  injectCss();
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
