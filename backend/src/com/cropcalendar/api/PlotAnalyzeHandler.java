@@ -8,6 +8,8 @@ import com.cropcalendar.orchestration.CacheStore;
 import com.cropcalendar.service.crop.AgroZone;
 import com.cropcalendar.service.crop.CropProperties;
 import com.cropcalendar.util.HttpJson;
+import com.cropcalendar.service.crop.SuitabilityProfiles;
+import com.cropcalendar.service.suitability.CropSuitability;
 import com.cropcalendar.util.Json;
 import com.cropcalendar.util.JsonParser;
 import com.sun.net.httpserver.HttpExchange;
@@ -81,7 +83,12 @@ public class PlotAnalyzeHandler implements HttpHandler {
                 if (i > 0) sb.append(',');
                 sb.append('[').append(ll[0]).append(',').append(ll[1]).append(']');
             }
-            sb.append("],\"type\":").append(Json.str(q.getOrDefault("type", "farmland"))).append('}');
+            sb.append("],\"type\":").append(Json.str(q.getOrDefault("type", "farmland")));
+            String cropQ = q.get("crop");
+            if (cropQ != null && !cropQ.isBlank()) {
+                sb.append(",\"crop\":").append(Json.str(cropQ));
+            }
+            sb.append('}');
             raw = sb.toString();
         }
 
@@ -103,6 +110,9 @@ public class PlotAnalyzeHandler implements HttpHandler {
             return;
         }
         String type = rm.get("type") instanceof String s ? s : "farmland";
+        // 指定作物时才做作物特例判定；不指定就只给地块综合适宜度
+        String crop = rm.get("crop") instanceof String cs ? cs.trim() : null;
+        if (crop != null && crop.isEmpty()) crop = null;
         // 深度因子（质地/水源/交通）要打外部慢接口，只在详情页显式开启
         boolean extended = Boolean.TRUE.equals(rm.get("extended"));
         // 用户接了传感器就用实测覆盖模型值，没接就保持 null 走估算
@@ -112,7 +122,8 @@ public class PlotAnalyzeHandler implements HttpHandler {
 
         // 实测值必须进缓存键：否则同一块地先算过模型值，接入传感器后仍会返回旧结论
         String key = cacheKey(ring, type) + ":" + fmtKey(measuredMoisture) + ":" + fmtKey(measuredSoilTemp)
-                + ":" + fmtKey(measuredWaterTemp) + ":" + (extended ? "ext" : "fast");
+                + ":" + fmtKey(measuredWaterTemp) + ":" + (extended ? "ext" : "fast")
+                + ":" + (crop == null ? "-" : crop);
         String cached = CACHE.get(key, String.class);
         if (cached != null) {
             HttpSupport.write(ex, 200, cached);
@@ -120,7 +131,7 @@ public class PlotAnalyzeHandler implements HttpHandler {
         }
 
         try {
-            String out = analyze(ring, type, measuredMoisture, measuredSoilTemp, measuredWaterTemp, extended);
+            String out = analyze(ring, type, measuredMoisture, measuredSoilTemp, measuredWaterTemp, extended, crop);
             CACHE.put(key, out, TTL_SECONDS);
             HttpSupport.write(ex, 200, out);
         } catch (Exception e) {
@@ -132,7 +143,7 @@ public class PlotAnalyzeHandler implements HttpHandler {
 
     private String analyze(List<double[]> ring, String type,
                            Double measuredMoisture, Double measuredSoilTemp, Double measuredWaterTemp,
-                           boolean extended) throws Exception {
+                           boolean extended, String crop) throws Exception {
         Geometry g = Geometry.of(ring);
 
         // 高程采样与气象/土壤抓取并行：两路上游互不依赖，串行会慢一倍
@@ -265,6 +276,18 @@ public class PlotAnalyzeHandler implements HttpHandler {
         List<String> sj = new ArrayList<>();
         for (String s : suggestions) sj.add(Json.str(s));
 
+        // 指定作物时做「档案 + 硬约束」判定：坡度/墒情有值才判，pH 目前没有实测数据源，
+        // 传 null 让引擎标注「未测」，不用区域规则硬猜一个 pH 出来。
+        Map<String, Object> cropSuit = null;
+        if (crop != null) {
+            cropSuit = CropSuitability.evaluate(
+                    SuitabilityProfiles.find(crop), crop,
+                    t.available ? t.slopeDeg : null,
+                    w.soilMoisture,
+                    null, null,
+                    type);
+        }
+
         List<CropHit> crops = suitableCrops(region, t, w, g, pond);
         List<String> cj = new ArrayList<>();
         for (CropHit c : crops) {
@@ -290,6 +313,7 @@ public class PlotAnalyzeHandler implements HttpHandler {
                 "limits", Json.arr(lj),
                 "suggestions", Json.arr(sj),
                 "suitableCrops", Json.arr(cj),
+                "cropSuitability", cropSuit == null ? "null" : Json.stringify(cropSuit),
                 "dataSources", Json.obj(
                         "elevation", Json.str("Open-Meteo Elevation（90m DEM，批量采样 " + t.sampleCount + " 点）"),
                         "soil", Json.str("Open-Meteo 土壤模型（0cm/6cm 地温、0-1cm 体积含水率）"),
@@ -1015,15 +1039,19 @@ public class PlotAnalyzeHandler implements HttpHandler {
             if (ss.contains(season + "播")) { sc += 14; rs.append("当前").append(season).append("季可播；"); }
             else if (!ss.isBlank()) { sc -= 6; }
 
-            boolean wetLover = isWet(p.displayName());
+            // 作物特例只认档案（suitability-profiles.json），不再按名字里有没有「稻/茶/薯」去猜；
+            // 没有档案的作物就只按产区/季节给参考，并在理由里说清楚。
+            SuitabilityProfiles.Profile prof = SuitabilityProfiles.find(p.displayName());
             if (pond) {
-                if (isAquatic(p.displayName())) { sc += 30; rs.append("水生/湿生作物，适合塘边或浅水区；"); }
+                if (prof != null && prof.aquatic()) { sc += 30; rs.append("水生作物，适合塘边或浅水区；"); }
                 else { sc -= 25; }
-            } else {
-                if (wetLover && moist >= 0.30) { sc += 12; rs.append("喜湿且当前墒情充足；"); }
-                if (isDroughtTolerant(p.displayName()) && moist < 0.15) { sc += 14; rs.append("耐旱，适合当前偏干墒情；"); }
-                if (isSlopeCrop(p.displayName()) && sl >= 5 && sl <= 25) { sc += 12; rs.append("适合坡地种植；"); }
-                if (wetLover && sl >= 8) { sc -= 12; rs.append("坡地不利于保水；"); }
+            } else if (prof != null) {
+                if (prof.floodDays() >= 5 && moist >= 0.30) { sc += 12; rs.append("耐渍/喜湿，当前墒情充足；"); }
+                if (prof.droughtTolerant() && moist < 0.15) { sc += 14; rs.append("档案标注耐旱，适合当前偏干墒情；"); }
+                if (prof.slopeMaxDeg() >= 15 && sl >= 5 && sl <= 25) { sc += 12; rs.append("档案允许坡地种植；"); }
+                if (prof.slopeMaxDeg() <= 3 && sl >= 8) { sc -= 12; rs.append("需水层/平地作物，坡地不利；"); }
+            } else if (!sr.isBlank()) {
+                rs.append("无适宜性档案，仅按产区与季节参考；");
             }
 
             if (p.totalDays() > 0 && p.totalDays() <= 120) sc += 4;
@@ -1044,26 +1072,6 @@ public class PlotAnalyzeHandler implements HttpHandler {
             top.add(h);
         }
         return top;
-    }
-
-    private static boolean isWet(String n) {
-        return n.contains("水稻") || n.contains("莲藕") || n.contains("茭白") || n.contains("茨菇")
-                || n.contains("荸荠") || n.contains("水芹");
-    }
-
-    private static boolean isAquatic(String n) {
-        return isWet(n) || n.contains("菱") || n.contains("芡实");
-    }
-
-    private static boolean isDroughtTolerant(String n) {
-        return n.contains("谷子") || n.contains("高粱") || n.contains("糜") || n.contains("向日葵")
-                || n.contains("芝麻") || n.contains("绿豆") || n.contains("红薯") || n.contains("甘薯");
-    }
-
-    private static boolean isSlopeCrop(String n) {
-        return n.contains("茶") || n.contains("果树") || n.contains("核桃") || n.contains("板栗")
-                || n.contains("柑橘") || n.contains("苹果") || n.contains("梨") || n.contains("桃")
-                || n.contains("油茶") || n.contains("花椒");
     }
 
     // ------------------------------------------------------------------ 上游抓取
