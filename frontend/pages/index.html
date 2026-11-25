@@ -505,6 +505,18 @@
             <input type="date" id="industry-date" name="stockDate" />
           </div>
           <div class="industry-field">
+            <label for="industry-watertype">塘口水型</label>
+            <div class="industry-watertype">
+              <select id="industry-watertype" name="waterType">
+                <option value="fresh">淡水</option>
+                <option value="brackish">半咸水</option>
+                <option value="sea">海水</option>
+              </select>
+              <input type="number" id="industry-salinity" name="salinity" min="0" max="45" step="0.1" placeholder="盐度 ‰（选填）" />
+            </div>
+            <p class="industry-hint">淡水塘选海水鱼会被判为不适用；盐度不填按水型保守估算</p>
+          </div>
+          <div class="industry-field">
             <label for="industry-location">塘口所在地</label>
             <div class="industry-loc-row">
               <div class="industry-loc-input">

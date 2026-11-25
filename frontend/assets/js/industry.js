@@ -11,6 +11,8 @@
   'use strict';
 
   var API = '/api/industry';
+  // 塘口-品种适配：先判硬约束，再决定要不要生成生产日历
+  var API_AQUA = '/api/aqua';
   var form = document.getElementById('industry-form');
   if (!form) return;
 
@@ -22,6 +24,8 @@
   var plotSel = document.getElementById('industry-plot');
   var locHint = document.getElementById('industry-loc-hint');
   var result = document.getElementById('industry-result');
+  var waterSel = document.getElementById('industry-watertype');
+  var salinityInput = document.getElementById('industry-salinity');
 
   // 显式坐标：定位到的点或选中的地块，优先于地区文本
   var fixedLL = null;
@@ -457,7 +461,7 @@
       });
   }
 
-  function render(data) {
+  function render(data, verdict) {
     result.innerHTML = '';
 
     var head = document.createElement('div');
@@ -471,6 +475,15 @@
       + ' · 适宜水温 ' + data.waterTempMin + '~' + data.waterTempMax + '℃';
     head.appendChild(title);
     head.appendChild(meta);
+    // 适配结论放在标题下：先给「能不能养」，再给「怎么养」
+    if (verdict) {
+      var fit = document.createElement('div');
+      fit.className = 'industry-fit';
+      fit.textContent = '塘口适配：' + (verdict.verdict || '—')
+        + (verdict.applicable ? '（' + (verdict.score || 0) + ' 分，盐度 '
+          + (verdict.salinityPpt != null ? verdict.salinityPpt + '‰' : '未提供') + '）' : '');
+      head.appendChild(fit);
+    }
     result.appendChild(head);
 
     if (data.tips) {
@@ -535,13 +548,77 @@
     if (!id) return;
     var stock = dateInput.value || todayISO();
     var loc = locInput.value.trim();
-    result.innerHTML = '<div class="industry-empty">正在确定塘口位置…</div>';
-    coordsOf(loc).then(function (c) {
-      requestTimeline(id, stock, c);
+    result.innerHTML = '<div class="industry-empty">正在核对塘口条件…</div>';
+    // 先判「这塘能不能养」，能养再谈日历；顺序反了会出现「不适用」下面挂一整套投喂表
+    checkSuitability(id).then(function (verdict) {
+      if (verdict && verdict.applicable === false) {
+        renderUnsuitable(verdict);
+        return;
+      }
+      result.innerHTML = '<div class="industry-empty">正在确定塘口位置…</div>';
+      coordsOf(loc).then(function (c) {
+        requestTimeline(id, stock, c, verdict);
+      });
     });
   }
 
-  function requestTimeline(id, stock, c) {
+  /** 调 /api/aqua/site-evaluate；接口不可用时返回 null，让原流程继续（不阻塞老路径） */
+  function checkSuitability(id) {
+    var wt = waterSel ? waterSel.value : '';
+    var sal = salinityInput && salinityInput.value !== '' ? salinityInput.value : '';
+    var url = API_AQUA + '/site-evaluate?species=' + encodeURIComponent(id)
+      + '&waterType=' + encodeURIComponent(wt)
+      + (sal !== '' ? '&salinityPpt=' + encodeURIComponent(sal) : '');
+    return fetch(url, { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (b) { return b && b.data ? b.data : null; })
+      .catch(function () { return null; });
+  }
+
+  /** 硬约束没过：把「为什么不能养 + 怎么改 + 能改养什么」一次说完，不给分数。 */
+  function renderUnsuitable(v) {
+    result.innerHTML = '';
+    var card = document.createElement('div');
+    card.className = 'industry-verdict';
+
+    var head = document.createElement('div');
+    head.className = 'industry-verdict-head';
+    head.innerHTML = '<span class="industry-verdict-badge">不适用</span>'
+      + '<strong>' + (v.species || '') + '</strong>'
+      + '<span class="industry-verdict-type">需要 ' + (v.waterTypeLabel || '—')
+      + '，当前 ' + (v.siteWaterTypeLabel || '—') + '</span>';
+    card.appendChild(head);
+
+    (v.failures || []).forEach(function (f) {
+      var row = document.createElement('p');
+      row.className = 'industry-verdict-why';
+      row.textContent = f.message;
+      card.appendChild(row);
+      if (f.fix) {
+        var fix = document.createElement('p');
+        fix.className = 'industry-verdict-fix';
+        fix.textContent = '怎么办：' + f.fix;
+        card.appendChild(fix);
+      }
+    });
+
+    if (v.advice) {
+      var advice = document.createElement('p');
+      advice.className = 'industry-verdict-advice';
+      advice.textContent = v.advice;
+      card.appendChild(advice);
+    }
+
+    var hint = document.createElement('p');
+    hint.className = 'industry-note';
+    hint.textContent = '判定依据：品种适宜盐度 ' + ((v.salinityRange || []).join('~'))
+      + '‰，塘口约 ' + (v.salinityPpt != null ? v.salinityPpt + '‰' : '未提供')
+      + '；盐度不符属于硬约束，不参与打分。';
+    card.appendChild(hint);
+    result.appendChild(card);
+  }
+
+  function requestTimeline(id, stock, c, verdict) {
     result.innerHTML = '<div class="industry-empty">正在生成生产日历…</div>';
 
     var xhr = new XMLHttpRequest();
@@ -552,7 +629,7 @@
     xhr.onload = function () {
       try {
         var body = JSON.parse(xhr.responseText);
-        if (body.code === '0' && body.data) { render(body.data); return; }
+        if (body.code === '0' && body.data) { render(body.data, verdict); return; }
         generateGenericTimeline(id, stock, c[0], c[1]).then(render);
       } catch (e) {
         generateGenericTimeline(id, stock, c[0], c[1]).then(render);
