@@ -301,6 +301,14 @@ public class TimelineHandler implements HttpHandler {
                 }
             }
 
+            // W03 四段式字段推导：为什么 / 天气支持 / 可信度标签 / 劳动投入
+            String why = (n.reason() != null && !n.reason().isBlank())
+                    ? n.reason() : fallbackWhy(status, n.dayOffset());
+            String support = buildSupport(n, seasonal);
+            String confidenceTag = seasonal ? "常年概览"
+                    : (n.climateNormal() ? "常年气候" : "短期预报");
+            String laborJson = buildLabor(n.guidance(), n.opType());
+
             String nodeJson = Json.obj(
                     "nodeId", Json.str(String.valueOf(seq)),
                     "nodeSeq", String.valueOf(seq),
@@ -311,6 +319,13 @@ public class TimelineHandler implements HttpHandler {
                     "description", Json.str(""),
                     "status", Json.str(status),
                     "copy", Json.str(n.suggest()),
+                    // W03 四段式：②为什么 —— 每个节点都必须有，判定理由为空时给排期依据兜底
+                    "why", Json.str(why),
+                    // W03 四段式：③天气/水质支持 + 可信度标签紧跟其后
+                    "support", Json.str(support),
+                    "confidenceTag", Json.str(confidenceTag),
+                    // W03 劳动投入：人数/时长/工具
+                    "labor", laborJson,
                     "reasons", reasons,
                     "guidance", n.guidance() != null ? n.guidance() : "null",
                     "forecastNote", String.valueOf(forecastNote),
@@ -536,5 +551,69 @@ public class TimelineHandler implements HttpHandler {
             try { return Double.parseDouble(s); } catch (NumberFormatException e) { return fallback; }
         }
         return fallback;
+    }
+
+    /* ============================================================
+     * W03 · 节点四段式：②为什么 ③天气/水质支持 + 可信度标签 + 劳动投入
+     * ============================================================ */
+
+    /** ② 为什么：没有判定理由时给一句排期依据兜底，不允许空着 —— 用户得知道这活儿为什么排在今天 */
+    private static String fallbackWhy(String status, int dayOffset) {
+        if ("plan".equals(status)) return "按农事规程第 " + dayOffset + " 天排定，临近作业再看墒情微调";
+        if ("green".equals(status)) return "到达规程排期日，天气在适宜作业窗口内";
+        if ("yellow".equals(status)) return "天气接近适宜边界，建议关注临近预报再动手";
+        if ("red".equals(status)) return "天气不在适宜作业窗口内，建议改期";
+        return "按农事规程排定";
+    }
+
+    /** ③ 天气/水质支持：一句话说清当天条件撑不撑得住；远期节点诚实说按常年概览 */
+    private static String buildSupport(NodeView n, boolean seasonal) {
+        if (seasonal) return "超出预报期，按常年同期气候安排，作业前 7 天再看预报";
+        if (n.weatherFactors() != null && !n.weatherFactors().isEmpty()) {
+            StringBuilder sb = new StringBuilder();
+            for (String f : n.weatherFactors()) {
+                if (sb.length() > 0) sb.append("，");
+                sb.append(f);
+            }
+            return sb.toString();
+        }
+        if (n.climateNormal()) return "预报未覆盖，按常年气候安排，临近再刷新";
+        return "天气数据未获取，按规程默认安排";
+    }
+
+    /**
+     * 劳动投入：工具取自规程 guidance.tools；人数与时长按农事类型估算，
+     * 是参考值不是承诺 —— 出工前用户自己再掂量。
+     */
+    private static String buildLabor(String guidanceJson, String opType) {
+        int people = 2;
+        int hours = 3;
+        if (opType != null) {
+            switch (opType) {
+                case "sowing": case "transplant": people = 2; hours = 4; break;
+                case "watering": case "irrigation": people = 1; hours = 2; break;
+                case "fertilize": people = 2; hours = 3; break;
+                case "pest": case "spray": people = 1; hours = 2; break;
+                case "harvest": people = 3; hours = 6; break;
+                case "prune": case "thin": people = 2; hours = 3; break;
+                default: break;
+            }
+        }
+        StringBuilder tools = new StringBuilder("[");
+        if (guidanceJson != null) {
+            java.util.regex.Matcher m = java.util.regex.Pattern
+                    .compile("\"tools\"\\s*:\\s*\\[([^\\]]*)\\]").matcher(guidanceJson);
+            if (m.find()) {
+                java.util.regex.Matcher q = java.util.regex.Pattern
+                        .compile("\"([^\"]+)\"").matcher(m.group(1));
+                while (q.find()) {
+                    if (tools.length() > 1) tools.append(',');
+                    tools.append(Json.str(q.group(1)));
+                }
+            }
+        }
+        tools.append(']');
+        return Json.obj("people", String.valueOf(people),
+                "hours", String.valueOf(hours), "tools", tools.toString());
     }
 }

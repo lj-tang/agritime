@@ -640,3 +640,118 @@
   text-decoration: underline;
 }
 .tl-dispatch-tip { margin: 8px 0 0; color: var(--muted, #6b7280); font-size: var(--font-aux); }
+
+/* ==== W03 · 节点四段式 ==== */
+
+/* ② 为什么：紧跟「做什么」，浅灰底一句依据 */
+.tl-why {
+  margin-top: 8px;
+  font-size: var(--font-body);
+  color: var(--ink-soft, #3f4a41);
+  line-height: 1.6;
+}
+.tl-reasons {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: var(--font-aux);
+  color: var(--muted-strong, #5c675f);
+}
+
+/* ③ 天气/水质支持：一句话理由 + 可信度标签（标签必须紧跟 support） */
+.tl-support-row {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tl-support {
+  font-size: var(--font-body);
+  font-weight: 600;
+  color: var(--ink, #17211a);
+}
+.tl-conf-tag {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: var(--font-aux);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tl-conf-tag.forecast {
+  background: var(--rain-soft, #e0ecfd);
+  color: var(--rain, #3b82f6);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+.tl-conf-tag.normal {
+  background: var(--paper-2, #e6ebe6);
+  color: var(--muted-strong, #5c675f);
+  border: 1px solid var(--line, #e3e8e3);
+}
+
+/* 人工投入：人数 / 时长 / 工具 */
+.tl-labor {
+  margin-top: 6px;
+  font-size: var(--font-aux);
+  color: var(--muted-strong, #5c675f);
+}
+
+/* ④ 备选：改期建议 + [改期] [完成] 提醒 同一行 */
+.tl-alt-row {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tl-done-btn {
+  border: 1px solid var(--leaf-soft, #e7f6ec);
+  background: var(--leaf-soft, #e7f6ec);
+  color: var(--brand, #16a34a);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tl-done-btn.on {
+  background: var(--brand, #16a34a);
+  color: #fff;
+}
+.tl-done .tl-action .name {
+  text-decoration: line-through;
+  color: var(--muted-strong, #5c675f);
+}
+.tl-done-badge {
+  margin-left: auto;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--leaf-soft, #e7f6ec);
+  color: var(--brand, #16a34a);
+  font-size: var(--font-aux);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 422 替代建议：可点击候选芯片 */
+.tl-cand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: var(--font-body);
+}
+.tl-cand-label { color: var(--muted-strong, #5c675f); }
+.tl-cand-chip {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--leaf-soft, #e7f6ec);
+  border: 1px solid var(--brand-line, #bde5c8);
+  color: var(--brand, #16a34a);
+  font-weight: 600;
+  text-decoration: none;
+}
+.tl-cand-chip:hover, .tl-cand-chip:focus-visible { background: var(--brand, #16a34a); color: #fff; }
+
+/* 202 生成中：确定性进度条（JS 推进宽度），完成后复位回滑动动画 */
+.loading-bar i.determinate { animation: none; transition: width 0.5s ease; }

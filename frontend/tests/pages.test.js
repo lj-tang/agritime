@@ -21,6 +21,7 @@ const fontScaleJs = read(path.resolve(__dirname, '..', 'assets', 'js', 'font-sca
 const timelineCss = read(path.join(CSS, 'timeline.css'));
 const cropMapJs = read(path.resolve(__dirname, '..', 'assets', 'js', 'crop-map.js'));
 const timelineLogicJs = read(path.resolve(__dirname, '..', '..', 'shared', 'utils', 'timeline-logic.js'));
+const timelineUiJs = read(path.resolve(__dirname, '..', 'assets', 'js', 'timeline-ui.js'));
 const historyStoreJs = read(path.resolve(__dirname, '..', '..', 'shared', 'utils', 'storage.js'));
 const weatherVisualJs = read(path.resolve(__dirname, '..', 'assets', 'js', 'weather-visual.js'));
 const sunnySvg = read(path.resolve(__dirname, '..', 'assets', 'weather-bg', 'sunny.svg'));
@@ -66,24 +67,24 @@ test('移动端适配：viewport 声明与 375px 无横向滚动', () => {
 
 test('时间线展示页：三层信息与首屏结论', () => {
   assert.ok(timelineHtml.includes('conclusion'));
-  assert.match(timelineHtml, /tl-action/);
-  assert.match(timelineHtml, /tl-decision/);
+  assert.match(timelineUiJs, /tl-action/);
+  assert.match(timelineUiJs, /tl-decision/);
   assert.match(timelineHtml, /tl-note/);
 });
 
 test('时间线展示页：节点展开与空态', () => {
-  assert.match(timelineHtml, /classList\.toggle\('open'\)/);
+  assert.match(timelineUiJs, /classList\.toggle\('open'\)/);
   assert.ok(timelineHtml.includes('未生成节点，请检查作物或日期'));
 });
 
 test('实线/虚线语义：依据 certainty 切换', () => {
-  assert.match(timelineHtml, /predicted/);
-  assert.match(timelineHtml, /certain/);
+  assert.match(timelineUiJs, /predicted/);
+  assert.match(timelineUiJs, /certain/);
   assert.match(timelineCss, /\.tl-node\.predicted[\s\S]*dashed/);
 });
 
 test('文案来源受控：页面读取节点 copy 而非硬编码状态文案', () => {
-  assert.match(timelineHtml, /node\.copy/);
+  assert.match(timelineUiJs, /node\.copy/);
   assert.ok(!timelineHtml.includes("'今天适宜作业，按计划进行'"));
 });
 
@@ -292,7 +293,7 @@ test('加载反馈：进度提示与骨架屏', () => {
 });
 
 test('节气与天气：各自独立渲染（非互斥）', () => {
-  assert.match(timelineHtml, /node\.solarTerm/);
+  assert.match(timelineUiJs, /node\.solarTerm/);
   assert.ok(!/\}\s*else if \(node\.weatherIcon\)/.test(timelineHtml));
   assert.match(timelineHtml, /renderWeather/);
 });
@@ -1179,7 +1180,7 @@ test('T04 第 5 天起标注仅供参考', () => {
   const th = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'TimelineHandler.java'));
   assert.ok(th.includes('forecastNote'), '后端应标注 forecastNote');
   assert.ok(th.includes('plusDays(4)'), '第 5 天起（今天+4 之后的日期）才标注');
-  assert.ok(timelineHtml.includes('天气为预测数据，仅供参考'), '前端应显示该标注');
+  assert.ok(timelineUiJs.includes('天气为预测数据，仅供参考'), '前端应显示该标注');
 });
 
 test('T04 节点提醒：可设置、可删除、有倒计时', () => {
@@ -1343,8 +1344,8 @@ test('修复：远期节点只给时段气候概览，不再逐日假精度', ()
   const th = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'TimelineHandler.java'));
   assert.ok(th.includes('"precision"'), '应下发 precision 字段');
   assert.ok(th.includes('"outlook"'), '应下发常年气候概览');
-  assert.ok(timelineHtml.includes('tl-season-chip'), '远期节点应有独立标记');
-  assert.ok(timelineHtml.includes('tl-outlook'), '远期节点应展示常年概览');
+  assert.ok(timelineUiJs.includes('tl-season-chip'), '远期节点应有独立标记');
+  assert.ok(timelineUiJs.includes('tl-outlook'), '远期节点应展示常年概览');
 });
 
 test('修复：提醒键用标准作物名，过期提醒自动清理', () => {
@@ -1674,10 +1675,10 @@ test('T22 改期纯函数：顺延 / 拒绝倒序 / 差异与恢复', () => {
 
 test('T22 时间线页接入改期入口与恢复按钮', () => {
   assert.ok(timelineHtml.includes('reschedule-bar') && timelineHtml.includes('恢复按规程排期'));
-  assert.ok(timelineHtml.includes('tl-edit-date'), '节点应有改期入口');
+  assert.ok(timelineUiJs.includes('tl-edit-date'), '节点应有改期入口');
   assert.ok(timelineHtml.includes('applyOverrides') && timelineHtml.includes('diffDates'), '应复用纯函数');
   assert.ok(timelineHtml.includes('agritime.timeline.overrides.v1'), '改期档案应持久化');
-  assert.ok(timelineHtml.includes('已改期 · 原'), '改期节点应标注原日期');
+  assert.ok(timelineUiJs.includes('已改期 · 原'), '改期节点应标注原日期');
   assert.ok(timelineCss.includes('.tl-date-editor') && timelineCss.includes('.reschedule-bar'), '应有改期样式');
   assert.ok(/\.reschedule-bar\[hidden\]/.test(timelineCss), '改期条 hidden 时必须真正隐藏（flex 会盖掉 hidden）');
 });
@@ -3317,4 +3318,73 @@ test('缺陷修复：首页手选窗口放宽到 400 天，推荐日不再自相
   // index 自己却按 30 天拦——推荐日期被自己的前端判死
   assert.ok(indexHtml.includes('var MAX_FUTURE_DAYS = 400;'), '手选上限应与计划窗口一致');
   assert.ok(indexHtml.includes('两年前至今天后 400 天'), '提示文案应同步');
+});
+
+
+/* ============================================================
+ * W03 · 时间线页改造：节点四段式
+ * ============================================================ */
+
+test('W03 timeline-ui：四段式渲染器独立成文件且被页面引用', () => {
+  const uiJs = read(path.join(CSS, '..', 'js', 'timeline-ui.js'));
+  assert.ok(uiJs.includes('window.TimelineUI'), '应暴露 window.TimelineUI');
+  assert.ok(uiJs.includes('renderNode'), '应有 renderNode');
+  // 页面在用之前引入
+  const iScript = timelineHtml.indexOf('assets/js/timeline-ui.js');
+  const iCall = timelineHtml.indexOf('TimelineUI.renderNode');
+  assert.ok(iScript >= 0, 'timeline.html 应引入 timeline-ui.js');
+  assert.ok(iCall > iScript, '调用要在引入之后');
+  // 节点渲染逻辑不再留在页面里
+  assert.ok(!timelineHtml.includes('function renderNode(node, index)'), '旧 renderNode 应迁出页面');
+});
+
+test('W03 四段式顺序：做什么 → 为什么 → 天气/水质支持 → 备选', () => {
+  const uiJs = read(path.join(CSS, '..', 'js', 'timeline-ui.js'));
+  const iWhat = uiJs.indexOf("'做什么'");
+  const iWhy = uiJs.indexOf("'为什么'");
+  const iSupport = uiJs.indexOf("'天气/水质支持'");
+  const iAlt = uiJs.indexOf("'备选'");
+  assert.ok(iWhat >= 0 && iWhy > iWhat, '②为什么要紧跟①做什么');
+  assert.ok(iSupport > iWhy, '③天气支持在其后');
+  assert.ok(iAlt > iSupport, '④备选在其后');
+  // 每个节点都有"为什么"：why 为空时用 reasons[0] / 规程兜底
+  assert.ok(uiJs.includes("node.why || (node.reasons && node.reasons[0]) || '按农事规程排定'"), 'why 不允许空');
+});
+
+test('W03 可信度标签紧跟 support，且按来源分档', () => {
+  const uiJs = read(path.join(CSS, '..', 'js', 'timeline-ui.js'));
+  const iSup = uiJs.indexOf("sup.textContent = node.support");
+  const iTag = uiJs.indexOf("tag.textContent = node.confidenceTag");
+  assert.ok(iSup >= 0 && iTag > iSup && iTag - iSup < 500, 'confidenceTag 必须渲染在 support 之后');
+  assert.ok(uiJs.includes("node.confidenceTag === '短期预报'"), '预报/概览要区分样式');
+  // 后端要给字段
+  const handler = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'TimelineHandler.java'));
+  ['"why"', '"support"', '"confidenceTag"', '"labor"'].forEach((k) => {
+    assert.ok(handler.includes(k + ', Json') || handler.includes(k), '后端节点 JSON 缺字段：' + k);
+  });
+  assert.ok(handler.includes('常年概览') && handler.includes('短期预报'), '可信度分档：短期预报/常年概览');
+});
+
+test('W03 劳动投入与备选操作：[改期] [完成]', () => {
+  const uiJs = read(path.join(CSS, '..', 'js', 'timeline-ui.js'));
+  assert.ok(uiJs.includes('node.labor'), '应渲染 labor');
+  assert.ok(uiJs.includes('工具：'), 'labor 要带工具清单');
+  assert.ok(uiJs.includes("'tl-done-btn'"), '应有完成按钮');
+  assert.ok(uiJs.includes("localStorage.getItem('agritime.nodeDone')"), '完成状态要持久化');
+  assert.ok(uiJs.includes("'改期'"), '备选区保留改期入口');
+  assert.ok(timelineCss.includes('.tl-done-btn'), '完成按钮要有样式');
+  assert.ok(timelineCss.includes('.tl-conf-tag'), '可信度标签要有样式');
+  assert.ok(timelineCss.includes('.tl-support-row'), '支持行要有样式');
+});
+
+test('W03 202 生成中有进度条，422 不支持作物有可点击替代建议', () => {
+  // 202：按 40s 期望推进确定性进度条
+  assert.ok(timelineHtml.includes("classList.add('determinate')"), '202 轮询要推进进度条');
+  assert.ok(timelineHtml.includes('resetLoadingBar'), '完成/失败要复位进度条');
+  assert.ok(timelineCss.includes('.loading-bar i.determinate'), '确定性进度条要有样式');
+  // 422：候选芯片可点击，带着其余条件换作物
+  assert.ok(timelineHtml.includes('candidateChips'), '应渲染候选芯片');
+  assert.ok(timelineHtml.includes('cropChipHref'), '芯片要能换作物重查');
+  assert.ok(timelineHtml.includes("params.set('crop', canonical)"), '换作物要保留其余查询条件');
+  assert.ok(timelineCss.includes('.tl-cand-chip'), '候选芯片要有样式');
 });

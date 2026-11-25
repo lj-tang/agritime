@@ -103,6 +103,7 @@
   <script src="../assets/js/crop-map.js"></script>
   <script src="../assets/js/my-crops-store.js"></script>
   <script src="../shared/utils/timeline-logic.js"></script>
+  <script src="../assets/js/timeline-ui.js"></script>
   <script src="../components/location-picker/location-picker.js"></script>
   <!-- 时间线页已有内嵌提醒面板，不再挂悬浮铃铛 -->
   <script>window.__reminderCenterNoEntry = true;</script>
@@ -200,6 +201,12 @@
                 if (lt) {
                   var secs = Math.max(1, Math.round(elapsed / 1000));
                   lt.textContent = '正在为该作物生成农事规程，已等待 ' + secs + ' 秒（通常 30~40 秒，请勿关闭页面）…';
+                }
+                // 生成中要有进度感：按 40 秒期望时长推进到 95% 封顶，完成后复位
+                var bar = document.querySelector('#loading .loading-bar i');
+                if (bar) {
+                  bar.classList.add('determinate');
+                  bar.style.width = Math.min(95, Math.round(elapsed / 40000 * 100)) + '%';
                 }
                 // 前两次探得勤一点（可能刚好生成完），之后稳定 4 秒一探，避免刷请求
                 var delay = tries <= 2 ? 2500 : 4000;
@@ -310,8 +317,9 @@
         }
         // C3：作物没有规程时，展示后端给的相似候选，避免用户只看到"接口异常"
         if (degradedSource === 'unsupported' && unsupportedInfo) {
-          var cands = (unsupportedInfo.suggestions || []).map(function (c) { return c.displayName; }).filter(Boolean);
-          meta.textContent = '暂不支持该作物品种' + (cands.length ? '；可试试：' + cands.join('、') : '') + '。可返回作物库另选一个。';
+          meta.textContent = '暂不支持该作物品种。下面都是已有规程的作物，点一个直接换过去查：';
+          var chipFrag = candidateChips();
+          if (chipFrag.childNodes.length) meta.appendChild(chipFrag);
         }
         meta.className = 'data-meta' + ((data.dataSource === 'realtime' && !degradedSource) ? '' : ' warn') + (sw && sw.inWindow === false ? ' warn' : '');
 
@@ -549,162 +557,36 @@
         }
       }
 
-      function renderNode(node, index) {
-        var wrap = document.createElement('div');
-        var seasonal = node.precision === 'season';
-        wrap.className = 'tl-node '
-          + (seasonal ? 'seasonal' : (node.certainty === 'predicted' ? 'predicted' : 'certain'))
-          + ' status-' + (node.status || 'green');
-
-        var dot = document.createElement('span');
-        dot.className = 'tl-dot';
-        wrap.appendChild(dot);
-
-        var card = document.createElement('div');
-        card.className = 'tl-card';
-        card.addEventListener('click', function () { card.classList.toggle('open'); });
-
-        var action = document.createElement('div');
-        action.className = 'tl-action';
-        var name = document.createElement('span');
-        name.className = 'name';
-        name.textContent = node.name || '';
-        var date = document.createElement('span');
-        date.className = 'date';
-        date.textContent = node.date || '';
-        action.appendChild(name);
-        action.appendChild(date);
-
-        // T22：改期标识 + 单节点改期入口
-        if (node.manualReschedule) {
-          var rbadge = document.createElement('span');
-          rbadge.className = 'tl-reschedule-badge';
-          rbadge.textContent = '已改期 · 原 ' + (node.originalDate || '');
-          action.appendChild(rbadge);
-        } else if (node.rescheduled) {
-          var sbadge = document.createElement('span');
-          sbadge.className = 'tl-shift-badge';
-          sbadge.textContent = '顺延';
-          action.appendChild(sbadge);
+      /* 202 生成进度条复位：回到不确定滑动动画 */
+      function resetLoadingBar() {
+        var bar = document.querySelector('#loading .loading-bar i');
+        if (bar) {
+          bar.classList.remove('determinate');
+          bar.style.width = '';
         }
-        if (node.date && node.precision !== 'season') {
-          var editBtn = document.createElement('button');
-          editBtn.type = 'button';
-          editBtn.className = 'tl-edit-date';
-          editBtn.textContent = '改期';
-          editBtn.addEventListener('click', function (ev) {
-            ev.stopPropagation();
-            openDateEditor(card, index, node);
-          });
-          action.appendChild(editBtn);
-        }
+      }
 
-        card.appendChild(action);
-
-        // P0·四段式节点卡：做什么 / 天气是否允许 / 备选时间 / 为什么这样做
-        var secWhat = document.createElement('span');
-        secWhat.className = 'tl-sec-label';
-        secWhat.textContent = '做什么';
-        card.appendChild(secWhat);
-
-        var decision = document.createElement('div');
-        decision.className = 'tl-decision';
-        decision.textContent = node.copy || '';
-        card.appendChild(decision);
-
-        if (node.rescheduleAdvice) {
-          var secAlt = document.createElement('span');
-          secAlt.className = 'tl-sec-label';
-          secAlt.textContent = '备选时间';
-          card.appendChild(secAlt);
-          var advice = document.createElement('div');
-          advice.className = 'tl-advice';
-          advice.textContent = '↳ ' + node.rescheduleAdvice;
-          card.appendChild(advice);
-        }
-
-        if (node.solarTerm) {
-          var termNote = noteRow('tl-term');
-          termNote.appendChild(svgIcon('term'));
-          var tt = document.createElement('span');
-          tt.textContent = '节气 · ' + node.solarTerm + (node.solarTermTip ? '：' + node.solarTermTip : '');
-          termNote.appendChild(tt);
-          card.appendChild(termNote);
-        }
-
-        // P0·四段式节点卡：天气是否允许
-        var secWeather = document.createElement('span');
-        secWeather.className = 'tl-sec-label';
-        secWeather.textContent = '天气是否允许';
-        card.appendChild(secWeather);
-        renderWeather(card, node);
-
-        // T04：未来第 5 天起标注天气为预报值
-        if (node.forecastNote) {
-          var fn = document.createElement('span');
-          fn.className = 'tl-forecast-note';
-          fn.textContent = '天气为预测数据，仅供参考';
-          card.appendChild(fn);
-        }
-        // 远期节点：只说时段气候，不给具体某天的结论
-        if (seasonal) {
-          var chip = document.createElement('span');
-          chip.className = 'tl-season-chip';
-          chip.textContent = '远期计划 · 非预报';
-          card.appendChild(chip);
-
-          var o = node.outlook;
-          if (o && o.available) {
-            var ol = document.createElement('div');
-            ol.className = 'tl-outlook';
-            ol.textContent = '常年同期：日均 ' + o.meanTempC + '℃（'
-              + o.minTempC + '~' + o.maxTempC + '℃），约 '
-              + Math.round((o.rainDayRatio || 0) * 100) + '% 的日子有雨 · 近 '
-              + o.years + ' 年统计';
-            card.appendChild(ol);
-          }
-        }
-
-        // T04：关键节点可开启提醒，前端展示倒计时
-        if (node.date && node.date >= todayStr()) {
-          var rb = document.createElement('button');
-          rb.type = 'button';
-          rb.className = 'tl-remind';
-          var key = reminderKey(node);
-          var on = isReminded(node);
-          rb.textContent = on ? '🔔 已设提醒' : '🔔 设提醒';
-          if (on) rb.classList.add('on');
-          rb.addEventListener('click', function (ev) {
-            ev.stopPropagation();
-            toggleReminder(node);
-            var now = isReminded(node);
-            rb.textContent = now ? '🔔 已设提醒' : '🔔 设提醒';
-            rb.classList.toggle('on', now);
-            renderMyReminders();
-          });
-          card.appendChild(rb);
-        }
-
-        var detail = document.createElement('div');
-        detail.className = 'tl-detail';
-        // P0·四段式节点卡：为什么这样做
-        var secWhy = document.createElement('span');
-        secWhy.className = 'tl-sec-label';
-        secWhy.textContent = '为什么这样做';
-        detail.appendChild(secWhy);
-        var desc = document.createElement('p');
-        desc.textContent = node.description || '';
-        detail.appendChild(desc);
-        if (node.reasons && node.reasons.length) {
-          var ul = document.createElement('ul');
-          node.reasons.forEach(function (r) { var li = document.createElement('li'); li.textContent = r; ul.appendChild(li); });
-          detail.appendChild(ul);
-        }
-        renderGuidance(detail, node.guidance);
-        card.appendChild(detail);
-
-        wrap.appendChild(card);
-        return wrap;
+      /* W03：四段式节点卡在 timeline-ui.js（window.TimelineUI），页面只提供专属 helper */
+      function nodeCtx() {
+        return {
+          noteRow: noteRow,
+          nodeIcon: nodeIcon,
+          renderWeather: renderWeather,
+          openDateEditor: openDateEditor,
+          reminderKey: reminderKey,
+          isReminded: isReminded,
+          toggleReminder: toggleReminder,
+          renderMyReminders: renderMyReminders,
+          renderGuidance: renderGuidance,
+          todayStr: todayStr,
+          doneKeyFor: function (node) {
+            // 完成状态按 作物|播期|节点|日期 记：换作物或换季自动失效
+            return (query.crop || query.cropName || '') + '|'
+              + (query.sowDate || '') + '|'
+              + (node.nodeId || '') + '|' + (node.date || '');
+          },
+          onDoneToggle: function () { renderTimelineNodes(); }
+        };
       }
 
       // T22：单节点改期编辑器。保存后由纯函数重算，违反间隔直接拒绝。
@@ -1040,8 +922,9 @@
       function renderTimelineNodes() {
         var timeline = document.getElementById('timeline');
         timeline.innerHTML = '';
+        var ctx = nodeCtx();
         (currentNodes || []).forEach(function (n, i) {
-          timeline.appendChild(renderNode(n, i));
+          timeline.appendChild(window.TimelineUI.renderNode(n, i, ctx));
         });
         var reminders = (cachedData && Array.isArray(cachedData.reminders)) ? cachedData.reminders : [];
         reminders.forEach(function (r) {
@@ -1084,6 +967,7 @@
 
       function render(data) {
         document.getElementById('loading').hidden = true;
+        resetLoadingBar();
         if (data === null) { showTimelineError(); return; }
         if (!data || typeof data !== 'object') data = { todayConclusion: {}, nodes: [] };
         if (!Array.isArray(data.nodes)) data = { todayConclusion: data.todayConclusion || {}, nodes: [] };
@@ -1172,7 +1056,48 @@
       }
 
       /** 后端彻底不可达时的错误态：带重试，绝不拿本地假数据冒充日历（诚实红线） */
+      /* C3：422 的替代建议要能点 —— 点候选芯片直接带着其余条件换作物重查 */
+      function cropChipHref(canonical) {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          params.set('crop', canonical);
+          return window.location.pathname + '?' + params.toString();
+        } catch (e) {
+          return window.location.pathname + '?crop=' + encodeURIComponent(canonical || '');
+        }
+      }
+      function candidateChips() {
+        var list = (unsupportedInfo && unsupportedInfo.suggestions) || [];
+        var frag = document.createDocumentFragment();
+        list.forEach(function (c) {
+          if (!c || !c.displayName || !c.canonical) return;
+          var a = document.createElement('a');
+          a.className = 'tl-cand-chip';
+          a.href = cropChipHref(c.canonical);
+          a.textContent = c.displayName;
+          frag.appendChild(a);
+        });
+        return frag;
+      }
+      function showCandidateChips() {
+        if (degradedSource !== 'unsupported') return;
+        var old = document.getElementById('crop-candidates');
+        if (old) old.remove();
+        var box = document.createElement('div');
+        box.id = 'crop-candidates';
+        box.className = 'tl-cand-row';
+        var label = document.createElement('span');
+        label.className = 'tl-cand-label';
+        label.textContent = '试试这些已有规程的作物：';
+        box.appendChild(label);
+        box.appendChild(candidateChips());
+        var errEl = document.getElementById('timeline-error');
+        if (errEl && errEl.parentNode) errEl.parentNode.insertBefore(box, errEl.nextSibling);
+        else document.getElementById('timeline').parentNode.appendChild(box);
+      }
       function showTimelineError() {
+        resetLoadingBar();
+        showCandidateChips();
         document.getElementById('brand-sub').textContent =
           degradedSource === 'unsupported' ? '暂不支持该作物'
           : degradedSource === 'invalid-input' ? '播期超出范围' : '读取失败';
@@ -1187,7 +1112,7 @@
               : degradedSource === 'invalid-input' ? '这个播期排不出日历'
               : '农事日历读取失败',
             hint: degradedSource === 'unsupported'
-              ? ((cands.length ? '你是不是想找：' + cands.join('、') + '？' : '可以回作物库用「搜索」找一个已有规程的作物。'))
+              ? ((cands.length ? '你是不是想找：' + cands.join('、') + '？点一个直接换过去查。' : '可以回作物库用「搜索」找一个已有规程的作物。'))
               : (degradedSource === 'invalid-input'
                 ? ((invalidInputInfo || '播期不在可生成范围内') + '。点左上角「← 返回编辑」改一个近两年至未来 400 天内的播期；不填播期则用系统推荐起点。')
                 : (degradedSource === 'generating'
