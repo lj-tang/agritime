@@ -87,6 +87,142 @@
     });
   }
 
+  /** 20 个作物档案的清单，只拉一次 */
+  var cropProfileCache = null;
+
+  function loadCropProfiles(cb) {
+    if (cropProfileCache) { cb(cropProfileCache); return; }
+    fetch('/api/suitability?list=1', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (b) {
+        var list = (b && b.data && b.data.profiles) || [];
+        cropProfileCache = list;
+        cb(list);
+      })
+      .catch(function () { cb([]); });
+  }
+
+  /**
+   * 作物适配判定：把地块已有的坡度/墒情喂给 /api/suitability，拿回硬约束结论。
+   * 没有 pH 实测就不传 ph —— 宁可写「未测」，也不拿区域规则凑一个 pH 出来。
+   */
+  function renderCropFit(box, d) {
+    var wrap = document.createElement('div');
+    wrap.className = 'plot-cropfit';
+
+    var title = document.createElement('div');
+    title.className = 'plot-cropfit-title';
+    title.textContent = '这块地能种什么作物？';
+    wrap.appendChild(title);
+
+    var hint = document.createElement('p');
+    hint.className = 'plot-analysis-label';
+    hint.textContent = '地块综合分是「地好不好」，作物适配是「这块地能不能种它」；后者按作物档案判硬约束。';
+    wrap.appendChild(hint);
+
+    var row = document.createElement('div');
+    row.className = 'plot-cropfit-row';
+
+    var sel = document.createElement('select');
+    sel.setAttribute('aria-label', '选择要判定的作物');
+    sel.innerHTML = '<option value="">选一个作物</option>';
+    row.appendChild(sel);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = '判定';
+    row.appendChild(btn);
+    wrap.appendChild(row);
+
+    var out = document.createElement('div');
+    out.className = 'plot-cropfit-out';
+    wrap.appendChild(out);
+    box.appendChild(wrap);
+
+    loadCropProfiles(function (list) {
+      list.forEach(function (p) {
+        var o = document.createElement('option');
+        o.value = p.crop;
+        o.textContent = p.crop + '（pH ' + p.phMin + '~' + p.phMax + '）';
+        sel.appendChild(o);
+      });
+    });
+
+    btn.addEventListener('click', function () {
+      var crop = sel.value;
+      if (!crop) { out.textContent = '先选一个作物'; return; }
+      var t = d.terrain || {};
+      var soil = d.soil || {};
+      var qs = ['crop=' + encodeURIComponent(crop)];
+      if (t.slopeDeg != null) qs.push('slopeDeg=' + t.slopeDeg);
+      if (soil.moisture != null) qs.push('moisture=' + soil.moisture);
+      if (d.type) qs.push('type=' + encodeURIComponent(d.type));
+      out.textContent = '正在判定…';
+      fetch('/api/suitability?' + qs.join('&'), { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (b) {
+          if (!b || !b.data) { out.textContent = '判定接口不可用'; return; }
+          renderCropVerdict(out, b.data);
+        })
+        .catch(function () { out.textContent = '判定失败，请稍后再试'; });
+    });
+  }
+
+  function renderCropVerdict(out, v) {
+    out.innerHTML = '';
+    if (v.profileFound === false) {
+      var none = document.createElement('p');
+      none.className = 'plot-cropfit-advice';
+      none.textContent = v.advice;
+      out.appendChild(none);
+      return;
+    }
+    var head = document.createElement('div');
+    head.className = 'plot-cropfit-head ' + (v.applicable ? 'is-ok' : 'is-bad');
+    head.innerHTML = '<span class="plot-cropfit-badge">' + v.verdict + '</span>'
+      + '<strong>' + v.crop + '</strong>'
+      + (v.applicable ? '<span class="plot-cropfit-score">' + v.score + ' 分</span>' : '');
+    out.appendChild(head);
+
+    (v.failures || []).forEach(function (f) {
+      var why = document.createElement('p');
+      why.className = 'plot-cropfit-fail';
+      why.textContent = f.message;
+      out.appendChild(why);
+      if (f.fix) {
+        var fix = document.createElement('p');
+        fix.className = 'plot-cropfit-advice';
+        fix.textContent = '怎么办：' + f.fix;
+        out.appendChild(fix);
+      }
+    });
+
+    if (v.applicable && v.advice) {
+      var adv = document.createElement('p');
+      adv.className = 'plot-cropfit-advice';
+      adv.textContent = v.advice;
+      out.appendChild(adv);
+    }
+
+    if (v.evidence && v.evidence.length) {
+      var det = document.createElement('details');
+      det.className = 'plot-cropfit-evidence';
+      var sum = document.createElement('summary');
+      sum.textContent = '判定依据（' + v.evidence.length + ' 条）';
+      det.appendChild(sum);
+      var ul = document.createElement('ul');
+      v.evidence.forEach(function (e) {
+        var li = document.createElement('li');
+        li.textContent = e.key + '：' + e.value + ' — ' + e.source
+          + '（' + e.method + '，' + e.resolution + '，置信度 ' + e.confidence + '）';
+        ul.appendChild(li);
+      });
+      det.appendChild(ul);
+      out.appendChild(det);
+    }
+  }
+
   /**
    * 多边形空间分析：面积/坡度/坡向/高程差/评分/适宜作物全部由后端算。
    * 前端只负责展示，避免"前端自己编一个分数"。
@@ -524,6 +660,9 @@
       });
       detail.appendChild(ul);
       box.appendChild(detail);
+
+      // 地块综合分 ≠ 「这块地能种某作物」：选作物后按档案+硬约束单独判一次（G01/G02）
+      renderCropFit(box, d);
 
       // 取不到的因子要说清楚，而不是悄悄消失
       if (d.factorNotes && d.factorNotes.length) {
