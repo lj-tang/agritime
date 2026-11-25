@@ -507,6 +507,13 @@
     btn.textContent = '导出 CSV';
     btn.addEventListener('click', function () { exportPlotHistory(plot, records); });
     host.appendChild(btn);
+
+    // F07：完整历史列表入口（筛选 + 翻页），独立页不占用 20 条快取
+    var full = document.createElement('a');
+    full.className = 'btn btn-ghost my-plots-history-full';
+    full.href = 'history.html' + (plot && plot.id ? '?plotId=' + encodeURIComponent(plot.id) : '');
+    full.textContent = '完整历史列表';
+    host.appendChild(full);
   }
 
   /** 分析接口不可用时退回本地简列表，并说明是本地数据 */

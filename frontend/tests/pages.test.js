@@ -3369,6 +3369,8 @@ test('W03 劳动投入与备选操作：[改期] [完成]', () => {
   const uiJs = read(path.join(CSS, '..', 'js', 'timeline-ui.js'));
   assert.ok(uiJs.includes('node.labor'), '应渲染 labor');
   assert.ok(uiJs.includes('工具：'), 'labor 要带工具清单');
+  assert.ok(uiJs.includes('function hoursPhrase'), 'F06：工时要说人话（半天/一天）');
+  assert.ok(/h <= 4.*半天/.test(uiJs), 'F06：4 小时内显示"半天"');
   assert.ok(uiJs.includes("'tl-done-btn'"), '应有完成按钮');
   assert.ok(uiJs.includes("localStorage.getItem('agritime.nodeDone')"), '完成状态要持久化');
   assert.ok(uiJs.includes("'改期'"), '备选区保留改期入口');

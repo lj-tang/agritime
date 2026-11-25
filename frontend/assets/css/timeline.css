@@ -770,3 +770,20 @@
 }
 .tl-node.tl-spray .tl-dot { background: var(--sun); }
 .tl-node.tl-spray .tl-card { border-left: 3px solid var(--sun); }
+
+/* F05 作业回填与三统计 */
+.worklog { margin-top: 24px; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
+.worklog-title { margin: 0 0 6px; font-size: var(--font-title); font-weight: 800; color: var(--ink); }
+.worklog-hint { margin: 0 0 14px; font-size: var(--font-caption); color: var(--muted); }
+.worklog-row { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.worklog-row-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: var(--font-body); color: var(--ink); }
+.worklog-date { font-size: var(--font-caption); color: var(--muted); }
+.worklog-row select { width: 100%; max-width: 280px; padding: 6px 8px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.worklog-avoid { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: var(--font-caption); color: var(--muted); }
+.worklog-actions { margin-top: 14px; }
+.worklog-out { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.worklog-summary-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: var(--font-body); }
+.worklog-summary-row span { color: var(--muted); }
+.worklog-summary-row b { color: var(--ink); }
+.worklog-note { margin: 8px 0 0; font-size: var(--font-caption); color: var(--muted); }
+.worklog-warn { margin: 0; font-size: var(--font-body); color: var(--danger, #c0392b); }

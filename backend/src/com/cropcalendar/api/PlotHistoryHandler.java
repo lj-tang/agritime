@@ -3,6 +3,7 @@ package com.cropcalendar.api;
 import com.cropcalendar.middleware.Auth;
 import com.cropcalendar.model.User;
 import com.cropcalendar.service.plot.PlotHistory;
+import com.cropcalendar.service.crop.HistoryQuery;
 import com.cropcalendar.util.Json;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
@@ -60,6 +61,8 @@ public class PlotHistoryHandler implements HttpHandler {
                 handleUpdateYield(ex, me.id());
             } else if (path.endsWith("/history") && "GET".equals(method)) {
                 handleList(ex, me.id());
+            } else if (path.endsWith("/history/list") && "GET".equals(method)) {
+                handleFullList(ex, me.id());
             } else if (path.endsWith("/history") && "POST".equals(method)) {
                 handleAdd(ex, me.id());
             } else {
@@ -111,6 +114,22 @@ public class PlotHistoryHandler implements HttpHandler {
                 "continuousWarnings", Json.arr(warningsJson(result.get("continuousWarnings"))),
                 "yieldTrend", trendJson(result.get("yieldTrend")),
                 "total", String.valueOf(result.get("total")))));
+    }
+
+    /**
+     * F07：历史记录完整列表（登录后）。复用服务端档案 listAll，按维度筛选 + 分页。
+     * GET /api/plots/history/list?plotId=&crop=&from=&to=&opType=&page=&size=
+     * 老端点 /history 不动，二者并存。20 条快取由前端保留，这里给"完整列表"用。
+     */
+    private void handleFullList(HttpExchange ex, String userId) throws IOException {
+        Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
+        int page = (int) HttpSupport.parseDouble(q.get("page"), 1);
+        int size = (int) HttpSupport.parseDouble(q.get("size"), HistoryQuery.DEFAULT_SIZE);
+        Map<String, Object> result = HistoryQuery.query(
+                PlotHistory.listAll(userId),
+                q.get("plotId"), q.get("crop"), q.get("from"), q.get("to"),
+                q.get("opType"), page, size);
+        HttpSupport.write(ex, 200, HttpSupport.ok(Json.stringify(result)));
     }
 
     private void handleAdd(HttpExchange ex, String userId) throws IOException {

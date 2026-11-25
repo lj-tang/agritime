@@ -94,6 +94,7 @@
     <div class="timeline-footer" id="footer" hidden>
       <button type="button" class="btn btn-ghost" onclick="window.location.href='index.html'">返回修改作物或日期</button>
     </div>
+    <div id="worklog-host"></div>
   </main>
 
   <script src="../assets/js/theme.js"></script>
@@ -105,6 +106,7 @@
   <script src="../assets/js/spray-plan-store.js"></script>
   <script src="../shared/utils/timeline-logic.js"></script>
   <script src="../assets/js/timeline-ui.js"></script>
+  <script src="../assets/js/worklog.js"></script>
   <script src="../components/location-picker/location-picker.js"></script>
   <!-- 时间线页已有内嵌提醒面板，不再挂悬浮铃铛 -->
   <script>window.__reminderCenterNoEntry = true;</script>
@@ -937,8 +939,27 @@
         var timeline = document.getElementById('timeline');
         timeline.innerHTML = '';
         var ctx = nodeCtx();
+        // F02 增量：病害排药后，规程里所有早于「最早可采收」的采收节点真正后移。
+        // 只改展示用的副本，不动 protocolNodes / overrides —— 别人做的 T22 改期推演不受影响。
+        var sprayHarvestFloor = null;
+        sprayNodes.forEach(function (n) {
+          if (n.name === '最早可采收' && n.date && (!sprayHarvestFloor || n.date < sprayHarvestFloor)) {
+            sprayHarvestFloor = n.date;
+          }
+        });
         // 规程节点与病害排药节点按日期混排；排药节点 index = -1（不参与改期推演）
-        var items = (currentNodes || []).map(function (n, i) { return { n: n, i: i }; });
+        var items = (currentNodes || []).map(function (n, i) {
+          var node = n;
+          if (sprayHarvestFloor && n.operationType === 'harvest' && n.date && n.date < sprayHarvestFloor) {
+            node = Object.assign({}, n, {
+              originalDate: n.date,
+              date: sprayHarvestFloor,
+              rescheduled: true,
+              support: (n.support || '') + ' · 因病害打药安全间隔，采收日由 ' + n.date + ' 后移至 ' + sprayHarvestFloor
+            });
+          }
+          return { n: node, i: i };
+        });
         sprayNodes.forEach(function (n) { items.push({ n: n, i: -1 }); });
         items.sort(function (a, b) {
           var da = a.n.date || '';
@@ -1037,6 +1058,8 @@
         currentNodes = window.TimelineLogic.applyOverrides(protocolNodes, overrides);
         renderTimelineNodes();
         document.getElementById('footer').hidden = false;
+        // F05：作业回填面板用当前节点生成回填清单（幂等重建，不动节点渲染）
+        if (window.WorkLog && window.WorkLog.mount) window.WorkLog.mount(data.nodes || []);
       }
 
       // 提醒档案变化（自动生成、手动设提醒、服务端同步回来）时，

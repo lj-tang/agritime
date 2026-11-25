@@ -4259,6 +4259,21 @@ html[data-font-scale="elder"] .dz-actions .btn { min-height: 60px; }
 .disease-back { margin-left: auto; min-height: 44px; width: auto; flex: none; }
 .disease-open { margin-left: auto; font-size: var(--font-aux); color: var(--brand); }
 
+.crop-cost { margin-top: 26px; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
+.crop-cost-title { margin: 0 0 6px; font-size: var(--font-title); font-weight: 800; color: var(--ink); }
+.crop-cost-hint { margin: 0 0 14px; font-size: var(--font-caption); color: var(--muted); }
+.crop-cost-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 14px; }
+.crop-cost-meta { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.crop-cost-field { display: flex; flex-direction: column; gap: 4px; font-size: var(--font-caption); color: var(--muted); }
+.crop-cost-field input { width: 100%; padding: 7px 9px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.crop-cost-actions { margin-top: 14px; }
+.crop-cost-out { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.crop-cost-summary-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: var(--font-body); }
+.crop-cost-summary-row span { color: var(--muted); }
+.crop-cost-summary-row b { color: var(--ink); }
+.crop-cost-note { margin: 6px 0 0; font-size: var(--font-caption); color: var(--muted); }
+.crop-cost-warn { margin: 0; font-size: var(--font-body); color: var(--danger, #c0392b); }
+
 /* ==== assets/css/industry.css ==== */
 
 

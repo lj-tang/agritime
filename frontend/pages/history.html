@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../assets/js/file-guard.js"></script>
+  <script>(function(){try{var t=localStorage.getItem('agritime.theme')||'system';if(t==='ocean'||t==='forest')t='paddy';else if(t==='sunset'||t==='wheat')t='wheat';else if(t==='sepia')t='barn';var d=(t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);document.documentElement.setAttribute('data-theme',d);document.documentElement.style.colorScheme=d;}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <script>(function(){try{if(localStorage.getItem('agritime.fontscale')==='large'){document.documentElement.setAttribute('data-font-scale','elder');}else{document.documentElement.setAttribute('data-font-scale','normal');}}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>知农时 · 完整历史记录</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/common-logo.svg" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/common.css" />
+  <link rel="stylesheet" href="../assets/css/theme-dark.css" />
+  <link rel="stylesheet" href="../assets/css/theme-decor.css" />
+  <style>
+    .hist-wrap{max-width:960px;margin:24px auto;padding:0 16px}
+    .hist-title{font-size:var(--font-title);font-weight:800;color:var(--ink);margin:0 0 14px}
+    .hist-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+    .hist-filters label{display:flex;flex-direction:column;gap:4px;font-size:var(--font-caption);color:var(--muted)}
+    .hist-filters input{padding:6px 8px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm)}
+    .hist-table{width:100%;border-collapse:collapse;font-size:var(--font-body)}
+    .hist-table th,.hist-table td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);color:var(--ink)}
+    .hist-table th{color:var(--muted);font-weight:600}
+    .hist-pager{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+    .hist-note{font-size:var(--font-caption);color:var(--muted)}
+    .hist-warn{font-size:var(--font-body);color:var(--danger,#c0392b)}
+  </style>
+</head>
+<body>
+  <main class="hist-wrap">
+    <h1 class="hist-title">完整历史记录</h1>
+    <div class="hist-filters">
+      <label>地块<input id="f-plot" type="text" placeholder="plotId" /></label>
+      <label>作物<input id="f-crop" type="text" placeholder="作物名/ID" /></label>
+      <label>从<input id="f-from" type="date" /></label>
+      <label>到<input id="f-to" type="date" /></label>
+      <label>作业类型<input id="f-op" type="text" placeholder="plant/harvest" /></label>
+      <label>每页<input id="f-size" type="number" value="20" min="1" max="100" /></label>
+      <button type="button" class="btn btn-primary" id="f-go">查询</button>
+    </div>
+    <div id="hist-out"></div>
+    <div class="hist-pager">
+      <button type="button" class="btn btn-ghost" id="hist-prev">上一页</button>
+      <span class="hist-note" id="hist-page">第 1 页</span>
+      <button type="button" class="btn btn-ghost" id="hist-next">下一页</button>
+      <a class="btn btn-ghost" href="index.html">返回首页</a>
+    </div>
+  </main>
+  <script>
+  (function () {
+    'use strict';
+    var API = '/api/plots/history/list';
+    var page = 1;
+    var out = document.getElementById('hist-out');
+    var pageEl = document.getElementById('hist-page');
+
+    function params() {
+      return {
+        plotId: document.getElementById('f-plot').value.trim(),
+        crop: document.getElementById('f-crop').value.trim(),
+        from: document.getElementById('f-from').value,
+        to: document.getElementById('f-to').value,
+        opType: document.getElementById('f-op').value.trim(),
+        size: Number(document.getElementById('f-size').value) || 20
+      };
+    }
+
+    function load() {
+      var p = params();
+      var qs = new URLSearchParams();
+      Object.keys(p).forEach(function (k) { if (p[k] !== '' && p[k] != null) qs.set(k, p[k]); });
+      qs.set('page', page);
+      out.innerHTML = '';
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+      fetch(API + '?' + qs.toString(), { credentials: 'same-origin', signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          if (r.status === 401) throw new Error('请先登录再查看完整历史');
+          return r.ok ? r.json() : null;
+        })
+        .then(function (body) {
+          var d = body && body.data ? body.data : body;
+          if (!d || !Array.isArray(d.items)) throw new Error((body && body.message) || '接口不可用');
+          render(d);
+        })
+        .catch(function (e) {
+          out.innerHTML = '';
+          var w = document.createElement('p');
+          w.className = 'hist-warn';
+          w.textContent = e.message || '加载失败，请重试';
+          out.appendChild(w);
+        })
+        .then(function () { if (timer) clearTimeout(timer); });
+    }
+
+    function render(d) {
+      out.innerHTML = '';
+      var table = document.createElement('table');
+      table.className = 'hist-table';
+      var head = document.createElement('tr');
+      ['地块', '作物', '播期', '采收日', '作业', '产量', '备注'].forEach(function (h) {
+        var th = document.createElement('th'); th.textContent = h; head.appendChild(th);
+      });
+      table.appendChild(head);
+      d.items.forEach(function (r) {
+        var tr = document.createElement('tr');
+        [r.plotName || r.plotId, r.cropName, r.sowDate, r.harvestDate, r.opType || '—',
+          (r.yield != null ? r.yield + (r.unit || '') : '—'), r.note || ''].forEach(function (v) {
+          var td = document.createElement('td'); td.textContent = v == null ? '' : String(v); tr.appendChild(td);
+        });
+        table.appendChild(tr);
+      });
+      out.appendChild(table);
+      var note = document.createElement('p');
+      note.className = 'hist-note';
+      note.textContent = '共 ' + d.total + ' 条 · 每页 ' + d.size + ' 条 · 共 ' + d.pages + ' 页';
+      out.appendChild(note);
+      pageEl.textContent = '第 ' + d.page + ' / ' + Math.max(1, d.pages) + ' 页';
+    }
+
+    document.getElementById('f-go').addEventListener('click', function () { page = 1; load(); });
+    document.getElementById('hist-prev').addEventListener('click', function () { if (page > 1) { page--; load(); } });
+    document.getElementById('hist-next').addEventListener('click', function () { page++; load(); });
+    var qp = new URLSearchParams(location.search);
+    if (qp.get('plotId')) document.getElementById('f-plot').value = qp.get('plotId');
+    load();
+  })();
+  </script>
+</body>
+</html>

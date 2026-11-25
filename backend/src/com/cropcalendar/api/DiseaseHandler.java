@@ -5,6 +5,7 @@ import com.cropcalendar.util.JsonParser;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
+import com.cropcalendar.service.crop.DiseasePlanner;
 import com.cropcalendar.util.AppTime;
 
 import java.io.IOException;
@@ -407,6 +408,27 @@ public class DiseaseHandler implements HttpHandler {
         }
 
         Map<String, Object> rules = sprayRules();
+
+        // F02 增量①：天气打分选日。只有前端传了 forecast（诊断后 5 天预报）才启用，
+        // 老调用不传这个字段，sprayDate 完全按原逻辑，行为一字不变。
+        // 打分只影响"推荐哪天打药"，不改安全间隔算法，也不碰任何老字段。
+        String weatherPickJson = "null";
+        Object forecast = body == null ? null : body.get("forecast");
+        if (forecast instanceof List<?> && !((List<?>) forecast).isEmpty()) {
+            Map<String, Object> pick = DiseasePlanner.pickSprayDate(forecast, rules, sprayDate.toString());
+            if (pick != null && str(pick.get("date")).length() >= 10) {
+                try {
+                    LocalDate picked = LocalDate.parse(str(pick.get("date")));
+                    // 允许在诊断日（含）之后的一段时间里选；不会选到过去
+                    if (!picked.isBefore(AppTime.today()) && !picked.isAfter(sprayDate.plusDays(30))) {
+                        sprayDate = picked;
+                        weatherPickJson = Json.stringify(pick);
+                    }
+                } catch (Exception ignored) {
+                    // 打分返回的日期坏了就忽略，退回前端传的 sprayDate
+                }
+            }
+        }
         int minInterval = (int) dbl(rules.get("minIntervalDays"), 3);
         int defaultInterval = (int) dbl(rules.get("defaultIntervalDays"), 7);
         // W05：安全间隔期以「登记药剂类别」为准；没有登记记录才退回病害库。
@@ -426,6 +448,18 @@ public class DiseaseHandler implements HttpHandler {
             shiftDays = (int) java.time.temporal.ChronoUnit.DAYS.between(harvestDate, earliest);
             shifted = true;
         }
+
+        // F02 增量②：多采收节点后移。前端可传 harvestDates:[...]（原计划的所有采收日），
+        // 统一算出需要后移的节点。老的单个 harvestDate/harvestShiftDays 保持原样。
+        // 没传 harvestDates 时用单个 harvestDate 兜底，保证老调用也拿到一致结果。
+        String harvestShiftsJson;
+        Object harvestDatesObj = body == null ? null : body.get("harvestDates");
+        if (!(harvestDatesObj instanceof List<?>)) {
+            List<String> one = new ArrayList<>();
+            if (harvestDate != null) one.add(harvestDate.toString());
+            harvestDatesObj = one;
+        }
+        harvestShiftsJson = Json.stringify(DiseasePlanner.shiftHarvestDates(harvestDatesObj, earliest.toString()));
 
         List<String> warnings = new ArrayList<>();
         if (interval > 0) {
@@ -471,7 +505,13 @@ public class DiseaseHandler implements HttpHandler {
                 "notes", Json.arr(quoted(notes)),
                 "reminders", Json.arr(reminders),
                 "registration", registrationJson(reg, disease),
-                "source", Json.str(str(disease.get("source")))));
+                "source", Json.str(str(disease.get("source"))),
+                // F02 增量字段：天气打分选日依据 + 多采收节点后移。老字段全部原样保留。
+                "weatherPick", Json.raw(weatherPickJson),
+                "weatherNote", Json.str(weatherPickJson.equals("null")
+                        ? "未提供未来天气，按诊断日排药；提供天气后可按雨/风/温度选最佳打药日"
+                        : "已按未来天气打分选最佳打药日（雨≤2mm、风≤4m/s、温度适宜各计分）"),
+                "harvestShifts", Json.raw(harvestShiftsJson)));
     }
 
     private static List<String> quoted(List<String> items) {

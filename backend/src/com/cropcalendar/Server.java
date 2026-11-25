@@ -4,12 +4,14 @@ import com.cropcalendar.api.AdminHandler;
 import com.cropcalendar.api.AquaHandler;
 import com.cropcalendar.api.AuthHandler;
 import com.cropcalendar.api.ChartHandler;
+import com.cropcalendar.api.CostHandler;
 import com.cropcalendar.api.CropsHandler;
 import com.cropcalendar.api.DispatchHandler;
 import com.cropcalendar.api.DiseaseHandler;
 import com.cropcalendar.api.EvidenceHandler;
 import com.cropcalendar.api.GeoHandler;
 import com.cropcalendar.api.WeatherHandler;
+import com.cropcalendar.api.WorkLogHandler;
 import com.cropcalendar.api.HealthHandler;
 import com.cropcalendar.api.IndustryHandler;
 import com.cropcalendar.api.MeHandler;
@@ -86,6 +88,8 @@ public class Server {
         server.createContext("/api/sow-window", new SowWindowHandler());
         server.createContext("/api/support", new SupportHandler());
         server.createContext("/api/industry", new IndustryHandler());
+        // 种植业收支账与保本价（F04）：与渔业 /api/industry/cost 口径不同，独立端点
+        server.createContext("/api/cost", new CostHandler());
         // 塘口-品种适配：先判硬约束（淡水塘不能养海水鱼），再算软分数
         server.createContext("/api/aqua", new AquaHandler());
         server.createContext("/api/crop-status", new CropStatusHandler());
@@ -95,6 +99,8 @@ public class Server {
         server.createContext("/api/reminders", new ReminderHandler());
         // 明日农活外发：摘要 + 免登录只读链接（短信/服务号未接入，配置里如实标）
         server.createContext("/api/dispatch", new DispatchHandler());
+        // 作业回填三统计（F05）：回填记录由前端持有，这里只做纯计算
+        server.createContext("/api/worklog", new WorkLogHandler());
         server.setExecutor(Executors.newFixedThreadPool(8));
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
