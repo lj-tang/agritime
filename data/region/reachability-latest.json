@@ -1,0 +1,324 @@
+{
+  "checkedAt": "2026-11-25T16:21:57+08:00",
+  "method": "curl -L -o /dev/null -s -w %{http_code} --max-time 12",
+  "environment": "华为云 ECS /agritime",
+  "total": 25,
+  "summary": {
+    "可用": 19,
+    "受限": 3,
+    "不可达": 3,
+    "服务端错误": 0
+  },
+  "items": [
+    {
+      "id": "DS01",
+      "url": "https://www.geodata.cn/main/face_science_detail?guid=36810085119113",
+      "http": "200",
+      "verdict": "可用",
+      "name": "中国高分辨率国家土壤信息格网",
+      "license": "需署名引用",
+      "consumers": [
+        "S04",
+        "G01",
+        "G03"
+      ],
+      "fallback": "DS02/DS04/DS05；本地切片"
+    },
+    {
+      "id": "DS02",
+      "url": "https://soil.geodata.cn/ztsj.html",
+      "http": "200",
+      "verdict": "可用",
+      "name": "土壤科学数据中心专题",
+      "license": "需看页面声明",
+      "consumers": [
+        "S04"
+      ],
+      "fallback": "DS01"
+    },
+    {
+      "id": "DS03",
+      "url": "https://data.tpdc.ac.cn/",
+      "http": "200",
+      "verdict": "可用",
+      "name": "CSDLv2 中国土壤数据集",
+      "license": "需引用",
+      "consumers": [
+        "S04"
+      ],
+      "fallback": "DS01/OpenLandMap"
+    },
+    {
+      "id": "DS04",
+      "url": "https://www.openlandmap.org/",
+      "http": "000",
+      "verdict": "不可达",
+      "name": "OpenLandMap",
+      "license": "多为公开图层，需按图层核对",
+      "consumers": [
+        "S04"
+      ],
+      "fallback": "GEE/Zenodo 图层或 DS05"
+    },
+    {
+      "id": "DS05",
+      "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=112.24&lat=30.33&property=clay&depth=0-5cm&value=mean",
+      "http": "000",
+      "verdict": "不可达",
+      "name": "SoilGrids v2",
+      "license": "按 ISRIC 条款",
+      "consumers": [
+        "G08"
+      ],
+      "fallback": "OpenLandMap 本地土壤切片"
+    },
+    {
+      "id": "DS06",
+      "url": "https://www.hydrosheds.org/products/hydrorivers",
+      "http": "200",
+      "verdict": "可用",
+      "name": "HydroRIVERS",
+      "license": "科研/教育/商业可用，需署名与再分发约束",
+      "consumers": [
+        "S05",
+        "G05",
+        "G08"
+      ],
+      "fallback": "HydroATLAS"
+    },
+    {
+      "id": "DS07",
+      "url": "https://www.hydrosheds.org/products/hydrolakes",
+      "http": "200",
+      "verdict": "可用",
+      "name": "HydroLAKES",
+      "license": "CC BY 4.0",
+      "consumers": [
+        "S05",
+        "G05"
+      ],
+      "fallback": "HydroATLAS"
+    },
+    {
+      "id": "DS08",
+      "url": "https://www.hydrosheds.org/products/hydroatlas",
+      "http": "200",
+      "verdict": "可用",
+      "name": "HydroATLAS",
+      "license": "需核对许可",
+      "consumers": [
+        "G05"
+      ],
+      "fallback": "不使用"
+    },
+    {
+      "id": "DS09",
+      "url": "https://planetarycomputer.microsoft.com/dataset/jrc-gsw",
+      "http": "200",
+      "verdict": "可用",
+      "name": "JRC Global Surface Water",
+      "license": "开放数据，需引用",
+      "consumers": [
+        "S05",
+        "G05"
+      ],
+      "fallback": "本地水体切片"
+    },
+    {
+      "id": "DS10",
+      "url": "https://global-surface-water.appspot.com/",
+      "http": "000",
+      "verdict": "不可达",
+      "name": "JRC GSW 官方浏览",
+      "license": "开放",
+      "consumers": [
+        "S05"
+      ],
+      "fallback": "仅参考，用 DS09"
+    },
+    {
+      "id": "DS11",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M&community=AG&longitude=112.24&latitude=30.33&start=20261101&end=20261105&format=JSON",
+      "http": "200",
+      "verdict": "可用",
+      "name": "NASA POWER",
+      "license": "公开 API",
+      "consumers": [
+        "S07",
+        "G02",
+        "F02"
+      ],
+      "fallback": "ERA5/Open-Meteo"
+    },
+    {
+      "id": "DS12",
+      "url": "https://cds.climate.copernicus.eu/",
+      "http": "200",
+      "verdict": "可用",
+      "name": "ERA5 / ERA5-Land",
+      "license": "免费账号+许可",
+      "consumers": [
+        "S07"
+      ],
+      "fallback": "NASA POWER"
+    },
+    {
+      "id": "DS13",
+      "url": "http://data.cma.cn/",
+      "http": "403",
+      "verdict": "受限",
+      "name": "中国气象数据网",
+      "license": "注册/申请",
+      "consumers": [
+        "S07"
+      ],
+      "fallback": "NASA POWER"
+    },
+    {
+      "id": "DS14",
+      "url": "https://www.nature.com/articles/s41597-022-01589-8",
+      "http": "200",
+      "verdict": "可用",
+      "name": "ChinaCP",
+      "license": "论文公开数据，需引用",
+      "consumers": [
+        "G02"
+      ],
+      "fallback": "DS15"
+    },
+    {
+      "id": "DS15",
+      "url": "https://doi.org/10.6084/m9.figshare.14936052",
+      "http": "202",
+      "verdict": "可用",
+      "name": "ChinaCP 数据",
+      "license": "需引用",
+      "consumers": [
+        "G02"
+      ],
+      "fallback": "论文页/手动下载"
+    },
+    {
+      "id": "DS16",
+      "url": "https://nesdc.org.cn/collection/view/682d83e77e28174acd11835e",
+      "http": "200",
+      "verdict": "可用",
+      "name": "ChinaWheat30L",
+      "license": "按平台规则",
+      "consumers": [
+        "G02"
+      ],
+      "fallback": "ChinaCP"
+    },
+    {
+      "id": "DS17",
+      "url": "https://www.ngcc.cn/zdchgc/qqdbfg",
+      "http": "200",
+      "verdict": "可用",
+      "name": "GlobeLand30",
+      "license": "国内官方平台规则",
+      "consumers": [
+        "S05"
+      ],
+      "fallback": "CLCD"
+    },
+    {
+      "id": "DS18",
+      "url": "https://zenodo.org/records/18180184",
+      "http": "200",
+      "verdict": "可用",
+      "name": "CLCD",
+      "license": "按 Zenodo 记录",
+      "consumers": [
+        "S05"
+      ],
+      "fallback": "GlobeLand30"
+    },
+    {
+      "id": "DS19",
+      "url": "https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30",
+      "http": "200",
+      "verdict": "可用",
+      "name": "Copernicus DEM GLO-30",
+      "license": "公开，需引用",
+      "consumers": [
+        "G08"
+      ],
+      "fallback": "SRTM/ALOS"
+    },
+    {
+      "id": "DS20",
+      "url": "https://pfsc.agri.cn/",
+      "http": "403",
+      "verdict": "受限",
+      "name": "全国农产品批发市场价格信息系统",
+      "license": "页面数据，仅参考",
+      "consumers": [
+        "S06",
+        "F04"
+      ],
+      "fallback": "人工快照/DS21"
+    },
+    {
+      "id": "DS21",
+      "url": "https://ncpscxx.moa.gov.cn/",
+      "http": "200",
+      "verdict": "可用",
+      "name": "重点农产品市场信息平台",
+      "license": "页面数据",
+      "consumers": [
+        "S06"
+      ],
+      "fallback": "pfsc 快照 / agri.cn 周报"
+    },
+    {
+      "id": "DS22",
+      "url": "https://www.fao.org/faostat/en/",
+      "http": "200",
+      "verdict": "可用",
+      "name": "FAOSTAT",
+      "license": "CC BY 4.0",
+      "consumers": [
+        "S06"
+      ],
+      "fallback": "不使用"
+    },
+    {
+      "id": "DS23",
+      "url": "https://www.fishbase.se/",
+      "http": "200",
+      "verdict": "可用",
+      "name": "FishBase",
+      "license": "按站点条款",
+      "consumers": [
+        "G04"
+      ],
+      "fallback": "FAO 物种资料"
+    },
+    {
+      "id": "DS24",
+      "url": "https://overpass-api.de/api/interpreter",
+      "http": "406",
+      "verdict": "受限",
+      "name": "Overpass/OSM",
+      "license": "ODbL，合规风险",
+      "consumers": [
+        "G08"
+      ],
+      "fallback": "本地切片，绝不作为底图"
+    },
+    {
+      "id": "DS25",
+      "url": "http://www.xinfadi.com.cn/priceDetail.html",
+      "http": "200",
+      "verdict": "可用",
+      "name": "北京新发地农产品批发市场公开价格",
+      "license": "页面数据，仅参考，低频快照",
+      "consumers": [
+        "S06",
+        "F04"
+      ],
+      "fallback": "DS20/DS21 页面快照；不高频抓取"
+    }
+  ]
+}

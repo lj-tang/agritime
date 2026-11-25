@@ -1,0 +1,367 @@
+{
+  "version": "1.0",
+  "updated": "2026-11-25",
+  "note": "S01 数据集来源总表。URL 与 deploy/data-source-urls.txt 一一对应；reachability 由 S02 脚本实测写入 data/region/reachability-latest.json。",
+  "datasets": [
+    {
+      "id": "DS01",
+      "name": "中国高分辨率国家土壤信息格网",
+      "publisher": "中科院南京土壤所 / 国家地球系统科学数据中心",
+      "url": "https://www.geodata.cn/main/face_science_detail?guid=36810085119113",
+      "license": "需署名引用",
+      "resolution": "90/250/1000m，2010–2018",
+      "fields": "pH/SOC/CEC/TN/TP/TK/容重/砂粉黏/质地/厚度",
+      "acquisition": "申请/下载",
+      "consumers": [
+        "S04",
+        "G01",
+        "G03"
+      ],
+      "fallback": "DS02/DS04/DS05；本地切片"
+    },
+    {
+      "id": "DS02",
+      "name": "土壤科学数据中心专题",
+      "publisher": "中科院南京土壤所",
+      "url": "https://soil.geodata.cn/ztsj.html",
+      "license": "需看页面声明",
+      "resolution": "90/250/1000m",
+      "fields": "同 DS01 + 土壤颜色",
+      "acquisition": "页面下载",
+      "consumers": [
+        "S04"
+      ],
+      "fallback": "DS01"
+    },
+    {
+      "id": "DS03",
+      "name": "CSDLv2 中国土壤数据集",
+      "publisher": "国家青藏高原科学数据中心",
+      "url": "https://data.tpdc.ac.cn/",
+      "license": "需引用",
+      "resolution": "90m",
+      "fields": "理化性质 + 不确定性",
+      "acquisition": "注册下载",
+      "consumers": [
+        "S04"
+      ],
+      "fallback": "DS01/OpenLandMap"
+    },
+    {
+      "id": "DS04",
+      "name": "OpenLandMap",
+      "publisher": "OpenLandMap",
+      "url": "https://www.openlandmap.org/",
+      "license": "多为公开图层，需按图层核对",
+      "resolution": "250m",
+      "fields": "pH/SOC/质地/土地覆盖",
+      "acquisition": "图层/GEE/Zenodo/Wasabi S3",
+      "consumers": [
+        "S04"
+      ],
+      "fallback": "GEE/Zenodo 图层或 DS05"
+    },
+    {
+      "id": "DS05",
+      "name": "SoilGrids v2",
+      "publisher": "ISRIC",
+      "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=112.24&lat=30.33&property=clay&depth=0-5cm&value=mean",
+      "license": "按 ISRIC 条款",
+      "resolution": "250m",
+      "fields": "clay/sand/pH/SOC 等",
+      "acquisition": "REST API",
+      "consumers": [
+        "G08"
+      ],
+      "fallback": "OpenLandMap 本地土壤切片"
+    },
+    {
+      "id": "DS06",
+      "name": "HydroRIVERS",
+      "publisher": "HydroSHEDS",
+      "url": "https://www.hydrosheds.org/products/hydrorivers",
+      "license": "科研/教育/商业可用，需署名与再分发约束",
+      "resolution": "15 arc-second",
+      "fields": "河段长度/等级/流量估计",
+      "acquisition": "直接下载",
+      "consumers": [
+        "S05",
+        "G05",
+        "G08"
+      ],
+      "fallback": "HydroATLAS"
+    },
+    {
+      "id": "DS07",
+      "name": "HydroLAKES",
+      "publisher": "HydroSHEDS",
+      "url": "https://www.hydrosheds.org/products/hydrolakes",
+      "license": "CC BY 4.0",
+      "resolution": "全球 ≥10ha",
+      "fields": "面积/岸线/深度/蓄量",
+      "acquisition": "直接下载",
+      "consumers": [
+        "S05",
+        "G05"
+      ],
+      "fallback": "HydroATLAS"
+    },
+    {
+      "id": "DS08",
+      "name": "HydroATLAS",
+      "publisher": "HydroSHEDS",
+      "url": "https://www.hydrosheds.org/products/hydroatlas",
+      "license": "需核对许可",
+      "resolution": "河流/湖泊属性",
+      "fields": "水文环境属性",
+      "acquisition": "下载",
+      "consumers": [
+        "G05"
+      ],
+      "fallback": "不使用"
+    },
+    {
+      "id": "DS09",
+      "name": "JRC Global Surface Water",
+      "publisher": "EC JRC",
+      "url": "https://planetarycomputer.microsoft.com/dataset/jrc-gsw",
+      "license": "开放数据，需引用",
+      "resolution": "30m，1984–2020",
+      "fields": "水出现频率/季节性/变化",
+      "acquisition": "Planetary Computer/下载",
+      "consumers": [
+        "S05",
+        "G05"
+      ],
+      "fallback": "本地水体切片"
+    },
+    {
+      "id": "DS10",
+      "name": "JRC GSW 官方浏览",
+      "publisher": "EC JRC",
+      "url": "https://global-surface-water.appspot.com/",
+      "license": "开放",
+      "resolution": "30m",
+      "fields": "可视化与图层",
+      "acquisition": "页面/瓦片",
+      "consumers": [
+        "S05"
+      ],
+      "fallback": "仅参考，用 DS09"
+    },
+    {
+      "id": "DS11",
+      "name": "NASA POWER",
+      "publisher": "NASA",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M&community=AG&longitude=112.24&latitude=30.33&start=20261101&end=20261105&format=JSON",
+      "license": "公开 API",
+      "resolution": "0.5°，1981–NRT",
+      "fields": "温度/降水/辐射/风",
+      "acquisition": "REST API",
+      "consumers": [
+        "S07",
+        "G02",
+        "F02"
+      ],
+      "fallback": "ERA5/Open-Meteo"
+    },
+    {
+      "id": "DS12",
+      "name": "ERA5 / ERA5-Land",
+      "publisher": "Copernicus CDS",
+      "url": "https://cds.climate.copernicus.eu/",
+      "license": "免费账号+许可",
+      "resolution": "0.25°/小时",
+      "fields": "气象再分析",
+      "acquisition": "API 下载",
+      "consumers": [
+        "S07"
+      ],
+      "fallback": "NASA POWER"
+    },
+    {
+      "id": "DS13",
+      "name": "中国气象数据网",
+      "publisher": "中国气象局",
+      "url": "http://data.cma.cn/",
+      "license": "注册/申请",
+      "resolution": "站点/格点",
+      "fields": "观测、气候标准值",
+      "acquisition": "页面/API",
+      "consumers": [
+        "S07"
+      ],
+      "fallback": "NASA POWER"
+    },
+    {
+      "id": "DS14",
+      "name": "ChinaCP",
+      "publisher": "福州大学团队 / Scientific Data",
+      "url": "https://www.nature.com/articles/s41597-022-01589-8",
+      "license": "论文公开数据，需引用",
+      "resolution": "500m，2015–2021",
+      "fields": "玉米/水稻/小麦/熟制",
+      "acquisition": "Figshare",
+      "consumers": [
+        "G02"
+      ],
+      "fallback": "DS15"
+    },
+    {
+      "id": "DS15",
+      "name": "ChinaCP 数据",
+      "publisher": "Figshare",
+      "url": "https://doi.org/10.6084/m9.figshare.14936052",
+      "license": "需引用",
+      "resolution": "同上",
+      "fields": "GeoTIFF",
+      "acquisition": "浏览器下载",
+      "consumers": [
+        "G02"
+      ],
+      "fallback": "论文页/手动下载"
+    },
+    {
+      "id": "DS16",
+      "name": "ChinaWheat30L",
+      "publisher": "南京农业大学 / NESDC",
+      "url": "https://nesdc.org.cn/collection/view/682d83e77e28174acd11835e",
+      "license": "按平台规则",
+      "resolution": "30m，2000–2023",
+      "fields": "冬小麦分布",
+      "acquisition": "页面下载",
+      "consumers": [
+        "G02"
+      ],
+      "fallback": "ChinaCP"
+    },
+    {
+      "id": "DS17",
+      "name": "GlobeLand30",
+      "publisher": "国家基础地理信息中心",
+      "url": "https://www.ngcc.cn/zdchgc/qqdbfg",
+      "license": "国内官方平台规则",
+      "resolution": "30m，2000/2010/2020",
+      "fields": "10 类土地覆盖",
+      "acquisition": "注册下载",
+      "consumers": [
+        "S05"
+      ],
+      "fallback": "CLCD"
+    },
+    {
+      "id": "DS18",
+      "name": "CLCD",
+      "publisher": "武汉大学杨杰/黄昕团队",
+      "url": "https://zenodo.org/records/18180184",
+      "license": "按 Zenodo 记录",
+      "resolution": "30m，1985–2025",
+      "fields": "9 类土地覆盖",
+      "acquisition": "Zenodo/GEE",
+      "consumers": [
+        "S05"
+      ],
+      "fallback": "GlobeLand30"
+    },
+    {
+      "id": "DS19",
+      "name": "Copernicus DEM GLO-30",
+      "publisher": "ESA / Planetary Computer",
+      "url": "https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30",
+      "license": "公开，需引用",
+      "resolution": "30m",
+      "fields": "DSM 高程",
+      "acquisition": "STAC/下载",
+      "consumers": [
+        "G08"
+      ],
+      "fallback": "SRTM/ALOS"
+    },
+    {
+      "id": "DS20",
+      "name": "全国农产品批发市场价格信息系统",
+      "publisher": "农业农村部",
+      "url": "https://pfsc.agri.cn/",
+      "license": "页面数据，仅参考",
+      "resolution": "日/周",
+      "fields": "市场/品种/价格/指数",
+      "acquisition": "页面低频快照",
+      "consumers": [
+        "S06",
+        "F04"
+      ],
+      "fallback": "人工快照/DS21"
+    },
+    {
+      "id": "DS21",
+      "name": "重点农产品市场信息平台",
+      "publisher": "农业农村部",
+      "url": "https://ncpscxx.moa.gov.cn/",
+      "license": "页面数据",
+      "resolution": "日",
+      "fields": "市场价格/电子结算",
+      "acquisition": "页面低频快照",
+      "consumers": [
+        "S06"
+      ],
+      "fallback": "pfsc 快照 / agri.cn 周报"
+    },
+    {
+      "id": "DS22",
+      "name": "FAOSTAT",
+      "publisher": "FAO",
+      "url": "https://www.fao.org/faostat/en/",
+      "license": "CC BY 4.0",
+      "resolution": "国家/年度",
+      "fields": "产量/价格/贸易",
+      "acquisition": "API/下载",
+      "consumers": [
+        "S06"
+      ],
+      "fallback": "不使用"
+    },
+    {
+      "id": "DS23",
+      "name": "FishBase",
+      "publisher": "FishBase",
+      "url": "https://www.fishbase.se/",
+      "license": "按站点条款",
+      "resolution": "物种级",
+      "fields": "生态/温度/盐度",
+      "acquisition": "页面/API",
+      "consumers": [
+        "G04"
+      ],
+      "fallback": "FAO 物种资料"
+    },
+    {
+      "id": "DS24",
+      "name": "Overpass/OSM",
+      "publisher": "OpenStreetMap",
+      "url": "https://overpass-api.de/api/interpreter",
+      "license": "ODbL，合规风险",
+      "resolution": "路网/POI",
+      "fields": "水/道路/landuse",
+      "acquisition": "API",
+      "consumers": [
+        "G08"
+      ],
+      "fallback": "本地切片，绝不作为底图"
+    },
+    {
+      "id": "DS25",
+      "name": "北京新发地农产品批发市场公开价格",
+      "publisher": "北京新发地农产品批发市场",
+      "url": "http://www.xinfadi.com.cn/priceDetail.html",
+      "license": "页面数据，仅参考，低频快照",
+      "resolution": "日",
+      "fields": "品名/品类/最低价/最高价/均价/产地/单位/发布日期",
+      "acquisition": "POST 低频快照（每日≤1次）",
+      "consumers": [
+        "S06",
+        "F04"
+      ],
+      "fallback": "DS20/DS21 页面快照；不高频抓取"
+    }
+  ]
+}

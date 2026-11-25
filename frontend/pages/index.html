@@ -11,25 +11,11 @@
   <title>知农时</title>
   <link rel="icon" type="image/svg+xml" href="../assets/img/common-logo.svg" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="stylesheet" href="../assets/css/common.css" />
-  <link rel="stylesheet" href="../components/voice-input/voice-input.css" />
-  <link rel="stylesheet" href="../components/sidebar/sidebar.css" />
-  <link rel="stylesheet" href="../assets/css/auth.css" />
-  <link rel="stylesheet" href="../assets/css/my-crops.css" />
-  <link rel="stylesheet" href="../assets/css/my-plots.css" />
-  <link rel="stylesheet" href="../assets/css/disease.css" />
-  <link rel="stylesheet" href="../assets/css/industry.css" />
-  <link rel="stylesheet" href="../assets/css/service.css" />
-  <link rel="stylesheet" href="../assets/css/admin.css" />
-  <link rel="stylesheet" href="../assets/css/recommend.css" />
-  <link rel="stylesheet" href="../assets/css/home-hero.css" />
-  <link rel="stylesheet" href="../components/floating-ball/floating-ball.css" />
-  <link rel="stylesheet" href="../components/location-picker/location-picker.css" />
-  <link rel="stylesheet" href="../components/plot-3d/plot-3d.css" />
-  <link rel="stylesheet" href="../components/reminder-center/reminder-center.css" />
+  <!-- W01 性能：首页 18 个样式文件打包成 home.css（tools/build-home-bundle.py 生成，改源文件后要重新生成）。
+       包内顺序与逐个引入完全一致，主题深色兜底/装饰层仍排在最后；leaflet 仍由 location-picker 按需引入 -->
+  <link rel="stylesheet" href="../assets/css/home.css" />
+  <link rel="stylesheet" href="../assets/css/evidence-drawer.css" />
   <!-- leaflet 的 css/js 由 location-picker 在首次打开地图时按需注入，首屏不加载（省约 160KB） -->
-  <link rel="stylesheet" href="../assets/css/theme-dark.css" />
-  <link rel="stylesheet" href="../assets/css/theme-decor.css" />
 </head>
 <body data-layout="app">
 
@@ -52,6 +38,10 @@
   <div class="app-main">
   <main class="page page--home">
     <header class="home-top">
+      <!-- W01：问候行三段信息全是复用——昵称来自 user-chip 的登录查询，节气本地算，天气读 weather-visual 的结果，不新发请求 -->
+      <p class="home-hello" id="home-hello">
+        <b id="hello-name">你好</b><span class="hello-sep">·</span><span id="hello-term"></span><span class="hello-sep">·</span><span id="hello-weather" hidden></span>
+      </p>
       <div class="brand-row">
         <div class="home-heading">
           <h1 class="home-title">农事日历</h1>
@@ -130,8 +120,8 @@
         <button type="button" class="crop-chip" data-crop="水稻">水稻</button>
         <button type="button" class="crop-chip" data-crop="小麦">小麦</button>
         <button type="button" class="crop-chip" data-crop="玉米">玉米</button>
-        <button type="button" class="crop-chip" data-crop="大豆">大豆</button>
-        <button type="button" class="crop-chip" data-crop="油菜">油菜</button>
+        <button type="button" class="crop-chip" data-crop="葡萄">葡萄</button>
+        <button type="button" class="crop-chip" data-crop="蓝莓">蓝莓</button>
       </div>
 
       <button type="button" class="demo-btn" id="demo-btn">
@@ -651,42 +641,10 @@
   </div>
 
 
-  <script src="../shared/utils/date-window.js"></script>
-  <script src="../assets/js/dialect.js"></script>
-  <script src="../assets/js/page-url.js"></script>
-  <script src="../assets/js/crop-map.js"></script>
-  <script src="../shared/utils/storage.js"></script>
-  <script src="photo-capture.js"></script>
-  <script src="../assets/js/weather-visual.js"></script>
-  <script src="../assets/js/time-period.js"></script>
-  <script src="../assets/js/my-crops-store.js"></script>
-  <script src="../assets/js/ui-state.js"></script>
-  <script src="../assets/js/theme.js"></script>
-  <script src="../assets/js/theme-decor.js"></script>
-  <script src="../assets/js/icons.js"></script>
-  <script src="../assets/js/solar-terms.js"></script>
-  <script src="../assets/js/prefs.js"></script>
-  <script src="../assets/js/my-plots-store.js"></script>
-  <script src="../assets/js/sensors-store.js"></script>
-  <script src="../components/crop-photo/crop-photo.js"></script>
-  <script src="../assets/js/my-crops.js"></script>
-  <script src="../assets/js/my-plots.js"></script>
-  <script src="../assets/js/disease.js"></script>
-  <script src="../assets/js/industry.js"></script>
-  <script src="../assets/js/recommend.js"></script>
-  <script src="../assets/js/service.js"></script>
-  <script src="../assets/js/admin.js"></script>
-  <script src="../components/floating-ball/floating-ball.js"></script>
-  <script src="../components/location-picker/location-picker.js"></script>
-  <script src="../components/plot-3d/plot-3d.js"></script>
-  <script src="../components/voice-input/voice-input.js"></script>
-  <script src="../components/sidebar/sidebar.js"></script>
-  <script src="../components/reminder-center/reminder-center.js"></script>
-  <script src="../assets/js/user-chip.js"></script>
-  <script src="../assets/js/sowing-bridge.js"></script>
-  <script src="../assets/js/user-sync.js"></script>
-  <script src="../assets/js/site-config.js"></script>
-  <script src="../assets/js/font-scale.js"></script>
+  <!-- W01 性能：首页 36 个脚本 + pwa.js + home-hero.js 打包成 home.js（tools/build-home-bundle.py 生成）。
+       执行顺序与原来逐个引入完全一致；页内 2000+ 行的业务逻辑仍是内联脚本，紧跟在本包之后执行 -->
+  <script src="../assets/js/home.js"></script>
+  <script src="../assets/js/evidence-drawer.js"></script>
   <script>
     document.addEventListener('weather-ready', function () {
       var gate = document.getElementById('loading-gate');
@@ -2472,7 +2430,5 @@
       })();
     })();
   </script>
-  <script src="../assets/js/pwa.js"></script>
-  <script src="../assets/js/home-hero.js"></script>
 </body>
 </html>

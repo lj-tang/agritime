@@ -61,6 +61,26 @@
     "data/schema/status-copy-schema.json": {
       "status": "validator-only",
       "note": "契约校验用 JSON Schema，运行时不读。"
+    },
+    "data/region/dataset-catalog.json": {
+      "status": "wired",
+      "note": "S01 数据集来源总表（25 条），被 S02 可达性脚本与 /api/evidence 消费。"
+    },
+    "data/region/reachability-latest.json": {
+      "status": "wired",
+      "note": "S02 逐 URL 实测结果（HTTP/判定/回退），由 check-data-reachability.sh 生成。"
+    },
+    "data/price/snapshots.json": {
+      "status": "wired",
+      "note": "S06 市场价格低频快照（带市场/品种/日期/来源），由 /api/evidence 与后续收支账消费。"
+    },
+    "data/soil/soil-slices.json": {
+      "status": "wired",
+      "note": "S04 三县土壤 250m 格点切片，由 /api/evidence 按坐标点查。"
+    },
+    "data/water/water-landcover-slices.json": {
+      "status": "wired",
+      "note": "S05 JRC GSW + ESA WorldCover 切片，由 /api/evidence 按坐标点查。"
     }
   }
 }

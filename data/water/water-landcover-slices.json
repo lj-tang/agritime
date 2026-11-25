@@ -1,0 +1,2532 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-11-25T16:20:38+08:00",
+  "source": "JRC GSW v1.3 2020 + ESA WorldCover 2021 v200（Planetary Computer STAC）",
+  "sourceUrl": "https://planetarycomputer.microsoft.com/dataset/jrc-gsw",
+  "license": "开放数据，需引用；SAS 签名仅用于读取，不落盘到数据文件",
+  "resolution": "30m / 10m",
+  "coverage": "与 S04 相同的三个演示县格点；县外显示未覆盖",
+  "notes": [
+    "常年水/季节性水按 JRC occurrence 阈值判定，属于规则判读，不是现场水文观测",
+    "nearestRiverKm / riverOrder / nearestLakeKm 保留 null：DS06/DS07 未切片，不用估算值冒充",
+    "Overpass 当前 406 且不可作底图，本切片不依赖它；超时不影响本地判定"
+  ],
+  "cells": [
+    {
+      "lat": 30.2503,
+      "lon": 112.0903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 29.42,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.2503,
+      "lon": 112.1403,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 26.53,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.2503,
+      "lon": 112.1903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 24.25,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.2503,
+      "lon": 112.2403,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 22.78,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.3003,
+      "lon": 112.0903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 25.46,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.3003,
+      "lon": 112.1903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.03,
+        "seasonality": 0.02,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 19.27,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.3003,
+      "lon": 112.2903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "built-up",
+        "label": "建设用地",
+        "code": 50,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "core",
+        "label": "建设用地核心",
+        "builtRatio": 0.89,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 16.7,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.3503,
+      "lon": 112.0903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "grassland",
+        "label": "草地",
+        "code": 30,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 22.2,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.3503,
+      "lon": 112.1403,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "edge",
+        "label": "城郊",
+        "builtRatio": 0.44,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 18.21,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.3503,
+      "lon": 112.1903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "core",
+        "label": "建设用地核心",
+        "builtRatio": 0.78,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 14.7,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.3503,
+      "lon": 112.2403,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "built-up",
+        "label": "建设用地",
+        "code": 50,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "core",
+        "label": "建设用地核心",
+        "builtRatio": 0.56,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 12.12,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.3503,
+      "lon": 112.2903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "grassland",
+        "label": "草地",
+        "code": 30,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "edge",
+        "label": "城郊",
+        "builtRatio": 0.22,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 11.13,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.4003,
+      "lon": 112.0903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 19.99,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.4003,
+      "lon": 112.1403,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "bare",
+        "label": "裸地",
+        "code": 60,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "medium",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 15.44,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.4003,
+      "lon": 112.1903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "built-up",
+        "label": "建设用地",
+        "code": 50,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "core",
+        "label": "建设用地核心",
+        "builtRatio": 0.67,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 11.1,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.4003,
+      "lon": 112.2403,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "grassland",
+        "label": "草地",
+        "code": 30,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 7.35,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.4003,
+      "lon": 112.2903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 5.57,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.4503,
+      "lon": 112.0903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 19.19,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.4503,
+      "lon": 112.1403,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 14.39,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.4503,
+      "lon": 112.1903,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "grassland",
+        "label": "草地",
+        "code": 30,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "edge",
+        "label": "城郊",
+        "builtRatio": 0.33,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 9.6,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.4503,
+      "lon": 112.2403,
+      "county": "荆州区",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 4.8,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 30.4503,
+      "lon": 112.2903,
+      "county": "荆州区",
+      "water": {
+        "type": "seasonal",
+        "occurrence": 0.51,
+        "seasonality": 0.06,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "medium",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "water",
+        "label": "水体",
+        "code": 80,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 0.0,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.4297,
+      "lon": 112.4457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 19.39,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.4297,
+      "lon": 112.4957,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "built-up",
+        "label": "建设用地",
+        "code": 50,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 14.54,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.4297,
+      "lon": 112.5457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 9.7,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.4297,
+      "lon": 112.5957,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 4.85,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.4297,
+      "lon": 112.6457,
+      "county": "华容县",
+      "water": {
+        "type": "seasonal",
+        "occurrence": 0.25,
+        "seasonality": 0.04,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "medium",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 0.0,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.4797,
+      "lon": 112.4457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 20.16,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.4797,
+      "lon": 112.4957,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 15.57,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.4797,
+      "lon": 112.5457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "edge",
+        "label": "城郊",
+        "builtRatio": 0.22,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 11.18,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.4797,
+      "lon": 112.5957,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 7.38,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.4797,
+      "lon": 112.6457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 5.57,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.5297,
+      "lon": 112.4457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 22.34,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.5297,
+      "lon": 112.4957,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 18.3,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.5297,
+      "lon": 112.5457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "built-up",
+        "label": "建设用地",
+        "code": 50,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "core",
+        "label": "建设用地核心",
+        "builtRatio": 0.89,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 14.76,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.5297,
+      "lon": 112.5957,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "bare",
+        "label": "裸地",
+        "code": 60,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "medium",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 12.14,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.5297,
+      "lon": 112.6457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "edge",
+        "label": "城郊",
+        "builtRatio": 0.33,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 11.13,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.5797,
+      "lon": 112.4457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 25.57,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.5797,
+      "lon": 112.4957,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 22.13,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.5797,
+      "lon": 112.5457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 19.3,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.5797,
+      "lon": 112.5957,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 17.39,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.5797,
+      "lon": 112.6457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 16.7,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.6297,
+      "lon": 112.4457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 29.5,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.6297,
+      "lon": 112.4957,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "built-up",
+        "label": "建设用地",
+        "code": 50,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 26.58,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.6297,
+      "lon": 112.5457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 24.28,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.6297,
+      "lon": 112.5957,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 22.78,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.6297,
+      "lon": 112.6457,
+      "county": "华容县",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 22.26,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.7783,
+      "lon": 113.5251,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 4.83,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.7783,
+      "lon": 113.5751,
+      "county": "赤壁市",
+      "water": {
+        "type": "seasonal",
+        "occurrence": 0.28,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "medium",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 0.0,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.7783,
+      "lon": 113.6251,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 4.83,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.7783,
+      "lon": 113.6751,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 9.66,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.7783,
+      "lon": 113.7251,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 14.49,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.8283,
+      "lon": 113.5751,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 5.57,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.8283,
+      "lon": 113.6251,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 7.37,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.8283,
+      "lon": 113.6751,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 11.15,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.8283,
+      "lon": 113.7251,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 15.52,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.8783,
+      "lon": 113.5751,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 11.13,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.8783,
+      "lon": 113.6251,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "edge",
+        "label": "城郊",
+        "builtRatio": 0.22,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 11.13,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.8783,
+      "lon": 113.6751,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "tree-cover",
+        "label": "林地",
+        "code": 10,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 12.13,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.9283,
+      "lon": 113.5251,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.04,
+        "seasonality": 1.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 7.37,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.9283,
+      "lon": 113.6251,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "grassland",
+        "label": "草地",
+        "code": 30,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 5.57,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.9783,
+      "lon": 113.5251,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 4.82,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.9783,
+      "lon": 113.5751,
+      "county": "赤壁市",
+      "water": {
+        "type": "seasonal",
+        "occurrence": 0.57,
+        "seasonality": 0.07,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "medium",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "water",
+        "label": "水体",
+        "code": 80,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 0.0,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.9783,
+      "lon": 113.6251,
+      "county": "赤壁市",
+      "water": {
+        "type": "seasonal",
+        "occurrence": 0.2,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "medium",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.11,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 0.0,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.9783,
+      "lon": 113.6751,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "grassland",
+        "label": "草地",
+        "code": 30,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 4.82,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.9783,
+      "lon": 113.7251,
+      "county": "赤壁市",
+      "water": {
+        "type": "none",
+        "occurrence": 0.0,
+        "seasonality": 0.0,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "cropland",
+        "label": "耕地",
+        "code": 40,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 9.64,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 28.9,
+      "lon": 112.85,
+      "county": "洞庭湖（验收示例）",
+      "water": {
+        "type": "permanent",
+        "occurrence": 0.95,
+        "seasonality": 0.12,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "water",
+        "label": "水体",
+        "code": 80,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 0.0,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    },
+    {
+      "lat": 29.45,
+      "lon": 113.1,
+      "county": "洞庭湖东岸（验收示例）",
+      "water": {
+        "type": "permanent",
+        "occurrence": 0.85,
+        "seasonality": 0.12,
+        "nearestRiverKm": null,
+        "riverOrder": null,
+        "nearestLakeKm": null,
+        "source": "JRC Global Surface Water v1.3 2020（Planetary Computer）",
+        "method": "occurrence ≥0.8 判常年水，0.2–0.8 判季节性，0.05–0.2 判间歇；河湖等级/最近河湖距需 HydroRIVERS/HydroLAKES 切片，当前留空不猜",
+        "confidence": "high",
+        "observedAt": "1984-2020"
+      },
+      "landCover": {
+        "class": "water",
+        "label": "水体",
+        "code": 80,
+        "source": "ESA WorldCover 2021 v200（Planetary Computer）",
+        "method": "按 10m 类别栅格直接取值，未做重采样推断",
+        "confidence": "high",
+        "observedAt": "2021"
+      },
+      "urban": {
+        "level": "rural",
+        "label": "乡村",
+        "builtRatio": 0.0,
+        "source": "ESA WorldCover 2021 v200",
+        "method": "点周 ±0.004° 的 3×3 类别中建设用地占比：≥5/9 core，2–4/9 edge，其余 rural",
+        "confidence": "medium"
+      },
+      "nearestWaterKm": 0.0,
+      "resolution": "30m（水体）/10m（土地覆盖）",
+      "citation": "JRC GSW v1.3 (Pekel et al. 2016); ESA WorldCover 2021 v200 (Zanaga et al. 2021)"
+    }
+  ]
+}

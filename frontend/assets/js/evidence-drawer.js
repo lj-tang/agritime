@@ -1,0 +1,186 @@
+/* S07 · 统一证据抽屉。
+ * 所有「凭什么」入口共用这一个组件：值 / 单位 / 来源 / 时间 / 方法 / 分辨率 / 置信度 / 引用。
+ * 无证据时显示「未知」和 confidence=none，不补默认值。
+ */
+(function () {
+  'use strict';
+
+  var API = '/api/evidence';
+  var injected = {};
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function pageParams() {
+    var q = new URLSearchParams(location.search);
+    return { lat: q.get('lat'), lon: q.get('lon'), crop: q.get('crop') };
+  }
+
+  function addButton(host, factor, label, extra) {
+    if (!host || injected[factor]) return;
+    var btn = el('button', 'ev-trigger', label);
+    btn.type = 'button';
+    btn.setAttribute('data-evidence', factor);
+    if (extra) {
+      if (extra.lat) btn.setAttribute('data-lat', extra.lat);
+      if (extra.lon) btn.setAttribute('data-lon', extra.lon);
+      if (extra.variety) btn.setAttribute('data-variety', extra.variety);
+    }
+    host.appendChild(btn);
+    injected[factor] = true;
+  }
+
+  /** 动态渲染的页面也能挂上入口：发现容器后才插按钮，不重复插。 */
+  function injectTriggers() {
+    var p = pageParams();
+    addButton(document.getElementById('hero-evidence'), '', '查看证据与来源台账', p);
+    addButton(document.getElementById('conclusion-card'), 'region', '这条结论的依据', p);
+    var analysis = document.querySelector('.plot-analysis-card, #plot-analysis-result, .plot-analysis');
+    addButton(analysis, 'soilPH', '看地块土壤证据', p);
+    var industry = document.getElementById('industry-result');
+    addButton(industry, 'waterType', '看塘口判定依据', p);
+  }
+
+  function openEvidence(factor, opts) {
+    opts = opts || {};
+    var mask = el('div', 'ev-mask');
+    var drawer = el('div', 'ev-drawer');
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    drawer.setAttribute('aria-label', '证据抽屉');
+
+    var head = el('div', 'ev-head');
+    var title = el('strong', 'ev-title', factor ? '证据：' + factor : '证据与数据来源台账');
+    var close = el('button', 'ev-close', '关闭');
+    close.type = 'button';
+    close.addEventListener('click', function () { mask.remove(); });
+    head.appendChild(title);
+    head.appendChild(close);
+    drawer.appendChild(head);
+
+    var body = el('div', 'ev-body');
+    body.appendChild(el('p', 'ev-loading', '正在读取证据…'));
+    drawer.appendChild(body);
+    mask.appendChild(drawer);
+    mask.addEventListener('click', function (e) { if (e.target === mask) mask.remove(); });
+    document.body.appendChild(mask);
+
+    var onKey = function (e) {
+      if (e.key === 'Escape') { mask.remove(); document.removeEventListener('keydown', onKey); }
+    };
+    document.addEventListener('keydown', onKey);
+
+    var qs = [];
+    if (factor) qs.push('factorId=' + encodeURIComponent(factor));
+    if (opts.lat) qs.push('lat=' + encodeURIComponent(opts.lat));
+    if (opts.lon) qs.push('lon=' + encodeURIComponent(opts.lon));
+    if (opts.variety) qs.push('variety=' + encodeURIComponent(opts.variety));
+
+    fetch(API + (qs.length ? '?' + qs.join('&') : ''), { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (b) {
+        body.innerHTML = '';
+        if (!b || b.code !== 0 || !b.data) {
+          body.appendChild(el('p', 'ev-unknown', '证据服务暂时不可用'));
+          return;
+        }
+        var d = b.data;
+        var items = d.items || [];
+        if (!items.length) {
+          body.appendChild(el('p', 'ev-unknown', '这个位置/因子没有证据，显示「未知」而不是默认值'));
+        }
+        items.forEach(function (it) { body.appendChild(renderItem(it)); });
+
+        var src = d.sources && d.sources.datasets;
+        var reach = d.reachability && d.reachability.summary;
+        if (src) {
+          var s = el('p', 'ev-summary');
+          s.textContent = '来源台账：' + src.length + ' 条'
+            + (reach ? '；实测可达 ' + (reach['可用'] || 0) + '，受限 '
+                + (reach['受限'] || 0) + '，不可达 ' + (reach['不可达'] || 0) : '');
+          body.appendChild(s);
+
+          var det = el('details', 'ev-registry');
+          det.appendChild(el('summary', null, '展开来源、许可、消费者与回退方案（' + src.length + ' 条）'));
+          src.forEach(function (x) {
+            var row = el('div', 'ev-reg-row');
+            row.textContent = x.id + '｜' + x.name + '｜' + x.publisher
+              + '｜' + x.license + '｜消费者 ' + (x.consumers || []).join('/')
+              + '｜回退：' + x.fallback;
+            det.appendChild(row);
+          });
+          body.appendChild(det);
+        }
+
+        (d.limitations || []).forEach(function (lim) {
+          body.appendChild(el('p', 'ev-limit', '限制：' + lim));
+        });
+      })
+      .catch(function () {
+        body.innerHTML = '';
+        body.appendChild(el('p', 'ev-unknown', '网络不通，稍后再试'));
+      });
+  }
+
+  function renderItem(it) {
+    var card = el('div', 'ev-item');
+    var head = el('div', 'ev-item-head');
+    head.appendChild(el('strong', null, it.label || it.key));
+    if (it.confidence) {
+      var badge = el('span', 'ev-conf ev-conf-' + it.confidence, '置信度 ' + it.confidence);
+      head.appendChild(badge);
+    }
+    card.appendChild(head);
+
+    var value = el('div', 'ev-value', String(it.value) + (it.unit ? ' ' + it.unit : ''));
+    card.appendChild(value);
+
+    var fields = [
+      ['来源', it.source], ['时间', it.observedAt], ['方法', it.method],
+      ['分辨率', it.resolution], ['额外', it.extra], ['引用', it.citation]
+    ];
+    fields.forEach(function (f) {
+      if (!f[1]) return;
+      var row = el('div', 'ev-row');
+      row.appendChild(el('span', 'ev-row-k', f[0] + '：'));
+      row.appendChild(el('span', 'ev-row-v', String(f[1])));
+      card.appendChild(row);
+    });
+    return card;
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-evidence]');
+    if (!t) return;
+    openEvidence(t.getAttribute('data-evidence'), {
+      lat: t.getAttribute('data-lat'), lon: t.getAttribute('data-lon'),
+      variety: t.getAttribute('data-variety')
+    });
+  });
+
+  window.openEvidence = openEvidence;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectTriggers);
+  } else {
+    injectTriggers();
+  }
+  // 首页 Hero / 分析结果都是异步插入的
+  var tries = 0;
+  var timer = setInterval(function () {
+    injectTriggers();
+    if (++tries >= 30) clearInterval(timer);
+  }, 500);
+
+  // 演示/验收直达：?evidence=soilPH&lat=...&lon=... 自动打开抽屉
+  var auto = new URLSearchParams(location.search).get('evidence');
+  if (auto) {
+    setTimeout(function () {
+      var p = pageParams();
+      openEvidence(auto, { lat: p.lat, lon: p.lon });
+    }, 900);
+  }
+})();
