@@ -1,9 +1,10 @@
 /**
- * 大字模式：给看不清小字的用户一个开关，而不是只把字号整体调大了事。
+ * 长辈模式：给看不清小字的用户一个开关，而不是只把字号整体调大了事。
  *
- * 实现方式是给 <html> 挂 data-font="large"，CSS 里 --fs 从 1 变成 1.16，
- * 各处 font-size 都写成 calc(Npx * var(--fs, 1))，所以放大是全局且成比例的，
- * 不会出现"标题变大、说明还是小字"的错位。
+ * W02 设计系统：字号收进 tokens.css 的四档令牌（标题/主文字/正文/辅助），
+ * 开关给 <html> 挂 data-font-scale="elder"，令牌整体上调为 30/24/20/16，
+ * 所以放大是全局且成比例的，不会出现"标题变大、说明还是小字"的错位。
+ * 旧版本写的是 data-font="large"，tokens.css 保留等价选择器兜底。
  *
  * 无闪烁：各页面 <head> 里有一行内联脚本在首帧前就按 localStorage 写好属性，
  * 本脚本只负责开关按钮与持久化（与 theme.js 的分工一致）。
@@ -20,9 +21,9 @@
   }
 
   function apply(mode) {
-    var target = mode === 'large' ? 'large' : 'normal';
-    document.documentElement.setAttribute('data-font', target);
-    return target;
+    var elder = mode === 'large';
+    document.documentElement.setAttribute('data-font-scale', elder ? 'elder' : 'normal');
+    return mode;
   }
 
   function set(mode) {
@@ -46,12 +47,12 @@
   function bind(btn) {
     if (!btn) return;
     function paint() {
-      var large = get() === 'large';
-      btn.setAttribute('aria-pressed', large ? 'true' : 'false');
-      btn.classList.toggle('is-active', large);
-      btn.title = large ? '当前为大字模式，点击恢复标准字号' : '字太小？点这里放大正文';
+      var elder = get() === 'large';
+      btn.setAttribute('aria-pressed', elder ? 'true' : 'false');
+      btn.classList.toggle('is-active', elder);
+      btn.title = elder ? '当前为长辈模式，点击恢复标准字号' : '字太小？点这里切换长辈模式';
       var label = btn.querySelector('[data-font-label]');
-      if (label) label.textContent = large ? '大字已开' : '大字';
+      if (label) label.textContent = elder ? '长辈模式已开' : '长辈模式';
     }
     btn.addEventListener('click', function () { toggle(); paint(); });
     paint();

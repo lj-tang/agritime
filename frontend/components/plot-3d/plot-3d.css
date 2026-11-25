@@ -32,8 +32,8 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.p3d-title { font-size: calc(17px * var(--fs, 1)); font-weight: 700; letter-spacing: 0.02em; }
-.p3d-sub { margin-top: 3px; font-size: calc(12px * var(--fs, 1)); color: rgba(243, 246, 242, 0.62); }
+.p3d-title { font-size: var(--font-main); font-weight: 700; letter-spacing: 0.02em; }
+.p3d-sub { margin-top: 3px; font-size: var(--font-aux); color: rgba(243, 246, 242, 0.62); }
 
 .p3d-close {
   border: 0;
@@ -42,7 +42,7 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  font-size: calc(20px * var(--fs, 1));
+  font-size: var(--font-title);
   line-height: 1;
   cursor: pointer;
 }
@@ -68,7 +68,7 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.05);
   color: #f7f2e6;
-  font-size: calc(12px * var(--fs, 1));
+  font-size: var(--font-aux);
 }
 .p3d-stat .k { color: rgba(243, 246, 242, 0.55); }
 .p3d-stat .v { font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -87,7 +87,7 @@
   color: #f7f2e6;
   border-radius: 8px;
   padding: 7px 14px;
-  font-size: calc(13px * var(--fs, 1));
+  font-size: var(--font-body);
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -106,10 +106,10 @@
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.p3d-hint { font-size: calc(12px * var(--fs, 1)); color: rgba(243, 246, 242, 0.62); }
+.p3d-hint { font-size: var(--font-aux); color: rgba(243, 246, 242, 0.62); }
 .p3d-actions { display: flex; gap: 8px; }
 
-.maplibregl-ctrl-attrib { font-size: calc(10px * var(--fs, 1)); }
+.maplibregl-ctrl-attrib { font-size: var(--font-aux); }
 .maplibregl-ctrl-group { background: rgba(20, 28, 22, 0.9); }
 .maplibregl-ctrl-group button + button { border-top-color: rgba(255, 255, 255, 0.12); }
 .maplibregl-ctrl-group button span { filter: invert(1); }

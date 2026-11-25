@@ -2,8 +2,8 @@
    容器宽度/内边距由 common.css 的 .content-pane 统一控制 */
 
 .disease-header { margin-bottom: 18px; }
-.disease-title { display: block; font-size: calc(22px * var(--fs, 1)); font-weight: 800; letter-spacing: 1px; color: var(--ink); }
-.disease-sub { display: block; margin-top: 6px; font-size: calc(13px * var(--fs, 1)); color: var(--muted); }
+.disease-title { display: block; font-size: var(--font-title); font-weight: 800; letter-spacing: 1px; color: var(--ink); }
+.disease-sub { display: block; margin-top: 6px; font-size: var(--font-body); color: var(--muted); }
 
 /* 宽屏两列：左边表单固定宽度并吸顶，右边结果区随内容伸展 */
 .disease-body {
@@ -24,23 +24,23 @@
   top: 20px;
 }
 .disease-form .field { margin-bottom: 16px; }
-.disease-form .field label { font-size: calc(14.5px * var(--fs, 1)); font-weight: 600; color: var(--ink); }
-.disease-form .field .hint { font-size: calc(12px * var(--fs, 1)); font-weight: 400; color: var(--muted); }
+.disease-form .field label { font-size: var(--font-body); font-weight: 600; color: var(--ink); }
+.disease-form .field .hint { font-size: var(--font-aux); font-weight: 400; color: var(--muted); }
 .disease-form .field select,
-.disease-form .field textarea { width: 100%; font-family: inherit; font-size: calc(15px * var(--fs, 1)); color: var(--ink);
+.disease-form .field textarea { width: 100%; font-family: inherit; font-size: var(--font-body); color: var(--ink);
   /* 用 background-color 而不是简写：简写会把 common.css 画的下拉箭头一起清掉 */
   background-color: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; box-sizing: border-box; }
 /* 下拉框高度用 min-height 撑：写 11px 纵向内边距会把 15px 的字挤成半截。
    右侧 36px 是给箭头留的位置（箭头定位在 right 10px center） */
-.disease-form .field select { min-height: calc(44px * var(--fs, 1)); padding: 0 36px 0 12px; }
+.disease-form .field select { min-height: calc(var(--font-title) * 2.20); padding: 0 36px 0 12px; }
 .disease-form .field textarea { padding: 11px 12px; resize: vertical; min-height: 96px; line-height: 1.65; }
 .disease-form .field select:focus,
 .disease-form .field textarea:focus { outline: none; border-color: var(--leaf-2); background-color: #fff; box-shadow: 0 0 0 3px rgba(63,143,86,0.14); }
 
 .disease-photo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-.disease-photo-row .btn { margin-top: 0; font-size: calc(14px * var(--fs, 1)); padding: 8px 14px; }
-.disease-photo-name { font-size: calc(12.5px * var(--fs, 1)); color: var(--muted); word-break: break-all; }
-.disease-tip { margin: 0 0 16px; font-size: calc(12px * var(--fs, 1)); line-height: 1.6; color: var(--muted); }
+.disease-photo-row .btn { margin-top: 0; font-size: var(--font-body); padding: 8px 14px; }
+.disease-photo-name { font-size: var(--font-aux); color: var(--muted); word-break: break-all; }
+.disease-tip { margin: 0 0 16px; font-size: var(--font-aux); line-height: 1.6; color: var(--muted); }
 .disease-actions { display: flex; gap: 10px; }
 .disease-actions .btn { margin-top: 0; flex: 1; }
 
@@ -49,33 +49,33 @@
 .disease-empty {
   display: flex; align-items: center; justify-content: center;
   min-height: 220px; padding: 32px 20px; text-align: center;
-  color: var(--muted); font-size: calc(14px * var(--fs, 1)); line-height: 1.8;
+  color: var(--muted); font-size: var(--font-body); line-height: 1.8;
   background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius);
 }
-.disease-note { font-size: calc(13px * var(--fs, 1)); color: #8a6d3b; background: #fdf6e3; border: 1px solid #f0e0b8; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.6; }
+.disease-note { font-size: var(--font-body); color: #8a6d3b; background: #fdf6e3; border: 1px solid #f0e0b8; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.6; }
 
 .disease-card { background: var(--card); border: 1px solid rgba(228,221,203,0.9); border-radius: var(--radius-sm); box-shadow: var(--shadow-soft); padding: 18px 18px 16px; margin-bottom: 14px; transition: box-shadow 0.2s ease, transform 0.2s ease; }
 .disease-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
 .disease-card-head { display: flex; align-items: center; gap: 8px; }
-.disease-rank { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--leaf-soft); color: var(--leaf); font-size: calc(12px * var(--fs, 1)); font-weight: 700; display: flex; align-items: center; justify-content: center; }
-.disease-name { font-size: calc(17px * var(--fs, 1)); font-weight: 700; color: var(--ink); }
-.disease-type { font-size: calc(11.5px * var(--fs, 1)); font-weight: 600; border-radius: 999px; padding: 2px 8px; }
+.disease-rank { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--leaf-soft); color: var(--leaf); font-size: var(--font-aux); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.disease-name { font-size: var(--font-main); font-weight: 700; color: var(--ink); }
+.disease-type { font-size: var(--font-aux); font-weight: 600; border-radius: 999px; padding: 2px 8px; }
 .disease-type--disease { color: var(--leaf); background: var(--leaf-soft); }
 .disease-type--pest { color: #a05a2c; background: #fbeedd; }
-.disease-conf { margin-left: auto; font-size: calc(15px * var(--fs, 1)); font-weight: 800; color: var(--leaf); }
+.disease-conf { margin-left: auto; font-size: var(--font-body); font-weight: 800; color: var(--leaf); }
 
 .disease-bar { height: 5px; background: var(--paper-2); border-radius: 999px; overflow: hidden; margin: 10px 0 12px; }
 .disease-bar-fill { height: 100%; background: linear-gradient(90deg, var(--leaf-2), var(--leaf)); border-radius: 999px; }
 
-.disease-cond { margin: 0 0 12px; font-size: calc(13px * var(--fs, 1)); color: var(--ink-soft); line-height: 1.7; }
+.disease-cond { margin: 0 0 12px; font-size: var(--font-body); color: var(--ink-soft); line-height: 1.7; }
 .disease-section { margin-bottom: 12px; }
 .disease-section:last-child { margin-bottom: 0; }
-.disease-section-title { font-size: calc(13px * var(--fs, 1)); font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-.disease-list { font-size: calc(13.5px * var(--fs, 1)); color: var(--ink-soft); line-height: 1.85; }
+.disease-section-title { font-size: var(--font-body); font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.disease-list { font-size: var(--font-body); color: var(--ink-soft); line-height: 1.85; }
 .disease-list > div { padding-left: 12px; position: relative; }
 .disease-list > div::before { content: '·'; position: absolute; left: 2px; color: var(--leaf-2); font-weight: 700; }
 .disease-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.disease-pill { font-size: calc(12.5px * var(--fs, 1)); color: var(--leaf); background: var(--leaf-soft); border-radius: 999px; padding: 4px 10px; }
+.disease-pill { font-size: var(--font-aux); color: var(--leaf); background: var(--leaf-soft); border-radius: 999px; padding: 4px 10px; }
 
 @media (max-width: 1023px) {
   .disease-body { grid-template-columns: 1fr; }
@@ -96,12 +96,12 @@
 }
 
 .disease-evidence-title {
-  font-size: calc(12px * var(--fs, 1));
+  font-size: var(--font-aux);
   color: var(--muted);
 }
 
 .disease-evidence-chip {
-  font-size: calc(12px * var(--fs, 1));
+  font-size: var(--font-aux);
   color: var(--brand);
   background: var(--brand-soft);
   border: 1px solid var(--brand-line);
@@ -118,18 +118,18 @@
   border-radius: 8px;
 }
 
-.disease-safety-title { font-size: calc(13px * var(--fs, 1)); font-weight: 600; color: #8a6415; }
+.disease-safety-title { font-size: var(--font-body); font-weight: 600; color: #8a6415; }
 
 .disease-safety-note {
   margin: 4px 0 0;
-  font-size: calc(12.5px * var(--fs, 1));
+  font-size: var(--font-aux);
   line-height: 1.65;
   color: #8a6d3b;
 }
 
 .disease-source {
   margin: 10px 0 0;
-  font-size: calc(11.5px * var(--fs, 1));
+  font-size: var(--font-aux);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -146,7 +146,7 @@
   background: var(--paper, #fff);
 }
 .disease-plan-title {
-  font-size: calc(14.5px * var(--fs, 1));
+  font-size: var(--font-body);
   font-weight: 700;
   margin-bottom: 8px;
 }
@@ -160,13 +160,13 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: calc(12.5px * var(--fs, 1));
+  font-size: var(--font-aux);
   color: var(--muted-strong, #4b5563);
   flex: 1 1 150px;
 }
 .disease-plan-row input[type="date"] { width: 100%; }
 .disease-plan-btn { width: auto; margin: 4px 0 0; }
-.disease-plan-out { margin-top: 10px; font-size: calc(13.5px * var(--fs, 1)); }
+.disease-plan-out { margin-top: 10px; font-size: var(--font-body); }
 .disease-plan-head {
   padding: 8px 10px;
   background: var(--leaf-wash, #f0fdf4);
@@ -182,7 +182,7 @@
   color: var(--red, #b91c1c);
   font-weight: 600;
 }
-.disease-plan-notes { margin-top: 8px; font-size: calc(12.5px * var(--fs, 1)); color: var(--ink-soft, #4b5563); }
+.disease-plan-notes { margin-top: 8px; font-size: var(--font-aux); color: var(--ink-soft, #4b5563); }
 .disease-plan-notes summary { cursor: pointer; color: var(--brand, #16a34a); }
 .disease-plan-notes ul { margin: 6px 0 0; padding-left: 18px; }
 .disease-plan-notes li { margin: 3px 0; line-height: 1.55; }

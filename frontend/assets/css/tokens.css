@@ -1,0 +1,49 @@
+/*
+ * 知农时 · 设计令牌（W02 设计系统与视觉令牌）
+ *
+ * 这里是全站字号 / 语义色 / 间距 / 圆角 / 阴影 / 焦点态的唯一来源：
+ *   · 字号四档：标题 20 / 主文字 17 / 正文 15 / 辅助 12（长辈模式 30/24/20/16）；
+ *   · 语义色：绿=适宜，琥珀=注意，蓝=水/雨，红=危险——
+ *     深色主题的语义色在 common.css 的 dark 分支覆盖，这里只管浅色默认值；
+ *   · 必须在 common.css 之前引入，否则会被旧值覆盖。
+ */
+
+:root {
+  /* ---- 语义色 ---- */
+  --brand: #16a34a;  /* 适宜 / 主操作 */
+  --sun: #f59e0b;    /* 注意 / 观望 */
+  --rain: #3b82f6;   /* 水 / 雨 */
+  --red: #dc2626;    /* 危险 / 改期 */
+  --muted: #66706a;  /* 辅助文字，白底对比度 ≥ 4.5:1 */
+
+  /* ---- 形状与阴影：全站只用这一档阴影 ---- */
+  --radius: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --focus-ring: 0 0 0 3px rgba(22, 163, 74, 0.35);
+
+  /* ---- 字号四档 ---- */
+  --font-title: 20px;  /* 页面标题、今日结论 */
+  --font-main: 17px;   /* 卡片标题、按钮 */
+  --font-body: 15px;   /* 描述、表格 */
+  --font-aux: 12px;    /* 时间、来源、注释 */
+}
+
+/* ---- 长辈模式：四档整体上调，控件与按钮高度在 common.css 里跟进 ---- */
+[data-font-scale="elder"] {
+  --font-title: 30px;
+  --font-main: 24px;
+  --font-body: 20px;
+  --font-aux: 16px;
+}
+
+/* 兼容旧开关：font-scale 历史版本写的是 data-font="large"，保留一个等价选择器 */
+[data-font="large"] {
+  --font-title: 30px;
+  --font-main: 24px;
+  --font-body: 20px;
+  --font-aux: 16px;
+}

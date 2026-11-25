@@ -31,6 +31,7 @@ def resolve(src):
     return os.path.join(FRONTEND, src)
 
 CSS_SOURCES = [
+    "assets/css/tokens.css",  # W02：令牌必须在最前，common.css 的主题衍生值才能正确覆盖
     "assets/css/common.css",
     "components/voice-input/voice-input.css",
     "components/sidebar/sidebar.css",

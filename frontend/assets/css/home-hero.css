@@ -4,7 +4,7 @@
    只占一行，不抢 Hero 的戏——首屏的视觉主角永远是今日结论卡。 */
 .home-hello {
   margin: 0 0 2px;
-  font-size: calc(13px * var(--fs, 1));
+  font-size: var(--font-body);
   color: var(--muted-strong, #4b5563);
   display: flex;
   gap: 8px;
@@ -28,14 +28,14 @@
 .home-hero[data-status="yellow"] { border-left-color: #d97706; }
 
 .hero-kicker {
-  font-size: calc(12px * var(--fs, 1));
+  font-size: var(--font-aux);
   letter-spacing: .12em;
   color: var(--muted, #6b7280);
   font-weight: 700;
 }
 .hero-claim {
   margin: 6px 0 4px;
-  font-size: calc(21px * var(--fs, 1));
+  font-size: var(--font-title);
   line-height: 1.45;
   letter-spacing: .01em;
 }
@@ -46,7 +46,7 @@
   margin-left: 6px;
   padding: 1px 8px;
   border-radius: 999px;
-  font-size: calc(12px * var(--fs, 1));
+  font-size: var(--font-aux);
   font-weight: 700;
   color: var(--brand, #16a34a);
   background: var(--leaf-soft, rgba(22,163,74,.12));
@@ -55,12 +55,12 @@
 .hero-meta {
   margin: 0 0 10px;
   color: var(--muted-strong, #4b5563);
-  font-size: calc(13px * var(--fs, 1));
+  font-size: var(--font-body);
 }
 /* 天气支持行：给结论背书的天气依据，标〔预报〕，跟结论不混排 */
 .hero-weather {
   margin: 0 0 12px;
-  font-size: calc(13px * var(--fs, 1));
+  font-size: var(--font-body);
   color: var(--muted-strong, #4b5563);
   line-height: 1.5;
 }
@@ -69,7 +69,7 @@
   margin-right: 8px;
   padding: 1px 8px;
   border-radius: 4px;
-  font-size: calc(12px * var(--fs, 1));
+  font-size: var(--font-aux);
   font-weight: 700;
   color: var(--ink-soft, #374151);
   background: var(--bg, #f4f4ee);
@@ -77,13 +77,13 @@
 }
 .hero-weather-tag {
   margin-left: 6px;
-  font-size: calc(11.5px * var(--fs, 1));
+  font-size: var(--font-aux);
   color: var(--muted, #6b7280);
   white-space: nowrap;
 }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .hero-actions .btn { width: auto; margin: 0; }
-.hero-cta { font-size: calc(14px * var(--fs, 1)); }
+.hero-cta { font-size: var(--font-body); }
 
 /* 金刚区：5 个高频入口。手机两列，桌面一行五个 */
 .hero-quick {
@@ -107,21 +107,21 @@
 }
 .hero-tile:hover { border-color: var(--brand, #16a34a); transform: translateY(-1px); }
 .hero-tile-icon {
-  height: calc(22px * var(--fs, 1));
+  height: var(--font-title);
   margin-bottom: 3px;
   color: var(--brand, #16a34a);
   display: inline-flex;
   align-items: center;
 }
-.hero-tile-icon svg { width: calc(20px * var(--fs, 1)); height: calc(20px * var(--fs, 1)); }
-.hero-tile-label { font-size: calc(14px * var(--fs, 1)); font-weight: 700; color: var(--ink, #1f2937); }
-.hero-tile-desc { font-size: calc(11.5px * var(--fs, 1)); color: var(--muted, #6b7280); }
+.hero-tile-icon svg { width: var(--font-title); height: var(--font-title); }
+.hero-tile-label { font-size: var(--font-body); font-weight: 700; color: var(--ink, #1f2937); }
+.hero-tile-desc { font-size: var(--font-aux); color: var(--muted, #6b7280); }
 
 .hero-evidence {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px dashed var(--line, #e5e7eb);
-  font-size: calc(12px * var(--fs, 1));
+  font-size: var(--font-aux);
   color: var(--muted, #6b7280);
 }
 .hero-evidence-text { line-height: 1.7; }
@@ -132,7 +132,7 @@
 
 @media (max-width: 720px) {
   .hero-quick { grid-template-columns: repeat(2, 1fr); }
-  .hero-claim { font-size: calc(18px * var(--fs, 1)); }
+  .hero-claim { font-size: var(--font-main); }
   .home-hero { padding: 16px 14px 12px; }
   .hero-tile { padding: 10px 10px 8px; }
   .hero-certainty { display: block; margin: 6px 0 0; width: fit-content; }

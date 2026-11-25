@@ -10087,9 +10087,9 @@
   }
 
   function apply(mode) {
-    var target = mode === 'large' ? 'large' : 'normal';
-    document.documentElement.setAttribute('data-font', target);
-    return target;
+    var elder = mode === 'large';
+    document.documentElement.setAttribute('data-font-scale', elder ? 'elder' : 'normal');
+    return mode;
   }
 
   function set(mode) {
@@ -10109,12 +10109,12 @@
   function bind(btn) {
     if (!btn) return;
     function paint() {
-      var large = get() === 'large';
-      btn.setAttribute('aria-pressed', large ? 'true' : 'false');
-      btn.classList.toggle('is-active', large);
-      btn.title = large ? '当前为大字模式，点击恢复标准字号' : '字太小？点这里放大正文';
+      var elder = get() === 'large';
+      btn.setAttribute('aria-pressed', elder ? 'true' : 'false');
+      btn.classList.toggle('is-active', elder);
+      btn.title = elder ? '当前为长辈模式，点击恢复标准字号' : '字太小？点这里切换长辈模式';
       var label = btn.querySelector('[data-font-label]');
-      if (label) label.textContent = large ? '大字已开' : '大字';
+      if (label) label.textContent = elder ? '长辈模式已开' : '长辈模式';
     }
     btn.addEventListener('click', function () { toggle(); paint(); });
     paint();

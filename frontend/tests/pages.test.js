@@ -15,6 +15,9 @@ const homeJs = read(path.join(CSS, '..', 'js', 'home.js'));
 const timelineHtml = read(path.join(PAGES, 'timeline.html'));
 const photoJs = read(path.join(PAGES, 'photo-capture.js'));
 const commonCss = read(path.join(CSS, 'common.css'));
+// W02：设计令牌唯一来源
+const tokensCss = read(path.join(CSS, 'tokens.css'));
+const fontScaleJs = read(path.resolve(__dirname, '..', 'assets', 'js', 'font-scale.js'));
 const timelineCss = read(path.join(CSS, 'timeline.css'));
 const cropMapJs = read(path.resolve(__dirname, '..', 'assets', 'js', 'crop-map.js'));
 const timelineLogicJs = read(path.resolve(__dirname, '..', '..', 'shared', 'utils', 'timeline-logic.js'));
@@ -1486,7 +1489,9 @@ test('UI 重写：改为现代干净浅色底 + 鲜明叶片绿（主流 SaaS �
   assert.ok(commonCss.includes('--bg: #f5f7f5'), '底色应为干净浅灰绿 #f5f7f5');
   assert.ok(commonCss.includes('--surface: #ffffff'), '卡片应为纯白 #ffffff');
   assert.ok(commonCss.includes('--ink: #17211a'), '主文字应为近黑 #17211a');
-  assert.ok(commonCss.includes('--brand: #16a34a'), '主色应为鲜明叶片绿 #16a34a');
+  // W02：主色语义收进 tokens.css，common.css 只留衍生档
+  assert.ok(tokensCss.includes('--brand: #16a34a'), '主色应为鲜明叶片绿 #16a34a（tokens.css）');
+  assert.ok(commonCss.includes('--brand-hover: #15803d'), '主色 hover 加深档留在 common.css');
   assert.ok(commonCss.includes('--line: #e3e8e3'), '分隔线应为浅灰 #e3e8e3');
   // 旧变量名必须保留，否则各模块 CSS 会集体失效
   ['--paper:', '--card:', '--leaf:', '--sun:', '--rain:', '--red:'].forEach(v => {
@@ -1496,11 +1501,15 @@ test('UI 重写：改为现代干净浅色底 + 鲜明叶片绿（主流 SaaS �
   assert.ok(!/\n\.btn-primary\s*\{[^}]*linear-gradient/.test(commonCss), '主按钮不应再是渐变');
   assert.ok(commonCss.includes('--brand-hover'), '主按钮应有 hover 加深色');
   // 现代聚焦环 + 定制下拉箭头
-  assert.ok(commonCss.includes('--focus-ring'), '应有统一聚焦环变量');
+  // 现代聚焦环 + 定制下拉箭头
+  assert.ok(tokensCss.includes('--focus-ring'), '统一聚焦环变量在 tokens.css');
+  assert.ok(commonCss.includes('box-shadow: var(--focus-ring)'), 'common.css 的 focus 规则要消费令牌');
   assert.ok(commonCss.includes('appearance: none'), '原生下拉应定制外观');
   // 布局与尺度保持：侧栏 216px
   assert.match(commonCss, /body\[data-layout="app"\]\s*\{[^}]*padding-left: 216px/);
-  assert.ok(commonCss.includes('--radius: 16px'), '卡片圆角升级为 16px');
+  // W02：圆角 12px 收进 tokens.css，common.css 不再自带 --radius
+  assert.ok(tokensCss.includes('--radius: 12px'), '卡片圆角统一为 12px（tokens.css）');
+  assert.ok(!commonCss.includes('--radius:'), 'common.css 不应再定义 --radius，避免覆盖令牌');
   assert.match(commonCss, /\.field input\s*\{[^}]*height: 40px/);
   // 侧栏配色也保持：叶绿 hover/选中，图标不灰化
   assert.ok(sidebarCss.includes('var(--leaf-soft'), '侧栏选中态应用叶绿浅底');
@@ -3001,20 +3010,31 @@ test('V5.5 播期卡片：三个小标签先告诉用户会得到什么', () => 
   assert.ok(commonCss.includes('.sow-metric.is-empty'), '占位态要有独立样式');
   // 说明文字对比度：不再用最浅的 --muted
   assert.ok(commonCss.includes('--muted-strong'), '应有一档更深的说明文字颜色');
-  assert.ok(commonCss.includes('.sow-auto-sub { font-size: calc(12.5px * var(--fs, 1)); color: var(--muted-strong)'), '副说明要用更深的灰');
+  assert.ok(commonCss.includes('.sow-auto-sub { font-size: var(--font-aux); color: var(--muted-strong)'), '副说明要用更深的灰');
 });
 
-test('V5.5 大字模式：一个开关放大全局正文', () => {
-  assert.ok(indexHtml.includes('id="font-toggle"'), '页头应有大字开关');
+test('W02 长辈模式：四档字号令牌整体上调', () => {
+  assert.ok(indexHtml.includes('id="font-toggle"'), '页头应有长辈模式开关');
   assert.ok(indexHtml.includes("localStorage.getItem('agritime.fontscale')"), '首帧前应用，避免先小后大');
   assert.match(timelineHtml, /agritime\.fontscale/, '时间线页也要跟着放大');
-  assert.ok(commonCss.includes('html[data-font="large"] { --fs: 1.16; }'), '倍率要落在 CSS 变量上');
-  assert.ok(commonCss.includes('.font-toggle'), '缺少开关样式');
-  assert.ok(commonCss.includes('--fs: 1;'), '默认倍率为 1');
+  assert.ok(tokensCss.includes('[data-font-scale="elder"]'), '长辈模式走 data-font-scale 属性');
+  // 四档令牌：默认 + 长辈两套值都要在 tokens.css 里
+  ['--font-title: 20px', '--font-main: 17px', '--font-body: 15px', '--font-aux: 12px'].forEach((t) => {
+    assert.ok(tokensCss.includes(t), '默认档缺少 ' + t);
+  });
+  ['--font-title: 30px', '--font-main: 24px', '--font-body: 20px', '--font-aux: 16px'].forEach((t) => {
+    assert.ok(tokensCss.includes(t), '长辈档缺少 ' + t);
+  });
+  // 开关写入新属性；旧 data-font="large" 在 tokens.css 里保留等价选择器兜底
+  assert.ok(fontScaleJs.includes("setAttribute('data-font-scale'"), '开关要写 data-font-scale');
+  assert.ok(tokensCss.includes('[data-font="large"]'), '旧开关属性名要有兼容选择器');
+  assert.ok(commonCss.includes('--font-aux'), 'common.css 的组件字号应消费令牌');
 
-  // 所有字号都必须走倍率，否则会出现"标题变大、说明还是小字"
+  // 所有字号都必须走令牌，否则会出现"标题变大、说明还是小字"
   const bareSizes = commonCss.match(/font-size:\s*\d+(?:\.\d+)?px/g) || [];
   assert.deepEqual(bareSizes, [], '还有硬编码字号：' + bareSizes.join(', '));
+  // 兼容旧机制的倍率必须清干净
+  assert.ok(!commonCss.includes('var(--fs'), '旧的 --fs 倍率应已迁移');
 });
 
 test('V5.5 作物品种：下拉 + 搜索，不是纯文本框', () => {
@@ -3094,7 +3114,7 @@ test('V5.6 表单控件：字不能被框裁成半截', () => {
   assert.doesNotMatch(commonCss, /\.field (input|select) \{[^}]*\n\s*height: 40px/, '不能写死 height');
   assert.match(recommendCss, /\.recommend-form select, \.recommend-form input \{[^}]*padding: 0 12px/,
     '种植推荐控件不能靠纵向内边距撑高');
-  assert.match(recommendCss, /min-height: calc\(44px \* var\(--fs, 1\)\)/, '框高要随字号一起变');
+  assert.match(recommendCss, /min-height: calc\(var\(--font-title\) \* 2\.20\)/, '框高要随字号档位一起变');
   assert.match(diseaseCss, /\.disease-form \.field select \{[^}]*padding: 0 36px 0 12px/,
     '病害下拉框不能靠纵向内边距撑高，右侧要留出箭头位置');
   assert.match(diseaseCss, /\.disease-form \.field textarea \{[^}]*padding: 11px 12px/,
@@ -3225,4 +3245,53 @@ test('W01 首页：金刚区 5 个高频入口', () => {
   }
   // 提醒不是板块，点它应打开提醒中心面板
   assert.ok(hero.includes('reminder-center-entry'), '提醒入口应唤起提醒中心面板');
+});
+
+
+/* ============================================================
+ * W02 · 设计系统与视觉令牌
+ * ============================================================ */
+
+test('W02 令牌：tokens.css 是唯一来源，且在样式包最前', () => {
+  // 四档字号 + 语义色 + 间距 + 圆角 + 阴影 + 焦点环全部在 tokens.css
+  ['--brand: #16a34a', '--sun: #f59e0b', '--rain: #3b82f6', '--red: #dc2626',
+    '--muted: #66706a', '--radius: 12px',
+    '--space-1: 4px', '--space-2: 8px', '--space-4: 16px', '--space-6: 24px',
+    '--shadow: 0 2px 8px rgba(0, 0, 0, 0.06)',
+    '--focus-ring: 0 0 0 3px rgba(22, 163, 74, 0.35)'].forEach((t) => {
+    assert.ok(tokensCss.includes(t), 'tokens.css 缺少令牌：' + t);
+  });
+  // 首页打包：tokens 必须排在 common 之前，否则旧值会覆盖令牌
+  const iTok = homeCss.indexOf('==== assets/css/tokens.css ====');
+  const iCom = homeCss.indexOf('==== assets/css/common.css ====');
+  assert.ok(iTok >= 0 && iCom > iTok, '样式包内 tokens.css 必须先于 common.css');
+  // 其他页面也要显式引入 tokens
+  for (const p of ['timeline.html', 'auth.html', 'account.html', 'admin.html', 'admin-tickets.html']) {
+    const html = read(path.join(PAGES, p));
+    assert.ok(html.includes('assets/css/tokens.css'), p + ' 应引入 tokens.css');
+    assert.ok(html.indexOf('tokens.css') < html.indexOf('common.css'), p + ' tokens.css 应在 common.css 之前');
+  }
+});
+
+test('W02 全站无散落硬编码字号（打包产物级验收）', () => {
+  // 打包产物里不允许再出现「calc(Npx * var(--fs,1))」旧倍率
+  const legacy = homeCss.match(/var\(--fs/g) || [];
+  assert.deepEqual(legacy, [], '打包产物仍有旧倍率：' + legacy.length + ' 处');
+  // 允许的 calc 只能是「令牌倍数」（大标题 26/28/34px 等展示档）
+  const bare = homeCss.match(/font-size:\s*\d+(?:\.\d+)?px/g) || [];
+  assert.deepEqual(bare, [], '打包产物仍有硬编码字号：' + bare.slice(0, 8).join(', '));
+});
+
+test('W02 焦点态与按钮尺寸：全站统一', () => {
+  // 全站统一 focus-ring：键盘可达的元素都有同一圈绿色光标
+  assert.match(commonCss, /a:focus-visible,/, '全局 focus 规则要覆盖链接');
+  assert.match(commonCss, /button:focus-visible,/, '全局 focus 规则要覆盖按钮');
+  assert.match(commonCss, /\[tabindex\]:focus-visible/, '全局 focus 规则要覆盖可聚焦容器');
+  // 主按钮 ≥44px，长辈模式 ≥60px
+  assert.match(commonCss, /\.btn \{[^}]*height: 44px/, '主按钮高度 ≥44px');
+  assert.match(commonCss, /html\[data-font-scale="elder"\] \.btn[^}]*height: 60px/, '长辈模式按钮 ≥60px');
+  // 卡片：圆角 12px 由令牌提供，只用一档阴影
+  assert.match(commonCss, /\.card \{[^}]*border-radius: var\(--radius\)/, '卡片圆角走令牌');
+  assert.match(commonCss, /\.card \{[^}]*box-shadow: var\(--shadow-soft\)/, '卡片阴影走令牌');
+  assert.ok(commonCss.includes('--shadow-soft: var(--shadow)'), '只用一档阴影，soft 档是别名');
 });

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="../assets/js/file-guard.js"></script>
   <script>(function(){try{var t=localStorage.getItem('agritime.theme')||'system';if(t==='ocean'||t==='forest')t='paddy';else if(t==='sunset')t='wheat';else if(t==='sepia')t='barn';var d=(t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);document.documentElement.setAttribute('data-theme',d);document.documentElement.style.colorScheme=d;}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-  <!-- 大字模式也要在首帧前生效，否则页面会先小字再放大，跳一下 -->
-  <script>(function(){try{if(localStorage.getItem('agritime.fontscale')==='large'){document.documentElement.setAttribute('data-font','large');}else{document.documentElement.setAttribute('data-font','normal');}}catch(e){}})();</script>
+  <!-- 长辈模式也要在首帧前生效，否则页面会先小字再放大，跳一下 -->
+  <script>(function(){try{if(localStorage.getItem('agritime.fontscale')==='large'){document.documentElement.setAttribute('data-font-scale','elder');}else{document.documentElement.setAttribute('data-font-scale','normal');}}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f5f7f5" />
   <title>知农时</title>
@@ -46,10 +46,10 @@
           <h1 class="home-title">农事日历</h1>
           <p class="home-sub">选作物与播期，生成这一季能照着做的安排</p>
         </div>
-        <!-- 字太小看不清？不用去设置里翻，页头就能放大 -->
-        <button type="button" class="font-toggle" id="font-toggle" aria-pressed="false" title="字太小？点这里放大正文">
+        <!-- 字太小看不清？不用去设置里翻，页头一键切换长辈模式 -->
+        <button type="button" class="font-toggle" id="font-toggle" aria-pressed="false" title="字太小？点这里切换长辈模式">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 9 5l6 14"/><path d="M5.4 14h7.2"/><path d="M16.5 19V9"/><path d="M14 11.5 16.5 9l2.5 2.5"/></svg>
-          <span data-font-label>大字</span>
+          <span data-font-label>长辈模式</span>
         </button>
       </div>
     </header>
