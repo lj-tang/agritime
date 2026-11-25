@@ -3388,3 +3388,70 @@ test('W03 202 生成中有进度条，422 不支持作物有可点击替代建�
   assert.ok(timelineHtml.includes("params.set('crop', canonical)"), '换作物要保留其余查询条件');
   assert.ok(timelineCss.includes('.tl-cand-chip'), '候选芯片要有样式');
 });
+
+
+/* ============================================================
+ * W04 · 我的地块页改造
+ * ============================================================ */
+
+test('W04 地块卡：名称·面积〔估算〕/ 土地覆盖·水距 / 评分〔置信度〕/ 最该补', () => {
+  const tp = (f) => path.resolve(__dirname, '..', 'assets', f);
+  const js = read(tp('js/my-plots.js'));
+  const css = read(tp('css/my-plots.css'));
+  // 面积必须标估算
+  assert.ok(js.includes("'my-plots-card-est'"), '面积旁要有「估算」标记');
+  assert.ok(js.includes("est.textContent = '估算'"), '面积一律标估算，不是实测');
+  // 土地覆盖 + 常年水距
+  assert.ok(js.includes("'土地覆盖：'"), '卡片要显示土地覆盖');
+  assert.ok(js.includes("' · 常年水距 '"), '卡片要显示常年水距');
+  // 评分 + 置信度标签
+  assert.ok(js.includes("'评分：'"), '卡片要显示评分');
+  assert.ok(js.includes("conf.textContent = a.scoreConfidence + ' confidence'"), '评分旁要挂置信度');
+  assert.ok(css.includes('.my-plots-card-conf.conf-medium'), '置信度分档要有样式');
+  // 评分旁一定有改进建议
+  assert.ok(js.includes("'最该补：'"), '分数旁必须有改进建议');
+  assert.ok(js.includes('a.topImprovement'), '改进建议优先读后端 topImprovement');
+  assert.ok(js.includes("'最该补：框一次边界做分析，才能给出改进建议'"), '没分析时也不能空着');
+  assert.ok(css.includes('.my-plots-card-fix'), '改进建议要有样式');
+});
+
+test('W04 证据抽屉：七字段齐全，点证据能展开', () => {
+  const tp = (f) => path.resolve(__dirname, '..', 'assets', f);
+  const js = read(tp('js/my-plots.js'));
+  const drawer = read(tp('js/evidence-drawer.js'));
+  // 证据条目七字段
+  ['value:', 'unit:', 'source:', 'observedAt:', 'method:', 'confidence:', 'resolution:'].forEach((k) => {
+    assert.ok(js.includes(k), '证据条目缺字段：' + k);
+  });
+  assert.ok(js.includes('openPlotEvidence'), '卡片要有查看证据入口');
+  assert.ok(js.includes("'查看证据'"), '按钮文案应是「查看证据」');
+  // 抽屉支持本地条目（页面已有数据不再走网络）
+  assert.ok(drawer.includes('openItems'), '抽屉要支持直接传条目');
+  assert.ok(drawer.includes('window.EvidenceDrawer = { open: openEvidence, openItems: openItems }'), '要暴露 openItems');
+  assert.ok(drawer.includes('renderItem(it)'), '条目用同一个渲染器（字段展示一致）');
+  assert.ok(drawer.includes('分辨率'), '抽屉要展示分辨率字段');
+});
+
+test('W04 验收：不导出坐标文件，查看时间线带地块参数', () => {
+  const tp = (f) => path.resolve(__dirname, '..', 'assets', f);
+  const js = read(tp('js/my-plots.js'));
+  // 不提供任何坐标文件导出（GeoJSON/KML/GPX/SHP）
+  assert.ok(!/geojson|kml|gpx|shapefile|application\/geo\+json/i.test(js), '地块页不得导出坐标文件');
+  assert.ok(!indexHtml.includes('导出坐标'), '页面不得有导出坐标入口');
+  // 查看时间线：带上地块与位置，作物来自该地块最近一条作物记录
+  assert.ok(js.includes("'查看时间线'"), '卡片要有查看时间线入口');
+  assert.ok(js.includes("'timeline.html?'"), '时间线跳转要带参数');
+  assert.ok(js.includes("params.set('plotId'"), '跳转要带 plotId');
+  assert.ok(js.includes('latestCropOfPlot'), '作物取该地块最近一条记录');
+  assert.ok(js.includes("params.set('lat'") && js.includes("params.set('lon'"), '跳转要带地块坐标');
+});
+
+test('W04 后端下发地块卡字段：土地覆盖/水距/评分置信度/最该补', () => {
+  const handler = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'PlotAnalyzeHandler.java'));
+  ['"landCover"', '"waterDistanceKm"', '"scoreConfidence"', '"topImprovement"'].forEach((k) => {
+    assert.ok(handler.includes(k), '后端响应缺字段：' + k);
+  });
+  assert.ok(handler.includes('landCoverOf'), '土地覆盖按地块类型标注');
+  assert.ok(handler.includes('若只种耐旱作物可忽略'), '水源短板要给可忽略的提示');
+  assert.ok(handler.includes('confidenceOf'), '评分要带置信度');
+});

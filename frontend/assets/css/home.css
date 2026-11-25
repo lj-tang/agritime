@@ -3939,6 +3939,67 @@ body.split-active .home-pane-back { display: inline-flex; align-items: center; }
   .plot-cropfit-row .btn { width: 100%; }
 }
 
+.my-plots-card-head { flex-wrap: wrap; gap: 8px 10px; }
+.my-plots-card-area {
+  font-size: var(--font-main);
+  font-weight: 700;
+  color: var(--ink);
+}
+.my-plots-card-est {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  font-size: var(--font-aux);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--muted-strong);
+  vertical-align: 2px;
+}
+.my-plots-card-cover {
+  margin-top: 2px;
+  font-size: var(--font-body);
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.my-plots-card-score {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.my-plots-card-score-num {
+  font-size: var(--font-main);
+  font-weight: 700;
+  color: var(--ink);
+}
+.my-plots-card-conf {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: var(--font-aux);
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.my-plots-card-conf.conf-high { background: var(--leaf-soft); color: var(--brand); border-color: var(--brand-line); }
+.my-plots-card-conf.conf-medium { background: var(--sun-soft); color: var(--warn-text); border-color: var(--warn-line); }
+.my-plots-card-conf.conf-low { background: var(--red-soft); color: var(--danger-text); border-color: var(--danger-line); }
+.my-plots-card-fix {
+  margin-top: 8px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border-left: 3px solid var(--sun);
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  font-size: var(--font-body);
+  font-weight: 600;
+  line-height: 1.55;
+}
+.my-plots-card-actions { flex-wrap: wrap; }
+
 /* ==== assets/css/disease.css ==== */
 
 

@@ -57,8 +57,8 @@
     addButton(industry, 'waterType', '看塘口判定依据', p);
   }
 
-  function openEvidence(factor, opts) {
-    opts = opts || {};
+  /** 抽屉外壳：遮罩 + 标题栏 + 滚动区，所有证据入口共用同一个视觉 */
+  function shell(titleText) {
     var mask = el('div', 'ev-mask');
     var drawer = el('div', 'ev-drawer');
     drawer.setAttribute('role', 'dialog');
@@ -66,7 +66,7 @@
     drawer.setAttribute('aria-label', '证据抽屉');
 
     var head = el('div', 'ev-head');
-    var title = el('strong', 'ev-title', factor ? '证据：' + factor : '证据与数据来源台账');
+    var title = el('strong', 'ev-title', titleText);
     var close = el('button', 'ev-close', '关闭');
     close.type = 'button';
     close.addEventListener('click', function () { mask.remove(); });
@@ -75,7 +75,6 @@
     drawer.appendChild(head);
 
     var body = el('div', 'ev-body');
-    body.appendChild(el('p', 'ev-loading', '正在读取证据…'));
     drawer.appendChild(body);
     mask.appendChild(drawer);
     mask.addEventListener('click', function (e) { if (e.target === mask) mask.remove(); });
@@ -85,6 +84,24 @@
       if (e.key === 'Escape') { mask.remove(); document.removeEventListener('keydown', onKey); }
     };
     document.addEventListener('keydown', onKey);
+    return { mask: mask, body: body };
+  }
+
+  /** 本地证据：地块分析快照这类「页面上已经有数据」的入口直接传条目，不再走网络 */
+  function openItems(titleText, items) {
+    var s = shell(titleText || '证据');
+    var body = s.body;
+    (items || []).forEach(function (it) { body.appendChild(renderItem(it)); });
+    body.appendChild(el('p', 'ev-summary', '以上数据来自地块分析快照：每条都标注来源、方法与分辨率，估算值不当实测用'));
+    return s.mask;
+  }
+
+  function openEvidence(factor, opts) {
+    opts = opts || {};
+    var s = shell(factor ? '证据：' + factor : '证据与数据来源台账');
+    var mask = s.mask;
+    var body = s.body;
+    body.appendChild(el('p', 'ev-loading', '正在读取证据…'));
 
     var qs = [];
     if (factor) qs.push('factorId=' + encodeURIComponent(factor));
@@ -175,6 +192,7 @@
   });
 
   window.openEvidence = openEvidence;
+  window.EvidenceDrawer = { open: openEvidence, openItems: openItems };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', injectTriggers);
   } else {

@@ -204,6 +204,8 @@ public class PlotAnalyzeHandler implements HttpHandler {
         // T16：三个"有真实数据源"的因子，默认只在"详情刷新"时算（extended=true）。
         // 它们要走 SoilGrids 与 Overpass，首次 5~15 秒；不能让"框完地立刻看结果"也等这么久。
         List<String> factorNotes = new ArrayList<>();
+        // W04：水距/道路等深度因子要带到最终响应里（地块卡「常年水距」直接读它）
+        GeoFactors.Access accessOut = null;
         if (extended) {
             // 两个外部源互不依赖，并行取；单个超时不影响另一个
             CompletableFuture<GeoFactors.Soil> soilFuture =
@@ -212,6 +214,7 @@ public class PlotAnalyzeHandler implements HttpHandler {
                     CompletableFuture.supplyAsync(() -> GeoFactors.accessibility(g.centroidLat, g.centroidLon));
             GeoFactors.Soil soil = soilFuture.completeOnTimeout(null, 16, TimeUnit.SECONDS).join();
             GeoFactors.Access access = accessFuture.completeOnTimeout(null, 7, TimeUnit.SECONDS).join();
+            accessOut = access;
             addTextureFactor(factors, factorNotes, soil);
             addWaterFactor(factors, factorNotes, access);
             addRoadFactor(factors, factorNotes, access);
@@ -298,6 +301,13 @@ public class PlotAnalyzeHandler implements HttpHandler {
                     "season", Json.str(c.season)));
         }
 
+        // W04 地块卡四件套：土地覆盖 / 常年水距 / 评分置信度 / 最该补什么
+        Double waterKm = (accessOut != null && accessOut.waterKm() >= 0)
+                ? Math.round(accessOut.waterKm() * 100) / 100.0 : null;
+        String scoreConfidence = confidenceOf(factorNotes, accessOut, extended);
+        String confNote = confidenceNote(factorNotes, accessOut, extended);
+        Factor weak = weakestFactor(factors);
+
         return Json.obj(
                 "geometry", Json.raw(geometryJson(g)),
                 "terrain", Json.raw(terrainJson(t)),
@@ -305,6 +315,17 @@ public class PlotAnalyzeHandler implements HttpHandler {
                 "climate", Json.raw(climateJson(w)),
                 "region", Json.str(region),
                 "type", Json.str(type),
+                "landCover", Json.obj(
+                        "label", Json.str(landCoverOf(type)),
+                        "source", Json.str("按地块类型标注（未查土地覆盖图层）")),
+                "waterDistanceKm", waterKm == null ? "null" : Json.num(waterKm),
+                "scoreConfidence", Json.str(scoreConfidence),
+                "scoreConfidenceNote", Json.str(confNote),
+                "topImprovement", weak == null ? "null" : Json.obj(
+                        "factorKey", Json.str(weak.key),
+                        "label", Json.str(improveLabel(weak.key)),
+                        "advice", Json.str(improveAdvice(weak.key)),
+                        "score", Json.num((double) Math.round(weak.score))),
                 "score", Json.num((double) Math.round(score)),
                 "level", Json.str(level),
                 "summary", Json.str(summaryOf(level, t, g, w, pond)),
@@ -851,6 +872,84 @@ public class PlotAnalyzeHandler implements HttpHandler {
 
     private static String fmt2(double v) {
         return String.valueOf(Math.round(v * 100) / 100.0);
+    }
+
+    /* ============================================================
+     * W04 · 地块卡：土地覆盖 / 评分置信度 / 最该补什么
+     * ============================================================ */
+
+    /** 土地覆盖：按地块类型标注，不假装查过土地利用图层 */
+    private static String landCoverOf(String type) {
+        if (type == null) return "耕地";
+        return switch (type) {
+            case "paddy", "farmland", "economic" -> "耕地";
+            case "orchard" -> "园地";
+            case "greenhouse" -> "设施农用地";
+            case "fishpond" -> "水域";
+            default -> "耕地";
+        };
+    }
+
+    /**
+     * 评分置信度：深度因子没算就是 medium；外部源缺失越多越低。
+     * 分数旁边必须能说清"这个分数有多可信"，不能拿一个 90 分当实测。
+     */
+    private static String confidenceOf(List<String> notes, GeoFactors.Access access, boolean extended) {
+        if (!extended) return "medium";
+        int missing = notes == null ? 0 : notes.size();
+        if (access == null || missing >= 3) return "low";
+        if (missing >= 1) return "medium";
+        return "high";
+    }
+
+    private static String confidenceNote(List<String> notes, GeoFactors.Access access, boolean extended) {
+        if (!extended) return "深度因子（土壤质地/水源/交通）未启用，打开地块详情会自动补充";
+        int missing = notes == null ? 0 : notes.size();
+        if (access == null) return "OpenStreetMap 周边数据超时，水源与道路未参与评分";
+        if (missing > 0) return "有 " + missing + " 项因子缺数据未参与评分";
+        return "全部因子均有数据源支撑";
+    }
+
+    /** 最该补：分数最低、权重大于 5% 的因子 —— 只给一条，说清楚补什么 */
+    private static Factor weakestFactor(List<Factor> factors) {
+        Factor weak = null;
+        for (Factor f : factors) {
+            if (f.weight < 0.05) continue;
+            if (weak == null || f.score < weak.score) weak = f;
+        }
+        return weak;
+    }
+
+    private static String improveLabel(String key) {
+        return switch (key) {
+            case "water" -> "灌溉水源";
+            case "road" -> "田间道路";
+            case "drainage" -> "排水条件";
+            case "light" -> "光照条件";
+            case "soil" -> "土壤墒情";
+            case "texture" -> "土壤质地";
+            case "terrain" -> "地块平整度";
+            case "wind" -> "防风条件";
+            case "shape" -> "地块形状";
+            case "climate" -> "水分管理";
+            default -> "基础条件";
+        };
+    }
+
+    private static String improveAdvice(String key) {
+        return switch (key) {
+            case "water" -> "若只种耐旱作物可忽略";
+            case "road" -> "农机进出不便，可考虑从最近村道修机耕道";
+            case "drainage" -> "坡缓地块雨后易积水，建议开排水沟";
+            case "light" -> "坡向偏阴，选耐阴品种或适当稀植";
+            case "soil" -> "当前墒情偏低，优先安排补灌";
+            case "texture" -> "黏重或偏砂，增施有机肥改良";
+            case "terrain" -> "高差偏大，建议顺坡起垄、分段平整";
+            case "wind" -> "迎风面风速大，高秆作物注意防风";
+            case "shape" -> "地块细长或不规则，机械作业效率低";
+            case "climate" -> "近期降水偏少，注意补灌";
+            default -> "按地块条件调整种植安排";
+        };
     }
 
     /** 因子数据来源（展示用）：每个因子都必须能说清楚"数从哪来"。 */

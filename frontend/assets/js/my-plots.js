@@ -789,58 +789,112 @@
     container.appendChild(cards);
   }
 
+  /** W04 地块卡：名称·面积〔估算〕 / 土地覆盖·常年水距 / 评分〔置信度〕 / 最该补 / [查看证据][查看时间线] */
   function renderCard(p) {
+    var a = p.analysis || null;
     var card = document.createElement('div');
     card.className = 'my-plots-card';
+
     var head = document.createElement('div');
     head.className = 'my-plots-card-head';
     var name = document.createElement('div');
     name.className = 'my-plots-card-name';
     name.textContent = p.name || '未命名地块';
     head.appendChild(name);
+    if (p.area) {
+      // 面积永远标「估算」：GPS 描点 + 球面多边形算出来的，不是实测
+      var area = document.createElement('span');
+      area.className = 'my-plots-card-area';
+      area.textContent = fmtMu(p.area) + ' 亩';
+      var est = document.createElement('em');
+      est.className = 'my-plots-card-est';
+      est.textContent = '估算';
+      est.title = '按框选边界计算，不是实测面积';
+      area.appendChild(est);
+      head.appendChild(area);
+    }
     var typeBadge = document.createElement('div');
     typeBadge.className = 'my-plots-card-type';
     typeBadge.textContent = PLOT_TYPES[p.type] || p.type || '未分类';
     head.appendChild(typeBadge);
     card.appendChild(head);
 
+    // 土地覆盖 · 常年水距
+    var cover = document.createElement('div');
+    cover.className = 'my-plots-card-cover';
+    var coverLabel = (a && a.landCover && a.landCover.label) || PLOT_TYPES[p.type] || '耕地';
+    var waterKm = a && a.waterDistanceKm != null ? a.waterDistanceKm : null;
+    cover.textContent = '土地覆盖：' + coverLabel
+      + ' · 常年水距 ' + (waterKm != null ? waterKm + 'km' : '未测');
+    if (waterKm == null) cover.title = '打开地块详情会补充水源与道路数据';
+    card.appendChild(cover);
+
+    // 评分 + 置信度（没有分值就不假装有）
+    var scoreVal = (a && a.score != null) ? a.score
+      : (p.suitability && p.suitability.score != null ? p.suitability.score : null);
+    var scoreRow = document.createElement('div');
+    scoreRow.className = 'my-plots-card-score';
+    if (scoreVal != null) {
+      var scoreText = document.createElement('span');
+      scoreText.className = 'my-plots-card-score-num';
+      scoreText.textContent = '评分：' + scoreVal;
+      scoreRow.appendChild(scoreText);
+      if (a && a.scoreConfidence) {
+        var conf = document.createElement('span');
+        conf.className = 'my-plots-card-conf conf-' + a.scoreConfidence;
+        conf.textContent = a.scoreConfidence + ' confidence';
+        if (a.scoreConfidenceNote) conf.title = a.scoreConfidenceNote;
+        scoreRow.appendChild(conf);
+      }
+    } else {
+      scoreRow.textContent = '评分：待分析';
+    }
+    card.appendChild(scoreRow);
+
+    // 最该补：分数旁一定有一条改进建议，不许只给分
+    var fix = document.createElement('div');
+    fix.className = 'my-plots-card-fix';
+    var imp = a && a.topImprovement;
+    if (imp && imp.label) {
+      fix.textContent = '最该补：' + imp.label + (imp.advice ? '（' + imp.advice + '）' : '');
+    } else if (a && a.limits && a.limits.length) {
+      fix.textContent = '最该补：' + a.limits[0].label + '（' + (a.limits[0].detail || '注意规避') + '）';
+    } else if (!a) {
+      fix.textContent = '最该补：框一次边界做分析，才能给出改进建议';
+    } else {
+      fix.textContent = '最该补：暂无明显短板，保持当前管理';
+    }
+    card.appendChild(fix);
+
+    // 位置 / 坡度 / 已绘范围 / 城市绿地：次要信息压成一行
     var meta = document.createElement('div');
     meta.className = 'my-plots-card-meta';
     var locSpan = document.createElement('span');
     locSpan.textContent = '📍 ' + (p.location || (p.lat && p.lon ? Number(p.lat).toFixed(3) + ',' + Number(p.lon).toFixed(3) : '未定位'));
     meta.appendChild(locSpan);
-    if (p.area) { var a = document.createElement('span'); a.textContent = '面积：' + fmtMu(p.area) + ' 亩'; meta.appendChild(a); }
     if (p.polygon && p.polygon.length >= 3) {
       var g = document.createElement('span'); g.className = 'my-plots-card-range'; g.textContent = '已绘范围'; meta.appendChild(g);
     }
     if (p.suitability && p.suitability.status === 'caution') {
       var w = document.createElement('span'); w.className = 'my-plots-card-warn'; w.textContent = '城市绿地'; meta.appendChild(w);
     }
-    // 农事适宜度快照（查看详情时回写），直接显示分值
-    if (p.suitability && p.suitability.score != null) {
-      var sc = document.createElement('span');
-      sc.className = 'my-plots-card-suit';
-      sc.textContent = '适宜度 ' + p.suitability.score + '（' + p.suitability.status + '）';
-      meta.appendChild(sc);
-    }
-    if (p.terrace) { var t = document.createElement('span'); t.textContent = '梯田'; meta.appendChild(t); }
+    var shownSlope = p.slope || (p.angle && Math.abs(p.angle) <= 90 ? p.angle : 0);
+    if (shownSlope) { var sl = document.createElement('span'); sl.textContent = '坡度：' + shownSlope + '°'; meta.appendChild(sl); }
+    if (p.terrace) { var tt = document.createElement('span'); tt.textContent = '梯田'; meta.appendChild(tt); }
     card.appendChild(meta);
-
-    if (p.shape || p.angle || p.slope) {
-      var shape = document.createElement('div');
-      shape.className = 'my-plots-card-shape';
-      var parts = [];
-      if (p.shape) parts.push('形状：' + (SHAPE_TYPES[p.shape] || p.shape));
-      // 倾角与坡度同源（坡面与水平面夹角），只展示一个；
-      // 老数据里 angle 可能存了坡向（0-360），这种情况直接跳过
-      var shownSlope = p.slope || (p.angle && Math.abs(p.angle) <= 90 ? p.angle : 0);
-      if (shownSlope) parts.push('坡度：' + shownSlope + '°');
-      shape.textContent = parts.join(' · ');
-      card.appendChild(shape);
-    }
 
     var actions = document.createElement('div');
     actions.className = 'my-plots-card-actions';
+    var evBtn = document.createElement('button');
+    evBtn.type = 'button'; evBtn.className = 'btn btn-ghost'; evBtn.textContent = '查看证据';
+    evBtn.addEventListener('click', function () { openPlotEvidence(p); });
+    actions.appendChild(evBtn);
+
+    var tlBtn = document.createElement('button');
+    tlBtn.type = 'button'; tlBtn.className = 'btn btn-ghost'; tlBtn.textContent = '查看时间线';
+    tlBtn.addEventListener('click', function () { gotoTimeline(p); });
+    actions.appendChild(tlBtn);
+
     var detailBtn = document.createElement('button');
     detailBtn.type = 'button'; detailBtn.className = 'btn btn-primary'; detailBtn.textContent = '查看详情';
     detailBtn.addEventListener('click', function () { showDetail(p); });
@@ -860,6 +914,105 @@
     actions.appendChild(delBtn);
     card.appendChild(actions);
     return card;
+  }
+
+  /** 因子分辨率：每个证据都要说清数据有多细 */
+  function factorResolution(key) {
+    return {
+      terrain: 'DEM 90m（批量采样）', soil: 'Open-Meteo 土壤网格', climate: 'Open-Meteo 预报网格',
+      shape: '用户描点（估算）', drainage: 'DEM 90m + 预报', light: 'DEM 90m + 纬度',
+      wind: 'Open-Meteo 预报网格', texture: 'SoilGrids 250m', water: 'OSM 1.5km 缓冲',
+      road: 'OSM 1.5km 缓冲'
+    }[key] || '地块级估算';
+  }
+
+  /** 证据条目：value / unit / source / observedAt / method / confidence / resolution 七项齐全 */
+  function plotEvidenceItems(p) {
+    var a = p.analysis || null;
+    var when = (a && a.analyzedAt) || (p.updatedAt || '').slice(0, 10) || '未记录';
+    var conf = (a && a.scoreConfidence) || 'medium';
+    var items = [];
+    if (a && a.score != null) {
+      items.push({
+        label: '综合评分', value: a.score, unit: '分',
+        source: '地块分析模型（地形/土壤/气候/形状/水源加权）',
+        observedAt: when, method: '各因子加权求和',
+        confidence: conf, resolution: '地块级',
+        extra: a.level ? ('评级：' + a.level) : ''
+      });
+    }
+    ((a && a.factors) || []).forEach(function (f) {
+      items.push({
+        label: f.label, value: f.score, unit: '分',
+        source: f.source || '站内计算', observedAt: when,
+        method: (f.method || '模型推算') + '；权重 ' + Math.round((f.weight || 0) * 100) + '%',
+        confidence: conf, resolution: factorResolution(f.key),
+        extra: f.note || ''
+      });
+    });
+    if (a && a.waterDistanceKm != null) {
+      items.push({
+        label: '常年水距', value: a.waterDistanceKm, unit: 'km',
+        source: 'OpenStreetMap / Overpass（水体、河渠）', observedAt: when,
+        method: '取 1.5 公里内最近水体或河渠的直线距离',
+        confidence: 'medium', resolution: 'OSM 矢量（1.5km 缓冲）'
+      });
+    }
+    if (p.area) {
+      items.push({
+        label: '面积', value: fmtMu(p.area), unit: '亩',
+        source: '地块边界（用户框选）', observedAt: when,
+        method: '球面多边形面积', confidence: 'medium',
+        resolution: 'GPS 描点（估算，非实测）'
+      });
+    }
+    if (!items.length) {
+      items.push({
+        label: '地块证据', value: '未知', unit: '',
+        source: '尚未分析', observedAt: when, method: '无',
+        confidence: 'none', resolution: '无'
+      });
+    }
+    return items;
+  }
+
+  function openPlotEvidence(p) {
+    var items = plotEvidenceItems(p);
+    if (window.EvidenceDrawer && window.EvidenceDrawer.openItems) {
+      window.EvidenceDrawer.openItems('地块「' + (p.name || '未命名') + '」的证据', items);
+      return;
+    }
+    if (window.openEvidence) { window.openEvidence('', { lat: p.lat, lon: p.lon }); return; }
+    if (window.showToast) window.showToast('证据抽屉未加载，稍后再试', 'info');
+  }
+
+  /** 这块地最近一条作物记录（有播种日期才有时间线可看） */
+  function latestCropOfPlot(p) {
+    var all = window.MyCropsStore ? window.MyCropsStore.list() : [];
+    var rec = null;
+    all.forEach(function (r) {
+      if (r.plotId !== p.plotId) return;
+      if (!rec || (r.createdAt || '') >= (rec.createdAt || '')) rec = r;
+    });
+    return rec;
+  }
+
+  function gotoTimeline(p) {
+    var rec = latestCropOfPlot(p);
+    if (!rec) {
+      // 没作物就没有农时可排：先回去选作物，不要把用户扔到一个报错页
+      if (window.showToast) window.showToast('这块地还没有作物记录，先在农事日历选一个作物', 'info');
+      if (window.Sidebar && window.Sidebar.switchModule) window.Sidebar.switchModule('calendar');
+      return;
+    }
+    var params = new URLSearchParams();
+    params.set('crop', rec.cropId || rec.cropName || '');
+    if (rec.cropName) params.set('cropName', rec.cropName);
+    if (rec.sownDate) params.set('sowDate', rec.sownDate);
+    if (p.lat != null) params.set('lat', p.lat);
+    if (p.lon != null) params.set('lon', p.lon);
+    params.set('plotId', p.plotId);
+    window.location.href = 'timeline.html?' + params.toString();
   }
 
   function showForm(record) {
