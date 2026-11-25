@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="../assets/css/service.css" />
   <link rel="stylesheet" href="../assets/css/admin.css" />
   <link rel="stylesheet" href="../assets/css/recommend.css" />
+  <link rel="stylesheet" href="../assets/css/home-hero.css" />
   <link rel="stylesheet" href="../components/floating-ball/floating-ball.css" />
   <link rel="stylesheet" href="../components/location-picker/location-picker.css" />
   <link rel="stylesheet" href="../components/plot-3d/plot-3d.css" />
@@ -86,6 +87,9 @@
       <span class="weather-farm" id="weather-farm" hidden></span>
     </div>
 
+
+    <!-- W01：今日结论 + 金刚区 + 证据条；内容由 home-hero.js 按「我的作物」实时算 -->
+    <section class="home-hero" id="home-hero" aria-label="今日结论" hidden></section>
 
     <!-- 二十四节气尺：左边是今天几号，右边是「上一个节气已过几天 / 距下一个还有几天」 -->
     <section class="term-strip" id="term-strip" aria-label="二十四节气">
@@ -2469,5 +2473,6 @@
     })();
   </script>
   <script src="../assets/js/pwa.js"></script>
+  <script src="../assets/js/home-hero.js"></script>
 </body>
 </html>

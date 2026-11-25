@@ -88,7 +88,8 @@ public class EvidenceHandler implements HttpHandler {
                         "crops", String.valueOf(counts().get("crops")),
                         "protocols", String.valueOf(counts().get("protocols")),
                         "species", String.valueOf(counts().get("species")),
-                        "profiles", String.valueOf(counts().get("profiles"))),
+                        "profiles", String.valueOf(counts().get("profiles")),
+                        "nodes", String.valueOf(counts().getOrDefault("nodes", 0))),
                 "items", Json.arr(items),
                 "registry", Json.arr(reg),
                 "limitations", Json.arr(limitations));
