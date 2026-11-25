@@ -352,16 +352,20 @@
           var nodes = (data.nodes || []).filter(function (n) { return n && n.date; });
           var tomorrow = new Date();
           tomorrow.setDate(tomorrow.getDate() + 1);
-          var iso = tomorrow.toISOString().slice(0, 10);
+          var pad = function (v) { return ('0' + v).slice(-2); };
+          var iso = tomorrow.getFullYear() + '-' + pad(tomorrow.getMonth() + 1) + '-' + pad(tomorrow.getDate());
           var pick = nodes.filter(function (n) { return n.date === iso; });
           if (!pick.length) {
-            pick = nodes.filter(function (n) { return n.date > iso; })
-              .sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(0, 1);
+            var future = nodes.filter(function (n) { return n.date > iso; })
+              .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+            pick = future.length ? [future[0]] : [];
           }
           if (!pick.length) {
             pick = nodes.slice(-1);
           }
-          var tasks = pick.slice(0, 3).map(function (n) {
+          var limited = [];
+          for (var pi = 0; pi < pick.length && limited.length < 3; pi++) limited.push(pick[pi]);
+          var tasks = limited.map(function (n) {
             var advice = n.copy || (n.reasons && n.reasons[0]) || '';
             var bring = '';
             var g = n.guidance || {};
@@ -372,16 +376,11 @@
 
           btn.disabled = true;
           btn.textContent = '正在生成…';
-          fetch('/api/dispatch/preview', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'same-origin',
-            body: JSON.stringify({
-              plotName: cropName || '',
-              date: tasks[0].date,
-              tasks: tasks
-            })
-          })
+          // 时间线页只发 GET（既有约定），tasks 放进 query
+          var qs = 'tasks=' + encodeURIComponent(JSON.stringify(tasks))
+            + '&plotName=' + encodeURIComponent(cropName || '')
+            + '&date=' + encodeURIComponent(tasks[0].date);
+          fetch('/api/dispatch/preview?' + qs, { credentials: 'same-origin' })
             .then(function (r) { return r.json(); })
             .then(function (body) {
               btn.disabled = false;

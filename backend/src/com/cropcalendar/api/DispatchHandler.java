@@ -106,7 +106,26 @@ public class DispatchHandler implements HttpHandler {
 
     @SuppressWarnings("unchecked")
     private void preview(HttpExchange ex) throws IOException {
-        Map<String, Object> body = HttpSupport.jsonBody(ex);
+        // 支持 GET：时间线页有一条硬约定「只发 GET」（历史上 POST 图表接口出过事），
+        // 所以把 tasks 序列化后放进 query，而不是给那个页面破例。
+        Map<String, Object> body = null;
+        if ("POST".equalsIgnoreCase(ex.getRequestMethod())) {
+            body = HttpSupport.jsonBody(ex);
+        } else {
+            Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
+            body = new LinkedHashMap<>();
+            String rawTasks = q.get("tasks");
+            if (rawTasks != null && !rawTasks.isBlank()) {
+                try {
+                    Object parsed = JsonParser.parse(rawTasks);
+                    if (parsed instanceof List<?> l) body.put("tasks", l);
+                } catch (Exception ignored) {
+                    // 解析不了就当没传，下面统一回 400
+                }
+            }
+            if (q.get("plotName") != null) body.put("plotName", q.get("plotName"));
+            if (q.get("date") != null) body.put("date", q.get("date"));
+        }
         if (body == null) {
             HttpSupport.write(ex, 400, HttpSupport.error(40001, "请求体应为 JSON：{tasks, plotName, date}"));
             return;
