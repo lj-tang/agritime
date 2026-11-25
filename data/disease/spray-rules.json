@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "updated": "2026-11-25",
+  "comment": "打药排期规则。只写安全间隔与作业窗口，不写药名、剂量、复配方案——具体用药按农药标签与当地植保站指导。",
+  "rules": {
+    "minIntervalDays": 3,
+    "defaultIntervalDays": 7,
+    "avoidHours": "10:00-16:00",
+    "rainDelayHours": 4,
+    "windMaxLevel": 3,
+    "harvestBlock": true
+  },
+  "notes": [
+    "上午 9 点前或下午 4 点后作业，避开高温强光时段",
+    "施药后 4 小时内遇雨，按标签要求补施",
+    "同一药剂一季不超过标签规定次数，注意轮换避免抗性",
+    "不提供药名、剂量与复配方案：按农药标签和当地植保站指导执行"
+  ]
+}

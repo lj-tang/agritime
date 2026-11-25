@@ -262,6 +262,11 @@
       card.appendChild(safety);
     }
 
+    // F02：诊断之后要能落到日历上——打药日、安全间隔、采收最早什么时候
+    if (m.safetyInterval != null) {
+      card.appendChild(renderSprayPlan(m));
+    }
+
     card.appendChild(section('下次预防', m.prevention));
 
     if (m.scope || m.source) {
@@ -273,6 +278,146 @@
     }
 
     return card;
+  }
+
+  /** 今天（本地时区）的 yyyy-MM-dd */
+  function todayStr() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  /**
+   * 打药与采收（F02）：调 /api/disease/plan 算最早采收日，并可一键加入提醒。
+   * 不给药名剂量 —— 这块只回答「什么时候打、什么时候能采」。
+   */
+  function renderSprayPlan(m) {
+    var box = document.createElement('div');
+    box.className = 'disease-plan';
+
+    var title = document.createElement('div');
+    title.className = 'disease-plan-title';
+    title.textContent = '打药与采收';
+    box.appendChild(title);
+
+    var row = document.createElement('div');
+    row.className = 'disease-plan-row';
+
+    var sprayLabel = document.createElement('label');
+    sprayLabel.textContent = '打药日期';
+    var sprayInput = document.createElement('input');
+    sprayInput.type = 'date';
+    sprayInput.value = todayStr();
+    sprayLabel.appendChild(sprayInput);
+    row.appendChild(sprayLabel);
+
+    var harvestLabel = document.createElement('label');
+    harvestLabel.textContent = '原计划采收（选填）';
+    var harvestInput = document.createElement('input');
+    harvestInput.type = 'date';
+    harvestLabel.appendChild(harvestInput);
+    row.appendChild(harvestLabel);
+    box.appendChild(row);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary disease-plan-btn';
+    btn.textContent = '算安全间隔';
+    box.appendChild(btn);
+
+    var out = document.createElement('div');
+    out.className = 'disease-plan-out';
+    box.appendChild(out);
+
+    function run() {
+      var payload = { diseaseId: m.id, sprayDate: sprayInput.value || todayStr() };
+      if (harvestInput.value) payload.harvestDate = harvestInput.value;
+      out.textContent = '正在计算…';
+      fetch('/api/disease/plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (body) {
+          if (!body || body.code !== 0 || !body.data) {
+            out.textContent = '排期接口不可用，请稍后再试';
+            return;
+          }
+          renderPlanResult(out, body.data);
+        })
+        .catch(function () { out.textContent = '排期失败，请检查网络'; });
+    }
+
+    btn.addEventListener('click', run);
+    return box;
+  }
+
+  function renderPlanResult(out, p) {
+    out.innerHTML = '';
+
+    var head = document.createElement('div');
+    head.className = 'disease-plan-head';
+    head.innerHTML = '<strong>打药 ' + p.sprayDate + '</strong>'
+      + ' → 最早 <strong>' + p.earliestHarvest + '</strong> 才能采收'
+      + '（安全间隔 ' + p.safetyIntervalDays + ' 天）';
+    out.appendChild(head);
+
+    (p.warnings || []).forEach(function (w) {
+      var line = document.createElement('p');
+      line.className = 'disease-plan-warn';
+      line.textContent = w;
+      out.appendChild(line);
+    });
+
+    if (p.harvestShifted) {
+      var shift = document.createElement('p');
+      shift.className = 'disease-plan-shift';
+      shift.textContent = '采收需要后移 ' + p.harvestShiftDays + ' 天：'
+        + p.harvestDate + ' → ' + p.earliestHarvest;
+      out.appendChild(shift);
+    }
+
+    var addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'btn btn-ghost';
+    addBtn.textContent = '把这两天加入提醒';
+    addBtn.addEventListener('click', function () {
+      if (!window.ReminderCenter) { addBtn.textContent = '提醒组件未加载'; return; }
+      (p.reminders || []).forEach(function (r) {
+        window.ReminderCenter.add({
+          id: 'spray-' + p.diseaseId + '-' + r.date,
+          type: r.type === 'harvest' ? 'window' : 'disease',
+          level: r.type === 'harvest' ? 'medium' : 'high',
+          title: r.title,
+          detail: r.note,
+          advice: r.note,
+          date: r.date,
+          source: 'manual'
+        });
+      });
+      addBtn.textContent = '已加入提醒';
+      addBtn.disabled = true;
+    });
+    out.appendChild(addBtn);
+
+    if (p.notes && p.notes.length) {
+      var det = document.createElement('details');
+      det.className = 'disease-plan-notes';
+      var sum = document.createElement('summary');
+      sum.textContent = '用药注意事项';
+      det.appendChild(sum);
+      var ul = document.createElement('ul');
+      p.notes.forEach(function (n) {
+        var li = document.createElement('li');
+        li.textContent = n;
+        ul.appendChild(li);
+      });
+      det.appendChild(ul);
+      out.appendChild(det);
+    }
   }
 
   /**

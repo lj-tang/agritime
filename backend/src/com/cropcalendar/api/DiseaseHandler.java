@@ -5,8 +5,11 @@ import com.cropcalendar.util.JsonParser;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
+import com.cropcalendar.util.AppTime;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -30,6 +33,7 @@ public class DiseaseHandler implements HttpHandler {
     private static final int TOP_N = 3;
 
     private static volatile List<Map<String, Object>> LIBRARY;
+    private static volatile Map<String, Object> RULES;
 
     @Override
     public void handle(HttpExchange ex) throws IOException {
@@ -40,6 +44,11 @@ public class DiseaseHandler implements HttpHandler {
             return;
         }
 
+        String path = ex.getRequestURI().getPath();
+        if (path.endsWith("/plan")) {
+            plan(ex);
+            return;
+        }
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         String crop = HttpSupport.trimToNull(q.get("crop"));
         String text = HttpSupport.trimToNull(q.get("q"));
@@ -319,6 +328,163 @@ public class DiseaseHandler implements HttpHandler {
     }
 
     @SuppressWarnings("unchecked")
+    /**
+     * POST /api/disease/plan —— 诊断之后排药与采收（F02）。
+     *
+     * 只做三件事：定打药日、算最早采收日、说清哪些日子不能采。
+     * 不给药名剂量（那是标签和植保站的事），也不假装知道未来天气。
+     */
+    private void plan(HttpExchange ex) throws IOException {
+        Map<String, Object> body = "POST".equalsIgnoreCase(ex.getRequestMethod())
+                ? HttpSupport.jsonBody(ex) : null;
+        Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
+
+        String diseaseId = first(q.get("diseaseId"), body == null ? null : str(body.get("diseaseId")));
+        if (diseaseId == null) {
+            HttpSupport.write(ex, 400, HttpSupport.error(40001, "缺少参数 diseaseId"));
+            return;
+        }
+        Map<String, Object> disease = null;
+        try {
+            for (Map<String, Object> d : library()) {
+                if (diseaseId.equals(str(d.get("id"))) || diseaseId.equals(str(d.get("name")))) {
+                    disease = d;
+                    break;
+                }
+            }
+        } catch (Exception e) {
+            HttpSupport.write(ex, 500, HttpSupport.error(50001, "病害库读取失败：" + e.getMessage()));
+            return;
+        }
+        if (disease == null) {
+            HttpSupport.write(ex, 404, HttpSupport.error(40404, "没有这个病害：" + diseaseId));
+            return;
+        }
+
+        LocalDate sprayDate;
+        try {
+            String raw = first(q.get("sprayDate"), body == null ? null : str(body.get("sprayDate")));
+            sprayDate = raw == null ? AppTime.today() : LocalDate.parse(raw);
+        } catch (Exception e) {
+            HttpSupport.write(ex, 400, HttpSupport.error(40002, "sprayDate 格式应为 yyyy-MM-dd"));
+            return;
+        }
+
+        LocalDate harvestDate = null;
+        String harvestRaw = first(q.get("harvestDate"), body == null ? null : str(body.get("harvestDate")));
+        if (harvestRaw != null) {
+            try {
+                harvestDate = LocalDate.parse(harvestRaw);
+            } catch (Exception e) {
+                HttpSupport.write(ex, 400, HttpSupport.error(40003, "harvestDate 格式应为 yyyy-MM-dd"));
+                return;
+            }
+        }
+
+        Map<String, Object> rules = sprayRules();
+        int minInterval = (int) dbl(rules.get("minIntervalDays"), 3);
+        int defaultInterval = (int) dbl(rules.get("defaultIntervalDays"), 7);
+        int interval = (int) dbl(disease.get("safetyInterval"), defaultInterval);
+        if (interval < minInterval) interval = minInterval;
+
+        LocalDate earliest = sprayDate.plusDays(interval);
+        int shiftDays = 0;
+        boolean shifted = false;
+        if (harvestDate != null && harvestDate.isBefore(earliest)) {
+            shiftDays = (int) java.time.temporal.ChronoUnit.DAYS.between(harvestDate, earliest);
+            shifted = true;
+        }
+
+        List<String> warnings = new ArrayList<>();
+        warnings.add("打药后 " + interval + " 天内不能采收（安全间隔期），期间采收的农产品有农残风险");
+        if (shifted) {
+            warnings.add("原计划 " + harvestDate + " 采收，需后移到 " + earliest + " 之后，共推迟 " + shiftDays + " 天");
+        }
+        List<String> notes = new ArrayList<>();
+        if (disease.get("safetyNote") != null) notes.add(String.valueOf(disease.get("safetyNote")));
+        if (rules.get("notes") instanceof List<?> nl) {
+            for (Object n : nl) notes.add(String.valueOf(n));
+        }
+
+        List<String> reminders = new ArrayList<>();
+        reminders.add(Json.obj(
+                "type", Json.str("spray"),
+                "date", Json.str(sprayDate.toString()),
+                "title", Json.str("打药：" + str(disease.get("name"))),
+                "note", Json.str("按标签剂量施用，避开 " + rules.getOrDefault("avoidHours", "10:00-16:00")
+                        + "；施药后 " + interval + " 天内不采收")));
+        reminders.add(Json.obj(
+                "type", Json.str("harvest"),
+                "date", Json.str(earliest.toString()),
+                "title", Json.str("最早可采收（安全间隔到期）"),
+                "note", Json.str("此前采收的作物不要上市；到期后如需再用药，重新计算")));
+
+        HttpSupport.write(ex, 200, Json.obj(
+                "diseaseId", Json.str(str(disease.get("id"))),
+                "disease", Json.str(str(disease.get("name"))),
+                "sprayDate", Json.str(sprayDate.toString()),
+                "safetyIntervalDays", String.valueOf(interval),
+                "earliestHarvest", Json.str(earliest.toString()),
+                "harvestDate", Json.str(harvestDate == null ? null : harvestDate.toString()),
+                "harvestShiftDays", String.valueOf(shiftDays),
+                "harvestShifted", String.valueOf(shifted),
+                "warnings", Json.arr(quoted(warnings)),
+                "notes", Json.arr(quoted(notes)),
+                "reminders", Json.arr(reminders),
+                "source", Json.str(str(disease.get("source")))));
+    }
+
+    private static List<String> quoted(List<String> items) {
+        List<String> out = new ArrayList<>();
+        for (String s : items) out.add(Json.str(s));
+        return out;
+    }
+
+    /** 打药规则只读一次；文件缺失就用内置默认值，不影响主流程。 */
+    private Map<String, Object> sprayRules() {
+        if (RULES != null) return RULES;
+        synchronized (DiseaseHandler.class) {
+            if (RULES != null) return RULES;
+            Map<String, Object> rules = new LinkedHashMap<>();
+            for (String p : new String[]{"../data/disease/spray-rules.json",
+                    "data/disease/spray-rules.json", "/agritime/data/disease/spray-rules.json"}) {
+                try {
+                    Path path = Path.of(p);
+                    if (!Files.isReadable(path)) continue;
+                    Object root = JsonParser.parse(Files.readString(path, StandardCharsets.UTF_8));
+                    if (root instanceof Map<?, ?> m && m.get("rules") instanceof Map<?, ?> r) {
+                        r.forEach((k, v) -> rules.put(String.valueOf(k), v));
+                        break;
+                    }
+                } catch (Exception ignored) {
+                    // 规则文件坏了也不能让打药排期挂掉
+                }
+            }
+            if (rules.isEmpty()) {
+                rules.put("minIntervalDays", 3);
+                rules.put("defaultIntervalDays", 7);
+                rules.put("avoidHours", "10:00-16:00");
+            }
+            RULES = rules;
+            return RULES;
+        }
+    }
+
+    private static String first(String a, String b) {
+        if (a != null && !a.isBlank()) return a.trim();
+        if (b != null && !b.isBlank()) return b.trim();
+        return null;
+    }
+
+    private static double dbl(Object o, double def) {
+        if (o instanceof Number n) return n.doubleValue();
+        try {
+            return Double.parseDouble(String.valueOf(o).trim());
+        } catch (Exception e) {
+            return def;
+        }
+    }
+
     private static List<Map<String, Object>> library() throws IOException {
         List<Map<String, Object>> cached = LIBRARY;
         if (cached != null) return cached;

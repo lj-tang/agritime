@@ -135,3 +135,54 @@
 }
 
 .disease-human-btn { margin: 10px auto 0; display: block; }
+
+/* ---------------- 打药与采收排期（F02） ---------------- */
+.disease-plan {
+  margin: 14px 0 4px;
+  padding: 14px;
+  border: 1px solid var(--line, #e5e7eb);
+  border-left: 4px solid var(--brand, #16a34a);
+  border-radius: var(--radius, 12px);
+  background: var(--paper, #fff);
+}
+.disease-plan-title {
+  font-size: calc(14.5px * var(--fs, 1));
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.disease-plan-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.disease-plan-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: calc(12.5px * var(--fs, 1));
+  color: var(--muted-strong, #4b5563);
+  flex: 1 1 150px;
+}
+.disease-plan-row input[type="date"] { width: 100%; }
+.disease-plan-btn { width: auto; margin: 4px 0 0; }
+.disease-plan-out { margin-top: 10px; font-size: calc(13.5px * var(--fs, 1)); }
+.disease-plan-head {
+  padding: 8px 10px;
+  background: var(--leaf-wash, #f0fdf4);
+  border-radius: 8px;
+  line-height: 1.6;
+}
+.disease-plan-warn { margin: 8px 0 0; color: var(--ink, #1f2937); }
+.disease-plan-shift {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  background: var(--red-soft, #fef2f2);
+  border-radius: 8px;
+  color: var(--red, #b91c1c);
+  font-weight: 600;
+}
+.disease-plan-notes { margin-top: 8px; font-size: calc(12.5px * var(--fs, 1)); color: var(--ink-soft, #4b5563); }
+.disease-plan-notes summary { cursor: pointer; color: var(--brand, #16a34a); }
+.disease-plan-notes ul { margin: 6px 0 0; padding-left: 18px; }
+.disease-plan-notes li { margin: 3px 0; line-height: 1.55; }
