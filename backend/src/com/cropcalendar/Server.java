@@ -6,6 +6,7 @@ import com.cropcalendar.api.AuthHandler;
 import com.cropcalendar.api.ChartHandler;
 import com.cropcalendar.api.CropsHandler;
 import com.cropcalendar.api.DiseaseHandler;
+import com.cropcalendar.api.EvidenceHandler;
 import com.cropcalendar.api.GeoHandler;
 import com.cropcalendar.api.WeatherHandler;
 import com.cropcalendar.api.HealthHandler;
@@ -72,6 +73,8 @@ public class Server {
         server.createContext("/api/plots/history", new PlotHistoryHandler());
         server.createContext("/api/disease", new DiseaseHandler());
         server.createContext("/api/geo", new GeoHandler());
+        // 证据服务：结论旁边「凭什么」点开就是这里（S07）
+        server.createContext("/api/evidence", new EvidenceHandler());
 
         server.createContext("/api/weather", new WeatherHandler());
         server.createContext("/api/auth", new AuthHandler());
