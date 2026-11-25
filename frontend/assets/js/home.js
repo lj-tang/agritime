@@ -1320,6 +1320,162 @@
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; }
 })();
 
+/* ==== assets/js/spray-plan-store.js ==== */
+
+(function () {
+  'use strict';
+
+  var KEY = 'agritime.spray-plans.v1';
+  var MAX = 60;
+
+  function getStore() {
+    try { return typeof localStorage !== 'undefined' ? localStorage : null; }
+    catch (e) { return null; }
+  }
+
+  function list(store) {
+    var s = store || getStore();
+    if (!s) return [];
+    try {
+      var arr = JSON.parse(s.getItem(KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function save(arr, store) {
+    var s = store || getStore();
+    if (!s) return false;
+    try { s.setItem(KEY, JSON.stringify(arr)); return true; }
+    catch (e) { return false; }
+  }
+
+  function genId() {
+    return 'sp_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function add(plan, store) {
+    var s = store || getStore();
+    if (!s) return null;
+    var arr = list(s);
+    var same = null;
+    arr.forEach(function (p) {
+      if (p.diseaseId === plan.diseaseId && p.sprayDate === plan.sprayDate
+        && (p.cropName || '') === (plan.cropName || '')) same = p;
+    });
+    if (same) {
+      same.earliestHarvest = plan.earliestHarvest;
+      same.intervalDays = plan.intervalDays;
+      same.categoryLabel = plan.categoryLabel || same.categoryLabel;
+      same.shiftDays = plan.shiftDays || 0;
+      same.originalHarvest = plan.originalHarvest || null;
+      same.updatedAt = new Date().toISOString();
+      save(arr, s);
+      return same;
+    }
+    var rec = {
+      id: genId(),
+      cropId: plan.cropId || '',
+      cropName: plan.cropName || '',
+      disease: plan.disease || '',
+      diseaseId: plan.diseaseId || '',
+      categoryLabel: plan.categoryLabel || '',
+      intervalDays: Number(plan.intervalDays) || 0,
+      sprayDate: plan.sprayDate || '',
+      earliestHarvest: plan.earliestHarvest || '',
+      originalHarvest: plan.originalHarvest || null,
+      shiftDays: Number(plan.shiftDays) || 0,
+      createdAt: new Date().toISOString()
+    };
+    arr.unshift(rec);
+    if (arr.length > MAX) arr = arr.slice(0, MAX);
+    save(arr, s);
+    return rec;
+  }
+
+  function remove(id, store) {
+    var s = store || getStore();
+    var arr = list(s);
+    var next = arr.filter(function (p) { return p.id !== id; });
+    if (next.length === arr.length) return false;
+    return save(next, s);
+  }
+
+  function clear(store) {
+    var s = store || getStore();
+    if (!s) return;
+    try { s.removeItem(KEY); } catch (e) { /* 隐私模式忽略 */ }
+  }
+
+  function sameCrop(plan, cropName) {
+    var a = String(plan.cropName || '').trim();
+    var b = String(cropName || '').trim();
+    if (!a) return true;
+    if (!b) return false;
+    if (a === b) return true;
+    return a.indexOf(b) >= 0 || b.indexOf(a) >= 0
+      || (plan.cropId && (plan.cropId === b || b.indexOf(plan.cropId) >= 0));
+  }
+
+  function forCrop(cropName, store) {
+    return list(store).filter(function (p) { return sameCrop(p, cropName); });
+  }
+
+  function timelineNodes(plan) {
+    var out = [];
+    var disease = plan.disease || '病害';
+    out.push({
+      nodeId: 'spray-' + plan.id,
+      date: plan.sprayDate,
+      name: '打药：' + disease,
+      copy: '按登记标签施药，避开高温强光与大风时段；不提供药名与剂量',
+      why: '病害识别结果：' + disease + (plan.categoryLabel ? '（' + plan.categoryLabel + '）' : ''),
+      support: '按安全间隔倒推排期，未叠加天气；施药后 ' + plan.intervalDays + ' 天内不采收',
+      confidenceTag: '按标签',
+      labor: { people: 1, hours: 2, tools: ['喷雾器', '口罩手套'] },
+      status: 'yellow',
+      precision: 'forecast',
+      certainty: 'certain',
+      source: 'spray-plan',
+      rescheduleAdvice: '遇雨顺延，别在 10:00-16:00 高温时段作业'
+    });
+    if (plan.earliestHarvest) {
+      var shifted = plan.shiftDays > 0 && plan.originalHarvest;
+      out.push({
+        nodeId: 'harvest-' + plan.id,
+        date: plan.earliestHarvest,
+        name: '最早可采收',
+        copy: shifted
+          ? '原计划 ' + plan.originalHarvest + ' 采收，安全间隔到期后才能采'
+          : '安全间隔到期，从这天起可以采收',
+        why: '施药日 ' + plan.sprayDate + ' + 安全间隔 ' + plan.intervalDays + ' 天',
+        support: shifted
+          ? '采收日后移 ' + plan.shiftDays + ' 天：' + plan.originalHarvest + ' → ' + plan.earliestHarvest
+          : '此前采收的不要上市；如需再用药，重新计算',
+        confidenceTag: '按标签',
+        status: shifted ? 'yellow' : 'green',
+        precision: 'forecast',
+        certainty: 'certain',
+        source: 'spray-plan',
+        rescheduleAdvice: shifted ? '别提前采；要提前就换更短间隔的登记类别并重新算' : ''
+      });
+    }
+    return out;
+  }
+
+  var api = {
+    KEY: KEY,
+    list: list,
+    add: add,
+    remove: remove,
+    clear: clear,
+    forCrop: forCrop,
+    timelineNodes: timelineNodes
+  };
+
+  if (typeof window !== 'undefined') { window.SprayPlanStore = api; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; }
+})();
+
 /* ==== assets/js/ui-state.js ==== */
 
 (function () {
@@ -4795,8 +4951,13 @@
 /* ==== assets/js/disease.js ==== */
 
 (function () {
+  'use strict';
+
   var API = '/api/disease/detect';
+  var PLAN_API = '/api/disease/plan';
   var TYPE_LABEL = { disease: '病害', pest: '虫害' };
+  var CONF_LABEL = { high: '高置信度', medium: '中等置信度', low: '低置信度' };
+  var DISCLAIMER = '不提供具体药名、剂量与复配方案；按标签并咨询当地植保站。';
 
   var form, cropSel, textInput, photoInput, photoBtn, photoName, resultBox;
 
@@ -4811,20 +4972,23 @@
     if (!form || !resultBox) return;
 
     form.addEventListener('submit', onSubmit);
-    photoBtn.addEventListener('click', function () { photoInput.click(); });
-    photoInput.addEventListener('change', function () {
-      var f = photoInput.files && photoInput.files[0];
-      photoName.textContent = f ? ('已选择：' + f.name) : '';
-    });
-    document.getElementById('disease-reset').addEventListener('click', reset);
+    if (photoBtn) photoBtn.addEventListener('click', function () { photoInput.click(); });
+    if (photoInput) {
+      photoInput.addEventListener('change', function () {
+        var f = photoInput.files && photoInput.files[0];
+        photoName.textContent = f ? ('已选择：' + f.name) : '';
+      });
+    }
+    var resetBtn = document.getElementById('disease-reset');
+    if (resetBtn) resetBtn.addEventListener('click', reset);
 
-    showMessage('在左侧写下症状，点「开始判断」，这里会给出最可能的三条判断和应对策略');
+    showMessage('在左侧写下症状，点「开始判断」，这里会给出识别结果与处置类别');
   }
 
   function reset() {
     form.reset();
-    photoName.textContent = '';
-    showMessage('在左侧写下症状，点「开始判断」，这里会给出最可能的三条判断和应对策略');
+    if (photoName) photoName.textContent = '';
+    showMessage('在左侧写下症状，点「开始判断」，这里会给出识别结果与处置类别');
   }
 
   function extractColorFeatures(file, cb) {
@@ -4884,45 +5048,44 @@
     } else {
       run(null);
     }
-    return;
 
     function run(f) {
-    var url = API + '?crop=' + encodeURIComponent(cropSel.value || '') +
-      '&q=' + encodeURIComponent(q) +
-      '&hasImage=' + (hasImage ? '1' : '0');
-    if (f) {
-      url += '&brown=' + f.brown + '&yellow=' + f.yellow + '&white=' + f.white;
-      photoName.textContent = '已选图片：' + file.name + '（褐斑 ' + Math.round(f.brown * 100)
-        + '% · 黄化 ' + Math.round(f.yellow * 100) + '% · 白粉 ' + Math.round(f.white * 100) + '%）';
-    }
+      var url = API + '?crop=' + encodeURIComponent(cropSel.value || '') +
+        '&q=' + encodeURIComponent(q) +
+        '&hasImage=' + (hasImage ? '1' : '0');
+      if (f) {
+        url += '&brown=' + f.brown + '&yellow=' + f.yellow + '&white=' + f.white;
+        photoName.textContent = '已选图片：' + file.name + '（褐斑 ' + Math.round(f.brown * 100)
+          + '% · 黄化 ' + Math.round(f.yellow * 100) + '% · 白粉 ' + Math.round(f.white * 100) + '%）';
+      }
 
-    showLoading();
-    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = setTimeout(function () { if (controller) controller.abort(); }, 20000);
+      showLoading();
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, 20000);
 
-    fetch(url, { method: 'GET', signal: controller ? controller.signal : undefined })
-      .then(function (res) {
-        clearTimeout(timer);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (data) { render(data); })
-      .catch(function (err) {
-        clearTimeout(timer);
-        var msg = err && err.name === 'AbortError' ? '查询超时' : '查询失败：' + (err.message || '网络异常');
-        if (window.UiState) {
-          window.UiState.error(resultBox, {
-            text: msg,
-            hint: '可能是网络不稳或服务繁忙，重试一次通常就好了。',
-            onRetry: function () {
-              var form = document.getElementById('disease-form');
-              if (form && form.requestSubmit) form.requestSubmit();
-            }
-          });
-        } else {
-          showMessage(msg);
-        }
-      });
+      fetch(url, { method: 'GET', signal: controller ? controller.signal : undefined })
+        .then(function (res) {
+          clearTimeout(timer);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) { render(data); })
+        .catch(function (err) {
+          clearTimeout(timer);
+          var msg = err && err.name === 'AbortError' ? '查询超时' : '查询失败：' + (err.message || '网络异常');
+          if (window.UiState) {
+            window.UiState.error(resultBox, {
+              text: msg,
+              hint: '可能是网络不稳或服务繁忙，重试一次通常就好了。',
+              onRetry: function () {
+                var f2 = document.getElementById('disease-form');
+                if (f2 && f2.requestSubmit) f2.requestSubmit();
+              }
+            });
+          } else {
+            showMessage(msg);
+          }
+        });
     }
   }
 
@@ -4944,19 +5107,14 @@
       return;
     }
     resultBox.innerHTML = '';
-    var d = document.createElement('div');
-    d.className = 'disease-empty';
-    d.textContent = text;
+    var d = el('div', 'disease-empty', text);
     resultBox.appendChild(d);
   }
 
   function render(data) {
     resultBox.innerHTML = '';
     if (data.note) {
-      var note = document.createElement('div');
-      note.className = 'disease-note';
-      note.textContent = data.note;
-      resultBox.appendChild(note);
+      resultBox.appendChild(el('div', 'disease-note', data.note));
     }
     var matches = data.matches || [];
     if (data.needHuman) {
@@ -4970,91 +5128,132 @@
     matches.forEach(function (m, i) { resultBox.appendChild(renderCard(m, i)); });
   }
 
-  function renderCard(m, index) {
-    var card = document.createElement('div');
-    card.className = 'disease-card';
 
-    var head = document.createElement('div');
-    head.className = 'disease-card-head';
-    var rate = m.matchRate != null ? m.matchRate : Math.round((m.confidence || 0) * 100);
-    head.innerHTML =
-      '<span class="disease-rank">' + (index + 1) + '</span>' +
-      '<span class="disease-name"></span>' +
-      '<span class="disease-type disease-type--' + (m.type === 'pest' ? 'pest' : 'disease') + '">' +
-      (TYPE_LABEL[m.type] || '病害') + '</span>' +
-      '<span class="disease-conf">匹配度 ' + rate + '%</span>';
-    head.querySelector('.disease-name').textContent = m.name;
+  function renderCard(m, index) {
+    var covered = isCovered(m);
+    var card = el('article', 'dz-card' + (covered ? '' : ' dz-card--uncovered'));
+    card.setAttribute('data-disease-id', m.id || '');
+
+    var head = el('div', 'dz-head');
+    var titleWrap = el('div', 'dz-title-wrap');
+    titleWrap.appendChild(el('span', 'dz-eyebrow', '识别结果'));
+    var h3 = el('h3', 'dz-name', m.displayName || m.name || '');
+    titleWrap.appendChild(h3);
+    head.appendChild(titleWrap);
+
+    var level = m.confidenceLevel || guessLevel(m.confidence);
+    var conf = el('span', 'dz-conf dz-conf--' + level, m.confidenceLabel || CONF_LABEL[level] || '置信度');
+    conf.title = '按症状命中度与病名命中综合分档，不是确诊';
+    head.appendChild(conf);
     card.appendChild(head);
 
-    var bar = document.createElement('div');
-    bar.className = 'disease-bar';
-    var fill = document.createElement('div');
-    fill.className = 'disease-bar-fill';
-    fill.style.width = Math.max(4, rate) + '%';
-    bar.appendChild(fill);
-    card.appendChild(bar);
+    var meta = el('div', 'dz-meta');
+    if (m.matchRate != null) meta.appendChild(el('span', 'dz-rate', '匹配度 ' + m.matchRate + '%'));
+    meta.appendChild(el('span', 'dz-type', TYPE_LABEL[m.type] || '病害'));
+    if (index > 0) meta.appendChild(el('span', 'dz-rank', '候选 ' + (index + 1)));
+    card.appendChild(meta);
 
     if (m.evidence && m.evidence.length) {
-      var ev = document.createElement('div');
-      ev.className = 'disease-evidence';
-      var evTitle = document.createElement('div');
-      evTitle.className = 'disease-evidence-title';
-      evTitle.textContent = '判断依据';
-      ev.appendChild(evTitle);
+      var ev = el('div', 'disease-evidence dz-evidence');
+      ev.appendChild(el('span', 'disease-evidence-title', '判断依据'));
       m.evidence.forEach(function (t) {
-        var chip = document.createElement('span');
-        chip.className = 'disease-evidence-chip';
-        chip.textContent = t;
-        ev.appendChild(chip);
+        ev.appendChild(el('span', 'disease-evidence-chip', t));
       });
       card.appendChild(ev);
     }
 
-    if (m.conditions) {
-      var cond = document.createElement('p');
-      cond.className = 'disease-cond';
-      cond.textContent = '发生条件：' + m.conditions;
-      card.appendChild(cond);
+    card.appendChild(renderFacts(m, covered));
+
+    var actions = el('div', 'dz-actions');
+    if (covered) {
+      var planBtn = el('button', 'btn btn-primary dz-plan-btn', '排进日历');
+      planBtn.type = 'button';
+      actions.appendChild(planBtn);
+
+      var regBtn = el('button', 'btn btn-ghost dz-reg-btn', '查看登记信息');
+      regBtn.type = 'button';
+      actions.appendChild(regBtn);
+    } else {
+      var humanBtn = el('button', 'btn btn-primary dz-human-btn2', '转人工');
+      humanBtn.type = 'button';
+      actions.appendChild(humanBtn);
+      humanBtn.addEventListener('click', function () { goHuman(m.name); });
+    }
+    card.appendChild(actions);
+
+    var planOut = el('div', 'dz-plan-out');
+    planOut.hidden = true;
+    card.appendChild(planOut);
+
+    if (covered) {
+      var plan = actions.querySelector('.dz-plan-btn');
+      var reg = actions.querySelector('.dz-reg-btn');
+      plan.addEventListener('click', function () { addToCalendar(m, plan, planOut); });
+      reg.addEventListener('click', function () { openRegistration(m); });
     }
 
-    card.appendChild(section('典型症状', m.symptoms));
-    card.appendChild(section('怎么处理', m.treatment));
-    card.appendChild(section('可用药剂', m.medicine, true));
+    card.appendChild(el('p', 'dz-disclaimer', DISCLAIMER));
 
-    if (m.safetyInterval != null || m.safetyNote) {
-      var safety = document.createElement('div');
-      safety.className = 'disease-safety';
-      var sTitle = document.createElement('div');
-      sTitle.className = 'disease-safety-title';
-      sTitle.textContent = m.safetyInterval != null
-        ? '安全间隔期 ' + m.safetyInterval + ' 天'
-        : '用药安全';
-      safety.appendChild(sTitle);
-      if (m.safetyNote) {
-        var sNote = document.createElement('p');
-        sNote.className = 'disease-safety-note';
-        sNote.textContent = m.safetyNote;
-        safety.appendChild(sNote);
-      }
-      card.appendChild(safety);
-    }
-
-    if (m.safetyInterval != null) {
-      card.appendChild(renderSprayPlan(m));
-    }
-
-    card.appendChild(section('下次预防', m.prevention));
-
+    var det = el('details', 'dz-more');
+    det.appendChild(el('summary', null, '更多：典型症状 · 怎么处理 · 下次预防'));
+    ['典型症状', '怎么处理', '下次预防'].forEach(function (label, i) {
+      var key = ['symptoms', 'treatment', 'prevention'][i];
+      det.appendChild(section(label, m[key]));
+    });
+    if (m.conditions) det.appendChild(el('p', 'dz-cond', '发生条件：' + m.conditions));
     if (m.scope || m.source) {
-      var src = document.createElement('p');
-      src.className = 'disease-source';
-      src.textContent = [m.scope ? '适用范围：' + m.scope : '', m.source ? '来源：' + m.source : '']
-        .filter(Boolean).join(' · ');
-      card.appendChild(src);
+      det.appendChild(el('p', 'disease-source',
+        [m.scope ? '适用范围：' + m.scope : '', m.source ? '来源：' + m.source : ''].filter(Boolean).join(' · ')));
     }
-
+    card.appendChild(det);
     return card;
   }
+
+  function isCovered(m) {
+    return m.covered !== false && m.covered !== 'false' && !!m.categoryLabel;
+  }
+
+  function guessLevel(score) {
+    if (score >= 0.7) return 'high';
+    if (score >= 0.45) return 'medium';
+    return 'low';
+  }
+
+  function renderFacts(m, covered) {
+    var dl = el('dl', 'dz-facts');
+
+    if (!covered) {
+      var reg = m.registration || {};
+      addFact(dl, '处置类别', '未识别，建议转人工', 'warning');
+      var why = reg.reason
+        || '这个病害还没有核对过登记药剂类别，不猜；请让农技人员确认要不要用药、用哪一类';
+      addFact(dl, '原因', why, 'muted');
+      return dl;
+    }
+
+    addFact(dl, '处置类别', m.categoryLabel, 'normal');
+
+    var interval = m.safetyInterval != null ? m.safetyInterval : (m.registration && m.registration.intervalDays);
+    addFact(dl, '安全间隔期',
+      interval > 0 ? interval + ' 天' : '无（非农药处置）',
+      interval > 0 ? 'normal' : 'muted',
+      interval > 0 ? ((m.registration && m.registration.intervalNote) || '') : '生理性病害，喷钙后即可采收');
+
+    if (m.earliestHarvest) {
+      addFact(dl, '最早可采收', m.earliestHarvest, 'strong', '按今天施药、安全间隔 ' + interval + ' 天推算');
+    }
+    return dl;
+  }
+
+  function addFact(dl, key, value, tone, note) {
+    var row = el('div', 'dz-fact' + (tone ? ' dz-fact--' + tone : ''));
+    row.appendChild(el('dt', 'dz-fact-k', key));
+    var dd = el('dd', 'dz-fact-v', value);
+    if (note) dd.appendChild(el('span', 'dz-fact-note', note));
+    row.appendChild(dd);
+    dl.appendChild(row);
+  }
+
 
   function todayStr() {
     var d = new Date();
@@ -5063,136 +5262,164 @@
     return d.getFullYear() + '-' + m + '-' + day;
   }
 
-  function renderSprayPlan(m) {
-    var box = document.createElement('div');
-    box.className = 'disease-plan';
-
-    var title = document.createElement('div');
-    title.className = 'disease-plan-title';
-    title.textContent = '打药与采收';
-    box.appendChild(title);
-
-    var row = document.createElement('div');
-    row.className = 'disease-plan-row';
-
-    var sprayLabel = document.createElement('label');
-    sprayLabel.textContent = '打药日期';
-    var sprayInput = document.createElement('input');
-    sprayInput.type = 'date';
-    sprayInput.value = todayStr();
-    sprayLabel.appendChild(sprayInput);
-    row.appendChild(sprayLabel);
-
-    var harvestLabel = document.createElement('label');
-    harvestLabel.textContent = '原计划采收（选填）';
-    var harvestInput = document.createElement('input');
-    harvestInput.type = 'date';
-    harvestLabel.appendChild(harvestInput);
-    row.appendChild(harvestLabel);
-    box.appendChild(row);
-
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn btn-primary disease-plan-btn';
-    btn.textContent = '算安全间隔';
-    box.appendChild(btn);
-
-    var out = document.createElement('div');
-    out.className = 'disease-plan-out';
-    box.appendChild(out);
-
-    function run() {
-      var payload = { diseaseId: m.id, sprayDate: sprayInput.value || todayStr() };
-      if (harvestInput.value) payload.harvestDate = harvestInput.value;
-      out.textContent = '正在计算…';
-      fetch('/api/disease/plan', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify(payload)
-      })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (body) {
-          if (!body || body.code !== 0 || !body.data) {
-            out.textContent = '排期接口不可用，请稍后再试';
-            return;
-          }
-          renderPlanResult(out, body.data);
-        })
-        .catch(function () { out.textContent = '排期失败，请检查网络'; });
-    }
-
-    btn.addEventListener('click', run);
-    return box;
+  function findCropRecord(name) {
+    if (!window.MyCropsStore || !name) return null;
+    var list = window.MyCropsStore.list() || [];
+    var hit = null;
+    list.forEach(function (r) {
+      var rn = r.cropName || '';
+      var same = rn === name || (rn && (rn.indexOf(name) >= 0 || name.indexOf(rn) >= 0));
+      if (!same) return;
+      if (!hit || String(r.sownDate || '') > String(hit.sownDate || '')) hit = r;
+    });
+    return hit;
   }
 
-  function renderPlanResult(out, p) {
+  function addToCalendar(m, btn, out) {
+    var cropName = (cropSel && cropSel.value) || (m.registration && m.registration.crop) || '';
+    if (!cropName) {
+      out.hidden = false;
+      out.innerHTML = '';
+      out.appendChild(el('p', 'dz-plan-warn', '先在左侧选作物，才能排进对应作物的日历'));
+      return;
+    }
+    if (!window.SprayPlanStore) {
+      out.hidden = false;
+      out.innerHTML = '';
+      out.appendChild(el('p', 'dz-plan-warn', '排期组件未加载，刷新一次再试'));
+      return;
+    }
+
+    var rec = findCropRecord(cropName);
+    var payload = { diseaseId: m.id, sprayDate: todayStr() };
+    if (rec && rec.harvestDate) payload.harvestDate = rec.harvestDate;
+
+    btn.disabled = true;
+    var old = btn.textContent;
+    btn.textContent = '正在排期…';
+    out.hidden = false;
     out.innerHTML = '';
+    out.appendChild(el('p', 'dz-plan-warn', '正在按登记类别计算安全间隔…'));
 
-    var head = document.createElement('div');
-    head.className = 'disease-plan-head';
-    head.innerHTML = '<strong>打药 ' + p.sprayDate + '</strong>'
-      + ' → 最早 <strong>' + p.earliestHarvest + '</strong> 才能采收'
+    fetch(PLAN_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (body) {
+        var p = body && body.data ? body.data : body;
+        if (!p || !p.sprayDate || !p.earliestHarvest) throw new Error('排期接口不可用');
+        var plan = window.SprayPlanStore.add({
+          cropId: (rec && rec.cropId) || '',
+          cropName: cropName,
+          disease: m.displayName || m.name,
+          diseaseId: m.id,
+          categoryLabel: m.categoryLabel,
+          intervalDays: p.safetyIntervalDays,
+          sprayDate: p.sprayDate,
+          earliestHarvest: p.earliestHarvest,
+          originalHarvest: p.harvestDate,
+          shiftDays: p.harvestShiftDays
+        });
+        btn.textContent = '已排进日历';
+        btn.classList.add('on');
+        renderPlanConfirm(out, p, plan, cropName, rec);
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = old;
+        out.innerHTML = '';
+        out.appendChild(el('p', 'dz-plan-warn', '排期失败：' + (err.message || '网络异常') + '，再点一次试试'));
+      });
+  }
+
+  function renderPlanConfirm(out, p, plan, cropName, rec) {
+    out.innerHTML = '';
+    var box = el('div', 'dz-plan-confirm');
+
+    var title = el('p', 'dz-plan-title');
+    title.appendChild(el('strong', null, '✓ 已排进「' + cropName + '」的日历'));
+    box.appendChild(title);
+
+    var line = el('p', 'dz-plan-line');
+    line.textContent = '打药 ' + p.sprayDate + ' · 最早可采收 ' + p.earliestHarvest
       + '（安全间隔 ' + p.safetyIntervalDays + ' 天）';
-    out.appendChild(head);
-
-    (p.warnings || []).forEach(function (w) {
-      var line = document.createElement('p');
-      line.className = 'disease-plan-warn';
-      line.textContent = w;
-      out.appendChild(line);
-    });
+    box.appendChild(line);
 
     if (p.harvestShifted) {
-      var shift = document.createElement('p');
-      shift.className = 'disease-plan-shift';
-      shift.textContent = '采收需要后移 ' + p.harvestShiftDays + ' 天：'
+      var shift = el('p', 'dz-plan-shift');
+      shift.textContent = '采收日后移 ' + p.harvestShiftDays + ' 天：'
         + p.harvestDate + ' → ' + p.earliestHarvest;
-      out.appendChild(shift);
+      box.appendChild(shift);
     }
 
-    var addBtn = document.createElement('button');
-    addBtn.type = 'button';
-    addBtn.className = 'btn btn-ghost';
-    addBtn.textContent = '把这两天加入提醒';
-    addBtn.addEventListener('click', function () {
-      if (!window.ReminderCenter) { addBtn.textContent = '提醒组件未加载'; return; }
-      (p.reminders || []).forEach(function (r) {
-        window.ReminderCenter.add({
-          id: 'spray-' + p.diseaseId + '-' + r.date,
-          type: r.type === 'harvest' ? 'window' : 'disease',
-          level: r.type === 'harvest' ? 'medium' : 'high',
-          title: r.title,
-          detail: r.note,
-          advice: r.note,
-          date: r.date,
-          source: 'manual'
-        });
-      });
-      addBtn.textContent = '已加入提醒';
-      addBtn.disabled = true;
-    });
-    out.appendChild(addBtn);
+    var go = el('button', 'btn btn-ghost dz-plan-go', '查看时间线');
+    go.type = 'button';
+    go.addEventListener('click', function () { location.href = timelineHref(cropName, rec); });
+    box.appendChild(go);
 
-    if (p.notes && p.notes.length) {
-      var det = document.createElement('details');
-      det.className = 'disease-plan-notes';
-      var sum = document.createElement('summary');
-      sum.textContent = '用药注意事项';
-      det.appendChild(sum);
-      var ul = document.createElement('ul');
-      p.notes.forEach(function (n) {
-        var li = document.createElement('li');
-        li.textContent = n;
-        ul.appendChild(li);
-      });
-      det.appendChild(ul);
-      out.appendChild(det);
+    out.appendChild(box);
+    if (window.showToast) window.showToast('已生成打药节点：' + plan.sprayDate, 'success');
+  }
+
+  function timelineHref(cropName, rec) {
+    var params = new URLSearchParams();
+    var crop = (rec && (rec.cropId || rec.cropName)) || cropName;
+    params.set('crop', crop);
+    if (cropName) params.set('cropName', cropName);
+    if (rec && rec.sownDate) params.set('sowDate', rec.sownDate);
+    if (rec && rec.lat != null) params.set('lat', rec.lat);
+    if (rec && rec.lon != null) params.set('lon', rec.lon);
+    return 'timeline.html?' + params.toString();
+  }
+
+
+  function openRegistration(m) {
+    var reg = m.registration || {};
+    var items = [];
+    var name = m.displayName || m.name;
+
+    if (reg.crop) {
+      items.push({ label: '登记作物', value: reg.crop, confidence: 'high',
+        source: reg.source || '农药登记查询', method: '按登记作物 + 防治对象检索', resolution: '作物级' });
     }
+    if (reg.target) {
+      items.push({ label: '防治对象', value: reg.target, confidence: 'high',
+        source: reg.source || '农药登记查询', method: '与病害库名称对齐', resolution: '病害级' });
+    }
+    if (m.categoryLabel) {
+      items.push({ label: '药剂类别', value: m.categoryLabel, confidence: 'high',
+        source: reg.source || '农药登记查询', method: '按有效成分归入化学/作用方式类别',
+        resolution: '类别级（不含商品名、剂量、复配）', extra: reg.intervalNote || '' });
+    }
+    if (m.safetyInterval != null) {
+      items.push({ label: '安全间隔期', value: String(m.safetyInterval), unit: '天', confidence: 'medium',
+        source: '登记标签', method: '同类药剂标签中的常见值', resolution: '按天',
+        extra: reg.intervalNote || '实际以所购药剂标签为准' });
+    }
+    if (m.earliestHarvest) {
+      items.push({ label: '最早可采收', value: m.earliestHarvest, confidence: 'medium',
+        source: '按今天施药推算', method: '施药日 + 安全间隔期', resolution: '按天' });
+    }
+    if (reg.reason) {
+      items.push({ label: '为什么没给类别', value: reg.reason, confidence: 'none', source: '登记查询结论' });
+    }
+
+    var footer = '登记信息只到药剂类别：不给商品名、剂量与复配方案。买药时按标签登记作物与防治对象核对，'
+      + '拿不准就问当地植保站。';
+
+    if (window.EvidenceDrawer && window.EvidenceDrawer.openItems) {
+      window.EvidenceDrawer.openItems('登记信息：' + name, items, footer);
+      return;
+    }
+    var text = items.map(function (it) { return it.label + '：' + it.value + (it.unit ? ' ' + it.unit : ''); }).join('；');
+    if (window.showToast) window.showToast(text, 'info');
   }
 
   function renderNeedHuman(hint, desc) {
-    var text = hint || '没有匹配到已知病害，可以转人工让农技人员判断';
+    var text = hint || '未识别，建议转人工：没有匹配到已知病害，让农技人员看一眼';
     if (window.UiState) {
       window.UiState.empty(resultBox, {
         icon: '🌾',
@@ -5201,12 +5428,11 @@
         onAction: function () { goHuman(desc); }
       });
     } else {
-      resultBox.innerHTML = '<div class="disease-empty">' + text + '</div>';
+      resultBox.innerHTML = '';
+      resultBox.appendChild(el('div', 'disease-empty', text));
     }
-    var btn = document.createElement('button');
+    var btn = el('button', 'btn btn-ghost disease-human-btn', '把这段描述转给反馈');
     btn.type = 'button';
-    btn.className = 'btn btn-ghost disease-human-btn';
-    btn.textContent = '把这段描述转给反馈';
     btn.addEventListener('click', function () { goHuman(desc); });
     resultBox.appendChild(btn);
   }
@@ -5219,7 +5445,7 @@
       var subject = document.getElementById('service-subject');
       var content = document.getElementById('service-content');
       var category = document.getElementById('service-category');
-      if (subject) subject.value = '病害问诊未匹配，请帮忙判断';
+      if (subject) subject.value = '病害问诊未识别，请帮忙判断';
       if (content) {
         content.value = '作物：' + ((cropSel && cropSel.value) || '未填')
           + '\n症状描述：' + (desc || (textInput && textInput.value) || '');
@@ -5231,28 +5457,25 @@
     }
   }
 
-  function section(title, items, pill) {
-    var box = document.createElement('div');
-    box.className = 'disease-section';
-    var h = document.createElement('div');
-    h.className = 'disease-section-title';
-    h.textContent = title;
-    box.appendChild(h);
 
-    var list = document.createElement('div');
-    list.className = pill ? 'disease-pills' : 'disease-list';
-    (items || []).forEach(function (t) {
-      var el = document.createElement(pill ? 'span' : 'div');
-      if (pill) el.className = 'disease-pill';
-      el.textContent = t;
-      list.appendChild(el);
-    });
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function section(title, items) {
+    var box = el('div', 'disease-section');
+    box.appendChild(el('div', 'disease-section-title', title));
+    var list = el('div', 'disease-list');
+    (items || []).forEach(function (t) { list.appendChild(el('div', null, t)); });
     box.appendChild(list);
     return box;
   }
 
   if (typeof window !== 'undefined') {
-    window.Disease = { init: init };
+    window.Disease = { init: init, renderCard: renderCard, addToCalendar: addToCalendar, DISCLAIMER: DISCLAIMER };
     if (document.readyState !== 'loading') { init(); }
     else { document.addEventListener('DOMContentLoaded', init); }
   }

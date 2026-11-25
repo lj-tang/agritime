@@ -62,6 +62,7 @@ JS_SOURCES = [
     "assets/js/weather-visual.js",
     "assets/js/time-period.js",
     "assets/js/my-crops-store.js",
+    "assets/js/spray-plan-store.js",  # W05：病害排药 → 时间线打药节点
     "assets/js/ui-state.js",
     "assets/js/theme.js",
     "assets/js/theme-decor.js",

@@ -755,3 +755,18 @@
 
 /* 202 生成中：确定性进度条（JS 推进宽度），完成后复位回滑动动画 */
 .loading-bar i.determinate { animation: none; transition: width 0.5s ease; }
+
+/* W05：病害识别「排进日历」带来的打药 / 最早可采收节点 */
+.tl-spray-badge {
+  flex: none;
+  font-size: var(--font-aux);
+  font-weight: 700;
+  color: var(--warn-text);
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-line);
+  border-radius: 999px;
+  padding: 1px 8px;
+  line-height: 1.5;
+}
+.tl-node.tl-spray .tl-dot { background: var(--sun); }
+.tl-node.tl-spray .tl-card { border-left: 3px solid var(--sun); }

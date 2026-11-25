@@ -1,0 +1,628 @@
+{
+  "version": "1.0",
+  "updated": "2026-11-25",
+  "comment": "按病害给出登记可用的「药剂类别」（只到类别，不含商品名、剂量、复配方案）。用于病害识别结果卡的处置类别与安全间隔期；covered=false 表示该病害没有可引用的登记类别。",
+  "sources": [
+    "中国农药信息网 · 农药登记查询（按登记作物 + 防治对象）",
+    "团队整理，参考《农药登记资料要求》与全国农技推广服务中心《农作物病虫害诊断与防治》"
+  ],
+  "disclaimer": "只到药剂类别，不提供商品名、剂量与复配方案；实际用药按农药标签并咨询当地植保站。",
+  "records": {
+    "wheat_stripe_rust": {
+      "crop": "小麦",
+      "target": "条锈病",
+      "categories": [
+        "三唑类杀菌剂"
+      ],
+      "intervalDays": 21,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "wheat_scab": {
+      "crop": "小麦",
+      "target": "赤霉病",
+      "categories": [
+        "氰基丙烯酸酯类杀菌剂",
+        "咪唑类杀菌剂",
+        "苯并咪唑类杀菌剂"
+      ],
+      "intervalDays": 21,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "wheat_powdery_mildew": {
+      "crop": "小麦",
+      "target": "白粉病",
+      "categories": [
+        "三唑类杀菌剂",
+        "甲氧基丙烯酸酯类（QoI）",
+        "嘧啶类杀菌剂"
+      ],
+      "intervalDays": 21,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "wheat_sharp_eyespot": {
+      "crop": "小麦",
+      "target": "纹枯病",
+      "categories": [
+        "琥珀酸脱氢酶抑制剂（SDHI）",
+        "抗生素类杀菌剂（生物源）",
+        "三唑类杀菌剂"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "wheat_take_all": {
+      "crop": "小麦",
+      "target": "全蚀病",
+      "categories": [
+        "噻唑酰胺类杀菌剂（SDHI）",
+        "三唑类杀菌剂"
+      ],
+      "intervalDays": 30,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "wheat_root_rot": {
+      "crop": "小麦",
+      "target": "根腐病",
+      "categories": [
+        "三唑类杀菌剂",
+        "吡咯类杀菌剂（种子处理）",
+        "苯并咪唑类杀菌剂"
+      ],
+      "intervalDays": 21,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "wheat_leaf_rust": {
+      "crop": "小麦",
+      "target": "叶锈病",
+      "categories": [
+        "三唑类杀菌剂"
+      ],
+      "intervalDays": 21,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "wheat_midge": {
+      "crop": "小麦",
+      "target": "吸浆虫",
+      "categories": [
+        "双酰胺类杀虫剂",
+        "新烟碱类杀虫剂"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "wheat_spider_mite": {
+      "crop": "小麦",
+      "target": "红蜘蛛",
+      "categories": [
+        "大环内酯类杀虫剂（生物源）",
+        "哒嗪酮类杀螨剂",
+        "拟除虫菊酯类杀虫剂"
+      ],
+      "intervalDays": 7,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "wheat_aphid": {
+      "crop": "小麦",
+      "target": "蚜虫",
+      "categories": [
+        "新烟碱类杀虫剂",
+        "砜亚胺类杀虫剂"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "corn_leaf_blight": {
+      "crop": "玉米",
+      "target": "大斑病",
+      "categories": [
+        "甲氧基丙烯酸酯类（QoI）",
+        "三唑类杀菌剂",
+        "二硫代氨基甲酸酯类（保护性）"
+      ],
+      "intervalDays": 15,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "corn_borer": {
+      "crop": "玉米",
+      "target": "玉米螟",
+      "categories": [
+        "双酰胺类杀虫剂",
+        "大环内酯类杀虫剂（生物源）"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "corn_southern_rust": {
+      "crop": "玉米",
+      "target": "锈病",
+      "categories": [
+        "三唑类杀菌剂",
+        "甲氧基丙烯酸酯类（QoI）"
+      ],
+      "intervalDays": 21,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "corn_ear_rot": {
+      "crop": "玉米",
+      "target": "穗腐病",
+      "categories": [
+        "三唑类杀菌剂",
+        "甲氧基丙烯酸酯类（QoI）",
+        "吡咯类杀菌剂（种子处理）"
+      ],
+      "intervalDays": 21,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "corn_stalk_rot": {
+      "crop": "玉米",
+      "target": "茎腐病",
+      "categories": [
+        "琥珀酸脱氢酶抑制剂（SDHI）",
+        "三唑类杀菌剂",
+        "吡咯类杀菌剂（种子处理）"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "corn_smut": {
+      "crop": "玉米",
+      "target": "丝黑穗病",
+      "categories": [
+        "三唑类杀菌剂"
+      ],
+      "intervalDays": 30,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "corn_aphid": {
+      "crop": "玉米",
+      "target": "蚜虫",
+      "categories": [
+        "新烟碱类杀虫剂"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "corn_thrips": {
+      "crop": "玉米",
+      "target": "蓟马",
+      "categories": [
+        "多杀菌素类杀虫剂（生物源）",
+        "拟除虫菊酯类杀虫剂",
+        "大环内酯类杀虫剂（生物源）"
+      ],
+      "intervalDays": 7,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "corn_armyworm": {
+      "crop": "玉米",
+      "target": "黏虫",
+      "categories": [
+        "双酰胺类杀虫剂",
+        "大环内酯类杀虫剂（生物源）",
+        "噁二嗪类杀虫剂"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "corn_small_blight": {
+      "crop": "玉米",
+      "target": "小斑病",
+      "categories": [
+        "三唑类杀菌剂",
+        "甲氧基丙烯酸酯类（QoI）",
+        "二硫代氨基甲酸酯类（保护性）"
+      ],
+      "intervalDays": 15,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "rice_blast": {
+      "crop": "水稻",
+      "target": "稻瘟病",
+      "categories": [
+        "三唑类杀菌剂",
+        "杂环类杀菌剂",
+        "抗生素类杀菌剂（生物源）"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "稻瘟病登记药剂标签多为 14–21 天；此处按 14 天给最早采收日，所用标签写 21 天的请再顺延 7 天"
+    },
+    "rice_sheath_blight": {
+      "crop": "水稻",
+      "target": "纹枯病",
+      "categories": [
+        "琥珀酸脱氢酶抑制剂（SDHI）",
+        "抗生素类杀菌剂（生物源）",
+        "三唑类杀菌剂"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "纹枯病登记药剂标签多为 7–14 天；此处按 14 天计"
+    },
+    "rice_bacterial_blight": {
+      "crop": "水稻",
+      "target": "白叶枯病",
+      "categories": [
+        "有机铜类杀菌剂",
+        "噻二唑类杀菌剂",
+        "抗生素类杀菌剂（生物源）"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "rice_stripe_virus": {
+      "crop": "水稻",
+      "target": "条纹叶枯病",
+      "categories": [],
+      "intervalDays": 14,
+      "covered": false,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计",
+      "reason": "病毒病以治虫防病（防灰飞虱）与拔除病株为主，没有查到按病害登记的药剂类别"
+    },
+    "rice_stem_borer": {
+      "crop": "水稻",
+      "target": "二化螟",
+      "categories": [
+        "双酰胺类杀虫剂",
+        "大环内酯类杀虫剂（生物源）",
+        "有机磷类杀虫剂"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "rice_planthopper": {
+      "crop": "水稻",
+      "target": "褐飞虱",
+      "categories": [
+        "吡啶类（拒食）杀虫剂",
+        "新烟碱类杀虫剂",
+        "嘧啶类杀虫剂"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "rice_leaf_roller": {
+      "crop": "水稻",
+      "target": "稻纵卷叶螟",
+      "categories": [
+        "双酰胺类杀虫剂",
+        "大环内酯类杀虫剂（生物源）"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "rice_bakanae": {
+      "crop": "水稻",
+      "target": "恶苗病",
+      "categories": [
+        "咪唑类杀菌剂",
+        "氰基丙烯酸酯类杀菌剂",
+        "三唑类杀菌剂"
+      ],
+      "intervalDays": 30,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "rice_brown_spot": {
+      "crop": "水稻",
+      "target": "胡麻斑病",
+      "categories": [
+        "杂环类杀菌剂",
+        "抗生素类杀菌剂（生物源）",
+        "甲氧基丙烯酸酯类（QoI）"
+      ],
+      "intervalDays": 21,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "rice_false_smut": {
+      "crop": "水稻",
+      "target": "稻曲病",
+      "categories": [
+        "三唑类杀菌剂",
+        "抗生素类杀菌剂（生物源）"
+      ],
+      "intervalDays": 21,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "tomato_late_blight": {
+      "crop": "番茄",
+      "target": "晚疫病",
+      "categories": [
+        "吗啉类杀菌剂",
+        "酰胺类杀菌剂",
+        "氨基甲酸酯类杀菌剂"
+      ],
+      "intervalDays": 7,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "晚疫病登记药剂标签多为 3–7 天；此处按 7 天计"
+    },
+    "tomato_gray_mold": {
+      "crop": "番茄",
+      "target": "灰霉病",
+      "categories": [
+        "苯胺基嘧啶类杀菌剂",
+        "琥珀酸脱氢酶抑制剂（SDHI）",
+        "二甲酰亚胺类杀菌剂"
+      ],
+      "intervalDays": 3,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "tomato_early_blight": {
+      "crop": "番茄",
+      "target": "早疫病",
+      "categories": [
+        "二硫代氨基甲酸酯类（保护性）",
+        "三唑类杀菌剂",
+        "甲氧基丙烯酸酯类（QoI）"
+      ],
+      "intervalDays": 15,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "tomato_bacterial_wilt": {
+      "crop": "番茄",
+      "target": "青枯病",
+      "categories": [
+        "抗生素类杀菌剂（生物源）",
+        "有机铜类杀菌剂"
+      ],
+      "intervalDays": 7,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "tomato_virus": {
+      "crop": "番茄",
+      "target": "病毒病",
+      "categories": [],
+      "intervalDays": 7,
+      "covered": false,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计",
+      "reason": "病毒病以防蚜虫/粉虱、拔除病株为主，没有查到按病害登记的药剂类别"
+    },
+    "tomato_leaf_mold": {
+      "crop": "番茄",
+      "target": "叶霉病",
+      "categories": [
+        "甲氧基丙烯酸酯类（QoI）",
+        "三唑类杀菌剂",
+        "抗生素类杀菌剂（生物源）"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "tomato_blossom_end_rot": {
+      "crop": "番茄",
+      "target": "脐腐病",
+      "categories": [
+        "钙肥（生理性病害调理）"
+      ],
+      "intervalDays": 0,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理"
+    },
+    "tomato_whitefly": {
+      "crop": "番茄",
+      "target": "白粉虱",
+      "categories": [
+        "新烟碱类杀虫剂",
+        "特特拉姆酸类杀虫剂"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "tomato_leafminer": {
+      "crop": "番茄",
+      "target": "斑潜蝇",
+      "categories": [
+        "大环内酯类杀虫剂（生物源）",
+        "昆虫生长调节剂（几丁质合成抑制剂）",
+        "多杀菌素类杀虫剂（生物源）"
+      ],
+      "intervalDays": 7,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "tomato_fusarium_wilt": {
+      "crop": "番茄",
+      "target": "枯萎病",
+      "categories": [
+        "咪唑类杀菌剂",
+        "苯并咪唑类杀菌剂",
+        "微生物杀菌剂"
+      ],
+      "intervalDays": 21,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "garlic_leaf_blight": {
+      "crop": "大蒜",
+      "target": "叶枯病",
+      "categories": [
+        "三唑类杀菌剂",
+        "咪唑类杀菌剂",
+        "二硫代氨基甲酸酯类（保护性）"
+      ],
+      "intervalDays": 15,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "garlic_rust": {
+      "crop": "大蒜",
+      "target": "锈病",
+      "categories": [
+        "三唑类杀菌剂",
+        "甲氧基丙烯酸酯类（QoI）"
+      ],
+      "intervalDays": 21,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "garlic_gray_mold": {
+      "crop": "大蒜",
+      "target": "灰霉病",
+      "categories": [
+        "苯胺基嘧啶类杀菌剂",
+        "二甲酰亚胺类杀菌剂"
+      ],
+      "intervalDays": 3,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "garlic_white_rot": {
+      "crop": "大蒜",
+      "target": "白腐病",
+      "categories": [
+        "二甲酰亚胺类杀菌剂",
+        "苯并咪唑类杀菌剂"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "garlic_phytophthora": {
+      "crop": "大蒜",
+      "target": "疫病",
+      "categories": [
+        "吗啉类杀菌剂",
+        "吡啶胺类杀菌剂",
+        "酰胺类杀菌剂"
+      ],
+      "intervalDays": 7,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "garlic_root_maggot": {
+      "crop": "大蒜",
+      "target": "根蛆",
+      "categories": [
+        "昆虫生长调节剂（几丁质合成抑制剂）",
+        "大环内酯类杀虫剂（生物源）"
+      ],
+      "intervalDays": 7,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "garlic_thrips": {
+      "crop": "大蒜",
+      "target": "蓟马",
+      "categories": [
+        "多杀菌素类杀虫剂（生物源）",
+        "拟除虫菊酯类杀虫剂",
+        "大环内酯类杀虫剂（生物源）"
+      ],
+      "intervalDays": 7,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "garlic_virus": {
+      "crop": "大蒜",
+      "target": "病毒病",
+      "categories": [],
+      "intervalDays": 7,
+      "covered": false,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计",
+      "reason": "病毒病以防蚜虫、脱毒种蒜为主，没有查到按病害登记的药剂类别"
+    },
+    "aphid": {
+      "crop": "小麦",
+      "target": "蚜虫（通用）",
+      "categories": [
+        "新烟碱类杀虫剂",
+        "砜亚胺类杀虫剂"
+      ],
+      "intervalDays": 14,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    },
+    "spider_mite_general": {
+      "crop": "番茄",
+      "target": "红蜘蛛（通用）",
+      "categories": [
+        "大环内酯类杀虫剂（生物源）",
+        "哒嗪酮类杀螨剂",
+        "特特拉姆酸类杀螨剂"
+      ],
+      "intervalDays": 7,
+      "covered": true,
+      "source": "农药登记查询（按作物 + 防治对象）· 团队整理",
+      "intervalNote": "按登记标签中较长的安全间隔期计"
+    }
+  }
+}

@@ -4051,8 +4051,8 @@ body.split-active .home-pane-back { display: inline-flex; align-items: center; }
 }
 .disease-note { font-size: var(--font-body); color: #8a6d3b; background: #fdf6e3; border: 1px solid #f0e0b8; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.6; }
 
-.disease-card { background: var(--card); border: 1px solid rgba(228,221,203,0.9); border-radius: var(--radius-sm); box-shadow: var(--shadow-soft); padding: 18px 18px 16px; margin-bottom: 14px; transition: box-shadow 0.2s ease, transform 0.2s ease; }
-.disease-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+.disease-card, .dz-card { background: var(--card); border: 1px solid rgba(228,221,203,0.9); border-radius: var(--radius-sm); box-shadow: var(--shadow-soft); padding: 18px 18px 16px; margin-bottom: 14px; transition: box-shadow 0.2s ease, transform 0.2s ease; }
+.disease-card:hover, .dz-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
 .disease-card-head { display: flex; align-items: center; gap: 8px; }
 .disease-rank { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--leaf-soft); color: var(--leaf); font-size: var(--font-aux); font-weight: 700; display: flex; align-items: center; justify-content: center; }
 .disease-name { font-size: var(--font-main); font-weight: 700; color: var(--ink); }
@@ -4181,6 +4181,83 @@ body.split-active .home-pane-back { display: inline-flex; align-items: center; }
 .disease-plan-notes summary { cursor: pointer; color: var(--brand, #16a34a); }
 .disease-plan-notes ul { margin: 6px 0 0; padding-left: 18px; }
 .disease-plan-notes li { margin: 3px 0; line-height: 1.55; }
+
+
+.dz-card { border-color: var(--line); padding: var(--space-4) var(--space-4) 14px; }
+.dz-card:hover { transform: none; }
+.dz-card--uncovered { border-style: dashed; border-color: var(--warn-line); }
+
+.dz-head { display: flex; align-items: flex-start; gap: var(--space-2); }
+.dz-title-wrap { min-width: 0; }
+.dz-eyebrow { display: block; font-size: var(--font-aux); letter-spacing: 0.08em; color: var(--muted); }
+.dz-name { margin: 2px 0 0; font-size: var(--font-title); line-height: 1.25; color: var(--ink); font-weight: 800; }
+
+.dz-conf {
+  margin-left: auto; flex: none; white-space: nowrap;
+  font-size: var(--font-aux); font-weight: 700; line-height: 1.4;
+  border-radius: 999px; padding: 4px 10px; border: 1px solid transparent;
+}
+.dz-conf--high { color: var(--brand-hover); background: var(--brand-soft); border-color: var(--brand-line); }
+.dz-conf--medium { color: var(--warn-text); background: var(--warn-soft); border-color: var(--warn-line); }
+.dz-conf--low { color: var(--danger-text); background: var(--red-soft); border-color: var(--danger-line); }
+
+.dz-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 0; font-size: var(--font-aux); color: var(--muted); }
+.dz-rate { font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.dz-type { border-radius: 999px; padding: 2px 8px; background: var(--surface-2); color: var(--ink-soft); }
+.dz-rank { color: var(--muted); }
+.dz-evidence { margin: var(--space-2) 0 0; }
+.dz-card .disease-bar { margin: var(--space-2) 0 0; height: 4px; }
+
+.dz-facts { margin: var(--space-4) 0 0; border-top: 1px solid var(--line-soft); }
+.dz-fact {
+  display: grid; grid-template-columns: 5.5em minmax(0, 1fr);
+  gap: var(--space-2); align-items: start;
+  padding: 10px 0; border-bottom: 1px solid var(--line-soft);
+}
+.dz-fact-k { font-size: var(--font-body); color: var(--muted); line-height: 1.6; }
+.dz-fact-v { margin: 0; font-size: var(--font-main); font-weight: 600; color: var(--ink); line-height: 1.5; }
+.dz-fact--strong .dz-fact-v { font-size: var(--font-title); font-weight: 800; color: var(--brand-hover); font-variant-numeric: tabular-nums; }
+.dz-fact--muted .dz-fact-v { font-size: var(--font-body); font-weight: 500; color: var(--ink-soft); }
+.dz-fact--warning .dz-fact-v { color: var(--danger-text); }
+.dz-fact-note { display: block; margin-top: 2px; font-size: var(--font-aux); font-weight: 400; line-height: 1.6; color: var(--muted); }
+
+.dz-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.dz-actions .btn { margin-top: 0; min-height: 44px; width: auto; flex: 1 1 180px; }
+.dz-actions .btn.on { background: var(--brand-soft); color: var(--brand-hover); border-color: var(--brand-line); }
+
+.dz-disclaimer {
+  margin: var(--space-4) 0 0; padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--warn-soft); color: var(--warn-text);
+  font-size: var(--font-aux); line-height: 1.65;
+}
+
+.dz-more { margin-top: var(--space-2); }
+.dz-more > summary { cursor: pointer; padding: 6px 0; font-size: var(--font-body); color: var(--brand); }
+.dz-more .disease-section { margin-top: 10px; }
+.dz-cond { margin: 8px 0 0; font-size: var(--font-body); color: var(--ink-soft); line-height: 1.7; }
+
+.dz-plan-out { margin-top: var(--space-2); }
+.dz-plan-confirm { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--brand-soft); border: 1px solid var(--brand-line); }
+.dz-plan-title { margin: 0; font-size: var(--font-body); color: var(--brand-hover); }
+.dz-plan-line { margin: 4px 0 0; font-size: var(--font-body); color: var(--ink); }
+.dz-plan-shift { margin: 6px 0 0; font-size: var(--font-body); font-weight: 700; color: var(--danger-text); }
+.dz-plan-go { margin-top: var(--space-2); min-height: 44px; }
+.dz-plan-warn { margin: 0; font-size: var(--font-body); color: var(--warn-text); }
+.dz-human-btn2 { min-height: 44px; }
+
+html[data-font-scale="elder"] .dz-fact { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
+html[data-font-scale="elder"] .dz-actions .btn { min-height: 60px; }
+
+@media (max-width: 560px) {
+  .dz-fact { grid-template-columns: 1fr; gap: 2px; }
+  .dz-actions .btn { flex: 1 1 100%; }
+}
+
+.disease-page { padding-bottom: var(--space-6); }
+.disease-brand .brand-row { justify-content: flex-start; }
+.disease-back { margin-left: auto; min-height: 44px; width: auto; flex: none; }
+.disease-open { margin-left: auto; font-size: var(--font-aux); color: var(--brand); }
 
 /* ==== assets/css/industry.css ==== */
 

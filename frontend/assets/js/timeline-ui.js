@@ -33,9 +33,12 @@
     var doc = document;
     var wrap = doc.createElement('div');
     var seasonal = node.precision === 'season';
+    // W05：病害识别「排进日历」带过来的节点，不参与改期推演，单独标出来源
+    var isSpray = node.source === 'spray-plan';
     wrap.className = 'tl-node '
       + (seasonal ? 'seasonal' : (node.certainty === 'predicted' ? 'predicted' : 'certain'))
-      + ' status-' + (node.status || 'green');
+      + ' status-' + (node.status || 'green')
+      + (isSpray ? ' tl-spray' : '');
 
     var dot = doc.createElement('span');
     dot.className = 'tl-dot';
@@ -60,6 +63,13 @@
     date.textContent = node.date || '';
     action.appendChild(name);
     action.appendChild(date);
+
+    if (isSpray) {
+      var spBadge = doc.createElement('span');
+      spBadge.className = 'tl-spray-badge';
+      spBadge.textContent = '病害排药';
+      action.appendChild(spBadge);
+    }
 
     if (node.manualReschedule) {
       var rbadge = doc.createElement('span');
@@ -144,7 +154,8 @@
       }
       card.appendChild(supportRow);
     }
-    ctx.renderWeather(card, node);
+    /* 病害排药节点不带天气预报：说明它是按安全间隔倒推的，别让用户以为看过天气 */
+    if (!isSpray) ctx.renderWeather(card, node);
 
     /* 节气注记：说明这活儿为什么排在这个节气前后 */
     if (node.solarTerm) {
@@ -197,7 +208,7 @@
 
     var altRow = doc.createElement('div');
     altRow.className = 'tl-alt-row';
-    var canReschedule = node.date && node.precision !== 'season';
+    var canReschedule = node.date && node.precision !== 'season' && !isSpray;
     if (canReschedule) {
       var editBtn = doc.createElement('button');
       editBtn.type = 'button';
@@ -226,23 +237,25 @@
       });
       altRow.appendChild(doneBtn);
 
-      /* T04：未来关键节点可开启提醒，前端展示倒计时 */
-      var rb = doc.createElement('button');
-      rb.type = 'button';
-      rb.className = 'tl-remind';
-      var key = ctx.reminderKey(node);
-      var on = ctx.isReminded(node);
-      rb.textContent = on ? '🔔 已设提醒' : '🔔 设提醒';
-      if (on) rb.classList.add('on');
-      rb.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        ctx.toggleReminder(node);
-        var nowOn = ctx.isReminded(node);
-        rb.textContent = nowOn ? '🔔 已设提醒' : '🔔 设提醒';
-        rb.classList.toggle('on', nowOn);
-        ctx.renderMyReminders();
-      });
-      altRow.appendChild(rb);
+      /* T04：未来关键节点可开启提醒，前端展示倒计时。病害排药节点已自带两条提醒，不重复挂 */
+      if (!isSpray) {
+        var rb = doc.createElement('button');
+        rb.type = 'button';
+        rb.className = 'tl-remind';
+        var key = ctx.reminderKey(node);
+        var on = ctx.isReminded(node);
+        rb.textContent = on ? '🔔 已设提醒' : '🔔 设提醒';
+        if (on) rb.classList.add('on');
+        rb.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          ctx.toggleReminder(node);
+          var nowOn = ctx.isReminded(node);
+          rb.textContent = nowOn ? '🔔 已设提醒' : '🔔 设提醒';
+          rb.classList.toggle('on', nowOn);
+          ctx.renderMyReminders();
+        });
+        altRow.appendChild(rb);
+      }
     }
     if (altRow.children.length) card.appendChild(altRow);
 

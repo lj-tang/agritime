@@ -88,11 +88,12 @@
   }
 
   /** 本地证据：地块分析快照这类「页面上已经有数据」的入口直接传条目，不再走网络 */
-  function openItems(titleText, items) {
+  function openItems(titleText, items, footer) {
     var s = shell(titleText || '证据');
     var body = s.body;
     (items || []).forEach(function (it) { body.appendChild(renderItem(it)); });
-    body.appendChild(el('p', 'ev-summary', '以上数据来自地块分析快照：每条都标注来源、方法与分辨率，估算值不当实测用'));
+    body.appendChild(el('p', 'ev-summary', footer
+      || '以上数据来自地块分析快照：每条都标注来源、方法与分辨率，估算值不当实测用'));
     return s.mask;
   }
 

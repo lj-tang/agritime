@@ -30,10 +30,13 @@ public class DiseaseHandler implements HttpHandler {
 
     /** 相对于后端工作目录（systemd 的 WorkingDirectory=/agritime/backend） */
     private static final String LIB_PATH = "../data/disease/library.json";
+    /** W05：登记药剂类别（只到类别，不含商品名/剂量/复配） */
+    private static final String REG_PATH = "../data/disease/registration.json";
     private static final int TOP_N = 3;
 
     private static volatile List<Map<String, Object>> LIBRARY;
     private static volatile Map<String, Object> RULES;
+    private static volatile Map<String, Map<String, Object>> REGISTRATION;
 
     @Override
     public void handle(HttpExchange ex) throws IOException {
@@ -133,23 +136,45 @@ public class DiseaseHandler implements HttpHandler {
             // 匹配度是"该病害的典型症状被覆盖了多少"，与命中词条一起给出，
             // 不再只甩一个看不出由来的小数
             int matchRate = s.nameHit ? 100 : (int) Math.round(s.coverage * 100);
+
+            // W05：登记类别 + 安全间隔期 + 最早采收日。只到「药剂类别」，
+            // 商品名/剂量/复配方案一律不下发 —— 那是标签和植保站的事。
+            Map<String, Object> reg = registration(str(d.get("id")));
+            boolean covered = reg != null && isTrue(reg.get("covered"));
+            String categoryLabel = covered ? joinCategories(reg) : null;
+            int interval = covered ? (int) dbl(reg.get("intervalDays"), 0)
+                    : (int) dbl(d.get("safetyInterval"), 0);
+            int minInterval = (int) dbl(sprayRules().get("minIntervalDays"), 3);
+            if (interval > 0 && interval < minInterval) interval = minInterval;
+            String earliest = interval > 0 ? AppTime.today().plusDays(interval).toString() : null;
+            String level = confidenceLevel(s.score);
+            String displayName = covered ? str(reg.get("target")) : shortName(d);
+
             items.add(Json.obj(
                     "id", Json.str(str(d.get("id"))),
                     "name", Json.str(str(d.get("name"))),
+                    // 卡片标题用去掉作物前缀的防治对象名（水稻稻瘟病 → 稻瘟病）
+                    "displayName", Json.str(displayName),
                     "type", Json.str(str(d.get("type"))),
                     "confidence", Json.num(s.score),
+                    "confidenceLevel", Json.str(level),
+                    "confidenceLabel", Json.str(confidenceLabel(level)),
                     "matchRate", String.valueOf(matchRate),
                     "matchedSymptoms", strArray(s.matchedSymptoms),
                     "evidence", Json.arr(evidence),
                     "pathogen", Json.str(str(d.get("pathogen"))),
                     "conditions", Json.str(str(d.get("conditions"))),
-                    "safetyInterval", d.get("safetyInterval") == null ? "null" : String.valueOf(d.get("safetyInterval")),
+                    // 安全间隔期：登记类别给出时以登记为准，否则退回病害库
+                    "safetyInterval", String.valueOf(interval),
                     "safetyNote", Json.str(str(d.get("safetyNote"))),
+                    "covered", String.valueOf(covered),
+                    "categoryLabel", categoryLabel == null ? "null" : Json.str(categoryLabel),
+                    "earliestHarvest", earliest == null ? "null" : Json.str(earliest),
+                    "registration", registrationJson(reg, d),
                     "scope", Json.str(str(d.get("scope"))),
                     "source", Json.str(str(d.get("source"))),
                     "symptoms", strArray(d.get("symptoms")),
                     "treatment", strArray(d.get("treatment")),
-                    "medicine", strArray(d.get("medicine")),
                     "prevention", strArray(d.get("prevention"))));
         }
 
@@ -175,7 +200,7 @@ public class DiseaseHandler implements HttpHandler {
                 "note", Json.str(note),
                 "needHuman", String.valueOf(needHuman),
                 "humanHint", Json.str(needHuman
-                        ? "点「转人工」把这段描述发给反馈，或在「反馈」里发起咨询；也可以补一句部位、颜色、有没有霉层"
+                        ? "未识别，建议转人工：点「转人工」把这段描述发给农技人员；也可以补一句部位、颜色、有没有霉层"
                         : null),
                 "total", String.valueOf(items.size()),
                 "matches", Json.arr(items)));
@@ -384,8 +409,15 @@ public class DiseaseHandler implements HttpHandler {
         Map<String, Object> rules = sprayRules();
         int minInterval = (int) dbl(rules.get("minIntervalDays"), 3);
         int defaultInterval = (int) dbl(rules.get("defaultIntervalDays"), 7);
-        int interval = (int) dbl(disease.get("safetyInterval"), defaultInterval);
-        if (interval < minInterval) interval = minInterval;
+        // W05：安全间隔期以「登记药剂类别」为准；没有登记记录才退回病害库。
+        // 生理性病害（如脐腐病喷钙）intervalDays=0，表示没有农药安全间隔期，不再抬到 3 天。
+        Map<String, Object> reg = registration(str(disease.get("id")));
+        boolean covered = reg != null && isTrue(reg.get("covered"));
+        int interval = covered
+                ? (int) dbl(reg.get("intervalDays"), defaultInterval)
+                : (int) dbl(disease.get("safetyInterval"), defaultInterval);
+        if (interval > 0 && interval < minInterval) interval = minInterval;
+        if (interval < 0) interval = 0;
 
         LocalDate earliest = sprayDate.plusDays(interval);
         int shiftDays = 0;
@@ -396,7 +428,11 @@ public class DiseaseHandler implements HttpHandler {
         }
 
         List<String> warnings = new ArrayList<>();
-        warnings.add("打药后 " + interval + " 天内不能采收（安全间隔期），期间采收的农产品有农残风险");
+        if (interval > 0) {
+            warnings.add("打药后 " + interval + " 天内不能采收（安全间隔期），期间采收的农产品有农残风险");
+        } else {
+            warnings.add("这一条不属于农药处置（如生理性缺素），没有农药安全间隔期；按标签用量补施即可");
+        }
         if (shifted) {
             warnings.add("原计划 " + harvestDate + " 采收，需后移到 " + earliest + " 之后，共推迟 " + shiftDays + " 天");
         }
@@ -411,7 +447,7 @@ public class DiseaseHandler implements HttpHandler {
                 "type", Json.str("spray"),
                 "date", Json.str(sprayDate.toString()),
                 "title", Json.str("打药：" + str(disease.get("name"))),
-                "note", Json.str("按标签剂量施用，避开 " + rules.getOrDefault("avoidHours", "10:00-16:00")
+                "note", Json.str("按农药标签施用，避开 " + rules.getOrDefault("avoidHours", "10:00-16:00")
                         + "；施药后 " + interval + " 天内不采收")));
         reminders.add(Json.obj(
                 "type", Json.str("harvest"),
@@ -422,6 +458,9 @@ public class DiseaseHandler implements HttpHandler {
         HttpSupport.write(ex, 200, Json.obj(
                 "diseaseId", Json.str(str(disease.get("id"))),
                 "disease", Json.str(str(disease.get("name"))),
+                "displayName", Json.str(covered ? str(reg.get("target")) : shortName(disease)),
+                "covered", String.valueOf(covered),
+                "categoryLabel", joinCategories(reg) == null ? "null" : Json.str(joinCategories(reg)),
                 "sprayDate", Json.str(sprayDate.toString()),
                 "safetyIntervalDays", String.valueOf(interval),
                 "earliestHarvest", Json.str(earliest.toString()),
@@ -431,6 +470,7 @@ public class DiseaseHandler implements HttpHandler {
                 "warnings", Json.arr(quoted(warnings)),
                 "notes", Json.arr(quoted(notes)),
                 "reminders", Json.arr(reminders),
+                "registration", registrationJson(reg, disease),
                 "source", Json.str(str(disease.get("source")))));
     }
 
@@ -483,6 +523,113 @@ public class DiseaseHandler implements HttpHandler {
         } catch (Exception e) {
             return def;
         }
+    }
+
+    /* ------------------------- W05：登记药剂类别 ------------------------- */
+
+    /** 按病害 id 取登记记录；文件缺失时返回 null（前端按「未识别，建议转人工」处理）。 */
+    private Map<String, Map<String, Object>> registrationAll() {
+        Map<String, Map<String, Object>> cached = REGISTRATION;
+        if (cached != null) return cached;
+        synchronized (DiseaseHandler.class) {
+            if (REGISTRATION != null) return REGISTRATION;
+            Map<String, Map<String, Object>> out = new LinkedHashMap<>();
+            for (String p : new String[]{REG_PATH, "data/disease/registration.json",
+                    "/agritime/data/disease/registration.json"}) {
+                try {
+                    Path path = Path.of(p);
+                    if (!Files.isReadable(path)) continue;
+                    Object root = JsonParser.parse(Files.readString(path, StandardCharsets.UTF_8));
+                    if (root instanceof Map<?, ?> m && m.get("records") instanceof Map<?, ?> recs) {
+                        for (Map.Entry<?, ?> e : recs.entrySet()) {
+                            if (e.getValue() instanceof Map<?, ?> r) {
+                                @SuppressWarnings("unchecked")
+                                Map<String, Object> row = (Map<String, Object>) r;
+                                out.put(String.valueOf(e.getKey()), row);
+                            }
+                        }
+                    }
+                    if (!out.isEmpty()) break;
+                } catch (Exception ignored) {
+                    // 登记库坏了不能把病害识别拖死：没有登记就按未识别处理
+                }
+            }
+            REGISTRATION = out;
+            System.out.println("[disease] 登记类别已加载：" + out.size() + " 条");
+            return out;
+        }
+    }
+
+    private Map<String, Object> registration(String diseaseId) {
+        if (diseaseId == null || diseaseId.isBlank()) return null;
+        return registrationAll().get(diseaseId);
+    }
+
+    private static boolean isTrue(Object v) {
+        return v instanceof Boolean b ? b : "true".equalsIgnoreCase(String.valueOf(v));
+    }
+
+    /** 药剂类别拼成一句话：只到「三唑类杀菌剂」这一级，不出现任何商品名 */
+    private static String joinCategories(Map<String, Object> reg) {
+        if (reg == null || !(reg.get("categories") instanceof List<?> list) || list.isEmpty()) return null;
+        List<String> names = new ArrayList<>();
+        for (Object o : list) {
+            String s = str(o).trim();
+            if (!s.isEmpty()) names.add(s);
+        }
+        return names.isEmpty() ? null : String.join("、", names);
+    }
+
+    /** 置信度分档：卡片必须说清"这条结论有多可信"，而不是只给一个百分比 */
+    private static String confidenceLevel(double score) {
+        if (score >= 0.7) return "high";
+        if (score >= 0.45) return "medium";
+        return "low";
+    }
+
+    private static String confidenceLabel(String level) {
+        return switch (level) {
+            case "high" -> "高置信度";
+            case "medium" -> "中等置信度";
+            default -> "低置信度";
+        };
+    }
+
+    /** 没有登记记录时，退回病害库名字并去掉作物前缀（小麦条锈病 → 条锈病） */
+    private static String shortName(Map<String, Object> disease) {
+        String name = str(disease.get("name"));
+        if (disease.get("crops") instanceof List<?> crops) {
+            for (Object c : crops) {
+                String cs = str(c);
+                if (cs.length() >= 2 && name.startsWith(cs) && name.length() - cs.length() >= 2) {
+                    return name.substring(cs.length());
+                }
+            }
+        }
+        return name;
+    }
+
+    /** 登记信息对象：给前端「查看登记信息」抽屉用，字段全是类别级信息 */
+    private static String registrationJson(Map<String, Object> reg, Map<String, Object> disease) {
+        if (reg == null) {
+            return Json.obj(
+                    "available", "false",
+                    "covered", "false",
+                    "reason", Json.str("这个病害还没有核对过登记药剂类别，不猜；建议转人工确认"));
+        }
+        return Json.obj(
+                "available", "true",
+                "covered", String.valueOf(isTrue(reg.get("covered"))),
+                "crop", Json.str(str(reg.get("crop"))),
+                "target", Json.str(str(reg.get("target"))),
+                "categories", reg.get("categories") instanceof List<?> l && !l.isEmpty()
+                        ? Json.arr(l.stream().map(o -> Json.str(str(o))).toList()) : "[]",
+                "intervalDays", String.valueOf((int) dbl(reg.get("intervalDays"), 0)),
+                "intervalNote", Json.str(str(reg.get("intervalNote"))),
+                "source", Json.str(str(reg.get("source"))),
+                "reason", reg.get("reason") == null ? "null" : Json.str(str(reg.get("reason"))),
+                "disclaimer", Json.str("只到药剂类别：不提供商品名、剂量与复配方案；按农药标签并咨询当地植保站"),
+                "librarySource", Json.str(str(disease.get("source"))));
     }
 
     private static List<Map<String, Object>> library() throws IOException {

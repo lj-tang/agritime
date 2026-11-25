@@ -102,6 +102,7 @@
   <script src="../assets/js/ui-state.js"></script>
   <script src="../assets/js/crop-map.js"></script>
   <script src="../assets/js/my-crops-store.js"></script>
+  <script src="../assets/js/spray-plan-store.js"></script>
   <script src="../shared/utils/timeline-logic.js"></script>
   <script src="../assets/js/timeline-ui.js"></script>
   <script src="../components/location-picker/location-picker.js"></script>
@@ -891,8 +892,21 @@
       var OVERRIDE_KEY = 'agritime.timeline.overrides.v1';
       var protocolNodes = null;   // 后端规程原始节点
       var currentNodes = null;    // 应用改期后的节点
+      var sprayNodes = [];        // W05：病害识别「排进日历」带来的打药/采收节点
       var overrideScope = '';
       var overrides = null;
+
+      /* 病害排药节点：按作物取本地计划，转成与后端同构的节点后按日期混排 */
+      function reloadSprayNodes(data) {
+        sprayNodes = [];
+        if (!window.SprayPlanStore) return;
+        var label = (data && data.cropName) || query.cropName || query.crop || '';
+        window.SprayPlanStore.forCrop(label).forEach(function (p) {
+          window.SprayPlanStore.timelineNodes(p).forEach(function (n) {
+            if (n && n.date) sprayNodes.push(n);
+          });
+        });
+      }
 
       function readOverrideStore() {
         try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY) || '{}') || {}; }
@@ -923,8 +937,17 @@
         var timeline = document.getElementById('timeline');
         timeline.innerHTML = '';
         var ctx = nodeCtx();
-        (currentNodes || []).forEach(function (n, i) {
-          timeline.appendChild(window.TimelineUI.renderNode(n, i, ctx));
+        // 规程节点与病害排药节点按日期混排；排药节点 index = -1（不参与改期推演）
+        var items = (currentNodes || []).map(function (n, i) { return { n: n, i: i }; });
+        sprayNodes.forEach(function (n) { items.push({ n: n, i: -1 }); });
+        items.sort(function (a, b) {
+          var da = a.n.date || '';
+          var db = b.n.date || '';
+          if (da === db) return a.i - b.i;
+          return da < db ? -1 : 1;
+        });
+        items.forEach(function (it) {
+          timeline.appendChild(window.TimelineUI.renderNode(it.n, it.i, ctx));
         });
         var reminders = (cachedData && Array.isArray(cachedData.reminders)) ? cachedData.reminders : [];
         reminders.forEach(function (r) {
@@ -1000,7 +1023,9 @@
               + (cp.source === 'category-rule' ? '（属性按类别推定）' : '');
           }
         }
-        if (data.nodes.length === 0) {
+        // W05：先把本地的病害排药节点读出来，再判断"是不是真的没东西可排"
+        reloadSprayNodes(data);
+        if (data.nodes.length === 0 && !sprayNodes.length) {
           document.getElementById('empty-state').hidden = false;
           return;
         }

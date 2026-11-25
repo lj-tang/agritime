@@ -3455,3 +3455,118 @@ test('W04 后端下发地块卡字段：土地覆盖/水距/评分置信度/最�
   assert.ok(handler.includes('若只种耐旱作物可忽略'), '水源短板要给可忽略的提示');
   assert.ok(handler.includes('confidenceOf'), '评分要带置信度');
 });
+
+// ---------------- W05 病害识别页改造（结果卡 / 登记类别 / 排进日历） ----------------
+
+const diseaseJsW05 = read(path.resolve(__dirname, '..', 'assets', 'js', 'disease.js'));
+const diseaseCssW05 = read(path.join(CSS, 'disease.css'));
+const diseaseHtml = read(path.join(PAGES, 'disease.html'));
+const sprayStoreJs = read(path.resolve(__dirname, '..', 'assets', 'js', 'spray-plan-store.js'));
+const registrationJson = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'disease', 'registration.json')));
+const diseaseLibrary = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'disease', 'library.json')));
+
+test('W05 结果卡：识别结果 + 三行事实 + 常驻免责提示', () => {
+  ['识别结果', '处置类别', '安全间隔期', '最早可采收', '排进日历', '查看登记信息'].forEach((k) => {
+    assert.ok(diseaseJsW05.includes(k), '结果卡缺文案：' + k);
+  });
+  assert.ok(diseaseJsW05.includes('不提供具体药名、剂量与复配方案'), '卡上要常驻免责提示');
+  assert.ok(diseaseJsW05.includes("el('dl', 'dz-facts'"), '三行事实要用定义列表');
+  assert.ok(diseaseJsW05.includes("'strong'"), '最早采收日要作为结果突出');
+  assert.ok(/\.dz-fact--strong/.test(diseaseCssW05) && /\.dz-disclaimer/.test(diseaseCssW05), '缺少结果卡样式');
+  assert.ok(diseaseJsW05.includes('中等置信度'), '置信度必须带文字，不只靠颜色');
+});
+
+test('W05 红线：不出现商品名与剂量，medicine 不再下发', () => {
+  const handler = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'DiseaseHandler.java'));
+  assert.ok(!/"medicine"/.test(handler), '接口不应再下发 medicine 字段');
+  assert.ok(!diseaseJsW05.includes('可用药剂'), '前端不再渲染可用药剂清单');
+  assert.ok(!/m\.medicine/.test(diseaseJsW05), '前端不得读 medicine 字段');
+  // 病害库里的有效成分名一个都不能出现在下发的「药剂类别」里
+  const names = new Set();
+  diseaseLibrary.diseases.forEach((d) => (d.medicine || []).forEach((m) => {
+    names.add(m.replace(/[（(].*?[)）]/g, '').trim());
+  }));
+  Object.entries(registrationJson.records).forEach(([id, r]) => {
+    (r.categories || []).forEach((c) => {
+      names.forEach((n) => {
+        assert.ok(!c.includes(n), id + ' 的药剂类别里混进了成分名：' + n);
+      });
+    });
+  });
+});
+
+test('W05 登记类别：覆盖绝大多数病害，未覆盖的写明原因', () => {
+  const recs = Object.entries(registrationJson.records);
+  assert.ok(recs.length >= 45, '登记库条目太少：' + recs.length);
+  const covered = recs.filter(([, r]) => r.covered);
+  assert.ok(covered.length >= 40, '覆盖病害太少：' + covered.length);
+  covered.forEach(([id, r]) => {
+    assert.ok(r.categories.length > 0, id + ' 缺少药剂类别');
+    assert.ok(r.intervalDays >= 0, id + ' 安全间隔期不合法');
+  });
+  recs.filter(([, r]) => !r.covered).forEach(([id, r]) => {
+    assert.ok(r.reason && r.reason.length > 8, id + ' 未覆盖要给原因');
+  });
+  const blast = registrationJson.records.rice_blast;
+  assert.strictEqual(blast.intervalDays, 14, '稻瘟病按登记标签 14 天');
+  assert.strictEqual(blast.target, '稻瘟病', '卡片标题用去作物前缀的防治对象名');
+  assert.ok(registrationJson.disclaimer.includes('不提供商品名'), '登记库要写清能力边界');
+});
+
+test('W05 后端：下发类别/置信度/最早采收日，未识别说人话', () => {
+  const handler = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'DiseaseHandler.java'));
+  ['"categoryLabel"', '"confidenceLabel"', '"earliestHarvest"', '"covered"', '"registration"'].forEach((k) => {
+    assert.ok(handler.includes(k), '接口缺字段：' + k);
+  });
+  assert.ok(handler.includes('REG_PATH'), '登记库要单独加载');
+  assert.ok(handler.includes('未识别，建议转人工'), '未识别要写清楚建议转人工');
+  assert.ok(handler.includes('AppTime.today().plusDays(interval)'), '最早采收日按施药日 + 安全间隔算');
+  assert.ok(handler.includes('"matchRate"'), '匹配度保留，结论要有依据');
+});
+
+test('W05 排进日历：生成打药节点，采收日后移', () => {
+  assert.ok(sprayStoreJs.includes('agritime.spray-plans.v1'), '排药计划要有独立存储键');
+  assert.ok(sprayStoreJs.includes('function timelineNodes'), '计划要能转成时间线节点');
+  assert.ok(sprayStoreJs.includes("name: '打药：'"), '要生成打药节点');
+  assert.ok(sprayStoreJs.includes('最早可采收'), '要生成最早可采收节点');
+  assert.ok(sprayStoreJs.includes('采收日后移'), '采收日冲突时要说明后移多少天');
+  assert.ok(timelineHtml.includes('spray-plan-store.js'), '时间线页要引入排药存储');
+  assert.ok(timelineHtml.includes('reloadSprayNodes'), '时间线页要读取本地排药计划');
+  assert.ok(timelineUiJs.includes('tl-spray-badge'), '排药节点要标出来源');
+  assert.ok(diseaseJsW05.includes("PLAN_API = '/api/disease/plan'"), '排进日历要调排期接口');
+  assert.ok(diseaseJsW05.includes('SprayPlanStore.add'), '排进日历要落本地计划');
+
+  const store = require(path.resolve(__dirname, '..', 'assets', 'js', 'spray-plan-store.js'));
+  const mem = { data: {}, getItem(k) { return this.data[k] || null; }, setItem(k, v) { this.data[k] = v; } };
+  const plan = store.add({
+    cropName: '水稻', disease: '稻瘟病', diseaseId: 'rice_blast', categoryLabel: '三唑类杀菌剂',
+    intervalDays: 14, sprayDate: '2026-11-25', earliestHarvest: '2026-12-09',
+    originalHarvest: '2026-12-01', shiftDays: 8
+  }, mem);
+  assert.ok(plan && plan.id, '计划要落盘');
+  assert.strictEqual(store.forCrop('水稻', mem).length, 1, '按作物能取到');
+  assert.strictEqual(store.forCrop('小麦', mem).length, 0, '不串到别的作物');
+  const nodes = store.timelineNodes(plan);
+  assert.strictEqual(nodes.length, 2, '打药 + 最早可采收两个节点');
+  assert.ok(nodes[0].name.indexOf('打药') === 0 && nodes[0].date === '2026-11-25');
+  assert.strictEqual(nodes[1].name, '最早可采收');
+  assert.ok(nodes[1].support.includes('后移 8 天'), '采收日后移要在节点上写出来');
+  assert.ok(!/三环唑|稻瘟灵|春雷霉素/.test(JSON.stringify(plan)), '计划里不得出现成分名');
+});
+
+test('W05 未覆盖病害：明确「未识别，建议转人工」', () => {
+  assert.ok(diseaseJsW05.includes('未识别，建议转人工'), '前端要写清未识别');
+  assert.ok(diseaseJsW05.includes('isCovered'), '要用 covered 判断是否给了登记类别');
+  const un = Object.entries(registrationJson.records).filter(([, r]) => !r.covered);
+  assert.ok(un.length >= 1, '至少要有一条未覆盖记录用于转人工演示');
+});
+
+test('W05 独立页 disease.html 与首页病害面板同构', () => {
+  ['disease-form', 'disease-crop', 'disease-text', 'disease-photo', 'disease-photo-btn', 'disease-result'].forEach((id) => {
+    assert.ok(indexHtml.includes('id="' + id + '"'), '首页缺 ' + id);
+    assert.ok(diseaseHtml.includes('id="' + id + '"'), '独立页缺 ' + id);
+  });
+  assert.ok(diseaseHtml.includes('disease.js') && diseaseHtml.includes('spray-plan-store.js'), '独立页要引入排药脚本');
+  assert.ok(indexHtml.includes('disease.html'), '首页病害面板要有单独打开入口');
+  assert.ok(homeJs.includes('spray-plan-store.js'), '首页打包要含排药存储');
+});
