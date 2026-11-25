@@ -616,3 +616,27 @@
   color: var(--muted);
 }
 .tl-card .tl-sec-label:first-of-type { margin-top: 6px; }
+
+/* ---------------- 发给家里人（F01/F03） ---------------- */
+.tl-dispatch-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-soft, #e5e7eb);
+}
+.tl-dispatch-btn { width: auto; margin: 0; font-size: calc(13px * var(--fs, 1)); }
+.tl-dispatch-out { margin-top: 10px; font-size: calc(13px * var(--fs, 1)); }
+.tl-dispatch-msg {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  background: var(--leaf-wash, #f0fdf4);
+  border-radius: 8px;
+  line-height: 1.6;
+}
+.tl-dispatch-link {
+  display: inline-block;
+  margin-right: 10px;
+  color: var(--brand, #16a34a);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.tl-dispatch-tip { margin: 8px 0 0; color: var(--muted, #6b7280); font-size: calc(12px * var(--fs, 1)); }

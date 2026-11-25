@@ -317,6 +317,117 @@
         }
 
         bindSowingConfirm(displayCropName);
+        bindDispatch(displayCropName, data);
+      }
+
+      /**
+       * 发给家里人（F01/F03）：把明天（没有就取最近一个未来节点）的活
+       * 交给服务端压成 70 字摘要，签发一个免登录只读链接。
+       * 短信渠道没接，所以这里只承诺「生成链接」，不假装已经发到手机。
+       */
+      function bindDispatch(cropName, data) {
+        var card = document.getElementById('conclusion-card');
+        if (!card) return;
+        var old = document.getElementById('dispatch-row');
+        if (old) old.remove();
+
+        var row = document.createElement('div');
+        row.id = 'dispatch-row';
+        row.className = 'tl-dispatch-row';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-ghost tl-dispatch-btn';
+        btn.textContent = '把明天的活发给家里人';
+        row.appendChild(btn);
+
+        var out = document.createElement('div');
+        out.className = 'tl-dispatch-out';
+        out.hidden = true;
+        row.appendChild(out);
+
+        card.appendChild(row);
+
+        btn.addEventListener('click', function () {
+          var nodes = (data.nodes || []).filter(function (n) { return n && n.date; });
+          var tomorrow = new Date();
+          tomorrow.setDate(tomorrow.getDate() + 1);
+          var iso = tomorrow.toISOString().slice(0, 10);
+          var pick = nodes.filter(function (n) { return n.date === iso; });
+          if (!pick.length) {
+            pick = nodes.filter(function (n) { return n.date > iso; })
+              .sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(0, 1);
+          }
+          if (!pick.length) {
+            pick = nodes.slice(-1);
+          }
+          var tasks = pick.slice(0, 3).map(function (n) {
+            var advice = n.copy || (n.reasons && n.reasons[0]) || '';
+            var bring = '';
+            var g = n.guidance || {};
+            if (g.tools) bring = typeof g.tools === 'string' ? g.tools : (g.tools.join ? g.tools.join('、') : '');
+            return { name: n.name || n.operationType, date: n.date, bring: bring, advice: advice };
+          });
+          if (!tasks.length) { out.hidden = false; out.textContent = '还没有可发的农活节点'; return; }
+
+          btn.disabled = true;
+          btn.textContent = '正在生成…';
+          fetch('/api/dispatch/preview', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              plotName: cropName || '',
+              date: tasks[0].date,
+              tasks: tasks
+            })
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (body) {
+              btn.disabled = false;
+              btn.textContent = '把明天的活发给家里人';
+              if (!body || body.code !== 0 || !body.data) {
+                out.hidden = false;
+                out.textContent = '生成失败：' + ((body && body.message) || '接口不可用');
+                return;
+              }
+              var d = body.data;
+              var link = location.origin + d.url;
+              out.hidden = false;
+              out.innerHTML = '';
+              var msg = document.createElement('p');
+              msg.className = 'tl-dispatch-msg';
+              msg.textContent = d.message + '（' + d.messageLength + ' 字）';
+              out.appendChild(msg);
+              var a = document.createElement('a');
+              a.className = 'tl-dispatch-link';
+              a.href = link;
+              a.target = '_blank';
+              a.rel = 'noopener';
+              a.textContent = '打开免登录页（可发微信）';
+              out.appendChild(a);
+              var copy = document.createElement('button');
+              copy.type = 'button';
+              copy.className = 'btn btn-ghost';
+              copy.textContent = '复制链接';
+              copy.addEventListener('click', function () {
+                var done = function () { copy.textContent = '已复制'; };
+                if (navigator.clipboard) navigator.clipboard.writeText(link).then(done).catch(done);
+                else done();
+              });
+              out.appendChild(copy);
+              var tip = document.createElement('p');
+              tip.className = 'tl-dispatch-tip';
+              tip.textContent = '链接 ' + d.expiresOn + ' 前有效，只含这一天做什么，不含账号与坐标。短信渠道未接入，需要自己发到微信。';
+              out.appendChild(tip);
+            })
+            .catch(function () {
+              btn.disabled = false;
+              btn.textContent = '把明天的活发给家里人';
+              out.hidden = false;
+              out.textContent = '网络不通，稍后再试';
+            });
+        });
       }
 
       /**
