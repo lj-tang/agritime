@@ -8,6 +8,10 @@ const CSS = path.resolve(__dirname, '..', 'assets', 'css');
 const read = (p) => fs.readFileSync(p, 'utf8');
 
 const indexHtml = read(path.join(PAGES, 'index.html'));
+// W01：首页静态资源打包成 home.css / home.js（tools/build-home-bundle.py 生成），
+// 首页「引用了某文件」的断言改为查打包产物（banner 里保留了源文件路径）。
+const homeCss = read(path.join(CSS, 'home.css'));
+const homeJs = read(path.join(CSS, '..', 'js', 'home.js'));
 const timelineHtml = read(path.join(PAGES, 'timeline.html'));
 const photoJs = read(path.join(PAGES, 'photo-capture.js'));
 const commonCss = read(path.join(CSS, 'common.css'));
@@ -251,7 +255,7 @@ test('流程对齐：作物映射共享模块完整且两页面共用', () => {
   });
   assert.match(cropMapJs, /resolveCropId/);
   assert.match(cropMapJs, /buildCropParam/);
-  assert.match(indexHtml, /crop-map\.js/);
+  assert.match(homeJs, /crop-map\.js/); // 首页经 home.js 打包引入
   assert.match(timelineHtml, /crop-map\.js/);
 });
 
@@ -329,7 +333,7 @@ test('历史记录：键名 / 上限 / 去重 / 回填', () => {
   assert.match(historyStoreJs, /MAX = 20/);
   assert.match(historyStoreJs, /unshift/);
   assert.match(historyStoreJs, /try/);
-  assert.match(indexHtml, /storage\.js/);
+  assert.match(homeJs, /storage\.js/); // 首页经 home.js 打包引入
   assert.match(indexHtml, /id="history-list"/);
   assert.match(indexHtml, /HistoryStore\.add/);
 });
@@ -476,7 +480,7 @@ test('T01 天气卡：DOM 结构与脚本引入', () => {
   assert.ok(indexHtml.includes('id="weather-temp"'));
   assert.ok(indexHtml.includes('id="weather-desc"'));
   assert.ok(indexHtml.includes('id="weather-extra"'));
-  assert.ok(indexHtml.includes('weather-visual.js'));
+  assert.ok(homeJs.includes('weather-visual.js'));
   assert.ok(indexHtml.includes('data-weather="default"'));
 });
 
@@ -592,8 +596,8 @@ test('T08 语音组件：CSS 样式', () => {
 });
 
 test('T08 index.html：语音组件引入', () => {
-  assert.ok(indexHtml.includes('voice-input.css'));
-  assert.ok(indexHtml.includes('voice-input.js'));
+  assert.ok(homeCss.includes('voice-input.css'));
+  assert.ok(homeJs.includes('voice-input.js'));
 });
 test('T01增强 time-period.js：时段判定函数', () => {
   assert.ok(timePeriodJs.includes('judgeTimePeriod'));
@@ -652,7 +656,7 @@ test('T01增强 index.html：分栏DOM与脚本引入', () => {
   assert.ok(indexHtml.includes('id="timeline-pane"'));
   assert.ok(indexHtml.includes('id="timeline-iframe"'));
   assert.ok(indexHtml.includes('id="home-back"'));
-  assert.ok(indexHtml.includes('time-period.js'));
+  assert.ok(homeJs.includes('time-period.js'));
   assert.ok(indexHtml.includes('split-active'));
 });
 
@@ -710,8 +714,8 @@ test('V4 T01 加载门控：loading-gate + weather-ready', () => {
 });
 
 test('V4 T01 index.html：sidebar + content-pane 引入', () => {
-  assert.ok(indexHtml.includes('sidebar.css'));
-  assert.ok(indexHtml.includes('sidebar.js'));
+  assert.ok(homeCss.includes('sidebar.css'));
+  assert.ok(homeJs.includes('sidebar.js'));
   assert.ok(indexHtml.includes('id="sidebar"'));
   assert.ok(indexHtml.includes('id="sidebar-nav"'));
   assert.ok(indexHtml.includes('data-module="calendar"'));
@@ -751,10 +755,10 @@ test('V4 T12 my-crops.css：样式', () => {
 });
 
 test('V4 T12 index.html：我的作物引入与content-pane', () => {
-  assert.ok(indexHtml.includes('my-crops.css'));
-  assert.ok(indexHtml.includes('my-crops-store.js'));
-  assert.ok(indexHtml.includes('my-crops.js'));
-  assert.ok(indexHtml.includes('crop-photo.js'));
+  assert.ok(homeCss.includes('my-crops.css'));
+  assert.ok(homeJs.includes('my-crops-store.js'));
+  assert.ok(homeJs.includes('my-crops.js'));
+  assert.ok(homeJs.includes('crop-photo.js'));
   assert.ok(indexHtml.includes('data-module="my-crops"'));
   assert.ok(indexHtml.includes('id="my-crops-pane"'));
   assert.ok(indexHtml.includes('id="my-crops-list"'));
@@ -791,8 +795,8 @@ test('V4 地图标点：location-picker.css 样式', () => {
 });
 
 test('V4 地图标点：index.html 集成', () => {
-  assert.ok(indexHtml.includes('location-picker.css'));
-  assert.ok(indexHtml.includes('location-picker.js'));
+  assert.ok(homeCss.includes('location-picker.css'));
+  assert.ok(homeJs.includes('location-picker.js'));
   assert.ok(indexHtml.includes('id="map-picker-btn"'));
   assert.ok(indexHtml.includes('__markerLatLon'));
 });
@@ -811,8 +815,8 @@ const diseaseCss = read(path.join(CSS, 'disease.css'));
 
 test('T13 病害检查：index.html 集成', () => {
   assert.ok(indexHtml.includes('data-module="disease"'));
-  assert.ok(indexHtml.includes('disease.css'));
-  assert.ok(indexHtml.includes('disease.js'));
+  assert.ok(homeCss.includes('disease.css'));
+  assert.ok(homeJs.includes('disease.js'));
   assert.ok(indexHtml.includes('id="disease-form"'));
   assert.ok(indexHtml.includes('id="disease-text"'));
   assert.ok(indexHtml.includes('id="disease-photo"'));
@@ -903,7 +907,7 @@ test('地址解析：任何路径都不会拼出 // 开头的协议相对地址'
 });
 
 test('地址解析：index.html 已接入 page-url.js', () => {
-  assert.ok(indexHtml.includes('src="../assets/js/page-url.js"'), '必须是真的 script 标签，不是注释里提到');
+  assert.ok(homeJs.includes('page-url.js'), '打包产物应含 page-url.js（首页经 home.js 引入）');
   assert.ok(indexHtml.includes('window.PageUrl.timelineUrl'));
 });
 
@@ -913,8 +917,8 @@ const recommendCss = read(path.join(CSS, 'recommend.css'));
 
 test('T15 种植推荐：index.html 集成', () => {
   assert.ok(indexHtml.includes('data-module="recommend"'));
-  assert.ok(indexHtml.includes('recommend.css'));
-  assert.ok(indexHtml.includes('recommend.js'));
+  assert.ok(homeCss.includes('recommend.css'));
+  assert.ok(homeJs.includes('recommend.js'));
   assert.ok(indexHtml.includes('id="recommend-form"'));
   assert.ok(indexHtml.includes('class="recommend-body"'));
 });
@@ -943,10 +947,10 @@ const serviceJs = read(path.resolve(__dirname, '..', 'assets', 'js', 'service.js
 const adminJs = read(path.resolve(__dirname, '..', 'assets', 'js', 'admin.js'));
 
 test('T14 反馈：index.html 集成（service/admin 脚本与样式）', () => {
-  assert.ok(indexHtml.includes('service.js'));
-  assert.ok(indexHtml.includes('admin.js'));
-  assert.ok(indexHtml.includes('service.css'));
-  assert.ok(indexHtml.includes('admin.css'));
+  assert.ok(homeJs.includes('service.js'));
+  assert.ok(homeJs.includes('admin.js'));
+  assert.ok(homeCss.includes('service.css'));
+  assert.ok(homeCss.includes('admin.css'));
   assert.ok(indexHtml.includes('data-module="service"'));
 });
 
@@ -993,8 +997,8 @@ test('T00 共享日期窗口：第 5 天起需标注仅供参考', () => {
 });
 
 test('T00 共享逻辑已迁到 shared/utils 并被页面引用', () => {
-  assert.ok(indexHtml.includes('../shared/utils/storage.js'), 'index 应引用 shared/utils/storage.js');
-  assert.ok(indexHtml.includes('../shared/utils/date-window.js'), 'index 应引用 shared/utils/date-window.js');
+  assert.ok(homeJs.includes('storage.js'), 'index 应经 home.js 打包引入 shared/utils/storage.js');
+  assert.ok(homeJs.includes('date-window.js'), 'index 应经 home.js 打包引入 date-window.js');
   assert.ok(timelineHtml.includes('../shared/utils/timeline-logic.js'), 'timeline 应引用 shared/utils/timeline-logic.js');
   assert.ok(!indexHtml.includes('assets/js/history-store.js'), '旧路径不应残留');
 });
@@ -1211,8 +1215,8 @@ test('T09 渔业：独立板块与地块内嵌并存，品种只认后端', () =
   // 独立板块：侧栏入口 + 页内面板 + 资源都要在
   assert.ok(indexHtml.includes('data-module="industry"'), '应有独立的渔业板块面板');
   assert.ok(/id: 'industry'/.test(sidebarJs), '侧栏应有渔业入口');
-  assert.ok(indexHtml.includes('assets/js/industry.js'), '首页应引入 industry.js');
-  assert.ok(indexHtml.includes('assets/css/industry.css'), '首页应引入 industry.css');
+  assert.ok(homeJs.includes('industry.js'), '首页应经 home.js 打包引入 industry.js');
+  assert.ok(homeCss.includes('industry.css'), '首页应经 home.css 打包引入 industry.css');
   // 地块内嵌的养殖日历不能因为独立板块而消失，两边共用同一套规程接口
   assert.ok(myPlotsJs.includes('pond-calendar'), '养殖日历应嵌在地块详情里');
   assert.ok(myPlotsJs.includes('/api/industry/timeline'), '养殖日历复用同一套规程接口');
@@ -1244,7 +1248,7 @@ test('T08 方言：语音结果先纠错再填入，并标注能力边界', () =
   assert.ok(voice.includes('voice-corrected'), '应派发纠错事件');
   const dialect = read(path.resolve(__dirname, '..', 'assets', 'js', 'dialect.js'));
   assert.ok(dialect.includes('方言语音'), '应说明不是方言语音识别');
-  assert.ok(indexHtml.includes('dialect.js'));
+  assert.ok(homeJs.includes('dialect.js'));
   assert.ok(indexHtml.includes('voice-hint'));
   assert.ok(indexHtml.includes('文本纠错，非方言语音识别'), '界面应写明能力边界');
 });
@@ -1417,7 +1421,7 @@ test('V5.3 传感器：实测覆盖估算且进缓存键', () => {
   assert.ok(store.includes('isStale'), '读数过期要识别');
   const pa = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'PlotAnalyzeHandler.java'));
   assert.ok(pa.includes('fmtKey(measuredMoisture)'), '实测值必须进缓存键');
-  assert.ok(indexHtml.includes('sensors-store.js'), '页面应引入设备存储');
+  assert.ok(homeJs.includes('sensors-store.js'), '页面应经 home.js 打包引入设备存储');
 });
 
 test('V5.3 去重：共享层已抽取', () => {
@@ -1569,7 +1573,7 @@ test('T20 四态：空态有引导动作、错误态可重试', () => {
     assert.ok(uiStateJs.includes(k + ':'), '四态组件应提供 ' + k);
   });
   assert.ok(uiStateJs.includes('ui-state-action'), '空态与错误态应带按钮');
-  assert.ok(indexHtml.includes('ui-state.js'), '首页应引入四态组件');
+  assert.ok(homeJs.includes('ui-state.js'), '首页应经 home.js 打包引入四态组件');
   assert.ok(commonCss.includes('.ui-state--error'), '错误态应有独立样式');
   assert.ok(commonCss.includes('.ui-state--partial'), '部分数据应有提示条样式');
 
@@ -1600,7 +1604,7 @@ test('T18 提醒中心：三类分级、开关、未读数与降级持久', () =
   assert.ok(rcJs.includes('当前为本地提醒'), '服务不可用时须明确降级提示');
   assert.ok(rcJs.includes('ahead < 0') && rcJs.includes("n.status === 'done'"), '过期与已完成节点不应产生提醒');
   assert.ok(rcCss.includes('rc-high') && rcCss.includes('rc-badge'), '高风险与未读角标应有样式');
-  assert.ok(indexHtml.includes('reminder-center.js') && indexHtml.includes('reminder-center.css'), '首页应引入提醒中心');
+  assert.ok(homeJs.includes('reminder-center.js') && homeCss.includes('reminder-center.css'), '首页应经打包产物引入提醒中心');
   assert.ok(timelineHtml.includes('reminder-center.js'), '时间线页应引入提醒中心');
   assert.ok(timelineHtml.includes('__reminderCenterNoEntry'), '时间线页不应重复挂悬浮铃铛');
   assert.ok(timelineHtml.includes("agritime:reminders-changed"), '提醒变化应刷新内嵌面板');
@@ -2035,13 +2039,13 @@ test('T21 深色主题：data-theme 三态切换，四态与输入框可读', ()
   assert.ok(common.includes('--danger-text') && common.includes('--warn-text'), '四态语义色应变量化');
   assert.ok(dark.includes('input:not([type])'), '深色下应覆盖输入框白底');
   assert.ok(dark.includes('background: var(--surface-2)'), '深色输入框应用深色底');
-  assert.ok(indexHtml.includes('theme-dark.css'), '页面应最后加载深色主题兜底');
+  assert.ok(homeCss.includes('theme-dark.css'), '首页样式包应含深色主题兜底');
   // 三态偏好 + 无闪烁 + 跟随系统实时换肤
   assert.ok(themeJs.includes("'system'"), '主题应有 浅色/深色/跟随系统 三态');
   assert.ok(themeJs.includes('matchMedia') && themeJs.includes("addEventListener('change'"), '跟随系统应监听系统变化实时换肤');
   assert.ok(themeJs.includes('localStorage'), '主题偏好应持久化');
   assert.ok(indexHtml.includes("agritime.theme"), '首帧前应有内联脚本写好 data-theme 避免闪烁');
-  assert.ok(indexHtml.includes('theme.js'), '页面应加载主题脚本');
+  assert.ok(homeJs.includes('theme.js'), '页面应经 home.js 打包加载主题脚本');
 });
 
 test('左下角设置：分组弹层 + 主题切换 + 定位开关 + 头像', () => {
@@ -2868,8 +2872,9 @@ test('V5.3 数据：400 种作物都能推导窗口，类别模板覆盖全部�
 const weatherVisual = require(path.resolve(__dirname, '..', 'assets', 'js', 'weather-visual.js'));
 
 test('V5.4 首屏空状态：常用作物 chip 与一键示例', () => {
-  for (const name of ['水稻', '小麦', '玉米', '大豆', '油菜']) {
-    assert.ok(indexHtml.includes('data-crop="' + name + '"'), '缺少常用作物 chip：' + name);
+  // W01 热门作物：水稻/小麦/玉米/葡萄/蓝莓
+  for (const name of ['水稻', '小麦', '玉米', '葡萄', '蓝莓']) {
+    assert.ok(indexHtml.includes('data-crop="' + name + '"'), '缺少热门作物 chip：' + name);
   }
   assert.ok(indexHtml.includes('id="crop-quick"'), '快捷作物应是一组可点的 chip');
   assert.ok(indexHtml.includes('id="demo-btn"'), '应有「试一试示例」按钮');
@@ -2935,7 +2940,7 @@ test('V5.5 节气尺：写今天几号，左右夹住前后两个节气的天数
   assert.ok(indexHtml.includes('id="term-now"'), '应写出今天的日期');
   assert.ok(indexHtml.includes('id="term-next"'), '应写出距前后节气几天');
   assert.ok(indexHtml.includes('id="term-tip"'), '应带一句农事提示');
-  assert.ok(indexHtml.includes('../assets/js/solar-terms.js'), '应引入节气模块');
+  assert.ok(homeJs.includes('solar-terms.js'), '应经 home.js 打包引入节气模块');
   assert.ok(commonCss.includes('.term-ruler i.is-now'), '当前节气那一格要单独点亮');
   assert.ok(indexHtml.includes('tick.title = t.name'), '每格 hover 要能看出是什么节气');
 
@@ -3164,4 +3169,60 @@ test('V6.10 file:// 直开兜底：双击 index.html 不能是「哑巴页面」
   assert.ok(ds.includes('/__ping'), 'dev-server 应提供 __ping 探活');
   assert.ok(/__ping[\s\S]{0,200}Access-Control-Allow-Origin/.test(ds),
     '__ping 必须带 CORS 头，file:// 是跨源请求');
+});
+
+/* ============================================================
+ * W01 · 首页信息架构与今日结论
+ * ============================================================ */
+
+test('W01 首页：静态资源收敛为 home.css + home.js', () => {
+  const cssLinks = (indexHtml.match(/<link rel="stylesheet"/g) || []).length;
+  assert.strictEqual(cssLinks, 1, '首页样式应收敛为 home.css 一个外链');
+  const jsLinks = (indexHtml.match(/<script src=/g) || []).length;
+  assert.ok(jsLinks === 2, '首页脚本外链应只剩 file-guard.js + home.js');
+  assert.ok(indexHtml.includes('assets/css/home.css'), '应引用打包样式');
+  assert.ok(indexHtml.includes('assets/js/home.js'), '应引用打包脚本');
+  // 打包顺序必须保持：主题深色兜底/装饰层排在 common.css 之后
+  assert.ok(homeCss.indexOf('==== assets/css/common.css ====')
+    < homeCss.indexOf('==== assets/css/theme-dark.css ===='),
+    '样式包内深色主题兜底必须靠后，否则主题会闪');
+  // 关键源文件都要在包里
+  for (const f of ['shared/utils/date-window.js', 'assets/js/home-hero.js', 'assets/js/pwa.js',
+    'components/sidebar/sidebar.js', 'components/reminder-center/reminder-center.js']) {
+    assert.ok(homeJs.includes('==== ' + f + ' ===='), 'home.js 缺少源文件：' + f);
+  }
+  // 首页不能再引用逐个文件（打包后应删干净，否则会双重执行）
+  assert.ok(!indexHtml.includes('common.css'), '首页不应再逐个引入样式');
+  assert.ok(!indexHtml.includes('sidebar.js'), '首页不应再逐个引入脚本');
+});
+
+test('W01 首页：问候行「你好，李叔 · 今日谷雨 · 18℃ 多云」', () => {
+  assert.ok(indexHtml.includes('id="home-hello"'), '应有顶部问候行');
+  assert.ok(indexHtml.includes('id="hello-name"'), '问候行应有昵称位');
+  assert.ok(indexHtml.includes('id="hello-term"'), '问候行应有节气位');
+  assert.ok(indexHtml.includes('id="hello-weather"'), '问候行应有天气位');
+  const hero = read(path.join(CSS, '..', 'js', 'home-hero.js'));
+  // 三段信息全是复用，不新发请求
+  assert.ok(hero.includes('__userChipName'), '昵称应复用 user-chip 的查询结果');
+  assert.ok(hero.includes('SolarTerms'), '节气应本地计算');
+  assert.ok(hero.includes('weather-ready'), '天气应复用 weather-visual 的事件');
+});
+
+test('W01 首页：今日结论 Hero 的可信度与天气支持', () => {
+  const hero = read(path.join(CSS, '..', 'js', 'home-hero.js'));
+  assert.ok(hero.includes('CERTAINTY_TAGS'), '结论应带可信度标签映射');
+  assert.ok(hero.includes('按节气排的') && hero.includes('按天气预报'),
+    '可信度标签要用户能读懂');
+  assert.ok(hero.includes('天气支持'), '结论下方应有天气支持行');
+  assert.ok(hero.includes('〔预报〕'), '天气依据要标〔预报〕，跟结论不混排');
+  assert.ok(hero.includes('看改期与后续安排'), '红黄天应给改期/后续入口');
+});
+
+test('W01 首页：金刚区 5 个高频入口', () => {
+  const hero = read(path.join(CSS, '..', 'js', 'home-hero.js'));
+  for (const label of ['生成日历', '我的地块', '提醒中心', '拍照问诊', '渔业养殖']) {
+    assert.ok(hero.includes("label: '" + label + "'"), '金刚区缺少入口：' + label);
+  }
+  // 提醒不是板块，点它应打开提醒中心面板
+  assert.ok(hero.includes('reminder-center-entry'), '提醒入口应唤起提醒中心面板');
 });
