@@ -147,8 +147,12 @@ public class TimelineHandler implements HttpHandler {
             sowDate = w.recommendedDate() != null ? w.recommendedDate() : w.fallbackDate();
         }
 
-        // 播期只接受契约声明的范围：近两年 ~ 未来 30 天。
-        // 不拦的话，2024 年、2030 年的日期都能查，用户会把「历史回放」当成系统失真；
+        // 播期范围：近两年 ~ 未来 400 天（与 SowCheckHandler.HARD_FUTURE_DAYS 对齐）。
+        // 历史下限（两年）不拦的话，用户会把「历史回放」当成系统失真；
+        // 未来上限原本只放宽 30 天，但播期推算（sow-check）会推荐"下一季窗口"——
+        // 比如 11 月推水稻会推荐次年 4 月，这些推荐日经 /api/sow-check 放行后
+        // 被这里卡死，生成日历这一步直接 400（线上实测缺陷）。放宽到与播种计划
+        // 一致的 400 天：远期日历按常年概览计算，临近播期刷新会换成真实预报。
         // 同时这里给出明确提示，而不是把 LocalDate.parse 的英文堆栈透给前端。
         LocalDate sowLocal;
         try {
@@ -160,10 +164,10 @@ public class TimelineHandler implements HttpHandler {
         }
         LocalDate todayDate = AppTime.today();
         LocalDate minDate = todayDate.minusYears(2);
-        LocalDate maxDate = todayDate.plusDays(30);
+        LocalDate maxDate = todayDate.plusDays(400);
         if (sowDateProvided && (sowLocal.isBefore(minDate) || sowLocal.isAfter(maxDate))) {
             HttpSupport.write(ex, 400, errJson("INVALID_INPUT",
-                    "sowDate 只支持近两年内至未来 30 天（" + minDate + " ~ " + maxDate
+                    "sowDate 只支持近两年内至未来 400 天内（" + minDate + " ~ " + maxDate
                             + "），收到：" + sowDate));
             return;
         }

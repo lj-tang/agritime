@@ -169,6 +169,9 @@
       var query = parseQuery(window.location.search);
       var degradedSource = '';
       var unsupportedInfo = null;
+      // 后端 400 时透传的具体原因（如「sowDate 只支持…收到：2027-04-01」），
+      // 报错卡片要把真实原因说给用户，而不是笼统的"网络异常"
+      var invalidInputInfo = '';
 
       if (window.LocationPicker) {
         window.LocationPicker.initDisplay('timeline-map', query.lat, query.lon);
@@ -210,6 +213,15 @@
               degradedSource = 'unsupported';
               return res.json().catch(function () { return {}; }).then(function (body) {
                 unsupportedInfo = body || {};
+                return null;
+              });
+            }
+            if (res.status === 400) {
+              // 播期等参数超出可生成范围：这是用户能自己改的输入问题，
+              // 把后端的中文原因透出来，指回「← 返回编辑」，别当成网络故障
+              degradedSource = 'invalid-input';
+              return res.json().catch(function () { return {}; }).then(function (body) {
+                invalidInputInfo = (body && body.message) || '';
                 return null;
               });
             }
@@ -288,7 +300,7 @@
         var displayCropName = hit ? hit.name : query.cropName;
         document.getElementById('brand-sub').textContent = (displayCropName || '') + ' · ' + (query.sowDate || '');
         var sourceText = { realtime: '实时天气', cache: '缓存天气', unavailable: '天气未获取' }[data.dataSource] || '';
-        var degradedText = { timeout: '接口超时', http: '接口异常', invalid: '数据异常', offline: '网络异常', unsupported: '该作物暂不支持' }[degradedSource] || '';
+        var degradedText = { timeout: '接口超时', http: '接口异常', invalid: '数据异常', 'invalid-input': '播期超出范围', offline: '网络异常', unsupported: '该作物暂不支持' }[degradedSource] || '';
         var extra = degradedSource ? ' · 本地兜底数据（' + degradedText + '）' : '';
         meta.textContent = '数据来源：' + sourceText + (data.dataTime ? ' · 数据时间 ' + new Date(data.dataTime).toLocaleString() : '') + extra;
         // C1：播期窗口只是提示，不打断时间线；不在常规窗口时把说明放在数据来源一行
@@ -1161,7 +1173,9 @@
 
       /** 后端彻底不可达时的错误态：带重试，绝不拿本地假数据冒充日历（诚实红线） */
       function showTimelineError() {
-        document.getElementById('brand-sub').textContent = degradedSource === 'unsupported' ? '暂不支持该作物' : '读取失败';
+        document.getElementById('brand-sub').textContent =
+          degradedSource === 'unsupported' ? '暂不支持该作物'
+          : degradedSource === 'invalid-input' ? '播期超出范围' : '读取失败';
         var errEl = document.getElementById('timeline-error');
         if (errEl) errEl.hidden = false;
         var cands = degradedSource === 'unsupported' && unsupportedInfo
@@ -1169,12 +1183,16 @@
           : [];
         if (window.UiState) {
           window.UiState.error(errEl || 'timeline', {
-            text: degradedSource === 'unsupported' ? '暂不支持该作物品种' : '农事日历读取失败',
+            text: degradedSource === 'unsupported' ? '暂不支持该作物品种'
+              : degradedSource === 'invalid-input' ? '这个播期排不出日历'
+              : '农事日历读取失败',
             hint: degradedSource === 'unsupported'
               ? ((cands.length ? '你是不是想找：' + cands.join('、') + '？' : '可以回作物库用「搜索」找一个已有规程的作物。'))
-              : (degradedSource === 'generating'
+              : (degradedSource === 'invalid-input'
+                ? ((invalidInputInfo || '播期不在可生成范围内') + '。点左上角「← 返回编辑」改一个近两年至未来 400 天内的播期；不填播期则用系统推荐起点。')
+                : (degradedSource === 'generating'
                 ? '农事规程还在生成，稍后点下面重试。'
-                : '网络异常或服务暂时不可用，你的数据不会丢。'),
+                : '网络异常或服务暂时不可用，你的数据不会丢。')),
             onRetry: function () {
               if (errEl) errEl.hidden = true;
               document.getElementById('brand-sub').textContent = '正在读取农时…';
