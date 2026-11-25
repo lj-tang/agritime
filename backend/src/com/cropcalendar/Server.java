@@ -5,6 +5,7 @@ import com.cropcalendar.api.AquaHandler;
 import com.cropcalendar.api.AuthHandler;
 import com.cropcalendar.api.ChartHandler;
 import com.cropcalendar.api.CropsHandler;
+import com.cropcalendar.api.DispatchHandler;
 import com.cropcalendar.api.DiseaseHandler;
 import com.cropcalendar.api.EvidenceHandler;
 import com.cropcalendar.api.GeoHandler;
@@ -92,6 +93,8 @@ public class Server {
         server.createContext("/api/sow-check", new SowCheckHandler());
         server.createContext("/api/sensor", new SensorHandler());
         server.createContext("/api/reminders", new ReminderHandler());
+        // 明日农活外发：摘要 + 免登录只读链接（短信/服务号未接入，配置里如实标）
+        server.createContext("/api/dispatch", new DispatchHandler());
         server.setExecutor(Executors.newFixedThreadPool(8));
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
