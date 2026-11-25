@@ -48,7 +48,18 @@
           "title": "起捕上市",
           "detail": "规格达 1.5kg 以上可起捕，捕前停食 1 天"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond",
+        "cage"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 3.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "common_carp",
@@ -90,7 +101,18 @@
           "title": "起捕上市",
           "detail": "规格达 1kg 以上起捕，避开高温时段操作"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond",
+        "cage"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 3.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "mitten_crab",
@@ -132,7 +154,18 @@
           "title": "起捕上市",
           "detail": "农历九月后膏满黄肥，用地笼分批起捕"
         }
-      ]
+      ],
+      "waterType": "fresh-brackish",
+      "waterTypeLabel": "淡水~半咸水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 15,
+      "cultureSystems": [
+        "pond",
+        "pen"
+      ],
+      "minDepthM": 1.2,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "crucian_carp",
@@ -174,7 +207,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.2,
+      "doMinMgL": 3.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "silver_carp",
@@ -216,7 +259,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 3.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "bighead_carp",
@@ -258,7 +311,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 3.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "tilapia",
@@ -300,7 +363,18 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh-brackish",
+      "waterTypeLabel": "淡水~半咸水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 20,
+      "cultureSystems": [
+        "pond",
+        "cage"
+      ],
+      "minDepthM": 1.2,
+      "doMinMgL": 3.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "blunt_snout_bream",
@@ -342,7 +416,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "black_carp",
@@ -384,7 +468,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "catfish",
@@ -426,7 +520,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 3.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "yellow_catfish",
@@ -468,7 +572,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.2,
+      "doMinMgL": 3.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "snakehead",
@@ -510,7 +624,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 5,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.2,
+      "doMinMgL": 3.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "mandarin_fish",
@@ -552,7 +676,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 4.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "loach",
@@ -594,7 +728,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 0.5,
+      "doMinMgL": 3.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "swamp_eel",
@@ -636,7 +780,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 0.6,
+      "doMinMgL": 3.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "freshwater_bass",
@@ -678,7 +832,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 15,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 4.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "dace",
@@ -720,7 +884,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.2,
+      "doMinMgL": 3.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "topmouth_culter",
@@ -762,7 +936,18 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond",
+        "cage"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "channel_catfish",
@@ -804,7 +989,18 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 5,
+      "cultureSystems": [
+        "pond",
+        "cage"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 3.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "tench",
@@ -846,7 +1042,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 5,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.2,
+      "doMinMgL": 3.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "wuchang_bream",
@@ -888,7 +1094,17 @@
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "large_yellow_croaker",
@@ -930,7 +1146,17 @@
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 25,
+      "salinityPptMax": 32,
+      "cultureSystems": [
+        "cage"
+      ],
+      "minDepthM": 5.0,
+      "doMinMgL": 5.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "flounder",
@@ -972,7 +1198,18 @@
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 25,
+      "salinityPptMax": 32,
+      "cultureSystems": [
+        "pond",
+        "greenhouse"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 5.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "turbot",
@@ -1014,7 +1251,18 @@
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 25,
+      "salinityPptMax": 32,
+      "cultureSystems": [
+        "greenhouse",
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 5.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "tongue_sole",
@@ -1056,7 +1304,18 @@
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 25,
+      "salinityPptMax": 32,
+      "cultureSystems": [
+        "pond",
+        "greenhouse"
+      ],
+      "minDepthM": 1.2,
+      "doMinMgL": 5.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "sea_bass",
@@ -1098,7 +1357,18 @@
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
         }
-      ]
+      ],
+      "waterType": "brackish-sea",
+      "waterTypeLabel": "半咸水~海水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 33,
+      "cultureSystems": [
+        "pond",
+        "cage"
+      ],
+      "minDepthM": 1.8,
+      "doMinMgL": 5.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "red_seabream",
@@ -1140,7 +1410,18 @@
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 25,
+      "salinityPptMax": 33,
+      "cultureSystems": [
+        "cage",
+        "pond"
+      ],
+      "minDepthM": 3.0,
+      "doMinMgL": 5.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "black_seabream",
@@ -1182,7 +1463,18 @@
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
         }
-      ]
+      ],
+      "waterType": "brackish-sea",
+      "waterTypeLabel": "半咸水~海水",
+      "salinityPptMin": 10,
+      "salinityPptMax": 33,
+      "cultureSystems": [
+        "pond",
+        "cage"
+      ],
+      "minDepthM": 1.8,
+      "doMinMgL": 4.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "pufferfish",
@@ -1224,7 +1516,18 @@
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
         }
-      ]
+      ],
+      "waterType": "brackish-sea",
+      "waterTypeLabel": "半咸水~海水",
+      "salinityPptMin": 10,
+      "salinityPptMax": 32,
+      "cultureSystems": [
+        "pond",
+        "cage"
+      ],
+      "minDepthM": 1.8,
+      "doMinMgL": 5.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "grouper",
@@ -1266,7 +1569,18 @@
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 25,
+      "salinityPptMax": 33,
+      "cultureSystems": [
+        "cage",
+        "pond"
+      ],
+      "minDepthM": 4.0,
+      "doMinMgL": 5.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "cobia",
@@ -1308,7 +1622,17 @@
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 25,
+      "salinityPptMax": 33,
+      "cultureSystems": [
+        "cage"
+      ],
+      "minDepthM": 8.0,
+      "doMinMgL": 6.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "swimming_crab",
@@ -1350,7 +1674,18 @@
           "title": "起捕上市",
           "detail": "膏满后分批地笼起捕"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 15,
+      "salinityPptMax": 30,
+      "cultureSystems": [
+        "pond",
+        "pen"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 5.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "mud_crab",
@@ -1392,7 +1727,18 @@
           "title": "起捕上市",
           "detail": "膏满后分批地笼起捕"
         }
-      ]
+      ],
+      "waterType": "brackish",
+      "waterTypeLabel": "半咸水",
+      "salinityPptMin": 5,
+      "salinityPptMax": 25,
+      "cultureSystems": [
+        "pond",
+        "pen"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "white_shrimp",
@@ -1434,7 +1780,17 @@
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
         }
-      ]
+      ],
+      "waterType": "fresh-brackish",
+      "waterTypeLabel": "淡水~半咸水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 30,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "giant_freshwater_prawn",
@@ -1476,7 +1832,17 @@
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 8,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.2,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "freshwater_shrimp",
@@ -1518,7 +1884,17 @@
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 5,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.0,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "black_tiger_shrimp",
@@ -1560,7 +1936,17 @@
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
         }
-      ]
+      ],
+      "waterType": "brackish-sea",
+      "waterTypeLabel": "半咸水~海水",
+      "salinityPptMin": 10,
+      "salinityPptMax": 30,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "chinese_shrimp",
@@ -1602,7 +1988,17 @@
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 20,
+      "salinityPptMax": 32,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 4.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "crayfish",
@@ -1644,7 +2040,18 @@
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 5,
+      "cultureSystems": [
+        "pond",
+        "pen"
+      ],
+      "minDepthM": 1.0,
+      "doMinMgL": 3.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "scallop",
@@ -1680,7 +2087,17 @@
           "title": "起捕上市",
           "detail": "达规格采捕上市"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 25,
+      "salinityPptMax": 32,
+      "cultureSystems": [
+        "raft"
+      ],
+      "minDepthM": 5.0,
+      "doMinMgL": 4.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "oyster",
@@ -1716,7 +2133,18 @@
           "title": "起捕上市",
           "detail": "达规格采捕上市"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 10,
+      "salinityPptMax": 30,
+      "cultureSystems": [
+        "raft",
+        "pond"
+      ],
+      "minDepthM": 3.0,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "clam",
@@ -1752,7 +2180,18 @@
           "title": "起捕上市",
           "detail": "达规格采捕上市"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 15,
+      "salinityPptMax": 30,
+      "cultureSystems": [
+        "raft",
+        "pond"
+      ],
+      "minDepthM": 3.0,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "mussel",
@@ -1788,7 +2227,17 @@
           "title": "起捕上市",
           "detail": "达规格采捕上市"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 20,
+      "salinityPptMax": 32,
+      "cultureSystems": [
+        "raft"
+      ],
+      "minDepthM": 5.0,
+      "doMinMgL": 4.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "blood_clam",
@@ -1824,7 +2273,17 @@
           "title": "起捕上市",
           "detail": "达规格采捕上市"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 15,
+      "salinityPptMax": 28,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.0,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "ark_clam",
@@ -1860,7 +2319,17 @@
           "title": "起捕上市",
           "detail": "达规格采捕上市"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 15,
+      "salinityPptMax": 30,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.0,
+      "doMinMgL": 4.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "sea_cucumber",
@@ -1896,7 +2365,18 @@
           "title": "起捕上市",
           "detail": "达规格采捕"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 25,
+      "salinityPptMax": 32,
+      "cultureSystems": [
+        "pond",
+        "raft"
+      ],
+      "minDepthM": 1.5,
+      "doMinMgL": 5.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "soft_shell_turtle",
@@ -1932,7 +2412,17 @@
           "title": "起捕上市",
           "detail": "达规格起捕"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 1.0,
+      "doMinMgL": 3.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "bullfrog",
@@ -1968,7 +2458,17 @@
           "title": "起捕上市",
           "detail": "达规格起捕"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 3,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 0.5,
+      "doMinMgL": 3.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "snail",
@@ -2004,7 +2504,17 @@
           "title": "起捕上市",
           "detail": "达规格采捕上市"
         }
-      ]
+      ],
+      "waterType": "fresh",
+      "waterTypeLabel": "淡水",
+      "salinityPptMin": 0,
+      "salinityPptMax": 5,
+      "cultureSystems": [
+        "pond"
+      ],
+      "minDepthM": 0.8,
+      "doMinMgL": 3.5,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     },
     {
       "id": "kelp",
@@ -2040,7 +2550,17 @@
           "title": "采收",
           "detail": "达规格采收晾晒"
         }
-      ]
+      ],
+      "waterType": "sea",
+      "waterTypeLabel": "海水",
+      "salinityPptMin": 25,
+      "salinityPptMax": 33,
+      "cultureSystems": [
+        "raft"
+      ],
+      "minDepthM": 10.0,
+      "doMinMgL": 5.0,
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
     }
   ]
 }

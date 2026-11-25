@@ -1,6 +1,7 @@
 package com.cropcalendar;
 
 import com.cropcalendar.api.AdminHandler;
+import com.cropcalendar.api.AquaHandler;
 import com.cropcalendar.api.AuthHandler;
 import com.cropcalendar.api.ChartHandler;
 import com.cropcalendar.api.CropsHandler;
@@ -78,6 +79,8 @@ public class Server {
         server.createContext("/api/sow-window", new SowWindowHandler());
         server.createContext("/api/support", new SupportHandler());
         server.createContext("/api/industry", new IndustryHandler());
+        // 塘口-品种适配：先判硬约束（淡水塘不能养海水鱼），再算软分数
+        server.createContext("/api/aqua", new AquaHandler());
         server.createContext("/api/crop-status", new CropStatusHandler());
         server.createContext("/api/pond-status", new PondStatusHandler());
         server.createContext("/api/sow-check", new SowCheckHandler());

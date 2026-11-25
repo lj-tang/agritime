@@ -67,8 +67,35 @@ public class IndustryHandler implements HttpHandler {
     }
 
     private void listSpecies(HttpExchange ex) throws IOException {
+        Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
+        String wt = HttpSupport.trimToNull(q.get("waterType"));
+        String sys = HttpSupport.trimToNull(q.get("cultureSystem"));
+
+        // 水型筛选用「盐度区间是否与水型带重叠」判断，而不是字符串相等：
+        // 查「淡水」既要选出草鱼（0~3‰），也要选出南美白对虾（0~30‰，可淡水驯养）；
+        // 查「海水」则不能把只能在淡水里活的品种混进来。
+        double[] band = salinityBand(wt);
         List<String> items = new ArrayList<>();
         for (Map<String, Object> s : species()) {
+            if (band != null) {
+                double a = dblOf(s.get("salinityPptMin"), 0);
+                double b = dblOf(s.get("salinityPptMax"), 3);
+                if (a > band[1] || b < band[0]) continue;
+            }
+            if (sys != null) {
+                Object cs = s.get("cultureSystems");
+                boolean hit = false;
+                if (cs instanceof List<?> list) {
+                    for (Object o : list) {
+                        if (sys.equals(String.valueOf(o))) {
+                            hit = true;
+                            break;
+                        }
+                    }
+                }
+                if (!hit) continue;
+            }
+            Object systems = s.get("cultureSystems");
             items.add(Json.obj(
                     "id", Json.str(str(s.get("id"))),
                     "name", Json.str(str(s.get("name"))),
@@ -77,12 +104,36 @@ public class IndustryHandler implements HttpHandler {
                     "stockSeason", Json.str(str(s.get("stockSeason"))),
                     "waterTempMin", num(s.get("waterTempMin")),
                     "waterTempMax", num(s.get("waterTempMax")),
+                    "waterType", Json.str(str(s.get("waterType"))),
+                    "waterTypeLabel", Json.str(com.cropcalendar.service.aqua.AquaSuitability
+                            .typeLabel(str(s.get("waterType")))),
+                    "salinityPptMin", num(s.get("salinityPptMin")),
+                    "salinityPptMax", num(s.get("salinityPptMax")),
+                    "minDepthM", num(s.get("minDepthM")),
+                    "doMinMgL", num(s.get("doMinMgL")),
+                    "cultureSystems", Json.stringify(systems),
                     "tips", Json.str(str(s.get("tips")))));
         }
         HttpSupport.write(ex, 200, Json.obj(
                 "code", Json.str("0"),
                 "message", Json.str("ok"),
-                "data", Json.obj("total", String.valueOf(items.size()), "species", Json.arr(items))));
+                "data", Json.obj(
+                        "total", String.valueOf(items.size()),
+                        "filter", Json.obj(
+                                "waterType", Json.str(wt),
+                                "cultureSystem", Json.str(sys)),
+                        "species", Json.arr(items))));
+    }
+
+    /** 水型 → 盐度带（‰）。未知水型返回 null 表示不筛选。 */
+    private static double[] salinityBand(String wt) {
+        if (wt == null) return null;
+        return switch (wt.trim().toLowerCase()) {
+            case "fresh", "freshwater", "淡水" -> new double[]{0, 5};
+            case "brackish", "半咸水" -> new double[]{5, 25};
+            case "sea", "seawater", "海水" -> new double[]{25, 35};
+            default -> null;
+        };
     }
 
     private void timeline(HttpExchange ex) throws IOException {
