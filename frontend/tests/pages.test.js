@@ -412,13 +412,16 @@ test('日期范围：具名常量与最大边界函数', () => {
 
 test('日期范围：提示文案与实际范围一致', () => {
   assert.ok(indexHtml.includes('两年前'));
-  assert.ok(indexHtml.includes('30 天'), 'V5 起未来范围改为 30 天');
+  // 修复缺陷：播期推算会推荐"下一季"（如 11 月推水稻次年 4 月，约 130 天后），
+  // 未来上限从 30 天放宽到 400 天（与后端 sow-check / timeline 的计划窗口对齐）
+  assert.ok(indexHtml.includes('400 天'), '未来范围与计划窗口一致（400 天）');
+  assert.ok(indexHtml.includes('var MAX_FUTURE_DAYS = 400;'), '上限常量应为 400');
   assert.ok(indexHtml.includes('date-range-hint'));
   assert.ok(commonCss.includes('.date-range-hint'));
 });
 
 test('日期范围：最大边界文案更新', () => {
-  assert.ok(indexHtml.includes('播种日期不能晚于今天后 30 天'));
+  assert.ok(indexHtml.includes('播种日期不能晚于今天后 400 天'));
   assert.ok(indexHtml.includes('播种日期不能晚于今天'));
 });
 
@@ -1155,9 +1158,9 @@ test('T03 指导：前端可展开四类内容', () => {
 });
 
 // ---------------- T04 时间体系 ----------------
-test('T04 日期范围：未来 30 天，且不再强制填日期', () => {
-  assert.ok(indexHtml.includes('var MAX_FUTURE_DAYS = 30;'), '未来范围应为 30 天');
-  assert.ok(indexHtml.includes('今天后 30 天'), '提示文案应同步');
+test('T04 日期范围：未来 400 天，且不再强制填日期', () => {
+  assert.ok(indexHtml.includes('var MAX_FUTURE_DAYS = 400;'), '未来范围应为 400 天（计划窗口对齐）');
+  assert.ok(indexHtml.includes('今天后 400 天'), '提示文案应同步');
   assert.ok(!indexHtml.includes("dateErr.textContent = '请选择播种日期'"), '不填日期不应报错');
 });
 
@@ -3294,4 +3297,24 @@ test('W02 焦点态与按钮尺寸：全站统一', () => {
   assert.match(commonCss, /\.card \{[^}]*border-radius: var\(--radius\)/, '卡片圆角走令牌');
   assert.match(commonCss, /\.card \{[^}]*box-shadow: var\(--shadow-soft\)/, '卡片阴影走令牌');
   assert.ok(commonCss.includes('--shadow-soft: var(--shadow)'), '只用一档阴影，soft 档是别名');
+});
+
+/* ============================================================
+ * 修复缺陷：推荐播期（下一季）进日历页被 30 天上限卡死 → 400 全流程失效
+ * ============================================================ */
+
+test('缺陷修复：日历页对 400 INVALID_INPUT 说人话，不再当成网络故障', () => {
+  // 后端返回 400 时要把中文原因透出来，并指回「← 返回编辑」改播期
+  assert.ok(timelineHtml.includes("res.status === 400"), 'getData 应单独处理 400');
+  assert.ok(timelineHtml.includes("degradedSource = 'invalid-input'"), '400 不应归入接口异常');
+  assert.ok(timelineHtml.includes('invalidInputInfo'), '应保存后端给的具体原因');
+  assert.ok(timelineHtml.includes('这个播期排不出日历'), '错误卡片标题要说清是播期问题');
+  assert.ok(timelineHtml.includes('「← 返回编辑」'), '出路要指回编辑页');
+});
+
+test('缺陷修复：首页手选窗口放宽到 400 天，推荐日不再自相矛盾', () => {
+  // 节气/积温推荐（sow-check 允许到 400 天）会直接作为播期进 timeline，
+  // index 自己却按 30 天拦——推荐日期被自己的前端判死
+  assert.ok(indexHtml.includes('var MAX_FUTURE_DAYS = 400;'), '手选上限应与计划窗口一致');
+  assert.ok(indexHtml.includes('两年前至今天后 400 天'), '提示文案应同步');
 });
