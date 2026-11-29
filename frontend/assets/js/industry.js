@@ -29,7 +29,7 @@
 
   // 显式坐标：定位到的点或选中的地块，优先于地区文本
   var fixedLL = null;
-  var DEFAULT_LL = [30.33, 112.24];   // 荆州：仅在地名解析失败时兜底
+  // 没有明确地点时停止生成，不使用其他城市兜底。
 
   // 必须放在 bindLocationControls()/populatePlots() 调用之前：
   // var 只提升声明不提升赋值，放后面会导致 populatePlots 读到 undefined
@@ -63,11 +63,10 @@
   function coordsOf(location) {
     if (fixedLL) return Promise.resolve(fixedLL);
     if (CITY_COORDS[location]) return Promise.resolve(CITY_COORDS[location]);
-    if (!location) return Promise.resolve(DEFAULT_LL);
+    if (!location) return Promise.reject(new Error('请填写塘口所在地，或选择关联地块'));
     return geocode(location).then(function (ll) {
       if (ll) return ll;
-      showLocHint('没能解析「' + location + '」，暂按湖北荆州估算；建议换成「市/县」全称或直接选地块');
-      return DEFAULT_LL;
+      throw new Error('没能解析「' + location + '」，请改用市/县全称、地图标点或关联地块');
     });
   }
 
@@ -126,14 +125,18 @@
         var id = plotSel.value;
         if (!id) {
           fixedLL = null;
+          locInput.readOnly = false;
           showLocHint('');
           return;
         }
         var p = window.MyPlotsStore && window.MyPlotsStore.getById ? window.MyPlotsStore.getById(id) : null;
         if (!p || p.lat == null) { fixedLL = null; showLocHint('这个地块没有坐标，请回「我的地块」重新框选'); return; }
         fixedLL = [p.lat, p.lon];
-        locInput.value = p.name || (p.lat.toFixed(3) + ', ' + p.lon.toFixed(3));
-        showLocHint('已使用地块坐标（' + p.lat.toFixed(4) + ', ' + p.lon.toFixed(4) + '）');
+        locInput.value = p.location || p.name || (p.lat.toFixed(3) + ', ' + p.lon.toFixed(3));
+        locInput.readOnly = true;
+        if (waterSel && p.waterType) waterSel.value = p.waterType;
+        if (salinityInput && p.salinity != null) salinityInput.value = p.salinity;
+        showLocHint('已带入塘口位置' + (p.areaMu || p.area ? '与面积' : ''));
       });
     }
     if (mapBtn) {
@@ -148,6 +151,7 @@
           if (!res || res.lat == null) return;
           fixedLL = [res.lat, res.lon];
           if (plotSel) plotSel.value = '';
+          locInput.readOnly = false;
           locInput.value = res.name || (res.lat.toFixed(4) + ', ' + res.lon.toFixed(4));
           showLocHint('已在地图上标点（' + res.lat.toFixed(4) + ', ' + res.lon.toFixed(4) + '）');
         }, { target: 'industry-location' });
@@ -166,6 +170,7 @@
           if (!loc || loc.lat == null) { showLocHint('定位失败，请检查权限，或直接选地块'); return; }
           fixedLL = [loc.lat, loc.lon];
           if (plotSel) plotSel.value = '';
+          locInput.readOnly = false;
           locInput.value = loc.lat.toFixed(4) + ', ' + loc.lon.toFixed(4);
           showLocHint('已定位到当前坐标');
           // 反查地名只是让输入框好看一点，失败了不影响用坐标计算
@@ -548,6 +553,12 @@
     if (!id) return;
     var stock = dateInput.value || todayISO();
     var loc = locInput.value.trim();
+    if (!loc && !fixedLL) {
+      showLocHint('请填写塘口所在地，或定位、地图标点、选择关联地块');
+      result.innerHTML = '<div class="industry-empty">地点未填写，本次没有生成生产日历</div>';
+      locInput.focus();
+      return;
+    }
     result.innerHTML = '<div class="industry-empty">正在核对塘口条件…</div>';
     // 先判「这塘能不能养」，能养再谈日历；顺序反了会出现「不适用」下面挂一整套投喂表
     checkSuitability(id).then(function (verdict) {
@@ -558,6 +569,9 @@
       result.innerHTML = '<div class="industry-empty">正在确定塘口位置…</div>';
       coordsOf(loc).then(function (c) {
         requestTimeline(id, stock, c, verdict);
+      }).catch(function (err) {
+        showLocHint(err.message || '地点未能确认');
+        result.innerHTML = '<div class="industry-empty">地点未能确认，本次没有生成生产日历</div>';
       });
     });
   }

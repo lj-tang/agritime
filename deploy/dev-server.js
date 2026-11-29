@@ -49,7 +49,8 @@ const MIME = {
 };
 
 function resolveStatic(urlPath) {
-  const clean = decodeURIComponent(urlPath.split('?')[0].split('#')[0]);
+  const cleanPath = decodeURIComponent(urlPath.split('?')[0].split('#')[0]);
+  const clean = cleanPath === '/' ? '/auth.html' : cleanPath;
   for (const [prefix, dir] of ALIASES) {
     if (clean.startsWith(prefix)) {
       const rel = clean.slice(prefix.length);

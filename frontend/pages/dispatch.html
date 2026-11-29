@@ -3,160 +3,298 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#f4efe3" />
+<meta name="theme-color" content="#f3f0e6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#10140f" media="(prefers-color-scheme: dark)" />
 <meta name="robots" content="noindex, nofollow" />
 <title>明日农活 · 知农时</title>
-<style>
-  :root{
-    --bg:#f6f4ec; --paper:#fff; --ink:#22301f; --ink-soft:#4c5a49; --muted:#7b8878;
-    --brand:#25704a; --brand-soft:#e8f3ec; --line:#e3e0d4; --amber:#b45309; --amber-soft:#fdf3e2;
-    --radius:16px;
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font:17px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    padding:0 16px 40px;
-  }
-  .wrap{max-width:560px;margin:0 auto}
-  header{padding:28px 0 12px;display:flex;align-items:center;gap:10px}
-  .logo{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-size:18px}
-  .brand{font-weight:700;letter-spacing:.02em}
-  .brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;letter-spacing:.08em}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-    padding:22px 20px;box-shadow:0 2px 10px rgba(60,50,20,.05)}
-  .date{font-size:13px;color:var(--muted);letter-spacing:.06em}
-  h1{font-size:26px;line-height:1.35;margin:6px 0 4px;letter-spacing:.01em}
-  .plot{color:var(--ink-soft);font-size:15px}
-  .tasks{margin:18px 0 0;padding:0;list-style:none;counter-reset:t}
-  .tasks li{counter-increment:t;position:relative;padding:16px 0 16px 46px;border-top:1px solid var(--line)}
-  .tasks li:first-child{border-top:none}
-  .tasks li::before{
-    content:counter(t);position:absolute;left:0;top:16px;width:30px;height:30px;border-radius:50%;
-    background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:15px;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .t-name{font-size:19px;font-weight:700;line-height:1.4}
-  .t-meta{color:var(--ink-soft);font-size:14.5px;margin-top:3px}
-  .t-meta b{color:var(--amber)}
-  .t-advice{
-    margin-top:8px;background:var(--amber-soft);border-radius:10px;padding:9px 12px;
-    font-size:14.5px;color:#7c4a03;
-  }
-  .foot{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.7}
-  .readonly{display:inline-block;margin-top:14px;background:var(--brand-soft);color:var(--brand);
-    border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700}
-  .state{padding:36px 20px;text-align:center}
-  .state-emoji{font-size:34px}
-  .state h2{font-size:19px;margin:10px 0 6px}
-  .state p{color:var(--muted);font-size:14.5px;margin:0}
-  .btn{display:inline-block;margin-top:16px;padding:11px 20px;border-radius:12px;
-    background:var(--brand);color:#fff;text-decoration:none;font-size:15px}
-  [hidden]{display:none!important}
-</style>
+<link rel="stylesheet" href="../assets/css/tokens.css" />
+<link rel="stylesheet" href="../assets/css/dispatch.css" />
+  <link rel="stylesheet" href="../assets/css/a11y.css" />
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div class="logo">🌾</div>
-    <div class="brand">知农时<small>明日农活 · 只读</small></div>
+<body data-no-a11y-fab class="dp-page">
+<div class="dp-wrap">
+  <header class="dp-head">
+    <div class="dp-logo" aria-hidden="true">🌾</div>
+    <div class="dp-brand">知农时<small>明日农活 · 只读</small></div>
   </header>
 
-  <div id="loading" class="card state">
-    <div class="state-emoji">⏳</div>
-    <h2>正在打开…</h2>
-    <p>这条链接不用登录，只会看到这一天的活</p>
-  </div>
+  <main id="main">
+    <h1 class="dp-sr">明日农活</h1>
 
-  <div id="error" class="card state" hidden>
-    <div class="state-emoji">🔗</div>
-    <h2 id="err-title">链接打不开</h2>
-    <p id="err-desc">可能已过期或被撤回，让家里人再发一次。</p>
-    <a class="btn" href="/">去知农时看看</a>
-  </div>
+    <!-- 一、打开中：先用骨架占位，避免老人以为页面坏了 -->
+    <section id="dp-loading" class="dp-card" aria-live="polite">
+      <div class="dp-skel dp-skel--lg"></div>
+      <div class="dp-skel dp-skel--half"></div>
+      <div class="dp-skel dp-skel--xl"></div>
+      <div class="dp-skel dp-skel--sm"></div>
+      <p class="dp-foot" style="margin-top:18px">正在打开，这条链接不用登录</p>
+    </section>
 
-  <div id="content" class="card" hidden>
-    <div class="date" id="date"></div>
-    <h1>明天要干的活</h1>
-    <div class="plot" id="plot"></div>
-    <ol class="tasks" id="tasks"></ol>
-    <div class="readonly">只读 · 不用登录 · 到期自动失效</div>
-    <div class="foot" id="foot"></div>
-  </div>
+    <!-- 二、正常内容 -->
+    <section id="dp-content" class="dp-card" hidden>
+      <div class="dp-headline">
+        <p class="dp-who" id="dp-who"></p>
+        <span class="dp-sep" id="dp-sep" aria-hidden="true">·</span>
+        <p class="dp-when" id="dp-when"></p>
+      </div>
+      <p class="dp-plot" id="dp-plot" hidden>
+        <span class="dp-plot-icon" aria-hidden="true">📍</span>
+        <span id="dp-plot-name"></span>
+      </p>
+      <ul class="dp-tasks" id="dp-tasks"></ul>
+    </section>
+
+    <!-- 三、链接过期：单独一页，说清"过期是正常的" -->
+    <section id="dp-expired" class="dp-card dp-state dp-state--expired" hidden>
+      <div class="dp-state-icon" aria-hidden="true">⌛</div>
+      <h1>这条链接过期了</h1>
+      <p>派工链接只在几天内有效，过期打不开是正常的，不是手机坏了。</p>
+      <p class="dp-state-hint" id="dp-expired-hint">让家里人再发一次就行。</p>
+      <div class="dp-actions">
+        <a class="dp-btn dp-btn--ghost" href="/">去知农时看看</a>
+      </div>
+    </section>
+
+    <!-- 四、链接无效 / 缺参数 / 网络不通 -->
+    <section id="dp-invalid" class="dp-card dp-state" hidden>
+      <div class="dp-state-icon" aria-hidden="true">🔗</div>
+      <h1 id="dp-invalid-title">链接打不开</h1>
+      <p id="dp-invalid-desc">可能已被撤回，让家里人再发一次。</p>
+      <div class="dp-actions" id="dp-invalid-actions">
+        <a class="dp-btn dp-btn--ghost" href="/">去知农时看看</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dp-foot" id="dp-foot" hidden>
+    <p>
+      <span class="dp-badge">只读</span>不用登录，也不会改动任何数据
+    </p>
+    <p class="dp-foot-note" id="dp-foot-expires"></p>
+    <p class="dp-foot-note">看不明白的地方，先打个电话问一句再下地；天气突变就先别下地。</p>
+  </footer>
 </div>
 
 <script>
 (function () {
   'use strict';
-  var params = new URLSearchParams(location.search);
-  var token = params.get('t') || '';
-  var loading = document.getElementById('loading');
-  var errorBox = document.getElementById('error');
-  var content = document.getElementById('content');
 
-  function fail(title, desc) {
-    loading.hidden = true;
-    errorBox.hidden = false;
-    document.getElementById('err-title').textContent = title;
-    document.getElementById('err-desc').textContent = desc;
+  var elLoading = document.getElementById('dp-loading');
+  var elContent = document.getElementById('dp-content');
+  var elExpired = document.getElementById('dp-expired');
+  var elInvalid = document.getElementById('dp-invalid');
+  var elFoot = document.getElementById('dp-foot');
+
+  var token = new URLSearchParams(location.search).get('t') || '';
+
+  function show(which) {
+    elLoading.hidden = which !== 'loading';
+    elContent.hidden = which !== 'content';
+    elExpired.hidden = which !== 'expired';
+    elInvalid.hidden = which !== 'invalid';
+    elFoot.hidden = which !== 'content';
+  }
+
+  function invalidate(title, desc, retry) {
+    show('invalid');
+    document.getElementById('dp-invalid-title').textContent = title;
+    document.getElementById('dp-invalid-desc').textContent = desc;
+    var box = document.getElementById('dp-invalid-actions');
+    box.textContent = '';
+    var home = document.createElement('a');
+    home.className = 'dp-btn dp-btn--ghost';
+    home.href = '/';
+    home.textContent = '去知农时看看';
+    if (retry) {
+      var again = document.createElement('button');
+      again.type = 'button';
+      again.className = 'dp-btn';
+      again.textContent = '再试一次';
+      again.addEventListener('click', function () { location.reload(); });
+      box.appendChild(again);
+    }
+    box.appendChild(home);
+  }
+
+  function parseDay(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''));
+    if (!m) return null;
+    return new Date(+m[1], +m[2] - 1, +m[3]);
+  }
+
+  var WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+  /** 「明日 11月26日 周四」：先说相对日，再说具体日子——老人记日子靠这两样 */
+  function whenLabel(s) {
+    var d = parseDay(s);
+    if (!d) return s || '';
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var diff = Math.round((d - today) / 86400000);
+    var day = (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    var rel = diff === 0 ? '今天' : diff === 1 ? '明日' : diff === 2 ? '后天'
+      : diff === -1 ? '昨日' : '';
+    return (rel ? rel + ' ' : '') + day + ' ' + WEEK[d.getDay()];
+  }
+
+  function mdLabel(s) {
+    var d = parseDay(s);
+    return d ? (d.getMonth() + 1) + '月' + d.getDate() + '日' : String(s || '');
+  }
+
+  /** 天气图标只做辅助，句子本身写明有没有雨，不靠图标也不靠颜色 */
+  function weatherIcon(text) {
+    var t = String(text || '');
+    if (t.indexOf('雨') >= 0) return '🌧';
+    if (t.indexOf('雪') >= 0) return '🌨';
+    if (t.indexOf('风') >= 0) return '🌬';
+    if (t.indexOf('晴') >= 0 || t.indexOf('晒') >= 0) return '☀️';
+    if (t.indexOf('阴') >= 0) return '☁️';
+    return '🌤';
+  }
+
+  function li(className, text) {
+    var node = document.createElement('li');
+    node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function renderTask(t) {
+    var item = document.createElement('li');
+    item.className = 'dp-task';
+
+    var name = document.createElement('h2');
+    name.className = 'dp-task-name';
+    name.textContent = t.name || '农活';
+    item.appendChild(name);
+
+    var meta = document.createElement('ul');
+    meta.className = 'dp-meta';
+    if (t.people) {
+      var p = String(t.people);
+      meta.appendChild(li('', /^\d+$/.test(p) ? p + '人' : p));
+    }
+    if (t.duration) meta.appendChild(li('', String(t.duration)));
+    // 「带」写进文字而不是用伪元素：读屏与复制都拿得到，不只靠样式
+    if (t.bring) meta.appendChild(li('dp-meta--bring', '带' + String(t.bring)));
+    if (meta.children.length) item.appendChild(meta);
+
+    var weather = (t.weather || '').trim();
+    var advice = (t.advice || '').trim();
+    // 上游常把同一句"午后有雨"同时放进天气和建议，重复显示只会让人犹豫
+    var adviceRedundant = advice && weather
+      && (advice === weather || advice.indexOf(weather) >= 0 || weather.indexOf(advice) >= 0);
+
+    if (weather) {
+      var w = document.createElement('p');
+      w.className = 'dp-weather';
+      var icon = document.createElement('span');
+      icon.className = 'dp-weather-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = weatherIcon(weather);
+      var wt = document.createElement('span');
+      wt.textContent = weather;
+      w.appendChild(icon);
+      w.appendChild(wt);
+      item.appendChild(w);
+    }
+
+    if (advice && !adviceRedundant) {
+      var a = document.createElement('p');
+      a.className = 'dp-advice';
+      var lb = document.createElement('span');
+      lb.className = 'dp-advice-label';
+      lb.textContent = '注意：';
+      a.appendChild(lb);
+      a.appendChild(document.createTextNode(advice));
+      item.appendChild(a);
+    }
+
+    return item;
+  }
+
+  function render(d) {
+    var who = (d.assignee || '').trim();
+    var whoEl = document.getElementById('dp-who');
+    var sepEl = document.getElementById('dp-sep');
+    if (who) {
+      whoEl.textContent = who;
+    } else {
+      whoEl.hidden = true;
+      sepEl.hidden = true;
+    }
+    document.getElementById('dp-when').textContent = whenLabel(d.date);
+
+    if (d.plotName) {
+      document.getElementById('dp-plot').hidden = false;
+      document.getElementById('dp-plot-name').textContent = d.plotName;
+    }
+
+    var tasks = d.tasks || [];
+    var list = document.getElementById('dp-tasks');
+    list.textContent = '';
+    list.classList.toggle('dp-tasks--multi', tasks.length > 1);
+    tasks.forEach(function (t) { list.appendChild(renderTask(t)); });
+
+    if (tasks.length === 0) {
+      var empty = document.createElement('li');
+      empty.className = 'dp-task';
+      empty.textContent = '这一天没有排活，歇一天。';
+      list.appendChild(empty);
+    }
+
+    if (d.expiresOn) {
+      document.getElementById('dp-foot-expires').textContent =
+        '这条链接到 ' + mdLabel(d.expiresOn) + ' 还能打开，过期后让家里人再发一次。';
+    }
+
+    show('content');
+    document.title = (who ? who + ' · ' : '') + '明日农活';
   }
 
   if (!token) {
-    fail('缺少链接参数', '请让家里人重新发一次链接。');
+    // 没有 token 不是"过期"，是链接本身不完整，别让人以为要重新等一天
+    invalidate('这个链接不完整', '地址后面少了一截，让家里人把完整链接再发一次。');
     return;
   }
 
-  fetch('/api/dispatch/view?token=' + encodeURIComponent(token), { credentials: 'omit' })
-    .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
+  // credentials: 'omit' —— 这一页刻意不带任何登录态，浏览器里没登录也能看
+  fetch('/api/dispatch/view?token=' + encodeURIComponent(token), {
+    credentials: 'omit',
+    cache: 'no-store'
+  })
+    .then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (b) {
+        return { status: r.status, ok: r.ok, body: b || {} };
+      });
+    })
     .then(function (res) {
-      var body = res.body || {};
+      var body = res.body;
+      if (res.status === 410 || (body.data && body.data.expired)) {
+        show('expired');
+        var hint = '让家里人再发一次就行。';
+        if (body.data && body.data.expiresOn) {
+          hint = '这条链接有效期到 ' + mdLabel(body.data.expiresOn) + '，过期后让家里人再发一次。';
+        }
+        document.getElementById('dp-expired-hint').textContent = hint;
+        return;
+      }
+      if (res.status === 404) {
+        invalidate('这条链接已经撤销了', '家里人可能重新排过一次活，旧链接就作废了。让家里人再发一次。');
+        return;
+      }
       if (!res.ok || body.code !== 0 || !body.data) {
-        fail('链接失效了', body.message || '可能已过期或被撤回，让家里人再发一次。');
+        invalidate('链接打不开', body.message || '可能已过期或被撤回，让家里人再发一次。');
         return;
       }
       render(body.data);
     })
-    .catch(function () { fail('网络不通', '请确认手机能正常上网后再打开一次。'); });
-
-  function render(d) {
-    loading.hidden = true;
-    content.hidden = false;
-    document.getElementById('date').textContent = d.date || '';
-    document.getElementById('plot').textContent = d.plotName ? '地块：' + d.plotName : '';
-
-    var list = document.getElementById('tasks');
-    (d.tasks || []).forEach(function (t) {
-      var li = document.createElement('li');
-      var name = document.createElement('div');
-      name.className = 't-name';
-      name.textContent = t.name || '农活';
-      li.appendChild(name);
-
-      var meta = [];
-      if (t.time) meta.push('时间 ' + t.time);
-      if (t.bring) meta.push('带 ' + t.bring);
-      if (t.people) meta.push(t.people);
-      if (meta.length) {
-        var m = document.createElement('div');
-        m.className = 't-meta';
-        m.textContent = meta.join(' · ');
-        li.appendChild(m);
-      }
-      if (t.advice) {
-        var a = document.createElement('div');
-        a.className = 't-advice';
-        a.textContent = t.advice;
-        li.appendChild(a);
-      }
-      list.appendChild(li);
+    .catch(function () {
+      invalidate('网络不通', '请确认手机能正常上网，然后再打开一次。', true);
     });
-
-    var foot = document.getElementById('foot');
-    foot.textContent = '这条链接有效期到 ' + (d.expiresOn || '—')
-      + '。作业时间与用量以地块实际情况为准；天气突变时先看天再下地。';
-  }
 })();
 </script>
+  <script src="../assets/js/a11y.js"></script>
 </body>
 </html>

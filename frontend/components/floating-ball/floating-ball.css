@@ -12,6 +12,9 @@
 }
 
 .floating-ball-dock.is-hidden { display: none; }
+body.assistant-disabled .floating-ball-dock,
+body.assistant-disabled .chat-tab,
+body.assistant-disabled .chat-panel { display: none !important; }
 
 .floating-ball {
   position: relative;
@@ -24,7 +27,9 @@
   align-items: center;
   justify-content: center;
   font-size: calc(var(--font-title) * 1.4);
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
   box-shadow: 0 4px 12px rgba(43, 58, 38, 0.2);
   transition: transform 0.2s ease;
 }
@@ -85,7 +90,7 @@
   right: 24px;
   bottom: 148px;
   width: 360px;
-  max-height: 500px;
+  max-height: min(500px, calc(100vh - 24px));
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);

@@ -114,7 +114,8 @@
    * leaflet.css / leaflet.js，那几张图不存在，每个标记都会 404 且地图上没有图标。
    * 这里用 L.divIcon + 内联 SVG —— html 直接渲染，不经过 imagePath 拼接。
    */
-  var MARKER_SVG = "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='40' viewBox='0 0 28 40'>" +
+  /* W09：图钉是装饰图形，位置含义由弹窗文字承担，不让读屏念"图片" */
+  var MARKER_SVG = "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='40' viewBox='0 0 28 40' aria-hidden='true' focusable='false'>" +
     "<path d='M14 1C7.4 1 2 6.3 2 12.9 2 21.6 14 39 14 39s12-17.4 12-26.1C26 6.3 20.6 1 14 1z' " +
     "fill='#4a7c59' stroke='#ffffff' stroke-width='2'/><circle cx='14' cy='13' r='4.5' fill='#ffffff'/></svg>";
   var markerIcon = null;

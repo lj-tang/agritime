@@ -131,7 +131,7 @@ body > .rc-entry {
 .rc-switch-icon { font-size: var(--font-body); display: inline-flex; align-items: center; }
 .rc-switch-icon svg { width: 13px; height: 13px; display: block; }
 .rc-storage { margin: 0 0 12px; font-size: var(--font-aux); color: var(--muted, #8b9382); }
-.rc-storage--local { color: var(--sun, #d99b2b); }
+.rc-storage--local { color: var(--sun-ink, #b45309); }
 
 .rc-item {
   position: relative;

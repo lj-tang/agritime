@@ -156,12 +156,36 @@
       chip.innerHTML = '<a href="./auth.html">登录 / 注册</a>';
       return;
     }
+    var row = el('div', 'user-chip-guest-row');
     var link = document.createElement('a');
     link.className = 'user-chip-entry';
     link.href = './auth.html';
     link.innerHTML = '<span class="user-chip-icon" aria-hidden="true">' + ic('user') + '</span>'
       + '<span class="user-chip-label">登录 / 注册</span>';
-    chip.appendChild(link);
+    row.appendChild(link);
+    var trigger = el('button', 'user-chip-settings');
+    trigger.type = 'button';
+    trigger.setAttribute('aria-label', '打开设置');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.innerHTML = ic('gear');
+    row.appendChild(trigger);
+    chip.appendChild(row);
+
+    var menu = buildMenu({ username: '本地数据', role: 'guest', nickname: '游客' }, '游客', '🌱');
+    var sections = menu.querySelectorAll('.user-menu-section');
+    if (sections[0]) sections[0].remove();
+    if (sections[1]) sections[1].remove();
+    var sub = menu.querySelector('.user-menu-sub');
+    if (sub) sub.textContent = '游客模式 · 数据保存在本机';
+    chip.appendChild(menu);
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      menu.hidden = !menu.hidden;
+      trigger.setAttribute('aria-expanded', String(!menu.hidden));
+      if (!menu.hidden) syncMenuState(menu, null, '游客');
+    });
+    menu.addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('click', function () { menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); });
   }
 
   /* ---------------- 登录态：触发按钮 + 弹出设置面板 ---------------- */
@@ -217,6 +241,33 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && menuOpen) setOpen(false);
     });
+  }
+
+  function preferenceToggle(pref, label, note) {
+    var item = el('div', 'user-menu-item user-menu-item--block');
+    item.innerHTML = '<span class="user-menu-icon">' + ic(pref === 'elder' ? 'font' : 'chat') + '</span>'
+      + '<span class="user-menu-row-label">' + label + '<span class="user-menu-row-sub">' + note + '</span></span>';
+    var sw = el('button', 'switch');
+    sw.type = 'button';
+    sw.setAttribute('role', 'switch');
+    sw.setAttribute('data-pref', pref);
+    sw.setAttribute('aria-label', label);
+    sw.innerHTML = '<span class="switch-knob"></span>';
+    sw.addEventListener('click', function () {
+      var on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', String(on));
+      sw.classList.toggle('is-on', on);
+      if (window.Prefs) window.Prefs.set(pref, on);
+      if (pref === 'elder') {
+        document.documentElement.setAttribute('data-font-scale', on ? 'elder' : 'normal');
+        try { localStorage.setItem('agritime.fontscale', on ? 'large' : 'standard'); } catch (e) { /* 忽略 */ }
+      }
+      if (pref === 'assistant') {
+        document.dispatchEvent(new CustomEvent('agritime:assistant-changed', { detail: { enabled: on } }));
+      }
+    });
+    item.appendChild(sw);
+    return item;
   }
 
   function buildMenu(user, name, avatar) {
@@ -327,6 +378,9 @@
     themeItem.appendChild(grid);
     settings.appendChild(themeItem);
 
+    settings.appendChild(preferenceToggle('elder', '长辈模式', '放大字体与操作区域'));
+    settings.appendChild(preferenceToggle('assistant', '农事助手', '显示可拖动的问答入口'));
+
     // 定位权限：开关
     var locItem = el('div', 'user-menu-item user-menu-item--block');
     locItem.innerHTML =
@@ -335,6 +389,7 @@
     var sw = el('button', 'switch');
     sw.type = 'button';
     sw.setAttribute('role', 'switch');
+    sw.setAttribute('data-pref', 'location');
     sw.innerHTML = '<span class="switch-knob"></span>';
     sw.addEventListener('click', function () {
       var on = sw.getAttribute('aria-checked') !== 'true';
@@ -373,12 +428,15 @@
     menu.querySelectorAll('.theme-card').forEach(function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-theme-opt') === pref);
     });
-    var sw = menu.querySelector('.switch');
-    if (sw) {
-      var loc = window.Prefs ? window.Prefs.get('location') : true;
-      sw.setAttribute('aria-checked', String(loc !== false));
-      sw.classList.toggle('is-on', loc !== false);
-    }
+    menu.querySelectorAll('.switch[data-pref]').forEach(function (sw) {
+      var key = sw.getAttribute('data-pref');
+      var value = window.Prefs ? window.Prefs.get(key) : key !== 'elder';
+      if (key === 'location') value = value !== false;
+      if (key === 'assistant') value = value !== false;
+      value = value === true;
+      sw.setAttribute('aria-checked', String(value));
+      sw.classList.toggle('is-on', value);
+    });
   }
 
   /** 改头像后同步触发按钮与面板头部的头像 */

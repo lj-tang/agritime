@@ -44,7 +44,7 @@
   color: var(--muted);
 }
 
-.data-meta.warn { color: var(--sun); }
+.data-meta.warn { color: var(--sun-ink); }
 
 /* 状态徽标 */
 .badge {
@@ -59,8 +59,9 @@
   color: #fff;
 }
 
-.badge.green { background: var(--leaf-2); }
-.badge.yellow { background: var(--sun); }
+/* W09：白字压 #22c55e 只有 2.28:1，改用 --brand-fill（5.02:1） */
+.badge.green { background: var(--brand-fill); }
+.badge.yellow { background: var(--sun-ink); }
 .badge.red { background: var(--red); }
 
 /* 时间线 */
@@ -291,7 +292,7 @@
 
 .tl-suitability { border-style: solid; font-weight: 700; }
 .tl-suit-green { border-color: var(--leaf-2); background: var(--leaf-soft); color: var(--leaf); }
-.tl-suit-yellow { border-color: var(--sun); background: var(--sun-soft); color: #9a6a12; }
+.tl-suit-yellow { border-color: var(--sun); background: var(--sun-soft); color: #854d0e; }
 .tl-suit-red { border-color: var(--red); background: var(--red-soft); color: var(--red); }
 
 .tl-alert {
@@ -304,10 +305,10 @@
 .tl-alert-tip {
   border-color: var(--sun);
   background: var(--sun-soft);
-  color: #9a6a12;
+  color: #854d0e;
 }
 
-.tl-factors { color: var(--rain); border-color: rgba(61, 111, 150, 0.4); }
+.tl-factors { color: var(--rain-ink); border-color: rgba(61, 111, 150, 0.4); }
 
 .tl-countdown {
   border-style: solid;
@@ -622,9 +623,32 @@
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px dashed var(--line-soft, #e5e7eb);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
-.tl-dispatch-btn { width: auto; margin: 0; font-size: var(--font-body); }
-.tl-dispatch-out { margin-top: 10px; font-size: var(--font-body); }
+/* W07：派工前先填「给谁」，派工页第一行就是这个名字 */
+.tl-dispatch-who {
+  flex: 1 1 180px;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  color: var(--ink, #1f2937);
+  font-size: var(--font-body);
+  font-family: inherit;
+}
+.tl-dispatch-who::placeholder { color: var(--muted, #6b7280); }
+.tl-dispatch-who:focus-visible {
+  outline: none;
+  border-color: var(--brand, #16a34a);
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(22, 163, 74, 0.35));
+}
+.tl-dispatch-btn { width: auto; margin: 0; font-size: var(--font-body); flex: 0 0 auto; }
+.tl-dispatch-out { margin-top: 10px; font-size: var(--font-body); flex: 1 1 100%; }
 .tl-dispatch-msg {
   margin: 0 0 8px;
   padding: 8px 10px;
@@ -680,7 +704,7 @@
 }
 .tl-conf-tag.forecast {
   background: var(--rain-soft, #e0ecfd);
-  color: var(--rain, #3b82f6);
+  color: var(--rain-ink, #2563eb);
   border: 1px solid rgba(59, 130, 246, 0.35);
 }
 .tl-conf-tag.normal {
@@ -770,20 +794,3 @@
 }
 .tl-node.tl-spray .tl-dot { background: var(--sun); }
 .tl-node.tl-spray .tl-card { border-left: 3px solid var(--sun); }
-
-/* F05 作业回填与三统计 */
-.worklog { margin-top: 24px; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
-.worklog-title { margin: 0 0 6px; font-size: var(--font-title); font-weight: 800; color: var(--ink); }
-.worklog-hint { margin: 0 0 14px; font-size: var(--font-caption); color: var(--muted); }
-.worklog-row { padding: 10px 0; border-bottom: 1px dashed var(--line); }
-.worklog-row-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: var(--font-body); color: var(--ink); }
-.worklog-date { font-size: var(--font-caption); color: var(--muted); }
-.worklog-row select { width: 100%; max-width: 280px; padding: 6px 8px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); }
-.worklog-avoid { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: var(--font-caption); color: var(--muted); }
-.worklog-actions { margin-top: 14px; }
-.worklog-out { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-.worklog-summary-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: var(--font-body); }
-.worklog-summary-row span { color: var(--muted); }
-.worklog-summary-row b { color: var(--ink); }
-.worklog-note { margin: 8px 0 0; font-size: var(--font-caption); color: var(--muted); }
-.worklog-warn { margin: 0; font-size: var(--font-body); color: var(--danger, #c0392b); }

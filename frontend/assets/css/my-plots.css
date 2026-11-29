@@ -21,7 +21,7 @@
 .my-plots-card-shape { font-size: var(--font-aux); color: var(--muted); margin-top: 6px; }
 .my-plots-card-actions { display: flex; gap: 8px; margin-top: 12px; }
 .my-plots-card-actions .btn { margin-top: 0; font-size: var(--font-body); padding: 8px 12px; }
-.my-plots-form { max-width: 760px; display: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 18px; margin-bottom: 16px; }
+.my-plots-form { width: 100%; max-width: none; display: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 18px; margin-bottom: 16px; }
 .my-plots-form.show { display: block; }
 .my-plots-form h3 { margin: 0 0 16px; font-size: var(--font-main); font-weight: 800; }
 .my-plots-form .field { margin-bottom: 18px; }
@@ -38,7 +38,7 @@
 .my-plots-loc-btns button:active { background: var(--leaf); color: #fff; }
 .my-plots-form-actions { display: flex; gap: 10px; margin-top: 8px; }
 .my-plots-form-actions .btn { margin-top: 0; }
-.my-plots-detail { max-width: 900px; display: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 18px; }
+.my-plots-detail { width: 100%; max-width: none; display: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 18px; }
 .my-plots-detail.show { display: block; }
 .my-plots-detail h3 { margin: 0 0 4px; font-size: var(--font-title); font-weight: 800; }
 .my-plots-detail-sub { font-size: var(--font-body); color: var(--muted); margin-bottom: 16px; }

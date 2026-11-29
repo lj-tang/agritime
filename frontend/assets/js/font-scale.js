@@ -51,10 +51,18 @@
       btn.setAttribute('aria-pressed', elder ? 'true' : 'false');
       btn.classList.toggle('is-active', elder);
       btn.title = elder ? '当前为长辈模式，点击恢复标准字号' : '字太小？点这里切换长辈模式';
+      /* W09：按钮的可读名字要跟着状态走，读屏用户才知道"现在是什么、按了会怎样" */
+      btn.setAttribute('aria-label', elder ? '长辈模式已打开，点一下恢复标准字号' : '长辈模式：把全站字放大');
       var label = btn.querySelector('[data-font-label]');
       if (label) label.textContent = elder ? '长辈模式已开' : '长辈模式';
     }
-    btn.addEventListener('click', function () { toggle(); paint(); });
+    btn.addEventListener('click', function () {
+      var mode = toggle();
+      paint();
+      if (window.A11y && window.A11y.announce) {
+        window.A11y.announce(mode === 'large' ? '已切换到长辈模式，字变大了' : '已恢复标准字号');
+      }
+    });
     paint();
   }
 

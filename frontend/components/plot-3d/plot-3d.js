@@ -223,23 +223,61 @@
           : '—';
         wrap.querySelector('[data-k="peri"]').textContent = vertices.length >= 2 ? fmt(ringPerimeter(vertices), 0) + ' m' : '—';
         doneBtn.disabled = !closed;
+        if (closed) updateElev();
         hint.textContent = closed
           ? '面积按球面多边形计算；点「用这块地」后由后端分析地形与土壤'
           : (vertices.length === 0 ? '单击地图开始描点，双击闭合' : '还需 ' + (3 - vertices.length) + ' 个顶点');
       }
 
-      function updateElev() {
-        var c = map.getCenter();
-        var e = map.queryTerrainElevation ? map.queryTerrainElevation(c) : null;
-        wrap.querySelector('[data-k="elev"]').textContent = e == null ? '加载中' : fmt(e, 0) + ' m';
+      var lastElevationStats = null;
+
+      function insideRing(point, ring) {
+        var x = point[0], y = point[1], inside = false;
+        for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+          var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+          var cross = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-12) + xi);
+          if (cross) inside = !inside;
+        }
+        return inside;
       }
 
-      map.on('mousemove', function (e) {
-        if (!map.queryTerrainElevation) return;
-        var h = map.queryTerrainElevation(e.lngLat);
-        wrap.querySelector('[data-k="elev"]').textContent = h == null ? '—' : fmt(h, 0) + ' m（鼠标处）';
-      });
+      function sampleElevation() {
+        if (!map.queryTerrainElevation) return null;
+        var points = vertices.slice();
+        if (closed && vertices.length >= 3) {
+          var c = centroid(vertices);
+          points.push([c.lon, c.lat]);
+          var b = boundsOf(vertices);
+          for (var xi = 1; xi <= 3; xi++) {
+            for (var yi = 1; yi <= 3; yi++) {
+              var p = [b.getWest() + (b.getEast() - b.getWest()) * xi / 4,
+                b.getSouth() + (b.getNorth() - b.getSouth()) * yi / 4];
+              if (insideRing(p, vertices)) points.push(p);
+            }
+          }
+        } else {
+          var mc = map.getCenter();
+          points.push([mc.lng, mc.lat]);
+        }
+        var values = points.map(function (p) { return map.queryTerrainElevation(p); })
+          .filter(function (h) { return h != null && isFinite(h); });
+        if (!values.length) return null;
+        var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+        var avg = values.reduce(function (a, b) { return a + b; }, 0) / values.length;
+        return { min: min, max: max, mean: avg, samples: values.length, source: 'AWS Terrarium DEM', exaggeration: 1.4 };
+      }
+
+      function updateElev() {
+        var stats = sampleElevation();
+        lastElevationStats = stats;
+        var el = wrap.querySelector('[data-k="elev"]');
+        el.textContent = stats ? fmt(stats.min, 0) + '–' + fmt(stats.max, 0) + ' m · 平均 ' + fmt(stats.mean, 0) + ' m' : 'DEM 加载中';
+        el.title = '地块顶点与内部网格采样，共 ' + (stats ? stats.samples : 0) + ' 个有效点；1.4 倍只放大视觉，不改海拔值';
+      }
+
       map.on('moveend', updateElev);
+      map.on('idle', updateElev);
+      map.on('sourcedata', function () { if (closed) updateElev(); });
 
       // 单击加点；双击闭合。MapLibre 默认双击缩放要关掉，否则会和闭合冲突。
       map.doubleClickZoom.disable();
@@ -293,6 +331,7 @@
               areaSqm: Math.round(sqm),
               areaMu: Math.round(sqm / M_PER_MU * 10) / 10,
               perimeterM: Math.round(ringPerimeter(vertices)),
+              elevation: lastElevationStats,
               mode: 'polygon-3d'
             });
           }

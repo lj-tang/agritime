@@ -1479,18 +1479,348 @@
 /* ==== assets/js/ui-state.js ==== */
 
 (function () {
-  function resolve(box) {
+  'use strict';
+
+
+  var COPY = {
+    loading: '正在加载',
+    slow: '网络有点慢，还在加载…',
+    empty: '这里还没有内容，去添加一块地',
+    error: '网络开了小差，重试',
+    stale: '上游暂时不可用，显示上次结果',
+    retry: '重试'
+  };
+
+
+  function resolve(host) {
+    if (typeof host === 'string') return document.getElementById(host);
+    return host || null;
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function sr(text) {
+    return el('span', 'ui-sr', text);
+  }
+
+  function emptyArt() {
+    var wrap = el('div', 'ui-art');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = [
+      '<svg viewBox="0 0 120 96" width="120" height="96" fill="none" ',
+      'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">',
+      '<path d="M14 66 L44 42 L96 40 L108 62 L74 82 L22 82 Z" stroke-dasharray="5 6" opacity=".55"/>',
+      '<path d="M60 66 L60 50"/>',
+      '<path d="M60 52 C52 52 48 46 48 41 C55 41 60 45 60 52 Z" fill="currentColor" stroke="none" opacity=".85"/>',
+      '<path d="M60 56 C68 56 72 50 72 45 C65 45 60 49 60 56 Z" fill="currentColor" stroke="none" opacity=".55"/>',
+      '<path d="M30 70 L30 62 M38 70 L38 64" opacity=".5"/>',
+      '<path d="M86 68 L86 60 M94 68 L94 62" opacity=".5"/>',
+      '</svg>'
+    ].join('');
+    return wrap;
+  }
+
+  function errorArt() {
+    var wrap = el('div', 'ui-art ui-art--error');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = [
+      '<svg viewBox="0 0 120 96" width="120" height="96" fill="none" ',
+      'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">',
+      '<path d="M40 34 h40 a6 6 0 0 1 6 6 v26 a6 6 0 0 1 -6 6 h-40 a6 6 0 0 1 -6 -6 v-26 a6 6 0 0 1 6 -6 z" opacity=".5"/>',
+      '<path d="M60 26 v34" opacity=".55"/>',
+      '<path d="M60 70 v6" />',
+      '<circle cx="92" cy="28" r="11" opacity=".45"/>',
+      '<path d="M88 24 l8 8 M96 24 l-8 8" opacity=".8"/>',
+      '</svg>'
+    ].join('');
+    return wrap;
+  }
+
+
+  function buildSkeleton(preset, count) {
+    var wrap = el('div', 'ui-skel-wrap');
+    wrap.setAttribute('aria-hidden', 'true');
+    var n = Math.max(1, Math.min(6, count || (preset === 'text' ? 3 : 2)));
+    var i;
+    if (preset === 'rows') {
+      for (i = 0; i < n; i++) {
+        var row = el('div', 'ui-skel-row');
+        row.appendChild(el('div', 'ui-skel ui-skel--dot'));
+        var lines = el('div', 'ui-skel-lines');
+        lines.appendChild(el('div', 'ui-skel ui-skel--line w-70'));
+        lines.appendChild(el('div', 'ui-skel ui-skel--line w-40'));
+        row.appendChild(lines);
+        wrap.appendChild(row);
+      }
+    } else if (preset === 'text') {
+      for (i = 0; i < n; i++) {
+        wrap.appendChild(el('div', 'ui-skel ui-skel--line ' + (i === n - 1 ? 'w-60' : 'w-100')));
+      }
+    } else if (preset === 'hero') {
+      wrap.appendChild(el('div', 'ui-skel ui-skel--hero'));
+      wrap.appendChild(el('div', 'ui-skel ui-skel--line w-70'));
+      wrap.appendChild(el('div', 'ui-skel ui-skel--line w-40'));
+    } else {
+      for (i = 0; i < n; i++) {
+        var card = el('div', 'ui-skel-card');
+        card.appendChild(el('div', 'ui-skel ui-skel--line w-45'));
+        card.appendChild(el('div', 'ui-skel ui-skel--line w-100'));
+        card.appendChild(el('div', 'ui-skel ui-skel--line w-70'));
+        var foot = el('div', 'ui-skel-foot');
+        foot.appendChild(el('div', 'ui-skel ui-skel--pill'));
+        foot.appendChild(el('div', 'ui-skel ui-skel--pill'));
+        card.appendChild(foot);
+        wrap.appendChild(card);
+      }
+    }
+    return wrap;
+  }
+
+
+  function machine(host, opts) {
+    var box = resolve(host);
+    var o = opts || {};
+    if (!box) return null;
+
+    var seq = 0;
+    var state = 'idle';
+    var data = null;
+    var lastLoader = null;
+    var controller = null;
+    var slowTimer = null;
+    var destroyed = false;
+    var lastStaleText = '';
+
+    function setState(name) {
+      state = name;
+      box.setAttribute('data-state', name);
+      if (name === 'loading' || name === 'generating') box.setAttribute('aria-busy', 'true');
+      else box.removeAttribute('aria-busy');
+    }
+
+    function clear() {
+      while (box.firstChild) box.removeChild(box.firstChild);
+    }
+
+    function alive(ticket) {
+      return !destroyed && ticket === seq && box.isConnected !== false;
+    }
+
+    function stopSlowTimer() {
+      if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
+    }
+
+    function paintLoading() {
+      clear();
+      setState('loading');
+      box.appendChild(sr(COPY.loading));
+      if (typeof o.skeleton === 'function') {
+        var custom = o.skeleton(box);
+        if (custom) box.appendChild(custom);
+      } else {
+        box.appendChild(buildSkeleton(o.skeleton || 'cards', o.skeletonCount));
+      }
+      stopSlowTimer();
+      slowTimer = setTimeout(function () {
+        if (state !== 'loading' || destroyed) return;
+        var hint = el('p', 'ui-skel-slow', o.slowText || COPY.slow);
+        box.appendChild(hint);
+      }, 1200);
+    }
+
+    function paintEmpty(opt) {
+      var c = Object.assign({}, o.empty || {}, opt || {});
+      clear();
+      setState('empty');
+      var panel = el('div', 'ui-panel ui-panel--empty');
+      panel.setAttribute('role', 'status');
+      if (c.art !== false) panel.appendChild(emptyArt());
+      panel.appendChild(el('p', 'ui-title', c.title || c.text || COPY.empty));
+      if (c.hint) panel.appendChild(el('p', 'ui-desc', c.hint));
+      if (c.actionText && typeof c.onAction === 'function') {
+        var act = el('button', 'ui-cta', c.actionText);
+        act.type = 'button';
+        act.setAttribute('data-act', 'cta');
+        act.addEventListener('click', c.onAction);
+        panel.appendChild(act);
+      }
+      box.appendChild(panel);
+    }
+
+    function paintError(reason, retry) {
+      clear();
+      setState('error');
+      var c = o.error || {};
+      var panel = el('div', 'ui-panel ui-panel--error');
+      panel.setAttribute('role', 'alert');
+      panel.appendChild(errorArt());
+      panel.appendChild(el('p', 'ui-title', c.title || COPY.error));
+      var desc = reason || c.hint || '';
+      if (desc) panel.appendChild(el('p', 'ui-desc', desc));
+      var btn = el('button', 'ui-cta ui-cta--primary', c.retryText || COPY.retry);
+      btn.type = 'button';
+      btn.setAttribute('data-act', 'retry');
+      btn.addEventListener('click', function () {
+        if (typeof retry === 'function') retry();
+        else if (lastLoader) load(lastLoader);
+      });
+      panel.appendChild(btn);
+      box.appendChild(panel);
+    }
+
+    function paintGenerating(label, pct) {
+      var bar = box.querySelector('.ui-progress');
+      if (!bar) {
+        clear();
+        setState('generating');
+        bar = el('div', 'ui-progress');
+        bar.setAttribute('role', 'progressbar');
+        bar.appendChild(sr(label || '正在生成'));
+        bar.appendChild(el('p', 'ui-progress-label', label || '正在生成…'));
+        var track = el('div', 'ui-progress-track');
+        track.appendChild(el('i', 'ui-progress-bar'));
+        bar.appendChild(track);
+        bar.appendChild(el('p', 'ui-progress-pct', ''));
+        box.appendChild(bar);
+      }
+      var fill = bar.querySelector('.ui-progress-bar');
+      var num = bar.querySelector('.ui-progress-pct');
+      if (pct == null || isNaN(pct)) {
+        bar.classList.add('is-indeterminate');
+        bar.removeAttribute('aria-valuenow');
+        num.textContent = '';
+      } else {
+        var p = Math.max(0, Math.min(100, Math.round(pct)));
+        bar.classList.remove('is-indeterminate');
+        bar.setAttribute('aria-valuenow', String(p));
+        bar.setAttribute('aria-valuemin', '0');
+        bar.setAttribute('aria-valuemax', '100');
+        fill.style.width = p + '%';
+        num.textContent = p + '%';
+      }
+      if (label) bar.querySelector('.ui-progress-label').textContent = label;
+    }
+
+    function paintStale(note) {
+      var text = note || lastStaleText || COPY.stale;
+      lastStaleText = text;
+      box.setAttribute('data-stale', 'true');
+      var bar = box.querySelector('.ui-stale');
+      if (!bar) {
+        bar = el('div', 'ui-stale');
+        bar.setAttribute('role', 'status');
+        box.insertBefore(bar, box.firstChild);
+      }
+      bar.textContent = '';
+      bar.appendChild(el('span', 'ui-stale-icon', '⚠'));
+      bar.appendChild(el('span', 'ui-stale-text', text));
+      if (typeof o.onStaleRetry === 'function') {
+        var re = el('button', 'ui-stale-retry', COPY.retry);
+        re.type = 'button';
+        re.addEventListener('click', function () {
+          re.disabled = true;
+          var r = o.onStaleRetry();
+          if (r && typeof r.then === 'function') {
+            r.then(function () { re.disabled = false; }, function () { re.disabled = false; });
+          } else {
+            re.disabled = false;
+          }
+        });
+        bar.appendChild(re);
+      }
+    }
+
+    function paintSuccess(payload) {
+      clear();
+      box.removeAttribute('data-stale');
+      setState('success');
+      data = payload;
+      if (typeof o.render === 'function') o.render(payload, box);
+    }
+
+    function load(loader) {
+      if (destroyed) return Promise.resolve(null);
+      if (typeof loader === 'function') lastLoader = loader;
+      if (!lastLoader) return Promise.resolve(null);
+
+      var ticket = ++seq;
+      if (controller && controller.abort) {
+        try { controller.abort(); } catch (e) { /* 已结束的请求不用管 */ }
+      }
+      var aborter = typeof AbortController === 'function' ? new AbortController() : null;
+      controller = aborter;
+
+      paintLoading();
+
+      var run = Promise.resolve().then(function () {
+        return lastLoader(aborter ? aborter.signal : undefined);
+      });
+
+      return run.then(function (res) {
+        if (!alive(ticket)) return null;      // 旧请求：直接丢弃，不碰 DOM
+        stopSlowTimer();
+        var kind = res && res.state;
+        if (kind === 'empty') {
+          paintEmpty(res);
+          return res;
+        }
+        if (kind === 'stale') {
+          paintSuccess(res.data);
+          paintStale(res.note);
+          return res;
+        }
+        paintSuccess(res);
+        return res;
+      }, function (err) {
+        if (!alive(ticket)) return null;
+        stopSlowTimer();
+        if (err && err.name === 'AbortError') return null; // 主动取消，不当成错误
+        var reason = (err && (err.userMessage || err.message)) || '';
+        paintError(reason, function () { load(lastLoader); });
+        return null;
+      });
+    }
+
+    return {
+      get state() { return state; },
+      get data() { return data; },
+      host: box,
+      load: load,
+      reload: function () { return load(lastLoader); },
+      succeed: function (payload) { paintSuccess(payload); },
+      empty: function (opt) { paintEmpty(opt); },
+      fail: function (reason) { paintError(reason); },
+      progress: function (label, pct) { paintGenerating(label, pct); },
+      stale: function (note) { paintStale(note); },
+      destroy: function () {
+        destroyed = true;
+        seq++;
+        stopSlowTimer();
+        if (controller && controller.abort) {
+          try { controller.abort(); } catch (e) { /* noop */ }
+        }
+      }
+    };
+  }
+
+
+  function resolveBox(box) {
     if (typeof box === 'string') return document.getElementById(box);
     return box || null;
   }
 
-  function clear(box) {
-    var el = resolve(box);
-    if (el) el.innerHTML = '';
-    return el;
+  function clearBox(box) {
+    var node = resolveBox(box);
+    if (node) node.innerHTML = '';
+    return node;
   }
 
-  function build(kind, opts) {
+  function buildLegacy(kind, opts) {
     var o = opts || {};
     var wrap = document.createElement('div');
     wrap.className = 'ui-state ui-state--' + kind;
@@ -1514,57 +1844,59 @@
       wrap.appendChild(hint);
     }
 
-    var action = null;
     if (o.actionText && typeof o.onAction === 'function') {
-      action = document.createElement('button');
+      var action = document.createElement('button');
       action.type = 'button';
       action.className = 'ui-state-action';
       action.textContent = o.actionText;
       action.addEventListener('click', o.onAction);
       wrap.appendChild(action);
     } else if (o.retryText !== false && typeof o.onRetry === 'function') {
-      action = document.createElement('button');
-      action.type = 'button';
-      action.className = 'ui-state-action';
-      action.textContent = o.retryText || '重新加载';
-      action.addEventListener('click', o.onRetry);
-      wrap.appendChild(action);
+      var retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'ui-state-action';
+      retry.textContent = o.retryText || '重新加载';
+      retry.addEventListener('click', o.onRetry);
+      wrap.appendChild(retry);
     }
-
     return wrap;
   }
 
-  function mount(box, kind, opts) {
-    var el = clear(box);
-    if (!el) return null;
-    var node = build(kind, opts);
-    el.appendChild(node);
-    return node;
+  function mountLegacy(box, kind, opts) {
+    var node = clearBox(box);
+    if (!node) return null;
+    var built = buildLegacy(kind, opts);
+    node.appendChild(built);
+    return built;
   }
 
-  window.UiState = {
+  var UiState = {
     loading: function (box, text) {
-      return mount(box, 'loading', { text: text || '正在加载…', icon: '⏳' });
+      if (!text) {
+        var node = clearBox(box);
+        if (!node) return null;
+        var skel = buildSkeleton('text', 3);
+        skel.setAttribute('aria-label', COPY.loading);
+        node.appendChild(skel);
+        return skel;
+      }
+      return mountLegacy(box, 'loading', { text: text, icon: '⏳' });
     },
-    empty: function (box, opts) {
-      return mount(box, 'empty', opts || {});
-    },
-    error: function (box, opts) {
-      return mount(box, 'error', opts || {});
-    },
+    empty: function (box, opts) { return mountLegacy(box, 'empty', opts || {}); },
+    error: function (box, opts) { return mountLegacy(box, 'error', opts || {}); },
     partial: function (box, text) {
-      var el = resolve(box);
-      if (!el) return null;
-      var old = el.querySelector('.ui-state--partial');
+      var node = resolveBox(box);
+      if (!node) return null;
+      var old = node.querySelector('.ui-state--partial');
       if (old) old.remove();
       var bar = document.createElement('div');
       bar.className = 'ui-state ui-state--partial';
       bar.setAttribute('role', 'status');
       bar.textContent = text;
-      el.insertBefore(bar, el.firstChild);
+      node.insertBefore(bar, node.firstChild);
       return bar;
     },
-    clear: clear,
+    clear: clearBox,
 
     guard: function () {
       UiState.__seq = (UiState.__seq || 0) + 1;
@@ -1574,29 +1906,29 @@
 
     run: function (box, opts) {
       var o = opts || {};
-      var el = resolve(box);
-      if (!el || typeof o.load !== 'function') return null;
+      var node = resolveBox(box);
+      if (!node || typeof o.load !== 'function') return null;
       var g = UiState.guard();
       function attempt() {
-        UiState.loading(el, o.loadingText || '正在加载…');
+        UiState.loading(node, o.loadingText || '正在加载…');
         Promise.resolve().then(function () { return o.load(); }).then(function (data) {
           if (!g.current()) return; // 旧请求的响应，丢弃
           if (o.isEmpty && o.isEmpty(data)) {
-            el.hidden = false;
-            UiState.empty(el, {
+            node.hidden = false;
+            UiState.empty(node, {
               icon: o.emptyIcon,
               text: o.emptyText || '暂无数据',
               actionText: o.emptyActionText,
               onAction: o.onEmptyAction
             });
           } else if (typeof o.render === 'function') {
-            UiState.clear(el);
+            UiState.clear(node);
             o.render(data);
           }
         }).catch(function () {
           if (!g.current()) return;
-          el.hidden = false;
-          UiState.error(el, {
+          node.hidden = false;
+          UiState.error(node, {
             icon: o.errorIcon,
             text: o.errorText || '加载失败',
             hint: o.errorHint || '网络恢复后点下面重新加载。',
@@ -1609,6 +1941,13 @@
       return g;
     }
   };
+
+
+  UiState.machine = machine;
+  UiState.skeleton = buildSkeleton;
+  UiState.copy = COPY;
+  window.UiState = UiState;
+  window.UIState = UiState;
 
   window.showToast = function (msg, type) {
     var t = document.getElementById('global-toast');
@@ -2705,7 +3044,7 @@
   function init() {
     var pane = document.querySelector('[data-module="plots"]');
     if (!pane) return;
-    renderList();
+    bootList();
     var addBtn = document.getElementById('my-plots-add-btn');
     if (addBtn) addBtn.addEventListener('click', function () { showForm(null); });
     var form = document.getElementById('my-plots-form');
@@ -3168,12 +3507,6 @@
     btn.textContent = '导出 CSV';
     btn.addEventListener('click', function () { exportPlotHistory(plot, records); });
     host.appendChild(btn);
-
-    var full = document.createElement('a');
-    full.className = 'btn btn-ghost my-plots-history-full';
-    full.href = 'history.html' + (plot && plot.id ? '?plotId=' + encodeURIComponent(plot.id) : '');
-    full.textContent = '完整历史列表';
-    host.appendChild(full);
   }
 
   function localCropRows(host, mine, degraded) {
@@ -3412,18 +3745,106 @@
     }
   }
 
+  var listState = null;
+
+  var LIST_EMPTY = {
+    title: '这里还没有内容，去添加一块地',
+    hint: '框一块地，就能看到坡度、墒情和适合种什么。',
+    actionText: '添加地块'
+  };
+
+  function bootList() {
+    var container = document.getElementById('my-plots-list');
+    if (!container || !window.MyPlotsStore) return;
+    if (!window.UIState || !window.UIState.machine) { renderList(); return; }
+    listState = window.UIState.machine(container, {
+      skeleton: 'cards',
+      skeletonCount: 3,
+      render: function (items) { drawCards(container, items); },
+      empty: Object.assign({}, LIST_EMPTY, { onAction: function () { showForm(null); } }),
+      error: {
+        title: '网络开了小差，重试',
+        hint: '账号里的地块没拉下来，本地也还没有缓存。'
+      },
+      onStaleRetry: function () {
+        return window.AgriSync && window.AgriSync.pull ? window.AgriSync.pull() : null;
+      }
+    });
+    listState.load(loadPlots);
+  }
+
+  function loadPlots(signal) {
+    return whenSyncSettled(signal).then(function (syncState) {
+      var items = window.MyPlotsStore.list();
+      var offline = syncState === 'local' || syncState === 'timeout';
+      if (!items.length) {
+        if (offline) {
+          var err = new Error('账号数据没拉下来，本地也还没有地块');
+          err.userMessage = '账号数据没拉下来，本地也还没有地块。';
+          throw err;
+        }
+        return { state: 'empty' };
+      }
+      if (offline) {
+        return { state: 'stale', data: items, note: '上游暂时不可用，显示上次结果' };
+      }
+      return items;
+    });
+  }
+
+  var lastSyncState = null;
+
+  function whenSyncSettled(signal) {
+    var sync = window.AgriSync;
+    if (!sync) return Promise.resolve('standalone');
+    if (typeof sync.refresh === 'function'
+        && (lastSyncState === 'local' || lastSyncState === 'timeout')) {
+      return sync.refresh().then(function (v) {
+        lastSyncState = v;
+        return v;
+      }, function () {
+        lastSyncState = 'local';
+        return 'local';
+      });
+    }
+    if (!sync.ready) return Promise.resolve('standalone');
+    return new Promise(function (resolve) {
+      var done = false;
+      function finish(v) {
+        if (done) return;
+        done = true;
+        lastSyncState = v;
+        resolve(v);
+      }
+      var timer = setTimeout(function () { finish('timeout'); }, 8000);
+      sync.ready.then(function (v) { clearTimeout(timer); finish(v); },
+        function () { clearTimeout(timer); finish('local'); });
+      if (signal && signal.addEventListener) {
+        signal.addEventListener('abort', function () { clearTimeout(timer); finish('aborted'); });
+      }
+    });
+  }
+
+  function drawCards(container, items) {
+    var cards = document.createElement('div');
+    cards.className = 'my-plots-cards';
+    items.forEach(function (p) { cards.appendChild(renderCard(p)); });
+    container.appendChild(cards);
+  }
+
   function renderList() {
     var container = document.getElementById('my-plots-list');
     if (!container || !window.MyPlotsStore) return;
     try { document.dispatchEvent(new CustomEvent('agritime:plots-changed')); } catch (e) { /* 老浏览器忽略 */ }
     var items = window.MyPlotsStore.list();
-    container.innerHTML = '';
     if (!items.length) {
-      if (window.UiState) {
+      if (listState) {
+        listState.empty(LIST_EMPTY);
+      } else if (window.UiState) {
         window.UiState.empty(container, {
           icon: '📍',
-          text: '还没有地块。框一块地，就能看到坡度、墒情和适合种什么。',
-          actionText: '框一块地',
+          text: LIST_EMPTY.title,
+          actionText: LIST_EMPTY.actionText,
           onAction: function () { showForm(null); }
         });
       } else {
@@ -3431,10 +3852,8 @@
       }
       return;
     }
-    var cards = document.createElement('div');
-    cards.className = 'my-plots-cards';
-    items.forEach(function (p) { cards.appendChild(renderCard(p)); });
-    container.appendChild(cards);
+    container.innerHTML = '';
+    drawCards(container, items);
   }
 
   function renderCard(p) {
@@ -4988,13 +5407,13 @@
     var resetBtn = document.getElementById('disease-reset');
     if (resetBtn) resetBtn.addEventListener('click', reset);
 
-    showMessage('在左侧写下症状，点「开始判断」，这里会给出识别结果与处置类别');
+    showMessage('在上面写下症状，点「开始判断」，这里会给出识别结果与处置类别');
   }
 
   function reset() {
     form.reset();
     if (photoName) photoName.textContent = '';
-    showMessage('在左侧写下症状，点「开始判断」，这里会给出识别结果与处置类别');
+    showMessage('在上面写下症状，点「开始判断」，这里会给出识别结果与处置类别');
   }
 
   function extractColorFeatures(file, cb) {
@@ -5281,43 +5700,6 @@
     return hit;
   }
 
-  function buildForecast(rec, fromDate) {
-    var lat = (rec && rec.lat != null) ? rec.lat
-      : (window.__markerLatLon && window.__markerLatLon.lat);
-    var lon = (rec && rec.lon != null) ? rec.lon
-      : (window.__markerLatLon && window.__markerLatLon.lon);
-    if (lat == null || lon == null) return Promise.resolve(null);
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4500) : null;
-    var url = '/api/weather?latitude=' + encodeURIComponent(lat)
-      + '&longitude=' + encodeURIComponent(lon)
-      + '&daily=precipitation_sum,wind_speed_10m_max,temperature_2m_max,temperature_2m_min';
-    return fetch(url, ctrl ? { signal: ctrl.signal, credentials: 'same-origin' } : { credentials: 'same-origin' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (w) {
-        var d = w && w.daily;
-        if (!d || !Array.isArray(d.time)) return null;
-        var start = fromDate || todayStr();
-        var out = [];
-        for (var i = 0; i < d.time.length && out.length < 5; i++) {
-          if (d.time[i] < start) continue;
-          var tmax = Number(d.temperature_2m_max && d.temperature_2m_max[i]);
-          var tmin = Number(d.temperature_2m_min && d.temperature_2m_min[i]);
-          var tavg = (isFinite(tmax) && isFinite(tmin)) ? (tmax + tmin) / 2
-            : (isFinite(tmax) ? tmax : NaN);
-          out.push({
-            date: d.time[i],
-            rainMm: Number(d.precipitation_sum && d.precipitation_sum[i]) || 0,
-            windMs: Number(d.wind_speed_10m_max && d.wind_speed_10m_max[i]) || 0,
-            tempC: isFinite(tavg) ? tavg : null
-          });
-        }
-        return out.length ? out : null;
-      })
-      .catch(function () { return null; })
-      .then(function (v) { if (timer) clearTimeout(timer); return v; });
-  }
-
   function addToCalendar(m, btn, out) {
     var cropName = (cropSel && cropSel.value) || (m.registration && m.registration.crop) || '';
     if (!cropName) {
@@ -5335,10 +5717,7 @@
 
     var rec = findCropRecord(cropName);
     var payload = { diseaseId: m.id, sprayDate: todayStr() };
-    if (rec && rec.harvestDate) {
-      payload.harvestDate = rec.harvestDate;
-      payload.harvestDates = [rec.harvestDate];
-    }
+    if (rec && rec.harvestDate) payload.harvestDate = rec.harvestDate;
 
     btn.disabled = true;
     var old = btn.textContent;
@@ -5347,14 +5726,11 @@
     out.innerHTML = '';
     out.appendChild(el('p', 'dz-plan-warn', '正在按登记类别计算安全间隔…'));
 
-    buildForecast(rec, payload.sprayDate).then(function (forecast) {
-      if (forecast) payload.forecast = forecast;
-      return fetch(PLAN_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify(payload)
-      });
+    fetch(PLAN_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(payload)
     })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (body) {
@@ -5397,25 +5773,11 @@
       + '（安全间隔 ' + p.safetyIntervalDays + ' 天）';
     box.appendChild(line);
 
-    if (p.weatherPick && p.weatherPick.date && p.weatherPick.date !== (p.weatherPick.fallbackDate || '')) {
-      var wp = el('p', 'dz-plan-shift');
-      wp.textContent = '已按未来天气选最佳打药日：' + p.weatherPick.date
-        + '（' + (p.weatherPick.reasons || []).join('、') + '，' + p.weatherPick.score + '/100 分）';
-      box.appendChild(wp);
-    }
-
     if (p.harvestShifted) {
       var shift = el('p', 'dz-plan-shift');
       shift.textContent = '采收日后移 ' + p.harvestShiftDays + ' 天：'
         + p.harvestDate + ' → ' + p.earliestHarvest;
       box.appendChild(shift);
-    }
-    if (p.harvestShifts && Array.isArray(p.harvestShifts.shifts) && p.harvestShifts.shifts.length > 1) {
-      p.harvestShifts.shifts.forEach(function (s) {
-        var one = el('p', 'dz-plan-shift');
-        one.textContent = '采收节点后移 ' + s.days + ' 天：' + s.originalDate + ' → ' + s.newDate;
-        box.appendChild(one);
-      });
     }
 
     var go = el('button', 'btn btn-ghost dz-plan-go', '查看时间线');
@@ -5551,32 +5913,28 @@
 
   var API = '/api/industry';
   var API_AQUA = '/api/aqua';
-  var form = document.getElementById('industry-form');
+  var form = document.getElementById('timeline-form');
   if (!form) return;
 
-  var speciesSel = document.getElementById('industry-species');
+  // 渔业并入农事日历：品种、地点、关联地块都共用同一组输入，
+  // 这里只是把这三格的读数接到养殖接口上，不再另开一套表单。
   var dateInput = document.getElementById('industry-date');
-  var locInput = document.getElementById('industry-location');
-  var locateBtn = document.getElementById('industry-locate');
-  var mapBtn = document.getElementById('industry-map-btn');
-  var plotSel = document.getElementById('industry-plot');
-  var locHint = document.getElementById('industry-loc-hint');
+  var locInput = document.getElementById('location');
   var result = document.getElementById('industry-result');
-  var waterSel = document.getElementById('industry-watertype');
-  var salinityInput = document.getElementById('industry-salinity');
+  var typeSel = document.getElementById('plot-type-select');
+  var cropInput = document.getElementById('crop');
+  var plotSel = document.getElementById('plot-select');
+  var datalistEl = document.getElementById('aqua-species-list');
+  var locateBtn = null;
+  var mapBtn = null;
+  var locHint = null;
+  var waterSel = null;
+  var salinityInput = null;
 
   var fixedLL = null;
   var DEFAULT_LL = [30.33, 112.24];   // 荆州：仅在地名解析失败时兜底
 
-  var PLOT_LABEL = {
-    farmland: '耕田', economic: '经济作物田', greenhouse: '大棚',
-    fishpond: '鱼塘', orchard: '果园', paddy: '水稻田'
-  };
-
   var currentSpecies = [];
-
-  bindLocationControls();
-  populatePlots();
 
   var CITY_COORDS = {
     '湖北省荆州市': [30.33, 112.24],
@@ -5591,6 +5949,15 @@
   }
 
   function coordsOf(location) {
+    // 跟作物那条路一致：关联地块 / 已解析的地点优先，其次才按地名搜
+    if (plotSel && plotSel.value && window.MyPlotsStore && window.MyPlotsStore.getById) {
+      var p = window.MyPlotsStore.getById(plotSel.value);
+      if (p && p.lat != null && p.lon != null) return Promise.resolve([p.lat, p.lon]);
+    }
+    var done = window.__resolvedLL;
+    if (done && done.lat != null && (!location || done.text === location)) return Promise.resolve([done.lat, done.lon]);
+    var mk = window.__markerLatLon;
+    if (mk && mk.lat != null && mk.lon != null) return Promise.resolve([mk.lat, mk.lon]);
     if (fixedLL) return Promise.resolve(fixedLL);
     if (CITY_COORDS[location]) return Promise.resolve(CITY_COORDS[location]);
     if (!location) return Promise.resolve(DEFAULT_LL);
@@ -5622,98 +5989,6 @@
         return [lat, lon];
       })
       .catch(function () { clearTimeout(timer); return null; });
-  }
-
-  function populatePlots() {
-    if (!plotSel) return;
-    var plots = (window.MyPlotsStore && window.MyPlotsStore.list) ? window.MyPlotsStore.list() : [];
-    var order = { fishpond: 0, paddy: 1 };
-    var sorted = plots.slice().sort(function (a, b) {
-      var oa = order[a.type] == null ? 9 : order[a.type];
-      var ob = order[b.type] == null ? 9 : order[b.type];
-      return oa - ob;
-    });
-    var keep = plotSel.value;
-    plotSel.innerHTML = '<option value="">不选，按上面的地区估算</option>';
-    sorted.forEach(function (p) {
-      if (p.lat == null || p.lon == null) return;
-      var opt = document.createElement('option');
-      opt.value = p.plotId;
-      var label = (p.name || '未命名') + '（' + (PLOT_LABEL[p.type] || '地块') + '）';
-      if (p.areaMu) label += ' · ' + p.areaMu + ' 亩';
-      opt.textContent = label;
-      plotSel.appendChild(opt);
-    });
-    if (keep) plotSel.value = keep;
-    if (!plots.length) showLocHint('还没有地块，可在「我的」→「我的地块」里画一个鱼塘');
-  }
-
-  function bindLocationControls() {
-    if (plotSel) {
-      plotSel.addEventListener('change', function () {
-        var id = plotSel.value;
-        if (!id) {
-          fixedLL = null;
-          showLocHint('');
-          return;
-        }
-        var p = window.MyPlotsStore && window.MyPlotsStore.getById ? window.MyPlotsStore.getById(id) : null;
-        if (!p || p.lat == null) { fixedLL = null; showLocHint('这个地块没有坐标，请回「我的地块」重新框选'); return; }
-        fixedLL = [p.lat, p.lon];
-        locInput.value = p.name || (p.lat.toFixed(3) + ', ' + p.lon.toFixed(3));
-        showLocHint('已使用地块坐标（' + p.lat.toFixed(4) + ', ' + p.lon.toFixed(4) + '）');
-      });
-    }
-    if (mapBtn) {
-      mapBtn.addEventListener('click', function () {
-        if (!window.LocationPicker || !window.LocationPicker.open) {
-          showLocHint('地图组件未加载，请刷新页面重试');
-          return;
-        }
-        window.LocationPicker.open(function (res) {
-          if (!res || res.lat == null) return;
-          fixedLL = [res.lat, res.lon];
-          if (plotSel) plotSel.value = '';
-          locInput.value = res.name || (res.lat.toFixed(4) + ', ' + res.lon.toFixed(4));
-          showLocHint('已在地图上标点（' + res.lat.toFixed(4) + ', ' + res.lon.toFixed(4) + '）');
-        }, { target: 'industry-location' });
-      });
-    }
-    if (locateBtn) {
-      locateBtn.addEventListener('click', function () {
-        if (!window.LocationPicker || !window.LocationPicker.getCurrentLocation) {
-          showLocHint('定位组件未加载，请刷新页面重试');
-          return;
-        }
-        var old = locateBtn.textContent;
-        locateBtn.textContent = '定位中…';
-        Promise.resolve(window.LocationPicker.getCurrentLocation()).then(function (loc) {
-          locateBtn.textContent = old;
-          if (!loc || loc.lat == null) { showLocHint('定位失败，请检查权限，或直接选地块'); return; }
-          fixedLL = [loc.lat, loc.lon];
-          if (plotSel) plotSel.value = '';
-          locInput.value = loc.lat.toFixed(4) + ', ' + loc.lon.toFixed(4);
-          showLocHint('已定位到当前坐标');
-          fetch('/api/geo/reverse?lat=' + loc.lat + '&lon=' + loc.lon)
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (b) {
-              var d = (b && b.data) || {};
-              var name = d.title || d.name || '';
-              if (name) { locInput.value = name; showLocHint('已定位：' + name); }
-            })
-            .catch(function () {});
-        }).catch(function () {
-          locateBtn.textContent = old;
-          showLocHint('定位失败，请检查权限，或直接选地块');
-        });
-      });
-    }
-    if (locInput) {
-      locInput.addEventListener('input', function () {
-        if (fixedLL) { fixedLL = null; showLocHint(''); }
-      });
-    }
-    window.addEventListener('agritime:data-synced', populatePlots);
   }
 
   var SPECIES_50 = [
@@ -5764,39 +6039,111 @@
   }
 
   function renderSpecies(list) {
-    speciesSel.innerHTML = '';
-    list.forEach(function (s) {
-      var opt = document.createElement('option');
-      opt.value = s.id;
-      opt.textContent = s.name + '（' + s.category + '）';
-      speciesSel.appendChild(opt);
-    });
     currentSpecies = list;
-    if (list.length) showIntro(list[0]);
+    fillSpeciesDatalist(list);
   }
 
   function renderSpeciesFallback() {
-    speciesSel.innerHTML = '';
     var list = [];
     SPECIES_50.forEach(function (a) {
-      var opt = document.createElement('option');
-      opt.value = a[0];
-      opt.textContent = a[1] + '（' + a[2] + '）';
-      speciesSel.appendChild(opt);
       list.push({ id: a[0], name: a[1], category: a[2], waterTempMin: 15, waterTempMax: 30, stockSeason: '春放' });
     });
     currentSpecies = list;
-    showIntro(list[0]);
+    fillSpeciesDatalist(list);
   }
 
-  function showIntro(s) {
-    result.innerHTML = '';
-    var box = document.createElement('div');
-    box.className = 'industry-empty';
-    box.textContent = '选好品类和放养日期后，会按阶段生成生产日历。当前品类：'
-      + (s.name || '') + '，适宜水温 ' + (s.waterTempMin || '—') + '~' + (s.waterTempMax || '—') + '℃，'
-      + (s.stockSeason || '') + '。';
-    result.appendChild(box);
+  // 「品种」这一格和作物共用，水域时挂上水产候选名，打字就能挑
+  function fillSpeciesDatalist(list) {
+    // 页面上的品种下拉是自绘的（#crop-suggestions），光填 datalist 不够，
+    // 这里把品种表交给页面，水域时下拉直接用这批水产名
+    window.__AQUA_SPECIES = list.map(function (s) {
+      return { id: s.id, name: s.name, category: s.category || '', season: s.stockSeason || '' };
+    });
+    if (!datalistEl) return;
+    datalistEl.innerHTML = '';
+    list.forEach(function (s) {
+      var opt = document.createElement('option');
+      opt.value = s.name;
+      opt.textContent = s.name + '（' + s.category + '）';
+      datalistEl.appendChild(opt);
+    });
+  }
+
+  // 填的是鱼虾名，按名字找回接口要的品种 id
+  function resolveSpeciesId(name) {
+    if (!name) return '';
+    var exact = '', loose = '';
+    for (var i = 0; i < currentSpecies.length; i++) {
+      var s = currentSpecies[i];
+      if (!s || !s.name) continue;
+      if (s.name === name) { exact = s.id; break; }
+      if (!loose && (name.indexOf(s.name) >= 0 || s.name.indexOf(name) >= 0)) loose = s.id;
+    }
+    if (exact) return exact;
+    if (loose) return loose;
+    for (var j = 0; j < SPECIES_50.length; j++) {
+      if (SPECIES_50[j][1] === name) return SPECIES_50[j][0];
+    }
+    return '';
+  }
+
+  function isoOf(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+      + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  // 放养日期也不让人填：把品种数据里的 stockSeason（「春放（3-4月）或秋放（9-10月）」）
+  // 解析成月份窗口，取今天（含）之后最近的一天。窗口来自 species.json，不在这套阈值。
+  function parseSeasonWindows(season) {
+    var text = String(season || '');
+    if (/全年|周年|四季/.test(text)) return [[1, 12]];
+    var out = [];
+    var re = /(\d{1,2})\s*(?:[-~～—至]\s*(\d{1,2}))?\s*月/g;
+    var m;
+    while ((m = re.exec(text))) {
+      var a = parseInt(m[1], 10);
+      var b = m[2] ? parseInt(m[2], 10) : a;
+      if (a >= 1 && a <= 12 && b >= 1 && b <= 12) out.push([Math.min(a, b), Math.max(a, b)]);
+    }
+    return out;
+  }
+
+  function nearestStockDate(windows, today) {
+    if (!windows || !windows.length) return null;
+    for (var pass = 0; pass < 2; pass++) {
+      var year = today.getFullYear() + pass;
+      for (var i = 0; i < windows.length; i++) {
+        var w = windows[i];
+        for (var mo = w[0]; mo <= w[1]; mo++) {
+          var d = new Date(year, mo - 1, 1);
+          // 已经在窗口里的月份，就从今天算起，不往回推到月初
+          if (pass === 0 && year === today.getFullYear() && mo === today.getMonth() + 1) d = today;
+          if (d >= today) return { date: d, window: w };
+        }
+      }
+    }
+    return null;
+  }
+
+  function rangeLabel(w) {
+    return w[1] > w[0] ? (w[0] + '-' + w[1] + '月') : (w[0] + '月');
+  }
+
+  // 返回 { date, season, species }；认不出品种或没季节信息时返回 null
+  function stockWindowFor(name) {
+    if (!name) return null;
+    var hit = null;
+    for (var i = 0; i < currentSpecies.length; i++) {
+      var s = currentSpecies[i];
+      if (!s || !s.name) continue;
+      if (s.name === name) { hit = s; break; }
+      if (!hit && (name.indexOf(s.name) >= 0 || s.name.indexOf(name) >= 0)) hit = s;
+    }
+    if (!hit) return null;
+    var season = hit.stockSeason || '';
+    var found = nearestStockDate(parseSeasonWindows(season), new Date());
+    if (!found) return null;
+    return { date: isoOf(found.date), season: rangeLabel(found.window), species: hit.name };
   }
 
   function statusLabel(status) {
@@ -6067,10 +6414,24 @@
   }
 
   function load() {
-    var id = speciesSel.value;
-    if (!id) return;
-    var stock = dateInput.value || todayISO();
-    var loc = locInput.value.trim();
+    var name = cropInput ? cropInput.value.trim() : '';
+    if (!name) {
+      result.innerHTML = '<div class="industry-empty">先填品种</div>';
+      return;
+    }
+    var id = resolveSpeciesId(name);
+    if (!id) {
+      result.innerHTML = '<div class="industry-empty">没认出水产名「' + name + '」，换用列表里的名字试试</div>';
+      return;
+    }
+    var stock = dateInput ? dateInput.value : '';
+    if (!stock) {
+      // 没人填过就自动落一个：品种自带放养季节 → 最近一天
+      var auto = stockWindowFor(name);
+      stock = auto ? auto.date : todayISO();
+      if (dateInput) dateInput.value = stock;
+    }
+    var loc = locInput ? locInput.value.trim() : '';
     result.innerHTML = '<div class="industry-empty">正在核对塘口条件…</div>';
     checkSuitability(id).then(function (verdict) {
       if (verdict && verdict.applicable === false) {
@@ -6085,11 +6446,10 @@
   }
 
   function checkSuitability(id) {
-    var wt = waterSel ? waterSel.value : '';
-    var sal = salinityInput && salinityInput.value !== '' ? salinityInput.value : '';
+    // 水型由地块种类决定：水域·海水 → 海水，鱼塘 / 水域·淡水 → 淡水
+    var wt = (typeSel && typeSel.value === 'seawater') ? 'sea' : 'fresh';
     var url = API_AQUA + '/site-evaluate?species=' + encodeURIComponent(id)
-      + '&waterType=' + encodeURIComponent(wt)
-      + (sal !== '' ? '&salinityPpt=' + encodeURIComponent(sal) : '');
+      + '&waterType=' + encodeURIComponent(wt);
     return fetch(url, { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (b) { return b && b.data ? b.data : null; })
@@ -6161,19 +6521,12 @@
     xhr.send();
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    load();
-  });
+  // 首页的「生成农事日历」在水域地块时会调到这里，不再单独绑一个提交按钮
+  window.__aquaGenerate = load;
+  // 放养日期那一格要显示「自动落在哪天」，页面拿这个函数取
+  window.__aquaStockWindow = stockWindowFor;
 
-  speciesSel.addEventListener('change', function () {
-    var id = speciesSel.value;
-    for (var i = 0; i < currentSpecies.length; i++) {
-      if (currentSpecies[i].id === id) { showIntro(currentSpecies[i]); return; }
-    }
-  });
-
-  dateInput.value = todayISO();
+  if (dateInput) dateInput.value = '';
   loadSpecies();
 })();
 
@@ -6233,12 +6586,14 @@
 
   function fillMonths() {
     monthSel.innerHTML = '';
-    var now = new Date().getMonth() + 1;
+    var ph = document.createElement('option');
+    ph.value = '';
+    ph.textContent = '选择月份';
+    monthSel.appendChild(ph);
     MONTHS.forEach(function (label, i) {
       var opt = document.createElement('option');
       opt.value = String(i + 1);
       opt.textContent = label;
-      if (i + 1 === now) opt.selected = true;
       monthSel.appendChild(opt);
     });
   }
@@ -6368,7 +6723,7 @@
   function resolveLocation(loud) {
     var text = (locInput.value || '').trim();
     if (!text) {
-      clearLoc('未填地点，将按默认地点（山东济宁）计算', 'warn');
+      clearLoc('先填地点，或点「用当前位置」', 'warn');
       return;
     }
     if (locState.name === text && locState.lat != null) return; // 已经解析过
@@ -6377,13 +6732,13 @@
     geocode(text).then(function (res) {
       var hit = res.hit;
       if (!hit) {
-        clearLoc('没能解析「' + text + '」，将按默认地点（山东济宁）计算；可换成更具体的市名', 'error');
+        clearLoc('没能解析「' + text + '」，换个更具体的市名再试', 'error');
         return;
       }
       var lat = parseFloat(hit.lat);
       var lon = parseFloat(hit.lon);
       if (!(lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180)) {
-        clearLoc('解析结果坐标异常，将按默认地点计算', 'error');
+        clearLoc('解析结果坐标异常，换个地名再试', 'error');
         return;
       }
       locState = { lat: lat, lon: lon, name: res.name, source: 'geocode' };
@@ -6393,7 +6748,7 @@
         + (hit.title && hit.title !== res.name ? '（' + hit.title + '）' : ''), 'ok');
       if (loud) showHint('地点已解析，可以获取推荐了');
     }).catch(function (err) {
-      clearLoc('地点解析服务不可用（' + (err.message || '网络异常') + '），将按默认地点计算', 'error');
+      clearLoc('地点解析服务不可用（' + (err.message || '网络异常') + '），稍后再试', 'error');
     });
   }
 
@@ -6419,8 +6774,18 @@
   function onSubmit(e) {
     e.preventDefault();
     var month = monthSel.value;
+    if (!month) {
+      setStatus('先选一个种植月份', 'warn');
+      monthSel.focus();
+      return;
+    }
 
     var text = (locInput.value || '').trim();
+    if (!text && locState.lat == null) {
+      setStatus('先填地点，或点「用当前位置」', 'warn');
+      locInput.focus();
+      return;
+    }
     if (text && (locState.lat == null || locState.name !== text)) {
       setStatus('正在解析地点…');
       geocode(text).then(function (res) {
@@ -6432,14 +6797,13 @@
             latInput.value = lat.toFixed(4);
             lonInput.value = lon.toFixed(4);
             setStatus('已解析「' + res.name + '」→ ' + lat.toFixed(2) + ', ' + lon.toFixed(2), 'ok');
+            doRequest(month);
+            return;
           }
-        } else {
-          clearLoc('没能解析「' + text + '」，本次按默认地点计算', 'error');
         }
-        doRequest(month);
+        clearLoc('没能解析「' + text + '」，换个更具体的市名再试', 'error');
       }).catch(function () {
-        clearLoc('地点解析服务不可用，本次按默认地点计算', 'error');
-        doRequest(month);
+        clearLoc('地点解析服务不可用，稍后再试', 'error');
       });
       return;
     }
@@ -6495,7 +6859,7 @@
   }
 
   function showHint(text) {
-    showMessage(text || '选择种植月份和地点，点「获取推荐」，这里会给出最适宜种植的作物');
+    showMessage(text || '选好月份和地点，点「获取推荐」');
   }
 
   function showMessage(text) {
@@ -6568,7 +6932,7 @@
         + Number(loc.lon).toFixed(2) + '）计算';
       locLine.classList.add('is-ok');
     } else {
-      locLine.textContent = '未解析到地点，本次按默认地点（山东济宁 35.07, 116.31）计算';
+      locLine.textContent = '地点未解析，结果仅供参考；换个更具体的市名会更准';
       locLine.classList.add('is-warn');
     }
     box.appendChild(locLine);
@@ -6666,7 +7030,7 @@
     if (r.sowMonths && r.sowMonths.length) {
       var sm = document.createElement('div');
       sm.className = 'recommend-sow-months';
-      sm.textContent = '适宜播种：' + r.sowMonths.map(function (m) { return m + '月'; }).join('、');
+      sm.textContent = '适宜播种：' + r.sowMonths.map(function (m) { return Number(m) + '月'; }).join('、');
       card.appendChild(sm);
     }
 
@@ -7435,6 +7799,8 @@
 (function () {
   var CHAT_API_URL = '/api/chat';
   var COLLAPSE_KEY = 'agritime.chatcollapsed';
+  var POS_KEY = 'agritime.ballpos';
+  var DRAG_THRESHOLD = 5;
 
   function chatIcon() {
     return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
@@ -7456,9 +7822,12 @@
     ball.className = 'floating-ball';
     ball.setAttribute('role', 'button');
     ball.setAttribute('tabindex', '0');
-    ball.setAttribute('aria-label', '农事智能问答');
+    ball.setAttribute('aria-label', '农事智能问答（按住可拖动）');
     ball.innerHTML = chatIcon();
-    ball.addEventListener('click', toggleChat);
+    ball.addEventListener('click', function (e) {
+      if (ball.dataset.suppressClick) { delete ball.dataset.suppressClick; return; }
+      toggleChat();
+    });
     ball.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleChat(); }
     });
@@ -7484,7 +7853,10 @@
     tab.setAttribute('aria-label', '展开农事问答');
     tab.title = '农事问答';
     tab.innerHTML = chatIcon();
-    tab.addEventListener('click', function () { setCollapsed(false); });
+    tab.addEventListener('click', function () {
+      if (tab.dataset.suppressClick) { delete tab.dataset.suppressClick; return; }
+      setCollapsed(false);
+    });
     document.body.appendChild(tab);
 
     var panel = document.createElement('div');
@@ -7497,7 +7869,140 @@
     document.getElementById('chat-send').addEventListener('click', sendMessage);
     document.getElementById('chat-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') sendMessage(); });
 
+    // 球和收起后的标签都能拖，位置记在本机
+    makeDraggable(dock, tab, ball, ball);
+    makeDraggable(dock, tab, tab, tab);
+    restorePos(dock, tab);
+    window.addEventListener('resize', function () { restorePos(dock, tab); });
+
     setCollapsed(readCollapsed());
+  }
+
+  /* ---- 悬浮球拖动：拖完记住位置，靠近左右边缘自动贴边 ---- */
+
+  function readPos() {
+    try {
+      var p = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+      if (p && isFinite(p.x) && isFinite(p.y)) return p;
+    } catch (e) { /* 隐私模式忽略 */ }
+    return null;
+  }
+
+  function savePos(p) {
+    try { localStorage.setItem(POS_KEY, JSON.stringify({ x: Math.round(p.x), y: Math.round(p.y) })); } catch (e) { /* 忽略 */ }
+  }
+
+  function clampX(x, w) {
+    return Math.max(8, Math.min(window.innerWidth - w - 8, x));
+  }
+
+  function clampY(y, h) {
+    return Math.max(8, Math.min(window.innerHeight - h - 8, y));
+  }
+
+  function place(dock, tab, x, y) {
+    var w = 44, h = 44;
+    var rect = dock.getBoundingClientRect();
+    if (rect.width) w = rect.width;
+    if (rect.height) h = rect.height;
+    var px = clampX(x, w), py = clampY(y, h);
+    dock.style.right = 'auto';
+    dock.style.bottom = 'auto';
+    dock.style.left = px + 'px';
+    dock.style.top = py + 'px';
+    if (tab) {
+      tab.style.right = 'auto';
+      tab.style.bottom = 'auto';
+      tab.style.left = Math.max(0, Math.min(window.innerWidth - 28, px + w - 14)) + 'px';
+      tab.style.top = Math.max(0, Math.min(window.innerHeight - 52, py + h / 2 - 26)) + 'px';
+    }
+    return { x: px, y: py };
+  }
+
+  function restorePos(dock, tab) {
+    var p = readPos();
+    if (!p) return;
+    place(dock, tab, p.x, p.y);
+  }
+
+  function makeDraggable(dock, tab, handle, target) {
+    var dragging = false, moved = false;
+    var startX = 0, startY = 0, startLeft = 0, startTop = 0, pid = null;
+
+    handle.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      var rect = target.getBoundingClientRect();
+      startLeft = rect.left;
+      startTop = rect.top;
+      startX = e.clientX;
+      startY = e.clientY;
+      moved = false;
+      dragging = true;
+      pid = e.pointerId;
+      try { handle.setPointerCapture(pid); } catch (err) { /* 旧浏览器忽略 */ }
+    });
+
+    handle.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (!moved && Math.abs(dx) + Math.abs(dy) < DRAG_THRESHOLD) return;
+      moved = true;
+      handle.classList.add('is-dragging');
+      document.body.classList.add('ball-dragging');
+      place(dock, tab, startLeft + dx, startTop + dy);
+      e.preventDefault();
+    });
+
+    function end(e) {
+      if (!dragging) return;
+      dragging = false;
+      handle.classList.remove('is-dragging');
+      document.body.classList.remove('ball-dragging');
+      try { handle.releasePointerCapture(pid); } catch (err) { /* 忽略 */ }
+      pid = null;
+      if (moved) {
+        // 拖完松手不当点击，避免顺手把问答面板打开
+        handle.dataset.suppressClick = '1';
+        var rect = dock.getBoundingClientRect();
+        var x = rect.left, y = rect.top;
+        // 吸附：靠边 1/6 屏内自动贴边
+        var edge = window.innerWidth / 6;
+        if (x < edge) x = 8;
+        else if (x + rect.width > window.innerWidth - edge) x = window.innerWidth - rect.width - 8;
+        savePos(place(dock, tab, x, y));
+        var panel = document.getElementById('chat-panel');
+        if (panel && panel.classList.contains('chat-panel--open')) positionPanel(panel);
+      }
+    }
+
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+    handle.addEventListener('click', function (e) {
+      // 拖动结束后紧跟的 click 不触发收起/展开
+      if (handle.dataset.suppressClick) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
+  }
+
+  function positionPanel(panel) {
+    var dock = document.querySelector('.floating-ball-dock');
+    var tab = document.querySelector('.chat-tab');
+    var anchor = null;
+    if (dock && !dock.classList.contains('is-hidden') && dock.getBoundingClientRect().width) {
+      anchor = dock.getBoundingClientRect();
+    } else if (tab && tab.classList.contains('is-shown')) {
+      anchor = tab.getBoundingClientRect();
+    }
+    if (!anchor) return;
+    var pw = panel.offsetWidth || 340;
+    var ph = panel.offsetHeight || 420;
+    var left = anchor.left + anchor.width / 2 - pw / 2;
+    var top = anchor.top - ph - 12;
+    if (top < 12) top = anchor.bottom + 12;
+    panel.style.right = 'auto';
+    panel.style.bottom = 'auto';
+    panel.style.left = Math.max(12, Math.min(window.innerWidth - pw - 12, Math.round(left))) + 'px';
+    panel.style.top = Math.max(12, Math.min(window.innerHeight - ph - 12, Math.round(top))) + 'px';
   }
 
   function setCollapsed(collapsed) {
@@ -7514,7 +8019,9 @@
 
   function toggleChat() {
     var panel = document.getElementById('chat-panel');
-    if (panel) panel.classList.toggle('chat-panel--open');
+    if (!panel) return;
+    var open = panel.classList.toggle('chat-panel--open');
+    if (open) positionPanel(panel);
   }
 
   function addMessage(role, text) {
@@ -7651,7 +8158,7 @@
     return { lat: wlat, lon: wlon };
   }
 
-  var MARKER_SVG = "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='40' viewBox='0 0 28 40'>" +
+  var MARKER_SVG = "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='40' viewBox='0 0 28 40' aria-hidden='true' focusable='false'>" +
     "<path d='M14 1C7.4 1 2 6.3 2 12.9 2 21.6 14 39 14 39s12-17.4 12-26.1C26 6.3 20.6 1 14 1z' " +
     "fill='#4a7c59' stroke='#ffffff' stroke-width='2'/><circle cx='14' cy='13' r='4.5' fill='#ffffff'/></svg>";
   var markerIcon = null;
@@ -9021,7 +9528,6 @@
     { id: 'calendar', label: '农事日历', icon: 'calendar', implemented: true },
     { id: 'recommend', label: '种植推荐', icon: 'sprout', implemented: true },
     { id: 'disease', label: '病害检查', icon: 'search', implemented: true },
-    { id: 'industry', label: '渔业养殖', icon: 'fish', implemented: true },
     { id: 'my', label: '我的', icon: 'user', implemented: true, children: [
       { id: 'plots', label: '我的地块', icon: 'pin', implemented: true },
       { id: 'my-crops', label: '我的作物', icon: 'leaf', implemented: true }
@@ -9064,6 +9570,8 @@
       btn.className = 'sidebar-item' + (entry.id === currentModule ? ' sidebar-item--active' : '');
       btn.setAttribute('data-module', entry.id);
       btn.setAttribute('aria-label', entry.label);
+      if (entry.id === currentModule) btn.setAttribute('aria-current', 'page');
+      if (entry.children) btn.setAttribute('aria-expanded', entry.id === currentModule ? 'true' : 'false');
       btn.innerHTML = '<span class="sidebar-icon">' + iconSvg(entry.icon) + '</span><span class="sidebar-label">' + entry.label + '</span>';
       if (entry.children) {
         btn.addEventListener('click', function () { toggleSubmenu(entry.id); });
@@ -9076,6 +9584,7 @@
           childBtn.type = 'button';
           childBtn.className = 'sidebar-item sidebar-item--sub' + (child.id === currentModule ? ' sidebar-item--active' : '');
           childBtn.setAttribute('data-module', child.id);
+          if (child.id === currentModule) childBtn.setAttribute('aria-current', 'page');
           childBtn.innerHTML = '<span class="sidebar-icon">' + iconSvg(child.icon) + '</span><span class="sidebar-label">' + child.label + '</span>';
           childBtn.addEventListener('click', function () { switchModule(child.id); });
           sub.appendChild(childBtn);
@@ -9096,7 +9605,10 @@
 
   function toggleSubmenu(id) {
     var sub = document.querySelector('.sidebar-submenu[data-parent="' + id + '"]');
-    if (sub) sub.classList.toggle('sidebar-submenu--open');
+    if (!sub) return;
+    var open = sub.classList.toggle('sidebar-submenu--open');
+    var parent = document.querySelector('.sidebar-item[data-module="' + id + '"]');
+    if (parent) parent.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
   function openParentOf(id) {
@@ -9141,7 +9653,10 @@
     if (nav) {
       var items = nav.querySelectorAll('.sidebar-item');
       items.forEach(function (item) {
-        item.classList.toggle('sidebar-item--active', item.getAttribute('data-module') === id);
+        var on = item.getAttribute('data-module') === id;
+        item.classList.toggle('sidebar-item--active', on);
+        if (on) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
       });
     }
     var panes = document.querySelectorAll('.content-pane');
@@ -10029,15 +10544,15 @@
     themeItem.innerHTML = '<span class="user-menu-icon">' + ic('sun') + '</span><span class="user-menu-row-label">外观主题</span>';
     var grid = el('div', 'theme-grid');
     var THEMES = [
-      { id: 'light', label: '稻米白', scene: 'rice', note: '素白底配稻绿，日常看最稳', colors: ['#f5f7f5', '#16a34a', '#ffffff', '#d9a21b'] },
-      { id: 'paddy', label: '稻田晨雾', scene: 'rice', note: '清晨水田的青绿，雾气压住饱和度', colors: ['#eef5ef', '#2f7d5d', '#ffffff', '#d9a21b'] },
-      { id: 'wheat', label: '麦浪金黄', scene: 'wheat', note: '麦熟时节的麦色，暖而不刺眼', colors: ['#faf4e3', '#9a5f0c', '#fffdf6', '#dda72a'] },
-      { id: 'rapeseed', label: '油菜花田', scene: 'bloom', note: '三月油菜花的黄绿撞色', colors: ['#f9f8e2', '#5f7f14', '#fffef6', '#e8b81c'] },
-      { id: 'terra', label: '红壤梯田', scene: 'terrace', note: '南方红壤的砖红，土气但有劲', colors: ['#f7ece5', '#a24a2f', '#fffaf7', '#d98918'] },
-      { id: 'barn', label: '谷仓木纸', scene: 'barn', note: '谷仓木头与牛皮纸，最像纸的底色', colors: ['#f4e8d6', '#8a5a2b', '#fdf7ec', '#c98a15'] },
-      { id: 'dark', label: '夜田墨绿', scene: 'night', note: '夜里下地看，不晃眼', colors: ['#0f1310', '#4ade80', '#161a17', '#f5d489'] },
-      { id: 'amoled', label: '黑土深夜', scene: 'soil', note: '纯黑省电，OLED 屏最省', colors: ['#000000', '#22c55e', '#0a0a0a', '#f5d489'] },
-      { id: 'system', label: '跟随系统', scene: 'system', note: '系统深色就深色，浅色就浅色', colors: ['#e9e9e9', '#888888', '#ffffff', '#e9b949'] }
+      { id: 'light', label: '云瓷白', scene: 'rice', note: '素白瓷底配淡稻绿，干净耐看', colors: ['#f6f7f5', '#146b41', '#ffffff', '#a98a55'] },
+      { id: 'paddy', label: '青釉晨雾', scene: 'rice', note: '青釉色水田，雾面质感更沉静', colors: ['#eef3f0', '#2c7157', '#fbfdfb', '#a2854f'] },
+      { id: 'wheat', label: '香槟麦浪', scene: 'wheat', note: '香槟金麦色，暖得克制', colors: ['#f8f4ea', '#8a6220', '#fffdf8', '#b08d45'] },
+      { id: 'rapeseed', label: '柔光菜花', scene: 'bloom', note: '黄绿撞色压成柔光，亮而不跳', colors: ['#f7f7e8', '#5a7426', '#fffefa', '#9a8a30'] },
+      { id: 'terra', label: '赤陶暖岩', scene: 'terrace', note: '赤陶砖红配米杏，温润有厚度', colors: ['#f7eee8', '#96503a', '#fffbf8', '#b07a52'] },
+      { id: 'barn', label: '驼棕纸格', scene: 'barn', note: '驼棕与牛皮纸，像精装书的封面', colors: ['#f5ecdf', '#7a5433', '#fffaf1', '#ad7947'] },
+      { id: 'dark', label: '曜石墨绿', scene: 'night', note: '石墨灰底、玉色点缀，夜间也高级', colors: ['#0c1011', '#79d3a6', '#14191a', '#d7ba8c'] },
+      { id: 'amoled', label: '曜黑钛银', scene: 'soil', note: '纯黑省电，冷银与暖金收边', colors: ['#000000', '#8be0b6', '#080a09', '#d7ba8c'] },
+      { id: 'system', label: '跟随系统', scene: 'system', note: '系统深色就深色，浅色就浅色', colors: ['#e9e9e9', '#888888', '#ffffff', '#d7ba8c'] }
     ];
     var currentPref = window.Theme ? window.Theme.get() : 'system';
     THEMES.forEach(function (t) {
@@ -10182,6 +10697,16 @@
   var pushing = false;
   var again = false;
   var statusEl = null;
+
+  var syncSettled = false;
+  var settleReady;
+  var readyPromise = new Promise(function (r) { settleReady = r; });
+
+  function settle(state) {
+    if (syncSettled) return;
+    syncSettled = true;
+    settleReady(state);
+  }
 
   function readArr(key) {
     try {
@@ -10353,9 +10878,13 @@
 
         window.dispatchEvent(new CustomEvent('agritime:data-synced'));
         setStatus('synced');
+        settle('synced');
+        return true;
       })
       .catch(function () {
         setStatus('local');
+        settle('local');
+        return false;
       });
   }
 
@@ -10416,7 +10945,11 @@
     });
   }
 
+  var hooked = false;
+
   function hookStores() {
+    if (hooked) return;
+    hooked = true;
     hookStore('MyCropsStore', ['add', 'update', 'remove', 'clear']);
     hookStore('MyPlotsStore', ['add', 'update', 'remove', 'clear']);
     hookStore('SensorsStore', ['add', 'remove', 'addReading']);
@@ -10424,19 +10957,23 @@
   }
 
   function boot() {
-    if (typeof fetch !== 'function') return;
-    fetch('/api/auth/me')
+    if (typeof fetch !== 'function') return Promise.resolve('unsupported');
+    return fetch('/api/auth/me')
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (d) {
         if (!d || !d.data || !d.data.user) {
           setStatus('guest');
-          return;
+          settle('guest');
+          return 'guest';
         }
         enabled = true;
         hookStores();
-        pull();
+        return pull().then(function (ok) { return ok ? 'synced' : 'local'; });
       })
-      .catch(function () { /* 接口不可用就当没登录 */ });
+      .catch(function () {
+        settle('local');
+        return 'local';
+      });
   }
 
   window.addEventListener('online', function () {
@@ -10449,7 +10986,10 @@
     pull: pull,
     push: push,
     conflicts: function () { return readArr(CONFLICT_KEY); },
-    isEnabled: function () { return enabled; }
+    isEnabled: function () { return enabled; },
+    ready: readyPromise,
+    isSettled: function () { return syncSettled; },
+    refresh: boot
   };
 
   if (document.readyState === 'loading') {
@@ -10545,10 +11085,17 @@
       btn.setAttribute('aria-pressed', elder ? 'true' : 'false');
       btn.classList.toggle('is-active', elder);
       btn.title = elder ? '当前为长辈模式，点击恢复标准字号' : '字太小？点这里切换长辈模式';
+      btn.setAttribute('aria-label', elder ? '长辈模式已打开，点一下恢复标准字号' : '长辈模式：把全站字放大');
       var label = btn.querySelector('[data-font-label]');
       if (label) label.textContent = elder ? '长辈模式已开' : '长辈模式';
     }
-    btn.addEventListener('click', function () { toggle(); paint(); });
+    btn.addEventListener('click', function () {
+      var mode = toggle();
+      paint();
+      if (window.A11y && window.A11y.announce) {
+        window.A11y.announce(mode === 'large' ? '已切换到长辈模式，字变大了' : '已恢复标准字号');
+      }
+    });
     paint();
   }
 
@@ -10562,6 +11109,197 @@
     window.FontScale = api;
     if (document.readyState !== 'loading') init();
     else document.addEventListener('DOMContentLoaded', init);
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})();
+
+/* ==== assets/js/a11y.js ==== */
+
+(function () {
+  'use strict';
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var pending = null;
+  var observer = null;
+
+  function hasVisibleText(el) {
+    var t = (el.textContent || '').replace(/\s+/g, '');
+    return t.length > 0;
+  }
+
+  function isNamed(el) {
+    if (el.getAttribute('aria-label')) return true;
+    if (el.getAttribute('aria-labelledby')) return true;
+    if (el.querySelector('title')) return true;
+    if (el.getAttribute('role') && el.getAttribute('role') !== 'presentation') return true;
+    return false;
+  }
+
+  function markDecorative(root) {
+    var tiles = root.querySelectorAll('.leaflet-tile, .leaflet-tile-container img');
+    for (var t = 0; t < tiles.length; t++) tiles[t].setAttribute('aria-hidden', 'true');
+
+    var pins = root.querySelectorAll('.leaflet-marker-icon svg, .agritime-marker svg');
+    for (var k = 0; k < pins.length; k++) {
+      pins[k].setAttribute('aria-hidden', 'true');
+      pins[k].setAttribute('focusable', 'false');
+    }
+
+    var icons = root.querySelectorAll('svg, i[class*="icon"], span[class*="icon"]');
+    for (var i = 0; i < icons.length; i++) {
+      var el = icons[i];
+      if (el.getAttribute('aria-hidden') === 'true') continue;
+      if (isNamed(el)) continue;
+      var btn = el.closest('button, a[href], [role="button"]');
+      if (btn && !hasVisibleText(btn)) {
+        if (!btn.getAttribute('aria-label')) continue;
+      }
+      el.setAttribute('aria-hidden', 'true');
+      if (el.tagName.toLowerCase() === 'svg') {
+        el.setAttribute('focusable', 'false');
+        if (!el.getAttribute('role')) el.setAttribute('role', 'presentation');
+      }
+    }
+  }
+
+  function nameIconButtons(root) {
+    var btns = root.querySelectorAll('button, a[href], [role="button"]');
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i];
+      if (btn.getAttribute('aria-label') || btn.getAttribute('aria-labelledby')) continue;
+      if (hasVisibleText(btn)) continue;
+      var label = btn.getAttribute('title') || btn.getAttribute('data-label') || '';
+      if (!label) {
+        var t = btn.querySelector('title');
+        label = t ? t.textContent : '';
+      }
+      if (label) btn.setAttribute('aria-label', label.trim());
+      else btn.setAttribute('data-a11y-noname', '1');
+    }
+  }
+
+  function fixTabIndex(root) {
+    var els = root.querySelectorAll('[tabindex]');
+    for (var i = 0; i < els.length; i++) {
+      var v = parseInt(els[i].getAttribute('tabindex'), 10);
+      if (v > 0) {
+        els[i].setAttribute('tabindex', '0');
+        els[i].setAttribute('data-tabindex-fixed', '1');
+      }
+    }
+  }
+
+  function ensureLandmark() {
+    var mains = document.querySelectorAll('main');
+    if (!mains.length) return;
+    for (var i = 0; i < mains.length; i++) {
+      if (!mains[i].id) mains[i].id = i === 0 ? 'main' : 'main-' + (i + 1);
+      if (!mains[i].getAttribute('tabindex')) mains[i].setAttribute('tabindex', '-1');
+    }
+  }
+
+  function liveRegion() {
+    var box = document.getElementById('a11y-live');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'a11y-live';
+      box.setAttribute('role', 'status');
+      box.setAttribute('aria-live', 'polite');
+      box.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(box);
+    }
+    return box;
+  }
+
+  function announce(message, assertive) {
+    if (!message) return;
+    var box = liveRegion();
+    if (assertive) box.setAttribute('aria-live', 'assertive');
+    else box.setAttribute('aria-live', 'polite');
+    box.textContent = '';
+    window.setTimeout(function () { box.textContent = message; }, 30);
+  }
+
+  function refresh(root) {
+    var scope = root || document.body;
+    if (!scope || !scope.querySelectorAll) return;
+    ensureLandmark();
+    markDecorative(scope);
+    nameIconButtons(scope);
+    fixTabIndex(scope);
+  }
+
+  function mountFontFab() {
+    if (document.getElementById('font-toggle')) return;
+    if (document.body.hasAttribute('data-no-a11y-fab')) return;
+    if (document.querySelector('.a11y-fab')) return;
+    if (!window.FontScale) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'a11y-fab';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3 19 9 5l6 14"/><path d="M5.4 14h7.2"/><path d="M16.5 19V9"/><path d="M14 11.5 16.5 9l2.5 2.5"/></svg>' +
+      '<span data-font-label>大字</span>';
+    document.body.appendChild(btn);
+
+    function paint() {
+      var elder = window.FontScale.get() === 'large';
+      btn.setAttribute('aria-pressed', elder ? 'true' : 'false');
+      btn.setAttribute('aria-label', elder ? '长辈模式已打开，点一下恢复标准字号' : '长辈模式：把全站字放大');
+      btn.title = btn.getAttribute('aria-label');
+      var label = btn.querySelector('[data-font-label]');
+      if (label) label.textContent = elder ? '标准字' : '大字';
+    }
+    btn.addEventListener('click', function () {
+      var mode = window.FontScale.toggle();
+      paint();
+      announce(mode === 'large' ? '已切换到长辈模式，字变大了' : '已恢复标准字号');
+    });
+    paint();
+  }
+
+  function schedule() {
+    if (pending) return;
+    pending = window.setTimeout(function () {
+      pending = null;
+      refresh(document.body);
+    }, 200);
+  }
+
+  function watch() {
+    if (observer || typeof MutationObserver === 'undefined') return;
+    observer = new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        if (records[i].addedNodes && records[i].addedNodes.length) { schedule(); return; }
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function init() {
+    refresh(document.body);
+    mountFontFab();
+    watch();
+  }
+
+  var api = {
+    refresh: refresh,
+    announce: announce,
+    mountFontFab: mountFontFab,
+    markDecorative: markDecorative,
+    nameIconButtons: nameIconButtons,
+    fixTabIndex: fixTabIndex
+  };
+
+  if (typeof window !== 'undefined') {
+    window.A11y = api;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();
@@ -10646,8 +11384,7 @@
     { id: 'calendar', icon: 'calendar', label: '生成日历', desc: '选作物 + 播期' },
     { id: 'plots', icon: 'pin', label: '我的地块', desc: '框地看评分' },
     { id: 'reminders', icon: 'bell', label: '提醒中心', desc: '急事先看' },
-    { id: 'disease', icon: 'search', label: '拍照问诊', desc: '病叶先看再用药' },
-    { id: 'industry', icon: 'fish', label: '渔业养殖', desc: '塘口能不能养' }
+    { id: 'disease', icon: 'search', label: '拍照问诊', desc: '病叶先看再用药' }
   ];
 
   var CERTAINTY_TAGS = {
@@ -10926,3 +11663,6 @@
   else renderEmpty(shell);
   renderEvidence(shell.evidence);
 })();
+
+
+

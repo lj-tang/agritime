@@ -4,6 +4,7 @@ import com.cropcalendar.api.AdminHandler;
 import com.cropcalendar.api.AquaHandler;
 import com.cropcalendar.api.AuthHandler;
 import com.cropcalendar.api.ChartHandler;
+import com.cropcalendar.api.ChatHandler;
 import com.cropcalendar.api.CostHandler;
 import com.cropcalendar.api.CropsHandler;
 import com.cropcalendar.api.DispatchHandler;
@@ -67,6 +68,7 @@ public class Server {
         server.createContext("/api/timeline", new TimelineHandler());
         server.createContext("/api/recognition", new RecognitionHandler());
         server.createContext("/api/chart", new ChartHandler());
+        server.createContext("/api/chat", new ChatHandler());
         server.createContext("/api/plots", new PlotHandler());
         // 更长的前缀优先匹配，所以 /api/plots/analyze 会走这里而不是上面的 PlotHandler
         server.createContext("/api/plots/analyze", new PlotAnalyzeHandler());

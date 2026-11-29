@@ -1,0 +1,459 @@
+/*
+ * 知农时 · 免登录派工页（W07）
+ *
+ * 这页是发到家里人手机上的：不登录、不装 App、点开就看。
+ * 所以字号整体比站内大一档——正文 20px 起、任务名 32px、按钮 56px 高，
+ * 一屏之内只回答四件事：谁、哪天、在哪、干什么。
+ *
+ * 三条自我约束：
+ *   1. 不引入地图，也不写任何坐标：这页要能随便转发，位置只到「东坡地」这个地名；
+ *   2. 颜色只做辅助，雨天、注意、过期都同时有文字，色弱也读得懂；
+ *   3. 只依赖 tokens.css（品牌绿 / 圆角 / 间距），不拉 common.css 的应用外壳。
+ */
+
+.dp-page {
+  /* 本页专用色板：与站内同一套语义色，但对比度按"太阳底下看手机"再抬一档 */
+  --dp-bg: #f3f0e6;
+  --dp-card: #ffffff;
+  --dp-ink: #1b2a20;
+  --dp-ink-soft: #435346;
+  --dp-muted: #5d6d61;
+  --dp-line: #e1dccb;
+  --dp-line-soft: #efeade;
+  --dp-brand: #1a7a4a;
+  --dp-brand-soft: #e6f4ec;
+  --dp-brand-line: #bcdcc8;
+  --dp-warn: #8a4b06;
+  --dp-warn-soft: #fff3df;
+  --dp-warn-line: #efd3a6;
+  --dp-rain: #1d4ed8;
+  --dp-rain-soft: #e9efff;
+  --dp-radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body.dp-page {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0 var(--space-4) calc(var(--space-6) * 2);
+  background: var(--dp-bg);
+  color: var(--dp-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC",
+    "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dp-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------- 页头 */
+
+.dp-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 2px 14px;
+}
+
+.dp-logo {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 11px;
+  background: var(--dp-brand);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dp-brand {
+  /* W09：这页整体按长辈版排，正文与标题都不低于 20px */
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.dp-brand small {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--dp-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ---------------------------------------------------------------- 卡片 */
+
+.dp-card {
+  background: var(--dp-card);
+  border: 1px solid var(--dp-line);
+  border-radius: var(--dp-radius);
+  box-shadow: 0 2px 8px rgba(40, 34, 12, 0.06);
+  padding: 22px 20px;
+}
+
+/* ---- 谁 + 哪天 ---- */
+
+.dp-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.dp-who {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.dp-sep {
+  font-size: 20px;
+  color: var(--dp-muted);
+}
+
+.dp-when {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--dp-ink-soft);
+}
+
+.dp-when .dp-week {
+  font-weight: 400;
+  color: var(--dp-muted);
+}
+
+/* ---- 在哪 ---- */
+
+.dp-plot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.dp-plot-icon {
+  flex: none;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ---- 干什么 ---- */
+
+.dp-tasks {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: dp-task;
+}
+
+.dp-task {
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid var(--dp-line-soft);
+}
+
+.dp-task:first-child {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
+
+/* 只有多项时才出现序号：一项活不该看起来像清单的第一条 */
+.dp-tasks--multi .dp-task {
+  position: relative;
+  padding-left: 44px;
+  counter-increment: dp-task;
+}
+
+.dp-tasks--multi .dp-task::before {
+  content: counter(dp-task);
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--dp-brand-soft);
+  color: var(--dp-brand);
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dp-tasks--multi .dp-task:first-child::before { top: 2px; }
+
+.dp-task-name {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+/* ---- 几个人 · 多久 · 带什么 ---- */
+
+.dp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dp-meta li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--dp-brand-soft);
+  border: 1px solid var(--dp-brand-line);
+  color: #14532d;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.dp-meta li.dp-meta--bring {
+  background: var(--dp-warn-soft);
+  border-color: var(--dp-warn-line);
+  color: var(--dp-warn);
+}
+
+/* ---- 天气 / 注意 ---- */
+
+.dp-weather {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--dp-rain-soft);
+  border: 1px solid #c9d7fb;
+  color: #17348f;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.dp-weather-icon { flex: none; line-height: 1.4; }
+
+/* 与天气重复时不再重复提示，所以"注意"只在有额外内容时出现 */
+.dp-advice {
+  margin: 10px 0 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--dp-warn-soft);
+  border: 1px solid var(--dp-warn-line);
+  color: var(--dp-warn);
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.dp-advice-label { font-weight: 700; }
+
+/* ---------------------------------------------------------------- 页脚 */
+
+.dp-foot {
+  margin-top: 16px;
+  padding: 0 4px;
+  color: var(--dp-muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.dp-foot p { margin: 0; }
+
+.dp-foot .dp-foot-note { margin-top: 6px; }
+
+.dp-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--dp-card);
+  border: 1px solid var(--dp-line);
+  color: var(--dp-ink-soft);
+  font-size: 15px;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+
+/* ---------------------------------------------------------------- 状态页 */
+
+.dp-state {
+  text-align: center;
+  padding: 40px 22px;
+}
+
+.dp-state-icon {
+  font-size: 46px;
+  line-height: 1;
+}
+
+.dp-state h1 {
+  margin: 14px 0 0;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.dp-state p {
+  margin: 10px auto 0;
+  max-width: 24em;
+  color: var(--dp-ink-soft);
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.dp-state .dp-state-hint {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--dp-warn-soft);
+  border: 1px solid var(--dp-warn-line);
+  color: var(--dp-warn);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.dp-state--expired .dp-state-icon { color: var(--dp-warn); }
+
+.dp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.dp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;   /* W09：长辈模式按钮 ≥60×60，本页整体就是"长辈版" */
+  padding: 0 22px;
+  border: 1px solid var(--dp-brand);
+  border-radius: 12px;
+  background: var(--dp-brand);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dp-btn--ghost {
+  background: var(--dp-card);
+  color: var(--dp-brand);
+}
+
+.dp-btn:focus-visible,
+.dp-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.dp-link {
+  color: var(--dp-brand);
+  text-decoration: underline;
+}
+
+.dp-skel {
+  margin-top: 14px;
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--dp-line-soft), #f7f5ec, var(--dp-line-soft));
+  background-size: 200% 100%;
+  animation: dp-shimmer 1.4s linear infinite;
+}
+
+.dp-skel--lg { height: 34px; margin-top: 20px; }
+.dp-skel--xl { height: 44px; margin-top: 22px; }
+.dp-skel--half { width: 38%; }
+.dp-skel--sm { width: 55%; }
+
+/* 只给读屏用的标题：页面上不占位置，但不让屏幕阅读器只念到一堆 <h2> */
+.dp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes dp-shimmer {
+  from { background-position: 0 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-skel { animation: none; }
+}
+
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- 深色 */
+
+@media (prefers-color-scheme: dark) {
+  .dp-page {
+    --dp-bg: #10140f;
+    --dp-card: #171d18;
+    --dp-ink: #ecf1ec;
+    --dp-ink-soft: #c2cbc3;
+    --dp-muted: #9aa69c;
+    --dp-line: #2b332c;
+    --dp-line-soft: #232a24;
+    --dp-brand: #4ade80;
+    --dp-brand-soft: #17301f;
+    --dp-brand-line: #2e5a3b;
+    --dp-warn: #fbbf24;
+    --dp-warn-soft: #2c2314;
+    --dp-warn-line: #5a4a28;
+    --dp-rain: #93c5fd;
+    --dp-rain-soft: #1a2536;
+  }
+
+  .dp-logo { color: #0d1b12; }
+  .dp-meta li { color: #86efac; }
+  .dp-weather { border-color: #2c3f60; color: #cfe0ff; }
+  .dp-btn { border-color: #4ade80; background: #4ade80; color: #0d1b12; }
+  .dp-btn--ghost { background: transparent; color: #4ade80; }
+  .dp-badge { background: #1d241e; }
+  .dp-skel { background: linear-gradient(90deg, #232a24, #2b332c, #232a24); background-size: 200% 100%; }
+  .dp-card { box-shadow: none; }
+}
+
+/* ---------------------------------------------------------------- 窄屏 */
+
+@media (max-width: 380px) {
+  .dp-task-name { font-size: 29px; }
+  .dp-who { font-size: 27px; }
+  .dp-meta li { font-size: 18px; }
+  .dp-actions .dp-btn { flex: 1 1 100%; }
+  /* 窄屏放不下一行时去掉悬空的分隔点，直接换行 */
+  .dp-sep { display: none; }
+}

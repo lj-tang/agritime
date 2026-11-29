@@ -1,0 +1,83 @@
+/* F05 · 作业回填与三统计 */
+.f05-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line, #e5e7eb);
+}
+.f05-label { font-size: calc(12px * var(--fs, 1)); color: var(--muted, #6b7280); }
+.f05-status {
+  font-size: calc(12px * var(--fs, 1));
+  font-weight: 700;
+  color: var(--muted-strong, #4b5563);
+}
+.f05-status.f05-done { color: var(--brand, #16a34a); }
+.f05-status.f05-delayed { color: #b45309; }
+.f05-status.f05-skipped { color: var(--muted, #6b7280); }
+.f05-btn {
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft, #4b5563);
+  font-size: calc(12px * var(--fs, 1));
+  cursor: pointer;
+}
+.f05-btn:hover { border-color: var(--brand, #16a34a); }
+.f05-btn.on { background: var(--brand, #16a34a); color: #fff; border-color: var(--brand, #16a34a); }
+.f05-delay-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 2px;
+  padding: 8px;
+  background: var(--bg, #f8f8f4);
+  border-radius: 8px;
+}
+.f05-delay-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: calc(11.5px * var(--fs, 1));
+  color: var(--muted-strong, #4b5563);
+}
+.f05-delay-save {
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brand, #16a34a);
+  color: #fff;
+  cursor: pointer;
+}
+
+.f05-stats {
+  margin: 12px 0 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--line, #e5e7eb);
+  border-left: 4px solid var(--brand, #16a34a);
+  border-radius: 12px;
+  background: var(--paper, #fff);
+}
+.f05-stats-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.f05-sample { font-size: calc(12px * var(--fs, 1)); color: #b45309; }
+.f05-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.f05-metric {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  background: var(--bg, #f8f8f4);
+  border-radius: 8px;
+}
+.f05-metric-label { font-size: calc(12px * var(--fs, 1)); color: var(--muted, #6b7280); }
+.f05-metric-value { font-size: calc(21px * var(--fs, 1)); color: var(--ink, #1f2937); }
+.f05-metric-sub { font-size: calc(10.5px * var(--fs, 1)); color: var(--muted, #6b7280); line-height: 1.4; }
+.f05-counts { margin: 8px 0 0; font-size: calc(12.5px * var(--fs, 1)); color: var(--ink-soft, #4b5563); }
+.f05-shift-list { margin: 6px 0 0; padding-left: 18px; font-size: calc(12px * var(--fs, 1)); color: var(--ink-soft, #4b5563); }
+.f05-note { color: var(--muted, #6b7280); }
+@media (max-width: 600px) { .f05-metrics { grid-template-columns: 1fr; } }

@@ -12,14 +12,18 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/common-logo.svg" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/common.css" />
+  <link rel="stylesheet" href="../assets/css/state.css" />
   <link rel="stylesheet" href="../assets/css/timeline.css" />
+  <link rel="stylesheet" href="../assets/css/completion.css" />
   <link rel="stylesheet" href="../components/location-picker/location-picker.css" />
   <link rel="stylesheet" href="../components/reminder-center/reminder-center.css" />
   <link rel="stylesheet" href="../assets/css/theme-dark.css" />
   <link rel="stylesheet" href="../assets/css/theme-decor.css" />
+  <link rel="stylesheet" href="../assets/css/a11y.css" />
 </head>
 <body>
-  <main class="page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <main id="main" class="page">
     <header class="brand">
       <div class="brand-row">
         <span class="brand-mark" aria-hidden="true">
@@ -94,7 +98,6 @@
     <div class="timeline-footer" id="footer" hidden>
       <button type="button" class="btn btn-ghost" onclick="window.location.href='index.html'">返回修改作物或日期</button>
     </div>
-    <div id="worklog-host"></div>
   </main>
 
   <script src="../assets/js/theme.js"></script>
@@ -106,7 +109,6 @@
   <script src="../assets/js/spray-plan-store.js"></script>
   <script src="../shared/utils/timeline-logic.js"></script>
   <script src="../assets/js/timeline-ui.js"></script>
-  <script src="../assets/js/worklog.js"></script>
   <script src="../components/location-picker/location-picker.js"></script>
   <!-- 时间线页已有内嵌提醒面板，不再挂悬浮铃铛 -->
   <script>window.__reminderCenterNoEntry = true;</script>
@@ -344,6 +346,17 @@
         bindDispatch(displayCropName, data);
       }
 
+      /** 把 labor.hours 翻成一眼能懂的量：2→2 小时、4→半天、8→一天 */
+      function durationLabel(hours) {
+        var h = Number(hours);
+        if (!h || h <= 0) return '';
+        if (h <= 2) return h + ' 小时';
+        if (h <= 4) return '半天';
+        if (h <= 6) return '大半天';
+        if (h <= 8) return '一天';
+        return '一天多';
+      }
+
       /**
        * 发给家里人（F01/F03）：把明天（没有就取最近一个未来节点）的活
        * 交给服务端压成 70 字摘要，签发一个免登录只读链接。
@@ -358,6 +371,15 @@
         var row = document.createElement('div');
         row.id = 'dispatch-row';
         row.className = 'tl-dispatch-row';
+
+        var who = document.createElement('input');
+        who.type = 'text';
+        who.id = 'dispatch-who';
+        who.className = 'tl-dispatch-who';
+        who.maxLength = 8;
+        who.placeholder = '给谁（如 李叔，可不填）';
+        who.setAttribute('aria-label', '这份活派给谁');
+        row.appendChild(who);
 
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -394,7 +416,17 @@
             var bring = '';
             var g = n.guidance || {};
             if (g.tools) bring = typeof g.tools === 'string' ? g.tools : (g.tools.join ? g.tools.join('、') : '');
-            return { name: n.name || n.operationType, date: n.date, bring: bring, advice: advice };
+            var labor = n.labor || {};
+            return {
+              name: n.name || n.operationType,
+              date: n.date,
+              bring: bring,
+              advice: advice,
+              // W07：派工页只显示「几个人 · 多久 · 带什么 · 什么天」，坐标一概不过去
+              weather: n.support || '',
+              people: labor.people || '',
+              duration: durationLabel(labor.hours)
+            };
           });
           if (!tasks.length) { out.hidden = false; out.textContent = '还没有可发的农活节点'; return; }
 
@@ -403,6 +435,7 @@
           // 时间线页只发 GET（既有约定），tasks 放进 query
           var qs = 'tasks=' + encodeURIComponent(JSON.stringify(tasks))
             + '&plotName=' + encodeURIComponent(cropName || '')
+            + '&assignee=' + encodeURIComponent((who.value || '').trim())
             + '&date=' + encodeURIComponent(tasks[0].date);
           fetch('/api/dispatch/preview?' + qs, { credentials: 'same-origin' })
             .then(function (r) { return r.json(); })
@@ -939,27 +972,8 @@
         var timeline = document.getElementById('timeline');
         timeline.innerHTML = '';
         var ctx = nodeCtx();
-        // F02 增量：病害排药后，规程里所有早于「最早可采收」的采收节点真正后移。
-        // 只改展示用的副本，不动 protocolNodes / overrides —— 别人做的 T22 改期推演不受影响。
-        var sprayHarvestFloor = null;
-        sprayNodes.forEach(function (n) {
-          if (n.name === '最早可采收' && n.date && (!sprayHarvestFloor || n.date < sprayHarvestFloor)) {
-            sprayHarvestFloor = n.date;
-          }
-        });
         // 规程节点与病害排药节点按日期混排；排药节点 index = -1（不参与改期推演）
-        var items = (currentNodes || []).map(function (n, i) {
-          var node = n;
-          if (sprayHarvestFloor && n.operationType === 'harvest' && n.date && n.date < sprayHarvestFloor) {
-            node = Object.assign({}, n, {
-              originalDate: n.date,
-              date: sprayHarvestFloor,
-              rescheduled: true,
-              support: (n.support || '') + ' · 因病害打药安全间隔，采收日由 ' + n.date + ' 后移至 ' + sprayHarvestFloor
-            });
-          }
-          return { n: node, i: i };
-        });
+        var items = (currentNodes || []).map(function (n, i) { return { n: n, i: i }; });
         sprayNodes.forEach(function (n) { items.push({ n: n, i: -1 }); });
         items.sort(function (a, b) {
           var da = a.n.date || '';
@@ -1058,8 +1072,6 @@
         currentNodes = window.TimelineLogic.applyOverrides(protocolNodes, overrides);
         renderTimelineNodes();
         document.getElementById('footer').hidden = false;
-        // F05：作业回填面板用当前节点生成回填清单（幂等重建，不动节点渲染）
-        if (window.WorkLog && window.WorkLog.mount) window.WorkLog.mount(data.nodes || []);
       }
 
       // 提醒档案变化（自动生成、手动设提醒、服务端同步回来）时，
@@ -1185,6 +1197,9 @@
     })();
   </script>
   <script src="../assets/js/evidence-drawer.js"></script>
+  <script src="../assets/js/completion.js"></script>
   <script src="../assets/js/pwa.js"></script>
+  <script src="../assets/js/font-scale.js"></script>
+  <script src="../assets/js/a11y.js"></script>
 </body>
 </html>

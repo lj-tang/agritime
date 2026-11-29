@@ -3,12 +3,12 @@
 .recommend-title { display: block; font-size: var(--font-title); font-weight: 800; letter-spacing: 1px; color: var(--ink); }
 .recommend-sub { display: block; margin-top: 6px; font-size: var(--font-body); color: var(--muted); }
 
-/* 左表单 + 右结果，两列 */
-.recommend-body { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 22px; align-items: start; }
-
+/* 上表单 + 下结果，宽屏表单使用多列字段，结果吃满可用宽度 */
+.recommend-body { display: block; }
 .recommend-form {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  box-shadow: var(--shadow-soft); padding: 20px; margin: 0; position: sticky; top: 20px;
+  box-shadow: var(--shadow-soft); padding: 20px; margin: 0 0 22px; position: static;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px;
 }
 .recommend-form .field { margin-bottom: 16px; }
 .recommend-form .field label { font-size: var(--font-body); font-weight: 600; color: var(--ink); }
@@ -31,6 +31,7 @@
 /* .btn 默认 width:100%，这里要能并排：让它按内容宽度分配，窄屏才换行 */
 .recommend-loc-row .btn { margin-top: 0; white-space: nowrap; width: auto; flex: 1 1 auto; }
 .recommend-loc-status { font-size: var(--font-aux); color: var(--muted); }
+.recommend-loc-row, .recommend-loc-status, .recommend-submit-row { grid-column: 1 / -1; }
 .recommend-submit-row { margin-top: 4px; }
 .recommend-submit-row .btn { margin-top: 0; width: 100%; }
 
@@ -83,9 +84,8 @@
 .recommend-card .recommend-sow-months { margin-top: auto; }
 .recommend-go { margin-top: 12px; align-self: stretch; }
 
-@media (max-width: 1023px) {
-  .recommend-body { grid-template-columns: 1fr; }
-  .recommend-form { position: static; }
+@media (max-width: 700px) {
+  .recommend-form { grid-template-columns: 1fr; }
 }
 
 /* ---------- V5 T16：地点来源、地块关联与推荐依据 ---------- */

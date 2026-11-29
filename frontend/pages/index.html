@@ -13,14 +13,53 @@
   <link rel="manifest" href="/manifest.json" />
   <!-- W01 性能：首页 18 个样式文件打包成 home.css（tools/build-home-bundle.py 生成，改源文件后要重新生成）。
        包内顺序与逐个引入完全一致，主题深色兜底/装饰层仍排在最后；leaflet 仍由 location-picker 按需引入 -->
-  <link rel="stylesheet" href="../assets/css/home.css" />
+  <link rel="stylesheet" href="../assets/css/home.css?v=20261129x" />
+  <link rel="stylesheet" href="../assets/css/home-layout.css?v=20261129x" />
   <!-- leaflet 的 css/js 由 location-picker 在首次打开地图时按需注入，首屏不加载（省约 160KB） -->
+  <style>
+    /* 页头退出登录入口：与长辈模式按钮同一行，未登录时不占位 */
+    .brand-actions {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .home-logout {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--tap);
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: var(--font-body);
+      color: var(--ink-soft);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .home-logout:hover {
+      color: var(--red);
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+    .home-logout[hidden] { display: none !important; }
+  </style>
 </head>
 <body data-layout="app">
 
-  <div id="loading-gate">
-    <div class="loading-gate-spinner"></div>
-    <span class="loading-gate-text">加载中…</span>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- W08：启动门控也是 loading 态——灰块保留首页布局，不转圈；weather-ready 或 3 秒兜底后撤掉 -->
+  <div id="loading-gate" role="status" aria-busy="true" aria-label="正在加载">
+    <div class="loading-gate-skel" aria-hidden="true">
+      <div class="ui-skel ui-skel--gate-hero"></div>
+      <div class="ui-skel ui-skel--gate-line"></div>
+      <div class="ui-skel ui-skel--gate-line ui-skel--gate-w60"></div>
+      <div class="ui-skel ui-skel--gate-line ui-skel--gate-w40"></div>
+    </div>
   </div>
 
   <button class="sidebar-burger" id="sidebar-burger" aria-label="菜单"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -32,165 +71,105 @@
     <nav class="sidebar-nav" id="sidebar-nav"></nav>
     <!-- 账号入口固定在左下角：登录态由 user-chip.js 查询后决定显示什么 -->
     <div class="sidebar-footer" id="sidebar-footer"></div>
+    <!-- 拖这根把手可以调侧栏宽度，双击回到默认 -->
+    <div class="sidebar-resizer" id="sidebar-resizer" role="separator" aria-orientation="vertical"
+         aria-label="拖动调整侧栏宽度" title="拖动调整宽度，双击恢复默认"></div>
   </aside>
 
   <div class="app-main">
-  <main class="page page--home">
+  <main id="main" class="page page--home">
     <header class="home-top">
-      <!-- W01：问候行三段信息全是复用——昵称来自 user-chip 的登录查询，节气本地算，天气读 weather-visual 的结果，不新发请求 -->
-      <p class="home-hello" id="home-hello">
-        <b id="hello-name">你好</b><span class="hello-sep">·</span><span id="hello-term"></span><span class="hello-sep">·</span><span id="hello-weather" hidden></span>
-      </p>
       <div class="brand-row">
         <div class="home-heading">
           <h1 class="home-title">农事日历</h1>
-          <p class="home-sub">选作物与播期，生成这一季能照着做的安排</p>
+          <p class="home-sub" id="home-sub">选作物与播期，生成这一季能照着做的安排</p>
         </div>
-        <!-- 字太小看不清？不用去设置里翻，页头一键切换长辈模式 -->
-        <button type="button" class="font-toggle" id="font-toggle" aria-pressed="false" title="字太小？点这里切换长辈模式">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 9 5l6 14"/><path d="M5.4 14h7.2"/><path d="M16.5 19V9"/><path d="M14 11.5 16.5 9l2.5 2.5"/></svg>
-          <span data-font-label>长辈模式</span>
-        </button>
+        <div class="brand-actions">
+          <button type="button" class="font-toggle" id="font-toggle" aria-pressed="false" title="字太小？点这里切换长辈模式">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 9 5l6 14"/><path d="M5.4 14h7.2"/><path d="M16.5 19V9"/><path d="M14 11.5 16.5 9l2.5 2.5"/></svg>
+            <span data-font-label>长辈模式</span>
+          </button>
+          <!-- 登录态才显示：一键退出并回到登录页 -->
+          <button type="button" class="home-logout" id="home-logout" hidden>退出登录</button>
+        </div>
       </div>
     </header>
 
-    <!-- P0·首访三步引导：一眼看懂这页能做什么，点过关闭就不再打扰 -->
-    <section class="onboard" id="onboard" role="region" aria-label="使用引导" hidden>
-      <div class="onboard-head">
-        <span class="onboard-title">三步，得到一季农事安排</span>
-        <button type="button" class="onboard-close" id="onboard-close" aria-label="关闭引导">×</button>
-      </div>
-      <ol class="onboard-steps">
-        <li><span class="onboard-step-n">1</span><span><b>选作物</b>：输入、点「常用」，或拍照识别</span></li>
-        <li><span class="onboard-step-n">2</span><span><b>定地点</b>：留空自动定位，或点「省/市」手动选</span></li>
-        <li><span class="onboard-step-n">3</span><span><b>生成日历</b>：播期自动推算，也可手动改</span></li>
-      </ol>
-    </section>
-
     <div class="weather-bg-layer" id="weather-bg-layer" aria-hidden="true"></div>
-    <div class="weather-card" id="weather-card" data-weather="default" data-season="auto" hidden>
-      <span class="weather-loc" id="weather-loc">--</span>
-      <span class="weather-temp" id="weather-temp">--°</span>
-      <span class="weather-desc" id="weather-desc">--</span>
-      <span class="weather-extra" id="weather-extra">--</span>
-      <span class="weather-farm" id="weather-farm" hidden></span>
-    </div>
 
-
-    <!-- W01：今日结论 + 金刚区 + 证据条；内容由 home-hero.js 按「我的作物」实时算 -->
-    <section class="home-hero" id="home-hero" aria-label="今日结论" hidden></section>
-
-    <!-- 二十四节气尺：左边是今天几号，右边是「上一个节气已过几天 / 距下一个还有几天」 -->
-    <section class="term-strip" id="term-strip" aria-label="二十四节气">
-      <div class="term-strip-head">
-        <span class="term-now" id="term-now">
-          <span class="term-today-tag">今天</span><span class="term-today-date">--</span><span class="term-today-week"></span>
-        </span>
+    <!-- 「今天」条：日期 + 天气压成一行，今日农事结论接在第二行。
+         两块内容各自保留原 id 与 JS 渲染逻辑（home.js / solar-terms.js 按 id 取元素）。 -->
+    <section class="card today-bar" id="today-card" aria-label="今天：日期与天气">
+      <div class="today-line">
+        <span class="today-date" id="term-now"><span class="term-today-tag">今天</span><span class="term-today-date">--</span><span class="term-today-week"></span></span>
         <span class="term-next" id="term-next"></span>
+        <span class="weather-card" id="weather-card" data-weather="default" data-season="auto" hidden>
+          <span class="weather-loc" id="weather-loc">--</span>
+          <span class="weather-temp" id="weather-temp">--°</span>
+          <span class="weather-desc" id="weather-desc">--</span>
+          <span class="weather-extra" id="weather-extra">--</span>
+        </span>
       </div>
-      <div class="term-ruler" id="term-ruler" role="img" aria-label="二十四节气刻度"></div>
-      <p class="term-tip" id="term-tip" hidden></p>
+      <p class="today-farm" id="weather-farm" hidden></p>
     </section>
 
-    <!-- P0·回访一步接上：上次查过什么，点一下就回填，不用重输 -->
-    <div class="continue-card" id="continue-card" hidden>
-      <span class="continue-title">继续上次</span>
-      <button type="button" class="continue-btn" id="continue-btn"></button>
-      <button type="button" class="continue-clear" id="continue-clear" aria-label="清除历史记录">清空</button>
-    </div>
 
-    <form class="card" id="timeline-form" novalidate>
-      <div class="field" id="field-crop">
-        <label for="crop">作物品种</label>
-        <input id="crop" name="crop" type="text" autocomplete="off" placeholder="如：水稻 / 小麦 / 番茄" />
-        <!-- 点开是全部品种，打字则边输边搜：下拉 + 搜索，不是纯文本框 -->
-        <button type="button" class="crop-toggle" id="crop-toggle" aria-label="展开作物列表" aria-expanded="false" aria-controls="crop-suggestions">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    <div id="home-stage-plant">
+    <form class="card home-form" id="timeline-form" novalidate>
+      <div class="home-form-head">
+        <h2>开始这一季的安排</h2>
+      </div>
+      <div class="home-form-grid">
+      <div class="field home-field-crop" id="field-crop">
+        <label for="crop">品种</label>
+        <input id="crop" name="crop" type="text" autocomplete="off" />
+        <!-- 水域地块时，这一格补上水产的候选名 -->
+        <datalist id="aqua-species-list"></datalist>
+        <!-- 拍照与语音并排在框内：同一颗相机图标，点开再二选一 -->
+        <button type="button" class="crop-media-btn" id="crop-media-btn"
+                aria-label="拍照或上传图片识别品种" aria-haspopup="true" aria-expanded="false" aria-controls="crop-media-menu">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.4-2h7.2L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
         </button>
+        <div class="crop-media-menu" id="crop-media-menu" hidden>
+          <button type="button" class="crop-media-item" data-media="camera">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.4-2h7.2L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+            拍照识别
+          </button>
+          <button type="button" class="crop-media-item" data-media="upload">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15l-5-4-6 6-3-3-4 4"/></svg>
+            从相册选
+          </button>
+        </div>
         <div class="suggestions" id="crop-suggestions"></div>
-        <p class="crop-alias-hint">输入「<b>稻子</b>」「<b>大米</b>」「<b>洋柿子</b>」这类说法也能找到对应的标准品种，选中后按标准名生成</p>
+        <!-- 真正的拍照 / 选图按钮留在菜单里，识别结果只是候选，点一下才填进输入框 -->
+        <div class="photo-channels" id="photo-channels" hidden>
+          <button type="button" class="btn btn-ghost" id="photo-btn" tabindex="-1" aria-hidden="true">拍照识别</button>
+          <button type="button" class="btn btn-ghost" id="upload-btn" tabindex="-1" aria-hidden="true">上传识别</button>
+        </div>
         <div class="error" id="error-crop">请输入作物品种</div>
         <p class="voice-hint" id="voice-hint" hidden></p>
       </div>
 
-      <!-- 首屏就能点：不打字也能试，评委不用想"我该种什么" -->
-      <div class="crop-quick" id="crop-quick" role="group" aria-label="常用作物快速选择">
-        <span class="crop-quick-label">常用</span>
-        <button type="button" class="crop-chip" data-crop="水稻">水稻</button>
-        <button type="button" class="crop-chip" data-crop="小麦">小麦</button>
-        <button type="button" class="crop-chip" data-crop="玉米">玉米</button>
-        <button type="button" class="crop-chip" data-crop="葡萄">葡萄</button>
-        <button type="button" class="crop-chip" data-crop="蓝莓">蓝莓</button>
-      </div>
-
-      <button type="button" class="demo-btn" id="demo-btn">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        试一试示例：水稻 · 江苏南京
-      </button>
-
-      <div class="field" id="field-sowing-date">
-        <label>播期 <span class="hint">不用填，按作物和地点自动推算</span></label>
-        <!-- 主路径：只给作物+地点，播期由服务端按适宜窗口和积温推算 -->
-        <div class="sow-auto" id="sow-auto">
-          <div class="sow-auto-body">
-            <!-- 三个占位小标签：还没选作物时就告诉用户"点了会得到什么" -->
-            <div class="sow-metrics" id="sow-metrics" role="group" aria-label="播期结论">
-              <div class="sow-metric is-empty" data-metric="window">
-                <span class="sow-metric-label" id="sow-window-label">适宜播期</span>
-                <span class="sow-metric-value" id="sow-window-value">待推算</span>
-              </div>
-              <div class="sow-metric is-empty" data-metric="latest">
-                <span class="sow-metric-label">最晚播期</span>
-                <span class="sow-metric-value" id="sow-latest-value">待推算</span>
-              </div>
-              <div class="sow-metric is-empty" data-metric="harvest">
-                <span class="sow-metric-label">预计收获</span>
-                <span class="sow-metric-value" id="sow-harvest-value">待推算</span>
-              </div>
-            </div>
-            <!-- P0·播期窗口直接亮在表单里，不用等点开节气推荐才看到 -->
-            <p class="sow-window-hint" id="sow-window-hint" hidden></p>
-            <!-- 只在"本地种不熟"这类结论场景出现，平时不占位 -->
-            <span class="sow-auto-main" id="sow-auto-main" hidden></span>
-            <span class="sow-auto-sub" id="sow-auto-sub"></span>
-            <!-- 城郊结合部：只提示，不打断（城里阳台、县城边大棚都是真实场景） -->
-            <span class="sow-auto-urban" id="sow-auto-urban" hidden></span>
-          </div>
-          <button type="button" class="sow-auto-edit" id="sow-auto-edit">手动指定</button>
-          <!-- 只在"本地露地种不熟"时出现：不推荐你种，但想看日历仍然可以看 -->
-          <button type="button" class="sow-auto-edit sow-auto-force" id="sow-auto-force" hidden>看参考日历</button>
-          <!-- 标点落在建成区核心时出现：说清理由，但把决定权留给用户 -->
-          <button type="button" class="sow-auto-edit sow-auto-force" id="sow-auto-urban-force" hidden>仍按这里生成</button>
-        </div>
-        <!-- 备用：想自己定播期的人仍然可以展开，不剥夺控制权 -->
-        <div class="sow-manual" id="sow-manual" hidden>
-          <label class="date-native" for="sow-date-native">
-            <span>选日期</span>
-            <input type="date" id="sow-date-native" />
-          </label>
-          <p class="date-picker-cap">也可以按年 / 月 / 日分开选</p>
-          <div class="date-picker" id="date-picker" title="可选范围：两年前至今天后 400 天" aria-label="可选范围：两年前至今天后 400 天">
-            <select id="date-year" aria-label="年"></select>
-            <select id="date-month" aria-label="月"></select>
-            <select id="date-day" aria-label="日"></select>
-          </div>
-          <p class="date-range-hint" id="date-range-hint">可选范围：两年前至今天后 400 天；不选则按适宜播期自动推荐</p>
-          <button type="button" class="term-sow-btn" id="term-sow-btn">不知道播种时间？按节气推荐</button>
-          <!-- 早于 / 晚于适宜播期会有什么代价，选了日子就告诉他 -->
-          <p class="sow-risk" id="sow-risk" hidden></p>
-        </div>
-        <!-- 唯一的数据源：主路径写"推算出的推荐日"，手动展开时写用户选的日子 -->
-        <input id="sowingDate" name="sowingDate" type="hidden" />
-        <div class="term-sow-hint" id="term-sow-hint" hidden></div>
-        <div class="error" id="error-sowingDate">播种日期不能晚于今天</div>
+      <div class="field" id="field-plot-type">
+        <label for="plot-type-select">地块种类</label>
+        <select id="plot-type-select" class="plot-type-select" name="plotType">
+          <option value="paddy">水田</option>
+          <option value="dryland" selected>旱地</option>
+          <option value="greenhouse">大棚</option>
+          <option value="facility">设施（温室 / 棚架）</option>
+          <option value="orchard">果园</option>
+          <option value="pond">鱼塘</option>
+          <option value="freshwater">水域 · 淡水</option>
+          <option value="seawater">水域 · 海水</option>
+        </select>
       </div>
 
       <div class="field" id="field-location">
         <label for="location">所在地</label>
-        <input id="location" name="location" type="text" autocomplete="off" placeholder="留空则按当前定位自动填入" />
+        <input id="location" name="location" type="text" autocomplete="off" />
         <button type="button" class="map-picker-btn" id="map-picker-btn" aria-label="地图标点"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
         <!-- P0·省/市选择器：不想给定位权限，也能一步说清地点 -->
-        <button type="button" class="region-pick-btn" id="region-pick-btn" aria-label="从省市选择" aria-haspopup="true" aria-expanded="false" aria-controls="region-picker">省/市</button>
+        <button type="button" class="region-pick-btn" id="region-pick-btn" aria-label="从省市选择" aria-haspopup="true" aria-expanded="false" aria-controls="region-picker">选省市</button>
         <div class="region-picker" id="region-picker" hidden>
           <select id="region-prov" aria-label="省份"></select>
           <select id="region-city" aria-label="城市"></select>
@@ -208,41 +187,91 @@
         <p class="plot-select-hint" id="plot-select-hint">关联地块后会校验茬口，并按地块面积换算总用量</p>
       </div>
 
-      <div class="sow-check" id="sow-check" hidden></div>
+      </div><!-- /home-form-grid -->
 
-      <button type="submit" class="btn btn-primary" id="generate-btn">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        生成时间线
-      </button>
-      <!-- 生成要几秒到几十秒，这里得一直有话说 -->
-      <div class="gen-loading" id="gen-loading" role="status" aria-live="polite">
-        <span class="gen-loading-spinner" aria-hidden="true"></span>
-        <span class="gen-loading-text" id="gen-loading-text">正在推算…</span>
+      <!-- 播期：默认自动推算，只给结论；想自己定的人折在高级选项里 -->
+      <div class="sow-brief" id="field-sowing-date">
+        <div class="sow-auto" id="sow-auto">
+          <div class="sow-auto-body">
+            <span class="sow-caption">播期按当地气候自动排</span>
+            <p class="sow-window-hint" id="sow-window-hint" hidden></p>
+            <span class="sow-auto-main" id="sow-auto-main" hidden></span>
+            <span class="sow-auto-sub" id="sow-auto-sub"></span>
+            <span class="sow-auto-urban" id="sow-auto-urban" hidden></span>
+          </div>
+          <button type="button" class="sow-auto-edit" id="sow-auto-edit">手动改</button>
+          <button type="button" class="sow-auto-edit sow-auto-force" id="sow-auto-force" hidden>看参考日历</button>
+          <button type="button" class="sow-auto-edit sow-auto-force" id="sow-auto-urban-force" hidden>仍按这里生成</button>
+        </div>
+
+        <details class="home-advanced" id="sow-advanced">
+          <summary>高级选项：手动指定播期</summary>
+          <div class="sow-manual" id="sow-manual" hidden>
+          <p class="date-picker-cap">按年 / 月 / 日选日期</p>
+          <div class="date-picker" id="date-picker" title="可选范围：两年前至今天后 400 天" aria-label="可选范围：两年前至今天后 400 天">
+            <select id="date-year" aria-label="年"></select>
+            <select id="date-month" aria-label="月"></select>
+            <select id="date-day" aria-label="日"></select>
+          </div>
+          <p class="date-range-hint" id="date-range-hint">可选范围：两年前至今天后 400 天；不选则按适宜播期自动推荐</p>
+          <button type="button" class="term-sow-btn" id="term-sow-btn">不知道播种时间？按节气推荐</button>
+          <!-- 早于 / 晚于适宜播期会有什么代价，选了日子就告诉他 -->
+          <p class="sow-risk" id="sow-risk" hidden></p>
+        </div>
+        </details>
+
+        <input id="sowingDate" name="sowingDate" type="hidden" />
+        <div class="term-sow-hint" id="term-sow-hint" hidden></div>
+        <div class="error" id="error-sowingDate">播种日期不能晚于今天</div>
       </div>
-      <div class="photo-channels">
-        <button type="button" class="btn btn-ghost" id="photo-btn">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h3l1.4-2h7.2L17 8h3v11H4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" stroke="currentColor" stroke-width="1.7"/></svg>
-          拍照
-        </button>
-        <button type="button" class="btn btn-ghost" id="upload-btn">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          上传 / 选图
-        </button>
+
+      <!-- 水域地块的放养日期：和播期同一套结构（自动结论 + 折叠的手动入口），切换时版面高度不变 -->
+      <div class="stock-date-field sow-brief" id="field-stock-date" hidden>
+        <div class="sow-auto" id="stock-auto">
+          <div class="sow-auto-body">
+            <span class="sow-caption">放养按品种季节自动排</span>
+            <span class="sow-auto-main" id="stock-auto-date">选好品种后给出</span>
+            <span class="sow-auto-sub" id="stock-auto-season" hidden></span>
+          </div>
+          <button type="button" class="sow-auto-edit" id="stock-auto-edit">手动改</button>
+        </div>
+        <details class="home-advanced" id="stock-advanced">
+          <summary>高级选项：手动指定放养日期</summary>
+          <div class="sow-manual" id="stock-manual">
+            <input type="hidden" id="industry-date" name="stockDate" />
+            <p class="date-picker-cap">按年 / 月 / 日选日期</p>
+            <div class="date-picker" id="stock-date-picker" title="可选范围：两年前至今天后 540 天" aria-label="可选范围：两年前至今天后 540 天">
+              <select id="stock-year" aria-label="年"></select>
+              <select id="stock-month" aria-label="月"></select>
+              <select id="stock-day" aria-label="日"></select>
+            </div>
+            <p class="date-range-hint" id="stock-range-hint">可选范围：两年前至今天后 540 天；不选则按品种的季节自动推荐</p>
+            <button type="button" class="term-sow-btn" id="stock-season-btn">不知道放养时间？按品种季节推荐</button>
+            <p class="sow-risk" id="stock-risk" hidden></p>
+          </div>
+        </details>
       </div>
-      <p class="photo-entry">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6.5v5.2c0 4.4 3.2 7.6 8 9.3 4.8-1.7 8-4.9 8-9.3V6.5z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
-        <span>识别只给候选，需你点一下确认</span>
-      </p>
+
+      <div class="home-submit-row">
+        <button type="submit" class="btn btn-primary" id="generate-btn">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          生成农事日历
+        </button>
+        <!-- 生成要几秒到几十秒，这里得一直有话说 -->
+        <div class="gen-loading" id="gen-loading" role="status" aria-live="polite">
+          <span class="gen-loading-spinner" aria-hidden="true"></span>
+          <span class="gen-loading-text" id="gen-loading-text">正在推算…</span>
+        </div>
+      </div>
+      <!-- 播期核对卡排在按钮下面：出现/收起都不带动按钮，切田水时也不会抽动 -->
+      <div class="sow-check" id="sow-check" hidden></div>
+      <!-- 水域生成的阶段日历排在这里，跟作物日历同一个位置 -->
+      <div id="industry-result"></div>
       <div class="toast" id="toast"></div>
     </form>
 
-    <div class="history hidden" id="history">
-      <div class="history-head">
-        <span class="history-title">最近查询</span>
-        <button type="button" class="history-clear" id="history-clear">清空</button>
-      </div>
-      <div class="history-list" id="history-list"></div>
-    </div>
+    </div><!-- /home-stage-plant -->
+
   </main>
   </div>
 
@@ -263,27 +292,29 @@
           <select id="recommend-month"></select>
         </div>
         <div class="field">
-          <label for="recommend-location">地点 <span class="hint">填了就会参与计算</span></label>
-          <input type="text" id="recommend-location" placeholder="如：山东济宁" autocomplete="off" />
+          <label for="recommend-location">地点</label>
+          <input type="text" id="recommend-location" autocomplete="off" />
           <!-- 和首页「所在地」同一个地图标点：精确到地块比只填市县准得多 -->
           <button type="button" class="map-picker-btn" id="recommend-map-btn" aria-label="地图标点" title="在地图上标点"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
           <div class="recommend-loc-row">
             <button type="button" class="btn btn-ghost" id="recommend-loc-btn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> 用当前位置</button>
             <button type="button" class="btn btn-ghost" id="recommend-resolve-btn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> 解析地点</button>
           </div>
-          <p class="recommend-loc-status" id="recommend-loc-status">未填地点时按默认地点（北京）计算</p>
+          <p class="recommend-loc-status" id="recommend-loc-status"></p>
         </div>
         <div class="field">
           <label for="recommend-plot">关联地块 <span class="hint">可选</span></label>
-          <select id="recommend-plot">
-            <option value="">不关联地块</option>
-          </select>
+          <div class="recommend-plot-row">
+            <select id="recommend-plot">
+              <option value="">不关联地块</option>
+            </select>
+            <div class="recommend-submit-row">
+              <button type="submit" class="btn btn-primary">获取推荐</button>
+            </div>
+          </div>
         </div>
         <input type="hidden" id="recommend-lat" value="" />
         <input type="hidden" id="recommend-lon" value="" />
-        <div class="recommend-submit-row">
-          <button type="submit" class="btn btn-primary">获取推荐</button>
-        </div>
       </form>
       <div id="recommend-result"></div>
       </div>
@@ -447,9 +478,9 @@
       <div class="disease-body">
       <form class="disease-form" id="disease-form">
         <div class="field">
-          <label for="disease-crop">作物</label>
+          <label for="disease-crop">作物 <span class="hint">可不选</span></label>
           <select id="disease-crop" name="crop">
-            <option value="">不确定（在全部作物里找）</option>
+            <option value="">全部作物</option>
             <option value="番茄">番茄</option>
             <option value="大蒜">大蒜</option>
             <option value="小麦">小麦</option>
@@ -461,79 +492,22 @@
           </select>
         </div>
         <div class="field">
-          <label for="disease-text">症状描述 <span class="hint">写清楚部位、颜色，有没有霉层或虫子</span></label>
-          <textarea id="disease-text" name="q" rows="3"
-            placeholder="例：叶片上有褐色斑点，边缘不清晰，湿度大时叶背有白色霉层"></textarea>
-        </div>
-        <div class="disease-photo-row">
-          <input type="file" id="disease-photo" accept="image/*" class="hidden" />
-          <button type="button" class="btn btn-ghost" id="disease-photo-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L8 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3l-1.5-2z"/><circle cx="12" cy="13" r="3.5"/></svg> 拍照 / 选图</button>
-          <span class="disease-photo-name" id="disease-photo-name"></span>
+          <label for="disease-text">症状描述</label>
+          <textarea id="disease-text" name="q" rows="3"></textarea>
         </div>
         <p class="disease-tip">图片只做颜色特征辅助（褐斑／黄化／白粉占比），不是识别模型，不承诺识别率；结论以文字描述与田间观察为准。</p>
         <div class="disease-actions">
-          <button type="submit" class="btn btn-primary">开始判断</button>
+          <div class="disease-photo-row">
+            <input type="file" id="disease-photo" accept="image/*" class="hidden" />
+            <button type="button" class="btn btn-ghost" id="disease-photo-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L8 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3l-1.5-2z"/><circle cx="12" cy="13" r="3.5"/></svg> 拍照 / 选图</button>
+            <span class="disease-photo-name" id="disease-photo-name"></span>
+          </div>
+          <button type="submit" class="btn btn-primary disease-submit">开始判断</button>
           <button type="button" class="btn btn-ghost" id="disease-reset">清空</button>
         </div>
       </form>
 
       <div id="disease-result"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="content-pane" data-module="industry" id="industry-pane">
-    <div class="industry-pane">
-      <div class="industry-header">
-        <span class="industry-title">渔业养殖</span>
-        <span class="industry-sub">选择品种和放养日期，按阶段生成生产日历；水温适宜度用气温近似，不是水温实测</span>
-      </div>
-      <div class="industry-body">
-        <form class="industry-form" id="industry-form">
-          <div class="industry-field">
-            <label for="industry-species">品种</label>
-            <select id="industry-species" name="species"></select>
-          </div>
-          <div class="industry-field">
-            <label for="industry-date">放养日期</label>
-            <input type="date" id="industry-date" name="stockDate" />
-          </div>
-          <div class="industry-field">
-            <label for="industry-watertype">塘口水型</label>
-            <div class="industry-watertype">
-              <select id="industry-watertype" name="waterType">
-                <option value="fresh">淡水</option>
-                <option value="brackish">半咸水</option>
-                <option value="sea">海水</option>
-              </select>
-              <input type="number" id="industry-salinity" name="salinity" min="0" max="45" step="0.1" placeholder="盐度 ‰（选填）" />
-            </div>
-            <p class="industry-hint">淡水塘选海水鱼会被判为不适用；盐度不填按水型保守估算</p>
-          </div>
-          <div class="industry-field">
-            <label for="industry-location">塘口所在地</label>
-            <div class="industry-loc-row">
-              <div class="industry-loc-input">
-                <input type="text" id="industry-location" name="location" placeholder="湖北省荆州市" value="湖北省荆州市" />
-                <button type="button" class="map-picker-btn" id="industry-map-btn" aria-label="地图标点" title="在地图上标点"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
-              </div>
-              <button type="button" class="btn btn-ghost" id="industry-locate">定位</button>
-            </div>
-            <p class="industry-hint" id="industry-loc-hint" hidden></p>
-          </div>
-          <div class="industry-field">
-            <label for="industry-plot">用我的地块</label>
-            <select id="industry-plot" name="plot">
-              <option value="">不选，按上面的地区估算</option>
-            </select>
-            <p class="industry-hint">选鱼塘后会直接用塘口坐标，不必再填地区</p>
-          </div>
-          <div class="industry-actions">
-            <button type="submit" class="btn btn-primary">生成生产日历</button>
-          </div>
-          <p class="industry-tip">塘口记录、投喂与成本核算仍建议在「我的地块 → 鱼塘」里做，本页只做品种规程与生产日历。</p>
-        </form>
-        <div id="industry-result"></div>
       </div>
     </div>
   </div>
@@ -643,7 +617,31 @@
 
   <!-- W01 性能：首页 36 个脚本 + pwa.js + home-hero.js 打包成 home.js（tools/build-home-bundle.py 生成）。
        执行顺序与原来逐个引入完全一致；页内 2000+ 行的业务逻辑仍是内联脚本，紧跟在本包之后执行 -->
-  <script src="../assets/js/home.js"></script>
+  <script src="../assets/js/home.js?v=20261129x"></script>
+  <script>
+    /* 页头「退出登录」：复用会话 Cookie，退出后回到登录页 */
+    (function () {
+      var btn = document.getElementById('home-logout');
+      if (!btn) return;
+      fetch('/api/auth/me')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var user = d && d.data && d.data.user;
+          if (!user) return;
+          btn.hidden = false;
+          btn.title = '当前账号：' + (user.nickname || user.username);
+        })
+        .catch(function () { /* 未登录时保持隐藏 */ });
+
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        btn.textContent = '退出中…';
+        fetch('/api/auth/logout', { method: 'POST' })
+          .catch(function () { /* 网络异常也按退出处理，Cookie 会在服务端过期 */ })
+          .then(function () { location.href = './auth.html'; });
+      });
+    })();
+  </script>
   <script>
     // 首页脚本外链只允许 file-guard.js + home.js；抽屉组件动态挂载，不破坏这条约束
     (function () { var s = document.createElement('script'); s.src = '/assets/js/evidence-drawer.js'; document.head.appendChild(s); })();
@@ -669,9 +667,6 @@
       var locationInput = document.getElementById('location');
       var suggestions = document.getElementById('crop-suggestions');
       var toast = document.getElementById('toast');
-      var historyBox = document.getElementById('history');
-      var historyList = document.getElementById('history-list');
-      var historyClear = document.getElementById('history-clear');
 
       var RANGE_BACK_DAYS = 730; /* @deprecated 改用 MIN_YEAR_OFFSET，保留以兼容既有测试断言 */
       var MIN_YEAR_OFFSET = 2;
@@ -913,23 +908,26 @@
        * 节气日期由 solar-terms.js 用通用公式算，不额外请求接口。
        */
       function renderTermStrip() {
+        // 节气尺已从首页移除，但「今天几号 / 距下个节气几天」仍要渲染，所以不能因缺 ruler 就整段退出
         var ruler = document.getElementById('term-ruler');
-        if (!ruler || !window.SolarTerms) return;
+        if (!window.SolarTerms) return;
         var today = new Date();
         var info = window.SolarTerms.current(today);
         var WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 
-        ruler.innerHTML = '';
-        (info.all || []).forEach(function (t, i) {
-          var tick = document.createElement('i');
-          var cls = '';
-          if (i % 6 === 0) cls += ' hi';
-          if (i === info.index) cls += ' is-now';
-          tick.className = cls.trim();
-          // 每一格都能 hover 出节气名与日期，不用猜
-          tick.title = t.name + ' · ' + t.md;
-          ruler.appendChild(tick);
-        });
+        if (ruler) {
+          ruler.innerHTML = '';
+          (info.all || []).forEach(function (t, i) {
+            var tick = document.createElement('i');
+            var cls = '';
+            if (i % 6 === 0) cls += ' hi';
+            if (i === info.index) cls += ' is-now';
+            tick.className = cls.trim();
+            // 每一格都能 hover 出节气名与日期，不用猜
+            tick.title = t.name + ' · ' + t.md;
+            ruler.appendChild(tick);
+          });
+        }
 
         // 左：今天几号、星期几
         var nowEl = document.getElementById('term-now');
@@ -988,6 +986,14 @@
       var suggestActive = -1;
       var suggestTimer = null;
 
+      /** 水域模式下品种这一格填的是鱼虾名，下拉不能再给作物表 */
+      function inAquaMode() { return !!window.__homeAquaMode; }
+
+      function aquaSpeciesList() {
+        var list = window.__AQUA_SPECIES;
+        return (list && list.length) ? list : [];
+      }
+
       function highlight(name, kw) {
         if (!kw) return document.createTextNode(name);
         var idx = name.indexOf(kw);
@@ -1030,12 +1036,17 @@
         cropInput.value = c.name;
         // 通用作物名（"水稻""小麦"）在作物库里有、但没有产地，city 为空；
         // 只在有产地时填地点，别把用户已填或已定位的地点清成空串
-        if (c.city) locationInput.value = c.city;
+        // 水产名不在作物库里，也不该按作物去预热规程
+        if (!inAquaMode()) {
+          if (c.city) locationInput.value = c.city;
+          warmCropProtocol(c.name);
+        } else if (typeof window.__refreshStockDate === 'function') {
+          window.__refreshStockDate();
+        }
         suggestions.classList.remove('show');
         setSuggestExpanded(false);
         suggestHits = [];
         suggestActive = -1;
-        warmCropProtocol(c.name);
       }
 
       // 手动输入完整作物名后（失焦触发 change）也预热一次
@@ -1052,12 +1063,33 @@
         suggestions.innerHTML = '';
         suggestHits = [];
         suggestActive = -1;
-        if (!kw) { suggestions.classList.remove('show'); return; }
+        if (inAquaMode()) { renderAquaSuggestions(kw); return; }
+        // 输入框为空（刚聚焦或删空了）→ 下拉给最近查询；一打字就走下面的模糊搜索
+        if (!kw) { renderRecentSuggestions(); return; }
         // T02：联想走后端 /api/crops?q=，别名/拼音/模糊由 CropRegistry 统一处理；
         // 网络失败时退回本地 matchCrop，保证离线也能打字。
         requestCropSuggestions(kw, function (matches) {
           renderSuggestionList(matches, kw);
         });
+      }
+
+      /** 水域下的品种候选：直接用接口给的 50 个水产名（含类别和放养季），不再问作物库 */
+      function renderAquaSuggestions(kw) {
+        var all = aquaSpeciesList();
+        if (!all.length) { renderSuggestionList([], kw); return; }
+        var hits = kw
+          ? all.filter(function (s) { return s.name.indexOf(kw) !== -1; })
+          : all.slice().sort(function (a, b) {
+              // 浏览时按养殖大类排，免得"淡水鱼—蟹类—淡水鱼"来回跳
+              var order = ['淡水鱼', '海水鱼', '虾类', '蟹类', '贝类', '海参', '爬行类', '两栖类', '软体类', '藻类'];
+              var ia = order.indexOf(a.category), ib = order.indexOf(b.category);
+              if (ia < 0) ia = order.length;
+              if (ib < 0) ib = order.length;
+              return ia - ib;
+            });
+        renderSuggestionList(hits.map(function (s) {
+          return { name: s.name, category: s.category, window: s.season, action: '', aqua: true };
+        }), kw);
       }
 
       var suggestTimer = null;
@@ -1068,6 +1100,11 @@
        * 用户不知道标准名时先浏览，知道个大概就打字，两种都能到同一个结果 —— 选中即标准名。
        */
       function openCropList() {
+        if (inAquaMode()) {
+          renderAquaSuggestions('');
+          setSuggestExpanded(true);
+          return;
+        }
         requestAllCrops(function (list) {
           if (!list.length) {
             showToast('品种列表暂时取不到，可直接输入品种名，例如「水稻」', 'error');
@@ -1160,7 +1197,7 @@
         if (!matches || !matches.length) { suggestions.classList.remove('show'); return; }
         var norm = matches.map(function (x) { return typeof x === 'string' ? { name: x } : x; });
         suggestHits = norm.map(function (o) {
-          var hit = findCrop(o.name);
+          var hit = (o.aqua || inAquaMode()) ? null : findCrop(o.name);
           return {
             name: o.name,
             city: hit ? hit.city : '',
@@ -1170,6 +1207,7 @@
             window: o.window || '',
             action: o.action || '',
             precision: o.precision || '',
+            aqua: !!o.aqua,
             hasProtocol: o.hasProtocol
           };
         });
@@ -1180,7 +1218,7 @@
         if (grouped) {
           var lead = document.createElement('div');
           lead.className = 'suggest-lead';
-          lead.textContent = '共 ' + suggestHits.length + ' 种作物 · 输入关键词可快速筛选';
+          lead.textContent = '共 ' + suggestHits.length + (inAquaMode() ? ' 种水产' : ' 种作物') + ' · 输入关键词可快速筛选';
           suggestions.appendChild(lead);
         }
 
@@ -1213,11 +1251,70 @@
         setSuggestExpanded(true);
       }
 
+      /**
+       * 输入框为空且聚焦时的下拉内容：最近查询（HistoryStore 按作物名去重，最多 10 条）。
+       * 点击行为与下方「最近查询」盒子一致：回填作物 + 地点 + 播期，并预热规程。
+       * 一旦有输入，renderSuggestions 会走 /api/crops?q= 的模糊搜索，这里不再参与。
+       */
+      function renderRecentSuggestions() {
+        if (inAquaMode()) { renderAquaSuggestions(''); return; }
+        var items = [];
+        if (window.HistoryStore) {
+          var seen = {};
+          window.HistoryStore.list().forEach(function (r) {
+            var n = ((r && r.cropName) || '').trim();
+            if (n && !seen[n]) { seen[n] = true; items.push(r); }
+          });
+        }
+        items = items.slice(0, 10);
+        if (!items.length) { suggestions.classList.remove('show'); setSuggestExpanded(false); return; }
+
+        suggestions.innerHTML = '';
+        suggestActive = -1;
+        var lead = document.createElement('div');
+        lead.className = 'suggest-lead';
+        lead.textContent = '最近查询 · 点一条直接回填';
+        suggestions.appendChild(lead);
+
+        items.forEach(function (it) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'suggest-name';
+          nameSpan.textContent = it.cropName;
+          btn.appendChild(nameSpan);
+          var meta = [it.sowDate, it.location].filter(Boolean).join(' · ');
+          if (meta) {
+            var metaSpan = document.createElement('span');
+            metaSpan.className = 'suggest-meta';
+            metaSpan.textContent = meta;
+            btn.appendChild(metaSpan);
+          }
+          btn.addEventListener('click', function () {
+            cropInput.value = it.cropName;
+            if (it.location) locationInput.value = it.location;
+            if (it.sowDate) { syncSelectsFromDate(it.sowDate); composeDate(); }
+            setInvalid('field-crop', false);
+            suggestions.classList.remove('show');
+            setSuggestExpanded(false);
+            suggestHits = [];
+            suggestActive = -1;
+            warmCropProtocol(it.cropName);
+          });
+          suggestions.appendChild(btn);
+        });
+
+        // 让 ↑↓ 在历史条目间移动；Enter 统一走对应 button 的 click（见 keydown 分支）
+        suggestHits = items.map(function (it) { return { name: it.cropName }; });
+        suggestions.classList.add('show');
+        setSuggestExpanded(true);
+      }
+
       /** 下拉右侧的一行说明：播期窗口 + 数据精度，让用户选之前就知道能不能直接排日历 */
       function metaOf(c) {
         var bits = [];
         // 野生菌的"窗口"是采收季，不能当成播种期展示
-        if (c.window && c.window.indexOf('不适用') < 0) bits.push((c.action || '播期') + ' ' + c.window);
+        if (c.window && c.window.indexOf('不适用') < 0) bits.push(c.aqua ? c.window : ((c.action || '播期') + ' ' + c.window));
         var p = c.precision;
         if (p === 'wild') bits.push('野生/共生');
         else if (p === 'researched') bits.push('已校核');
@@ -1289,15 +1386,22 @@
         }
         setInvalid('field-sowing-date', invalidDate);
         if (invalidDate) ok = false;
-        // 地点可留空：不填按默认地点（山东济宁 35.07/116.31）计算，不再阻断生成
-        setInvalid('field-location', false);
+        // 地点不再兜底：留空会按别的省算霜期与播期，用户还看不出来，所以直接拦下并说清怎么填
+        var locVal = locationInput ? locationInput.value.trim() : '';
+        var plotSelectEl = document.getElementById('plot-select');
+        var hasPlot = !!(plotSelectEl && plotSelectEl.value);
+        if (!locVal && !hasPlot) { ok = false; }
+        setInvalid('field-location', !locVal && !hasPlot);
         return ok;
       }
 
       var sowEditBtn = document.getElementById('sow-auto-edit');
+      var sowAdv = document.getElementById('sow-advanced');
       if (sowEditBtn && manualBox) {
         sowEditBtn.addEventListener('click', function () {
           var open = manualBox.hidden;   // 当前隐藏 → 这次要展开
+          // 手动播期现在折在 <details> 里：展开时把折叠也打开，否则按钮点了没反应
+          if (sowAdv) sowAdv.open = open;
           manualBox.hidden = !open;
           sowEditBtn.textContent = open ? '收起手动' : '手动指定';
           if (open) {
@@ -1319,6 +1423,26 @@
             var hint = document.getElementById('term-sow-hint');
             if (hint) hint.hidden = true;
           }
+        });
+      }
+
+      // 用户直接点开「高级选项」时，manualBox 也要跟着可见，否则折叠打开却是空的
+      if (sowAdv && manualBox) {
+        sowAdv.addEventListener('toggle', function () {
+          manualBox.hidden = !sowAdv.open;
+          if (sowAdv.open) {
+            syncNativeDate();
+            renderRisk();
+          } else {
+            sowingInput.value = '';
+            suggestedSowDate = '';
+            syncNativeDate();
+            var r = document.getElementById('sow-risk');
+            if (r) { r.hidden = true; r.textContent = ''; }
+            var h = document.getElementById('term-sow-hint');
+            if (h) h.hidden = true;
+          }
+          if (sowEditBtn) sowEditBtn.textContent = sowAdv.open ? '收起手动' : '手动改';
         });
       }
 
@@ -1447,7 +1571,14 @@
           suggestActive = (suggestActive - 1 + suggestHits.length) % suggestHits.length;
           updateSuggestActive();
         } else if (e.key === 'Enter') {
-          if (suggestActive >= 0) { e.preventDefault(); pickSuggestion(suggestHits[suggestActive]); }
+          if (suggestActive >= 0) {
+            e.preventDefault();
+            // 统一触发对应条目的 click：模糊搜索走 pickSuggestion，
+            // 最近查询走完整回填（作物 + 地点 + 播期），行为跟鼠标点选完全一致
+            var btns = suggestions.querySelectorAll('button');
+            if (btns[suggestActive]) btns[suggestActive].click();
+            else pickSuggestion(suggestHits[suggestActive]);
+          }
         } else if (e.key === 'Escape') {
           suggestions.classList.remove('show');
           setSuggestExpanded(false);
@@ -1601,54 +1732,11 @@
         });
       })();
 
-      function renderHistory() {
-        if (!window.HistoryStore) { historyBox.classList.add('hidden'); return; }
-        var items = window.HistoryStore.list();
-        historyList.innerHTML = '';
-        if (!items.length) { historyBox.classList.add('hidden'); return; }
-        items.forEach(function (it, idx) {
-          var row = document.createElement('div');
-          row.className = 'history-row';
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'history-item';
-          var label = [it.cropName, it.sowDate, it.location].filter(Boolean).join(' · ');
-          btn.textContent = label || '未命名';
-          btn.addEventListener('click', function () {
-            if (it.cropName) cropInput.value = it.cropName;
-            if (it.location) locationInput.value = it.location;
-            if (it.sowDate) { syncSelectsFromDate(it.sowDate); composeDate(); }
-            historyBox.classList.add('hidden');
-          });
-          var del = document.createElement('button');
-          del.type = 'button';
-          del.className = 'history-del';
-          del.textContent = '×';
-          del.setAttribute('aria-label', '删除此条');
-          del.addEventListener('click', function (e) {
-            e.stopPropagation();
-            window.HistoryStore.remove(idx);
-            renderHistory();
-          });
-          row.appendChild(btn);
-          row.appendChild(del);
-          historyList.appendChild(row);
-        });
-        historyBox.classList.remove('hidden');
-      }
-
       cropInput.addEventListener('focus', function () {
+        // 聚焦且没输入 → 历史直接进下拉（renderSuggestions('') 的路径），不再展开下方盒子
         if (!cropInput.value.trim() && window.HistoryStore && window.HistoryStore.list().length) {
-          renderHistory();
+          renderRecentSuggestions();
         }
-      });
-      cropInput.addEventListener('input', function () {
-        if (cropInput.value.trim()) historyBox.classList.add('hidden');
-      });
-
-      historyClear.addEventListener('click', function () {
-        if (window.HistoryStore) window.HistoryStore.clear();
-        renderHistory();
       });
 
       function resolveTimelineUrl() {
@@ -1697,14 +1785,21 @@
         window.__timelinePlotId = plot ? plot.plotId : '';
         window.__timelineAreaMu = plot && plot.area ? Number(plot.area) : 0;
         if (!hint) return;
+        var aqua = !!window.__homeAquaMode;
         if (!plot) {
-          hint.textContent = '关联地块后会校验茬口，并按地块面积换算总用量';
+          hint.textContent = aqua
+            ? '关联地块后按塘口面积换算苗种与饲料用量，不再校验茬口'
+            : '关联地块后会校验茬口，并按地块面积换算总用量';
         } else if (plot.area) {
-          hint.textContent = '「' + (plot.name || '地块') + '」' + plot.area + ' 亩 —— 用量按总面积换算，生成前会校验茬口';
+          hint.textContent = aqua
+            ? '「' + (plot.name || '地块') + '」' + plot.area + ' 亩 —— 苗种与饲料按总面积换算'
+            : '「' + (plot.name || '地块') + '」' + plot.area + ' 亩 —— 用量按总面积换算，生成前会校验茬口';
         } else {
           hint.textContent = '「' + (plot.name || '地块') + '」未填面积 —— 只给亩均用量，可在「我的地块」补录';
         }
       }
+      // 田/水切换后要重刷这一行文案，从另一个脚本里调得到
+      window.__refreshPlotHint = applyPlotSelection;
 
       function renderPlotSelect() {
         var sel = document.getElementById('plot-select');
@@ -1949,14 +2044,28 @@
         // 建议下拉还开着会盖住下面的播期结果卡片
         suggestions.classList.remove('show');
         setSuggestExpanded(false);
+        // 水域地块走养殖：同一份输入，只把产出的日历换成按阶段的生产计划
+        var typeEl = document.getElementById('plot-type-select');
+        var aquatic = !!(typeEl && /^(pond|freshwater|seawater)$/.test(typeEl.value));
+        if (aquatic) {
+          if (window.__aquaGenerate) window.__aquaGenerate();
+          return;
+        }
         if (!validate()) { setDemoBusy(false); showToast('请先补全并检查表单', 'error'); return; }
         var cropName = cropInput.value.trim();
         var location = locationInput.value.trim();
-        // 地点留空时按默认地点算，并明确告诉用户，而不是静默用别处天气
+        // 地点不兜底：留空但关联了地块，就用地块所在地；两者都没有就停下来让用户补
         if (!location) {
-          location = '山东济宁';
-          locationInput.value = '山东济宁';
-          showToast('未填地点，将按默认地点山东济宁计算', 'info');
+          var plotEl = document.getElementById('plot-select');
+          var plot = (plotEl && plotEl.value && window.MyPlotsStore)
+            ? window.MyPlotsStore.getById(plotEl.value) : null;
+          location = (plot && (plot.region || plot.name)) || '';
+          if (!location) {
+            setDemoBusy(false);
+            showToast('请填写所在地，或关联一块已标点的地块', 'error');
+            return;
+          }
+          if (plot.region) locationInput.value = plot.region;
         }
         var manualOpen = manualBox && !manualBox.hidden;
         var sowDate = (manualOpen && sowingInput.value) ? sowingInput.value : '';
@@ -2352,7 +2461,6 @@
             if (!name) return;
             cropInput.value = name;
             setInvalid('field-crop', false);
-            historyBox.classList.add('hidden');
             warmCropProtocol(name);
           });
         }
@@ -2377,7 +2485,6 @@
             window.__geoUnresolved = false;
             window.__demoMode = true;
             setInvalid('field-crop', false);
-            historyBox.classList.add('hidden');
             warmCropProtocol(DEMO_CROP);
             showToast('示例：水稻 · 江苏南京，正在推算播期…', 'info');
             setDemoBusy(true);
@@ -2386,17 +2493,10 @@
         }
       })();
 
-      // ---- 定位地名回填：让顶部天气与「所在地」说的是同一个地方 ----
+      // ---- 定位只用来画地图和取天气，不往「所在地」里预填文字 ----
       function applyLocatedPlace(d) {
-        if (!d || !d.name || d.lat == null || d.lon == null) return;
-        var cur = locationInput.value.trim();
-        // 用户自己写过就不动，只覆盖「空的」或「上次自动填的」
-        if (cur && locationInput.dataset.autofill !== '1') return;
-        locationInput.value = d.name;
-        locationInput.dataset.autofill = '1';
-        locationInput.placeholder = '已按定位填好，可改成更具体的市县';
-        // 定位坐标直接用，省掉一次地名解析；submit 时 text 对得上就不会重新解析
-        window.__resolvedLL = { lat: d.lat, lon: d.lon, title: d.name, text: d.name };
+        if (!d || d.lat == null || d.lon == null) return;
+        window.__geoHint = { lat: d.lat, lon: d.lon, name: d.name };
         // src=locate：这是城市级粗定位，不代表地块精确位置，不能拿它去判"是不是建成区"
         window.__markerLatLon = { lat: d.lat, lon: d.lon, src: 'locate' };
       }
@@ -2413,7 +2513,6 @@
       fillYears();
       renderTermStrip();
       setDefaultValues();
-      renderHistory();
       renderPlotSelect();
       (function () {
         var sel = document.getElementById('plot-select');
@@ -2433,5 +2532,319 @@
       })();
     })();
   </script>
+  <!-- 地块种类只是表单里的一格：选水域就改填放养日期，其余照旧按播期推算 -->
+  <script>
+  (function () {
+    var selects = document.querySelectorAll('.plot-type-select');
+    var typeSel = document.getElementById('plot-type-select');
+    if (!selects.length || !typeSel) return;
+
+    var AQUATIC = { pond: 1, freshwater: 1, seawater: 1 };
+    var sub = document.getElementById('home-sub');
+    var PLANT_SUB = '选作物与播期，生成这一季能照着做的安排';
+    var AQUA_SUB = '选水域、填品种，排出这一季的养殖安排';
+    var sowBrief = document.getElementById('field-sowing-date');
+    var stockField = document.getElementById('field-stock-date');
+    var plotHint = document.getElementById('plot-select-hint');
+    var crop = document.getElementById('crop');
+    var stockAutoDate = document.getElementById('stock-auto-date');
+    var stockAutoSeason = document.getElementById('stock-auto-season');
+    var stockInput = document.getElementById('industry-date');
+    var stockManual = false;
+    var prevAqua = null;
+
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+    function todayStr() {
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+
+    // 放养日期自动落点：品种 + 数据里的放养季节 → 最近一天；用户手改过就不再覆盖
+    function refreshStockDate() {
+      if (!stockAutoDate || stockManual) return;
+      var name = crop ? crop.value.trim() : '';
+      var win = (name && window.__aquaStockWindow) ? window.__aquaStockWindow(name) : null;
+      if (!win) {
+        stockAutoDate.textContent = name ? '按今天排期' : '选好品种后给出';
+        if (stockAutoSeason) stockAutoSeason.textContent = '';
+        if (stockInput) {
+          if (name && !stockInput.value) stockInput.value = todayStr();
+          if (!name) stockInput.value = '';
+        }
+        syncStockPickers(stockInput ? stockInput.value : '');
+        return;
+      }
+      stockAutoDate.textContent = win.date + (win.season ? ' · ' + win.season : '');
+      if (stockInput) stockInput.value = win.date;
+      syncStockPickers(win.date);
+    }
+
+    // 手动指定日期：和播期那块用同一套年 / 月 / 日下拉，不再出浏览器原生的 yyyy/mm/dd
+    var stockYear = document.getElementById('stock-year');
+    var stockMonth = document.getElementById('stock-month');
+    var stockDay = document.getElementById('stock-day');
+    var stockPickersReady = false;
+
+    function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+
+    function fillStockMonths() {
+      if (!stockMonth) return;
+      var y = stockYear && stockYear.value;
+      stockMonth.innerHTML = '';
+      stockMonth.appendChild(new Option('月', ''));
+      if (!y) { fillStockDays(); return; }
+      for (var m = 1; m <= 12; m++) stockMonth.appendChild(new Option(m + '月', String(m)));
+      fillStockDays();
+    }
+
+    function fillStockDays(keep) {
+      if (!stockDay) return;
+      var y = parseInt(stockYear && stockYear.value, 10);
+      var m = parseInt(stockMonth && stockMonth.value, 10);
+      var n = (y && m) ? daysInMonth(y, m) : 0;
+      var cur = keep != null ? keep : stockDay.value;
+      stockDay.innerHTML = '';
+      stockDay.appendChild(new Option('日', ''));
+      for (var d = 1; d <= n; d++) stockDay.appendChild(new Option(d + '日', String(d)));
+      if (cur && +cur <= n) stockDay.value = String(cur);
+    }
+
+    function buildStockPickers() {
+      if (!stockYear || stockPickersReady) return;
+      stockPickersReady = true;
+      var y = new Date().getFullYear();
+      stockYear.appendChild(new Option('年', ''));
+      for (var i = y - 2; i <= y + 2; i++) stockYear.appendChild(new Option(i + '年', String(i)));
+      fillStockMonths();
+    }
+
+    function syncStockPickers(dateStr) {
+      buildStockPickers();
+      if (!stockYear || !dateStr) return;
+      var parts = String(dateStr).split('-');
+      if (parts.length !== 3) return;
+      stockYear.value = parts[0];
+      fillStockMonths();
+      stockMonth.value = String(+parts[1]);
+      fillStockDays(String(+parts[2]));
+      stockDay.value = String(+parts[2]);
+    }
+
+    function composeStockPickers() {
+      var y = stockYear && stockYear.value;
+      var m = stockMonth && stockMonth.value;
+      var d = stockDay && stockDay.value;
+      if (!y || !m || !d) return '';
+      return y + '-' + pad2(+m) + '-' + pad2(+d);
+    }
+
+    [stockYear, stockMonth, stockDay].forEach(function (sel) {
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        if (sel === stockYear) fillStockMonths();
+        if (sel === stockMonth) fillStockDays('');
+        var v = composeStockPickers();
+        if (!v) return;
+        if (stockInput) stockInput.value = v;
+        stockManual = true;
+        if (stockAutoDate) stockAutoDate.textContent = v + ' · 手动指定';
+      });
+    });
+
+    // 「手动改」和播期那块同一个动作：开折叠、展开日期下拉
+    var stockAdv = document.getElementById('stock-advanced');
+    var stockEditBtn = document.getElementById('stock-auto-edit');
+    if (stockAdv && stockEditBtn) {
+      stockAdv.addEventListener('toggle', function () {
+        stockEditBtn.textContent = stockAdv.open ? '收起手动' : '手动改';
+      });
+      stockEditBtn.addEventListener('click', function () {
+        stockAdv.open = !stockAdv.open;
+        stockEditBtn.textContent = stockAdv.open ? '收起手动' : '手动改';
+      });
+    }
+
+    // 拿不准就退回自动：按品种的季节重新落一个最近的日子
+    var stockSeasonBtn = document.getElementById('stock-season-btn');
+    if (stockSeasonBtn) {
+      stockSeasonBtn.addEventListener('click', function () {
+        stockManual = false;
+        refreshStockDate();
+      });
+    }
+    buildStockPickers();
+
+    // 田↔水切换会换掉日期那一块：切之前记住按钮位置，切完把滚动补回来，眼睛不跟着跳
+    window.__refreshStockDate = refreshStockDate;
+
+    function apply(type) {
+      var isAqua = !!AQUATIC[type];
+      var anchor = document.getElementById('generate-btn');
+      var beforeY = anchor ? anchor.getBoundingClientRect().top : 0;
+      // 作物名和水产名不是一回事，跨了这条线就把旧值清掉，免得拿着草鱼去排播期
+      if (prevAqua !== null && prevAqua !== isAqua && crop) {
+        crop.value = '';
+        var sug = document.getElementById('crop-suggestions');
+        if (sug) sug.innerHTML = '';
+      }
+      prevAqua = isAqua;
+      if (sub) sub.textContent = isAqua ? AQUA_SUB : PLANT_SUB;
+      if (sowBrief) sowBrief.hidden = isAqua;
+      if (stockField) stockField.hidden = !isAqua;
+      if (isAqua) refreshStockDate();
+      // 茬口那行是种地的说法，水模式换成塘口口径，位置和高度都不动，切换时版面不抽
+      window.__homeAquaMode = isAqua;
+      if (plotHint) {
+        plotHint.hidden = false;
+        plotHint.style.visibility = '';
+      }
+      if (window.__refreshPlotHint) window.__refreshPlotHint();
+      // 播期核对卡是种地的提示，切到水域就收掉，不留上一轮的水稻结论
+      var sowCheck = document.getElementById('sow-check');
+      if (sowCheck && isAqua) { sowCheck.hidden = true; sowCheck.innerHTML = ''; }
+      if (crop) crop.removeAttribute('list');
+      var result = document.getElementById('industry-result');
+      if (result && !isAqua) result.innerHTML = '';
+      Array.prototype.forEach.call(selects, function (s) { s.value = type; });
+      try {
+        document.dispatchEvent(new CustomEvent('agritime:home-mode', { detail: { mode: isAqua ? 'aqua' : 'plant' } }));
+      } catch (e) { /* 老浏览器忽略 */ }
+      if (anchor) {
+        var delta = anchor.getBoundingClientRect().top - beforeY;
+        if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+      }
+    }
+
+    Array.prototype.forEach.call(selects, function (s) {
+      s.addEventListener('change', function () { apply(s.value); });
+    });
+
+    // 品种一改就重算放养日期（水域时才有意义）
+    if (crop) {
+      var stockTimer = null;
+      crop.addEventListener('input', function () {
+        if (!typeSel || !AQUATIC[typeSel.value]) return;
+        clearTimeout(stockTimer);
+        stockTimer = setTimeout(refreshStockDate, 300);
+      });
+    }
+
+    // 折叠里的日期控件：选了就用手选的，之后不再被自动值覆盖
+    if (stockInput) {
+      stockInput.addEventListener('change', function () {
+        if (!stockInput.value) return;
+        stockManual = true;
+        if (stockAutoDate) stockAutoDate.textContent = stockInput.value + ' · 手动指定';
+      });
+    }
+
+    apply(typeSel.value || 'dryland');
+  })();
+  </script>  <!-- 侧栏拖宽：拖动右边缘的把手，宽度记在本机，双击复位 -->
+  <script>
+  (function () {
+    var aside = document.getElementById('sidebar');
+    var handle = document.getElementById('sidebar-resizer');
+    if (!aside || !handle) return;
+
+    var KEY = 'agritime.sidebarW', MIN = 196, MAX = 380, DEFAULT = 216;
+
+    function setW(w) { document.documentElement.style.setProperty('--sidebar-w', Math.round(w) + 'px'); }
+    function now() { return aside.getBoundingClientRect().width || DEFAULT; }
+
+    try {
+      var saved = parseFloat(localStorage.getItem(KEY));
+      if (saved >= MIN && saved <= MAX) setW(saved);
+    } catch (e) { /* 隐私模式忽略 */ }
+
+    var active = false, startX = 0, startW = 0;
+
+    function isNarrow() { return window.innerWidth <= 900; }
+
+    function finish() {
+      if (!active) return;
+      active = false;
+      handle.classList.remove('is-dragging');
+      document.body.classList.remove('sidebar-resizing');
+      try { localStorage.setItem(KEY, String(Math.round(now()))); } catch (e) { /* 忽略 */ }
+    }
+
+    handle.addEventListener('pointerdown', function (e) {
+      if (isNarrow() || e.button !== 0) return;
+      active = true;
+      startX = e.clientX;
+      startW = now();
+      handle.classList.add('is-dragging');
+      document.body.classList.add('sidebar-resizing');
+      try { handle.setPointerCapture(e.pointerId); } catch (err) { /* 旧浏览器忽略 */ }
+      e.preventDefault();
+    });
+
+    handle.addEventListener('pointermove', function (e) {
+      if (!active) return;
+      setW(Math.min(MAX, Math.max(MIN, startW + (e.clientX - startX))));
+    });
+
+    handle.addEventListener('pointerup', finish);
+    handle.addEventListener('pointercancel', finish);
+    handle.addEventListener('lostpointercapture', finish);
+
+    // 键盘也能调：聚焦把手后按左右箭头
+    handle.setAttribute('tabindex', '0');
+    handle.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var w = now() + (e.key === 'ArrowRight' ? 16 : -16);
+      setW(Math.min(MAX, Math.max(MIN, w)));
+      try { localStorage.setItem(KEY, String(Math.round(Math.min(MAX, Math.max(MIN, w))))); } catch (err) { /* 忽略 */ }
+    });
+
+    handle.addEventListener('dblclick', function () {
+      try { localStorage.removeItem(KEY); } catch (e) { /* 忽略 */ }
+      setW(DEFAULT);
+    });
+  })();
+  </script>
+  <!-- 品种框内的相机图标：点开二选一（拍照 / 从相册选），再转交给原来的识别流程 -->
+  <script>
+  (function () {
+    var btn = document.getElementById('crop-media-btn');
+    var menu = document.getElementById('crop-media-menu');
+    if (!btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (menu.hidden) {
+        menu.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        close();
+      }
+    });
+
+    menu.addEventListener('click', function (e) {
+      var item = e.target.closest('.crop-media-item');
+      if (!item) return;
+      close();
+      var media = item.getAttribute('data-media');
+      var target = document.getElementById(media === 'camera' ? 'photo-btn' : 'upload-btn');
+      if (target) target.click();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (menu.hidden) return;
+      if (!menu.contains(e.target) && !btn.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+  </script>
 </body>
 </html>
+

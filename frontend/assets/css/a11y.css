@@ -1,0 +1,332 @@
+/*
+ * 知农时 · 适老化与无障碍层（W09）
+ *
+ * 这一层只做「让手能点中、让眼能看清、让键盘能走通」三件事，
+ * 不参与配色与版式设计——颜色全部读 tokens.css 的令牌，字号全部读四档令牌。
+ *
+ * 进包顺序：放在最后（theme-decor.css 之后）。原因：
+ *   · 触控下限要盖过各模块自己的 32/34px 按钮；
+ *   · 焦点环要盖过 common.css 的 box-shadow 版本（那圈 35% 透明绿在白底上只有 1.4:1）。
+ *
+ * 三条硬线（与验收脚本 work/w09/verify_w09.py 一一对应）：
+ *   1. 可点目标 ≥44×44，长辈模式 ≥60×60；
+ *   2. 键盘焦点必须可见（3px 深绿描边 + 2px 外扩，任何底色上都能看见）；
+ *   3. 装饰图标不进朗读、不抢焦点；状态不能只靠颜色区分。
+ */
+
+/* ---------- 1. 跳到主内容：键盘第一个 Tab 就能跳过导航 ---------- */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 16px;
+  font-size: var(--font-body);
+  font-weight: 600;
+  color: var(--on-brand);
+  background: var(--brand-fill);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.12s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+/* 主内容区被跳过链接指向时要能接住焦点，但不显示焦点框 */
+main:focus { outline: none; }
+
+/* ---------- 2. 焦点：深绿描边，任何底色上都可见 ---------- */
+:is(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* 被固定在页面边缘的控件（关闭按钮、抽屉把手）焦点环不要被裁掉 */
+.onboard-close:focus-visible,
+.sidebar-burger:focus-visible { outline-offset: 1px; }
+
+/* ---------- 3. 触控目标：44px 起步，长辈 60px ---------- */
+.btn,
+.font-toggle,
+.sidebar-item,
+.sidebar-burger,
+.onboard-close,
+.ev-trigger,
+.auth-tab,
+.aq-hero-edit,
+.aq-tab,
+.region-ok,
+.region-cancel,
+.my-plots-add,
+.my-crops-add,
+.icon-btn,
+[role="button"],
+summary,
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  /* 模块里普遍写了 min-height: 40px，这一层是无障碍下限，允许用 !important 盖回去 */
+  min-height: var(--tap) !important;
+}
+
+/* 纯图标按钮（只有 svg、没有文字）也要有 44 宽的落点 */
+.sidebar-burger,
+.onboard-close,
+.icon-btn,
+.font-toggle {
+  min-width: var(--tap);
+}
+
+/* 长辈模式：主按钮 60px；文字输入框不加高到 60，否则一屏放不下两行 */
+html[data-font-scale="elder"] .btn,
+html[data-font-scale="elder"] .font-toggle,
+html[data-font-scale="elder"] .sidebar-item,
+html[data-font-scale="elder"] .sidebar-burger,
+html[data-font-scale="elder"] .onboard-close,
+html[data-font-scale="elder"] .ev-trigger,
+html[data-font-scale="elder"] .auth-tab,
+html[data-font-scale="elder"] .region-ok,
+html[data-font-scale="elder"] .region-cancel,
+html[data-font-scale="elder"] .my-plots-add,
+html[data-font-scale="elder"] .my-crops-add,
+html[data-font-scale="elder"] [role="button"] {
+  min-height: var(--tap-elder);
+  min-width: var(--tap-elder);
+}
+
+/* 长辈模式下按钮里的字变大，按钮不能还死守一行高度把字裁掉 */
+html[data-font-scale="elder"] .btn { height: auto; line-height: 1.25; }
+
+/* ---------- 4. 颜色不是唯一信息通道 ---------- */
+/* 状态徽章统一带一个形状前缀：✓ 合格 / ! 注意 / × 不可行 / ? 待确认。
+   文字本身已经在徽章里，图形只是给色觉障碍用户的第二条线索。 */
+.aq-check-badge::before,
+.aq-verdict::before,
+.dz-badge::before {
+  font-weight: 700;
+  margin-right: 4px;
+}
+.aq-check-badge--pass::before,
+.aq-verdict--ok::before,
+.dz-badge--high::before { content: "✓"; }
+.aq-check-badge--warn::before,
+.aq-verdict--warn::before,
+.dz-badge--mid::before { content: "!"; }
+.aq-check-badge--fail::before,
+.aq-verdict--bad::before,
+.dz-badge--low::before { content: "×"; }
+.aq-check-badge--unknown::before,
+.aq-verdict--unknown::before { content: "?"; }
+
+/* 被划线表示「不可用」的节点，再加一层虚线框，不只靠删除线（细线在低视力下会消失） */
+.aq-node.is-blocked,
+.tl-node.is-spray-wait { text-decoration-thickness: 2px; }
+
+/* ---------- 5. 减少动效 / 高对比 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --line: #c9d2c9;
+    --line-soft: #d6ddd6;
+    --muted: #4b554d;
+    --ink-soft: #2b342c;
+  }
+  .btn,
+  .sidebar-item,
+  .font-toggle,
+  .ev-trigger { border-width: 2px; }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .sidebar-item,
+  .font-toggle,
+  .ev-trigger,
+  .aq-check-badge { border: 1px solid ButtonText; }
+  .skip-link { border: 2px solid LinkText; }
+}
+
+/* ---------- 6. 屏幕阅读器专用文本 ---------- */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 页面内播报区（aria-live）：视觉上不可见，但读屏会念 */
+#a11y-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ---------- 7. 能点击就不滑动 ---------- */
+/* 横向滚动条在触屏上常被当成"只能滑"，给一个可见的拖动提示与键盘可操作能力 */
+.hscroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.hscroll:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+/* ---------- 8. 没有页头开关的页面：右下角常驻「大字」开关 ---------- *//* 独立页（病害 / 渔业 / 时间线 / 账号 / 登录）页头没有位置放开关，
+   但需要它的人不该为了放大字先回首页。固定在下缘，避开 iPhone home 条。 */
+.a11y-fab {
+  position: fixed;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: var(--font-body);
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.a11y-fab:hover { border-color: var(--brand-line); color: var(--brand-ink); }
+.a11y-fab[aria-pressed="true"] {
+  color: var(--on-brand);
+  background: var(--brand-fill);
+  border-color: var(--brand-fill);
+}
+html[data-font-scale="elder"] .a11y-fab {
+  min-height: var(--tap-elder);
+  min-width: var(--tap-elder);
+}
+@media print { .a11y-fab, .skip-link { display: none; } }
+
+/* ---------- 9. 长辈模式下"一排控件"要能全看见，不用横向滑 ---------- */
+/* 页签 / 芯片行在 20px 字下会超出屏宽，横滑才能看到第 4 个页签，
+   这和「能点击就不滑动」相悖：直接换行，四个都在眼前。 */
+html[data-font-scale="elder"] .aq-tabs,
+html[data-font-scale="elder"] .aq-chips,
+html[data-font-scale="elder"] .crop-chips {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+html[data-font-scale="elder"] .aq-tabs::-webkit-scrollbar { display: none; }
+
+/* ---------- 10. 行内文字链接的点击热区 ---------- */
+/* 正文里的行内链接保留行内排布（否则整段文字会被拆行），
+   用上下内边距把热区撑到 44px，再用负外边距抵掉占位，视觉不动。 */
+.auth-switch a,
+.card-inline-link {
+  display: inline-block;
+  min-height: var(--tap);
+  padding: 11px 4px;
+  margin: -11px 0;
+}
+
+/* ---------- 11. 主文字归位：模块里写成 aux、实际是"这页能做什么"的说明 ---------- */
+/* 12px 只留给来源 / 时间 / 单位 / 徽章；下面这些是用户要读的内容，统一到正文档。 */
+.hero-tile-desc,
+.hero-evidence-text,
+.evidence-sources summary,
+#crop-resolved-hint,
+#crop-props-hint,
+#reminder-countdown,
+.tl-sec-label,
+.tl-labor,
+.tl-outlook,
+.rc-switch-label,
+.rc-item-detail,
+.rc-item-advice,
+.rc-settings-title,
+.rc-storage,
+.rc-op,
+.rc-tool-btn,
+.tl-edit-date,
+.tl-remind,
+.crop-chip,
+.term-tip,
+.hint,
+.sow-metric-label,
+#sow-window-label,
+legend,
+.aq-check-ask,
+.disease-sub {
+  font-size: var(--font-body);
+}
+
+/* ---------- 12. 所有按钮都够手指点 ---------- */
+/* 上面按类点名只能覆盖到"已知的那几个"，动态渲染的（完成 / 改期 / 设提醒 / 标为已读）
+   每次都可能漏。这里兜底：button 一律 ≥44px；只放过悬浮球上那个 28px 的收起角标。 */
+button { min-height: var(--tap) !important; min-width: var(--tap) !important; }
+button.floating-ball-hide { min-width: 28px !important; min-height: 28px !important; }
+.crop-chip { min-height: var(--tap); }
+
+/* 地图缩放按钮是 30×30 的 <a>，老人点不准，放大到 44 */
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+  width: var(--tap) !important;
+  height: var(--tap) !important;
+  line-height: var(--tap) !important;
+  font-size: var(--font-title) !important;
+}
+
+/* ---------- 13. 长辈模式：按钮统一 60px ---------- */
+.field .hint,
+.photo-channels span,
+.photo-channels .btn,
+.photo-entry span,
+#sow-auto-edit,
+#plot-select-hint {
+  font-size: var(--font-body);
+}
+
+html[data-font-scale="elder"] button:not(.floating-ball-hide),
+html[data-font-scale="elder"] a.btn,
+html[data-font-scale="elder"] .floating-ball,
+html[data-font-scale="elder"] .crop-chip {
+  min-height: var(--tap-elder) !important;
+  min-width: var(--tap-elder) !important;
+}
+
+/* ---------- 14. 长辈模式的留白 ---------- */
+/* 30px 的标题在手机上会被 44px 的汉堡按钮压住，顶部让出一行 */
+@media (max-width: 767px) {
+  html[data-font-scale="elder"] body[data-layout="app"] .page--home {
+    padding-top: 100px;
+  }
+}

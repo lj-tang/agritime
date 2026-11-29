@@ -19,7 +19,7 @@
 .my-crops-card-fields { font-size: var(--font-body); color: var(--ink-soft); line-height: 1.6; margin-bottom: 12px; }
 .my-crops-card-actions { display: flex; gap: 8px; }
 .my-crops-card-actions .btn { padding: 4px 12px; font-size: var(--font-aux); }
-.my-crops-form { max-width: 760px; display: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 20px; margin-bottom: 20px; }
+.my-crops-form { width: 100%; max-width: none; display: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 20px; margin-bottom: 20px; }
 .my-crops-form .field { margin-bottom: 12px; }
 .my-crops-form label { display: block; font-size: var(--font-body); color: var(--ink-soft); margin-bottom: 4px; }
 .my-crops-form input, .my-crops-form select, .my-crops-form textarea { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: var(--font-body); }

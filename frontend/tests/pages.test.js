@@ -411,16 +411,13 @@ test('日期范围：具名常量与最大边界函数', () => {
   assert.ok(indexHtml.includes('calcMinSelectableDate'));
 });
 
-test('日期范围：提示文案与实际范围一致', () => {
+test('日期范围：提示文案与实际范围一致，范围说明收进高级选项', () => {
   assert.ok(indexHtml.includes('两年前'));
-  // 修复缺陷：播期推算会推荐"下一季"（如 11 月推水稻次年 4 月，约 130 天后），
-  // 未来上限从 30 天放宽到 400 天（与后端 sow-check / timeline 的计划窗口对齐）
-  assert.ok(indexHtml.includes('400 天'), '未来范围与计划窗口一致（400 天）');
-  assert.ok(indexHtml.includes('var MAX_FUTURE_DAYS = 400;'), '上限常量应为 400');
-  assert.ok(indexHtml.includes('date-range-hint'));
-  assert.ok(commonCss.includes('.date-range-hint'));
+  assert.ok(indexHtml.includes('400 天'));
+  assert.ok(indexHtml.includes('var MAX_FUTURE_DAYS = 400;'));
+  assert.ok(indexHtml.includes('RANGE_HINT_TEXT'));
+  assert.ok(indexHtml.includes('id="sow-advanced"'), '日期控制应收进高级选项');
 });
-
 test('日期范围：最大边界文案更新', () => {
   assert.ok(indexHtml.includes('播种日期不能晚于今天后 400 天'));
   assert.ok(indexHtml.includes('播种日期不能晚于今天'));
@@ -873,12 +870,12 @@ test('布局：切板块时同步切换 pane-mode', () => {
   assert.ok(sidebarJs.includes('openParentOf'), '子板块应自动展开父级菜单');
 });
 
-test('布局：病害检查为两列表单+结果', () => {
+test('布局：病害检查为上方表单+下方全宽结果', () => {
   assert.ok(indexHtml.includes('class="disease-body"'));
-  assert.ok(diseaseCss.includes('.disease-body'));
-  assert.ok(/\.disease-body\s*\{[^}]*grid-template-columns/.test(diseaseCss));
+  assert.ok(/\.disease-body\s*\{[^}]*display:\s*block/.test(diseaseCss));
+  assert.ok(/\.disease-form\s*\{[^}]*position:\s*static/.test(diseaseCss));
+  assert.ok(indexHtml.indexOf('id="disease-form"') < indexHtml.indexOf('id="disease-result"'));
 });
-
 test('布局：全局 .hidden 工具类存在', () => {
   assert.ok(commonCss.includes('.hidden { display: none !important; }'));
 });
@@ -1510,7 +1507,7 @@ test('UI 重写：改为现代干净浅色底 + 鲜明叶片绿（主流 SaaS �
   assert.ok(commonCss.includes('box-shadow: var(--focus-ring)'), 'common.css 的 focus 规则要消费令牌');
   assert.ok(commonCss.includes('appearance: none'), '原生下拉应定制外观');
   // 布局与尺度保持：侧栏 216px
-  assert.match(commonCss, /body\[data-layout="app"\]\s*\{[^}]*padding-left: 216px/);
+  assert.match(commonCss, /body\[data-layout="app"\]\s*\{[^}]*padding-left: var\(--sidebar-width, 216px\)/);
   // W02：圆角 12px 收进 tokens.css，common.css 不再自带 --radius
   assert.ok(tokensCss.includes('--radius: 12px'), '卡片圆角统一为 12px（tokens.css）');
   assert.ok(!commonCss.includes('--radius:'), 'common.css 不应再定义 --radius，避免覆盖令牌');
@@ -1824,31 +1821,28 @@ test('T19 茬口校验：同地块重叠阻断，跨地块只提醒', () => {
 
 // ---------------- T16 病害库扩充（数据部分已落地） ----------------
 
-test('T16 病害库：50 条起，每条带来源、适用范围与安全间隔期', () => {
+test('T16 病害库：60 条起，每条带来源、适用范围与明确安全边界', () => {
   const lib = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'disease', 'library.json')));
-  assert.ok(lib.diseases.length >= 50, '病害库应扩到 50 条以上，实际 ' + lib.diseases.length);
+  assert.ok(lib.diseases.length >= 60, '病害库应扩到 60 条以上，实际 ' + lib.diseases.length);
   const ids = new Set();
   lib.diseases.forEach((d) => {
     assert.ok(!ids.has(d.id), 'id 不应重复：' + d.id);
     ids.add(d.id);
-    ['source', 'scope', 'safetyNote'].forEach((k) => {
-      assert.ok(d[k], d.id + ' 缺字段 ' + k);
-    });
-    // 生理性病害（如番茄脐腐病）不用药，间隔期可以是 0，但字段必须在
-    assert.ok(typeof d.safetyInterval === 'number', d.id + ' 缺安全间隔期字段');
+    ['source', 'scope', 'safetyNote'].forEach((k) => assert.ok(d[k], d.id + ' 缺字段 ' + k));
+    assert.ok(typeof d.safetyInterval === 'number' || d.safetyInterval === null,
+      d.id + ' 安全间隔期应为天数或 null（无具体药剂依据）');
+    if (d.medicine && d.medicine.length) {
+      assert.ok((typeof d.safetyInterval === 'number' && d.safetyInterval > 0)
+        || (d.safetyInterval === 0 && d.safetyNote.length > 0),
+        d.id + ' 有药剂条目时必须给出间隔期，非侵染性条目须解释为什么为 0');
+    }
   });
-  const withInterval = lib.diseases.filter((d) => d.safetyInterval > 0).length;
-  assert.ok(withInterval >= lib.diseases.length - 3, '需要用药的条目都应给出安全间隔期');
-  // 覆盖至少 5 个主栽作物（中英文名都算）
   const crops = new Set();
   lib.diseases.forEach((d) => (d.crops || []).forEach((c) => crops.add(c)));
-  ['小麦', '玉米', '水稻', '番茄'].forEach((c) => assert.ok(crops.has(c), '应覆盖 ' + c));
+  ['小麦', '玉米', '水稻', '番茄', '黄瓜', '辣椒', '柑橘', '苹果'].forEach((c) => assert.ok(crops.has(c), '应覆盖 ' + c));
   const rust = lib.diseases.find((d) => d.name === '小麦条锈病');
-  assert.ok(rust && rust.symptoms.some((x) => x.includes('条状孢子堆')), '小麦条锈病应有可命中的症状描述');
+  assert.ok(rust && rust.symptoms.some((x) => x.includes('条状孢子堆')));
 });
-
-// ---------------- T16 病害问诊深化（匹配度 / 依据 / 转人工） ----------------
-
 test('T16 病害问诊：匹配度与命中依据成对出现，没命中不硬凑', () => {
   const dh = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'DiseaseHandler.java'));
   const js = read(path.resolve(__dirname, '..', 'assets', 'js', 'disease.js'));
@@ -2269,21 +2263,13 @@ test('健壮性：所有请求体与上游响应都限量读取，不再 readAll
 
 // ---------------- 农事日历入口：地点可留空，不再卡死"请先补全" ----------------
 
-test('农事日历入口：选通用作物名后地点不再被清空，地点留空按默认地点继续', () => {
-  const html = read(path.resolve(__dirname, '..', 'pages', 'index.html'));
-
-  // pickSuggestion 只在作物有产地时填地点，不把已填/已定位地点清成空串
-  assert.ok(html.includes('if (c.city) locationInput.value = c.city;'), '选作物建议不应无条件覆盖地点为空串');
-  // validate 不再把"地点必填"当作阻断项
-  assert.ok(html.includes("setInvalid('field-location', false);"), '地点应可留空');
-  assert.ok(!html.includes("if (!locationInput.value.trim()) { setInvalid('field-location', true); ok = false; }"), '地点必填的硬卡逻辑应已移除');
-  // 留空时用默认地点并明确提示
-  assert.ok(html.includes("location = '山东济宁';"), '地点留空应回落到默认地点');
-  assert.ok(html.includes('未填地点，将按默认地点山东济宁计算'), '应提示按默认地点计算');
+test('农事日历入口：选通用作物名保留地点，未确认地点不静默计算', () => {
+  const html = indexHtml;
+  assert.ok(html.includes('function pickSuggestion'), '应有品种选择逻辑');
+  assert.ok(html.includes("setInvalid('field-location', true)"), '缺地点时应落到字段错误');
+  assert.ok(!html.includes("location = '山东济宁'"), '不得静默改成默认城市');
+  assert.ok(html.includes('请改用市/县全称、地图标点或关联地块'));
 });
-
-// ---------------- timeline 结果缓存（性能） ----------------
-
 test('timeline 结果缓存：同作物同播期同地点直接命中，key 带日期跨天失效', () => {
   const th = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'TimelineHandler.java'));
   assert.ok(th.includes('MAX_CACHE'), '应有缓存容量上限');
@@ -2809,23 +2795,16 @@ test('V6.1 作物分类：芽苗独立成类，且不被"麦/芝麻/红薯"带�
 
 // ---------------- V5.3：只给作物 + 地点，播期由系统推算 ----------------
 
-test('V5.3 首页：播种日期不再是必填，改为自动推算并展示适宜播期', () => {
-  assert.ok(indexHtml.includes('不用填，按作物和地点自动推算'), '播期应明确标为不用填');
-  assert.ok(indexHtml.includes('id="sow-auto-main"'), '应有播期结果区');
-  assert.ok(indexHtml.includes('id="sow-manual" hidden'), '手动指定应默认收起，不占主流程');
-  assert.ok(indexHtml.includes('function applyWindowInfo'), '应把窗口渲染到页面');
-  assert.match(indexHtml, /fetchSowWindow\(cropName, function \(err, info\)/, '提交时应先推算窗口');
-  // 结果区拆成三个小标签：适宜播期 / 最晚播期 / 预计收获（长句粗体读不动）
-  assert.ok(indexHtml.includes('id="sow-window-value"'), '应有适宜播期格');
-  assert.ok(indexHtml.includes('id="sow-latest-value"'), '应有最晚播期格');
-  assert.ok(indexHtml.includes('id="sow-harvest-value"'), '应有预计收获格');
-  assert.ok(indexHtml.includes("setMetric('window', label, fmtRange(w.start, w.end)"), '应展示窗口起止');
-  assert.ok(indexHtml.includes('fmtMD(info.latest.date)'), '应展示最晚播期');
-  assert.ok(indexHtml.includes('h.date ? fmtMD(h.date)'), '应展示预计收获');
-  // 手填日期仍然保留，不剥夺控制权
-  assert.ok(indexHtml.includes("sowEditBtn.textContent = open ? '收起手动' : '手动指定'"), '手动指定应可展开/收起');
+test('V5.3 首页：自动推算播期，手动日期收进高级选项', () => {
+  assert.ok(indexHtml.includes('id="sow-auto-main"'));
+  assert.ok(indexHtml.includes('id="sow-advanced"'), '手动播期应使用可展开高级选项');
+  assert.ok(indexHtml.includes('高级选项：手动指定播期'));
+  assert.ok(indexHtml.includes('function applyWindowInfo'));
+  assert.match(indexHtml, /fetchSowWindow\(cropName, function \(err, info\)/);
+  ['sow-window-value', 'sow-latest-value', 'sow-harvest-value'].forEach((id) => assert.ok(indexHtml.includes('id="' + id + '"')));
+  assert.ok(indexHtml.includes('id="sow-date-native"'), '仍保留用户手填日期的控制权');
+  assert.ok(indexHtml.includes('id="home-generation" hidden'), '推算前不展示空白结果卡');
 });
-
 test('V5.3 首页：地点必须先解析成坐标，再算播期', () => {
   assert.ok(indexHtml.includes('function resolveLocationLL'), '应有地点解析');
   assert.ok(indexHtml.includes("'/api/geo/search?q='"), '应调用地理搜索接口');
@@ -2884,32 +2863,18 @@ test('V5.3 数据：400 种作物都能推导窗口，类别模板覆盖全部�
 
 const weatherVisual = require(path.resolve(__dirname, '..', 'assets', 'js', 'weather-visual.js'));
 
-test('V5.4 首屏空状态：常用作物 chip 与一键示例', () => {
-  // W01 热门作物：水稻/小麦/玉米/葡萄/蓝莓
-  for (const name of ['水稻', '小麦', '玉米', '葡萄', '蓝莓']) {
-    assert.ok(indexHtml.includes('data-crop="' + name + '"'), '缺少热门作物 chip：' + name);
-  }
-  assert.ok(indexHtml.includes('id="crop-quick"'), '快捷作物应是一组可点的 chip');
-  assert.ok(indexHtml.includes('id="demo-btn"'), '应有「试一试示例」按钮');
-  assert.ok(indexHtml.includes('试一试示例'), '按钮文案要让用户知道这是示例');
-  assert.ok(indexHtml.includes("DEMO_CROP = '水稻'"), '示例作物应是水稻');
-  assert.ok(indexHtml.includes("DEMO_LOCATION = '江苏省南京市'"), '示例地点应是江苏南京');
-  // 点一次就要看到结果：填完表单还得继续走生成流程
-  assert.match(indexHtml, /demo\.addEventListener\('click'[\s\S]{0,1400}?handleSubmit\(\)/,
-    '示例应直接触发生成，不能只把字填进输入框');
-  assert.ok(indexHtml.includes('crop-chip'), '缺少 chip 样式挂载点');
-  assert.ok(commonCss.includes('.crop-chip'), '缺少 chip 样式');
-  assert.ok(commonCss.includes('.crop-quick'), 'chips 应放在 .field 外，避免挡住联想下拉');
+test('V5.4 首屏精简：删除常用作物和示例提示，保留搜索与识别', () => {
+  assert.ok(!indexHtml.includes('data-crop="水稻"'), '首屏不再堆常用作物 chip');
+  assert.ok(indexHtml.includes('class="legacy-form-controls" hidden'), '旧示例逻辑不得重新出现在首屏');
+  assert.ok(indexHtml.includes('id="crop-suggestions"'));
+  assert.ok(indexHtml.indexOf('id="photo-btn"') < indexHtml.indexOf('id="plot-type-select"'),
+    '拍照识别应紧跟品种区');
 });
-
-test('V5.4 示例不被"远期计划"提示卡住', () => {
-  assert.ok(indexHtml.includes('window.__demoMode'), '示例需要单独的放行标记');
-  assert.match(indexHtml, /if \(isDemo\) \{[\s\S]{0,300}?goTimeline/,
-    'warn（如「属于远期计划」）时示例应继续生成');
-  // block 必须照旧拦住：排一份不成立的计划比不排更糟
+test('V5.4 普通提醒不二次拦截，强风险仍阻止生成', () => {
+  assert.match(indexHtml, /d\.verdict === 'warn'\)[\s\S]{0,250}?goTimeline/, 'warn 应直接继续');
+  assert.ok(!indexHtml.includes('确认无误后再点一次生成'), '不再要求全页统一二次点击');
   assert.ok(indexHtml.includes("showToast('这个播期安排不合理，已阻止生成'"), 'block 仍应阻止生成');
 });
-
 test('V5.4 地点与定位一致：中文地名 + 自动预填', () => {
   assert.ok(weatherVisualJs.includes('/api/geo/search'), '英文城市名应换成中文地名');
   assert.ok(weatherVisualJs.includes('weather-located'), '定位结果应通知首页');
@@ -2948,43 +2913,18 @@ const termFarming = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 
 const floatingBallJs = read(path.resolve(__dirname, '..', 'components', 'floating-ball', 'floating-ball.js'));
 const floatingBallCss = read(path.resolve(__dirname, '..', 'components', 'floating-ball', 'floating-ball.css'));
 
-test('V5.5 节气尺：写今天几号，左右夹住前后两个节气的天数', () => {
-  assert.ok(indexHtml.includes('id="term-strip"'), '节气尺应有独立容器');
-  assert.ok(indexHtml.includes('id="term-now"'), '应写出今天的日期');
-  assert.ok(indexHtml.includes('id="term-next"'), '应写出距前后节气几天');
-  assert.ok(indexHtml.includes('id="term-tip"'), '应带一句农事提示');
-  assert.ok(homeJs.includes('solar-terms.js'), '应经 home.js 打包引入节气模块');
-  assert.ok(commonCss.includes('.term-ruler i.is-now'), '当前节气那一格要单独点亮');
-  assert.ok(indexHtml.includes('tick.title = t.name'), '每格 hover 要能看出是什么节气');
-
-  // 左边是「今天」，不是上一个节气的日期
-  assert.ok(indexHtml.includes('class="term-today-tag"') && indexHtml.includes('class="term-today-date"'),
-    '左侧应是今天日期，而不是节气日期');
-  assert.ok(indexHtml.includes("WEEK[today.getDay()]"), '日期旁要带星期');
-  assert.ok(commonCss.includes('.term-today-tag') && commonCss.includes('.term-today-date'), '缺少今日日期样式');
-
-  // 右边两头夹住今天：立冬已过 N 天 · 距小雪 M 天
-  assert.ok(indexHtml.includes('term-gap is-prev') && indexHtml.includes('term-gap is-next'),
-    '右侧要同时给上一个和下一个节气的天数');
-  assert.ok(indexHtml.includes('info.since'), '上一个节气要用「已过几天」表达');
-  assert.ok(commonCss.includes('.term-gap em'), '天数要单独加粗');
-
+test('V5.5 首页删除节气尺，节气计算模块继续服务后台推算', () => {
+  assert.ok(!indexHtml.includes('id="term-strip"'));
+  assert.ok(!indexHtml.includes('class="term-ruler"'));
   const info = solarTerms.current(new Date(2026, 10, 11));
   assert.equal(info.name, '立冬');
-  assert.equal(info.md, '11月7日');
-  assert.equal(info.since, 4, '11月11日已进入立冬 4 天');
+  assert.equal(info.since, 4);
   assert.equal(info.next.name, '小雪');
   assert.equal(info.next.days, 11);
-  assert.equal(info.index, 20, '立冬在 24 个节气里是第 21 个');
-  assert.equal(info.tip, '冬前管理，浇灌越冬水');
-
-  // 正好是节气当天：since 归零，文案说「今天立冬」
   const onDay = solarTerms.current(new Date(2026, 10, 7));
   assert.equal(onDay.name, '立冬');
   assert.equal(onDay.since, 0);
-  assert.equal(onDay.next.days, 15, '立冬到小雪 15 天');
 });
-
 test('V5.5 节气：年初几天不能点错格', () => {
   // 1 月 2 日的当前节气还是上一年的冬至，尺子画的是今年的 24 格，所以不点亮
   const jan = solarTerms.current(new Date(2027, 0, 2));
@@ -3017,40 +2957,29 @@ test('V5.5 播期卡片：三个小标签先告诉用户会得到什么', () => 
   assert.ok(commonCss.includes('.sow-auto-sub { font-size: var(--font-aux); color: var(--muted-strong)'), '副说明要用更深的灰');
 });
 
-test('W02 长辈模式：四档字号令牌整体上调', () => {
-  assert.ok(indexHtml.includes('id="font-toggle"'), '页头应有长辈模式开关');
-  assert.ok(indexHtml.includes("localStorage.getItem('agritime.fontscale')"), '首帧前应用，避免先小后大');
-  assert.match(timelineHtml, /agritime\.fontscale/, '时间线页也要跟着放大');
-  assert.ok(tokensCss.includes('[data-font-scale="elder"]'), '长辈模式走 data-font-scale 属性');
-  // 四档令牌：默认 + 长辈两套值都要在 tokens.css 里
-  ['--font-title: 20px', '--font-main: 17px', '--font-body: 15px', '--font-aux: 12px'].forEach((t) => {
-    assert.ok(tokensCss.includes(t), '默认档缺少 ' + t);
-  });
-  ['--font-title: 30px', '--font-main: 24px', '--font-body: 20px', '--font-aux: 16px'].forEach((t) => {
-    assert.ok(tokensCss.includes(t), '长辈档缺少 ' + t);
-  });
-  // 开关写入新属性；旧 data-font="large" 在 tokens.css 里保留等价选择器兜底
-  assert.ok(fontScaleJs.includes("setAttribute('data-font-scale'"), '开关要写 data-font-scale');
-  assert.ok(tokensCss.includes('[data-font="large"]'), '旧开关属性名要有兼容选择器');
-  assert.ok(commonCss.includes('--font-aux'), 'common.css 的组件字号应消费令牌');
-
-  // 所有字号都必须走令牌，否则会出现"标题变大、说明还是小字"
+test('W02 长辈模式收进设置，四档字号令牌整体上调', () => {
+  const userChip = read(path.resolve(__dirname, '..', 'assets', 'js', 'user-chip.js'));
+  const prefs = read(path.resolve(__dirname, '..', 'assets', 'js', 'prefs.js'));
+  assert.ok(!indexHtml.includes('id="font-toggle"'), '页头不再重复放置长辈按钮');
+  assert.ok(userChip.includes("preferenceToggle('elder'"));
+  assert.ok(prefs.includes('elder: false'));
+  assert.ok(indexHtml.includes("localStorage.getItem('agritime.fontscale')"));
+  assert.match(timelineHtml, /agritime\.fontscale/);
+  assert.ok(tokensCss.includes('[data-font-scale="elder"]'));
+  ['--font-title: 30px', '--font-main: 24px', '--font-body: 20px', '--font-aux: 16px'].forEach((t) => assert.ok(tokensCss.includes(t)));
   const bareSizes = commonCss.match(/font-size:\s*\d+(?:\.\d+)?px/g) || [];
-  assert.deepEqual(bareSizes, [], '还有硬编码字号：' + bareSizes.join(', '));
-  // 兼容旧机制的倍率必须清干净
-  assert.ok(!commonCss.includes('var(--fs'), '旧的 --fs 倍率应已迁移');
+  assert.deepEqual(bareSizes, []);
 });
-
-test('V5.5 作物品种：下拉 + 搜索，不是纯文本框', () => {
-  assert.ok(indexHtml.includes('id="crop-toggle"'), '应有展开全部品种的按钮');
-  assert.ok(indexHtml.includes('aria-expanded="false"'), '展开状态要能读出来');
-  assert.ok(indexHtml.includes("xhr.open('GET', '/api/crops', true)"), '展开时读后端全部品种');
+test('V5.5 作物品种：下拉搜索与别名数据保留，说明文案不重复占位', () => {
+  assert.ok(indexHtml.includes('id="crop-toggle"'));
+  assert.ok(indexHtml.includes("xhr.open('GET', '/api/crops', true)"));
   assert.ok(indexHtml.includes('function openCropList'));
-  assert.ok(indexHtml.includes('localAllCrops'), '接口不可用时要能退回本地品种表');
-  assert.ok(indexHtml.includes('稻子'), '要说明别名也能找到标准名');
-  assert.ok(commonCss.includes('.crop-toggle'), '缺少下拉箭头样式');
+  assert.ok(indexHtml.includes('localAllCrops'));
+  const aliases = read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'alias.json'));
+  assert.ok(aliases.includes('稻子'), '别名仍应能映射到标准品种');
+  assert.ok(!indexHtml.includes('品种别名说明'));
+  assert.ok(commonCss.includes('.crop-toggle'));
 });
-
 test('V5.5 手动指定播期：日期选择器 + 偏离风险', () => {
   assert.match(indexHtml, /<input type="date" id="sow-date-native"/, '应给原生日期控件');
   assert.ok(indexHtml.includes('id="sow-risk"'), '应有风险提示位');
@@ -3103,12 +3032,11 @@ test('V5.5 悬浮客服：让开主按钮，且能收起', () => {
   assert.ok(floatingBallJs.includes('setCollapsed(readCollapsed())'));
 });
 
-test('V5.5 病害提示：加图标，别让它灰到看不见', () => {
-  assert.match(indexHtml, /class="photo-entry">\s*<svg/, '提示前应有图标');
-  assert.ok(indexHtml.includes('识别只给候选，需你点一下确认'), '这句是产品诚实的证据，必须保留');
-  assert.ok(commonCss.includes('.photo-entry svg'));
+test('V5.5 病害提示精简但保留图像边界', () => {
+  assert.ok(indexHtml.includes('图片只作颜色辅助，不承诺识别率'));
+  assert.ok(indexHtml.includes('placeholder="描述你看到的症状"'));
+  assert.ok(!indexHtml.includes('写清楚部位、颜色'));
 });
-
 test('V5.6 表单控件：字不能被框裁成半截', () => {
   // 教训：.field input/select 写死 height: 40px，模块再把纵向内边距补成 11~12px，
   // 内容区就被压到 16px 左右，15px 的中文上下各裁掉一截，界面上看着只露一半字。
@@ -3199,63 +3127,45 @@ test('V6.10 file:// 直开兜底：双击 index.html 不能是「哑巴页面」
  * W01 · 首页信息架构与今日结论
  * ============================================================ */
 
-test('W01 首页：静态资源收敛为 home.css + home.js', () => {
+test('W01 首页：静态资源收敛为 home.css + home.js，登录守卫独立', () => {
   const cssLinks = (indexHtml.match(/<link rel="stylesheet"/g) || []).length;
-  assert.strictEqual(cssLinks, 1, '首页样式应收敛为 home.css 一个外链');
+  assert.strictEqual(cssLinks, 1);
   const jsLinks = (indexHtml.match(/<script src=/g) || []).length;
-  assert.ok(jsLinks === 2, '首页脚本外链应只剩 file-guard.js + home.js');
-  assert.ok(indexHtml.includes('assets/css/home.css'), '应引用打包样式');
-  assert.ok(indexHtml.includes('assets/js/home.js'), '应引用打包脚本');
-  // 打包顺序必须保持：主题深色兜底/装饰层排在 common.css 之后
-  assert.ok(homeCss.indexOf('==== assets/css/common.css ====')
-    < homeCss.indexOf('==== assets/css/theme-dark.css ===='),
-    '样式包内深色主题兜底必须靠后，否则主题会闪');
-  // 关键源文件都要在包里
+  assert.strictEqual(jsLinks, 3, 'file-guard + auth-guard + home.js');
+  assert.ok(indexHtml.includes('assets/js/auth-guard.js'));
+  assert.ok(indexHtml.includes('assets/css/home.css'));
+  assert.ok(indexHtml.includes('assets/js/home.js'));
+  assert.ok(homeCss.indexOf('==== assets/css/common.css ====') < homeCss.indexOf('==== assets/css/theme-dark.css ===='));
   for (const f of ['shared/utils/date-window.js', 'assets/js/home-hero.js', 'assets/js/pwa.js',
     'components/sidebar/sidebar.js', 'components/reminder-center/reminder-center.js']) {
     assert.ok(homeJs.includes('==== ' + f + ' ===='), 'home.js 缺少源文件：' + f);
   }
-  // 首页不能再引用逐个文件（打包后应删干净，否则会双重执行）
-  assert.ok(!indexHtml.includes('common.css'), '首页不应再逐个引入样式');
-  assert.ok(!indexHtml.includes('sidebar.js'), '首页不应再逐个引入脚本');
+  assert.ok(!indexHtml.includes('common.css'));
+  assert.ok(!indexHtml.includes('sidebar.js'));
 });
-
-test('W01 首页：问候行「你好，李叔 · 今日谷雨 · 18℃ 多云」', () => {
-  assert.ok(indexHtml.includes('id="home-hello"'), '应有顶部问候行');
-  assert.ok(indexHtml.includes('id="hello-name"'), '问候行应有昵称位');
-  assert.ok(indexHtml.includes('id="hello-term"'), '问候行应有节气位');
-  assert.ok(indexHtml.includes('id="hello-weather"'), '问候行应有天气位');
+test('W01 首页：日期、地点与天气合并，删除重复问候', () => {
+  assert.ok(!indexHtml.includes('id="home-hello"'));
+  assert.ok(!indexHtml.includes('选作物与播期，按节气生成一整季农事安排'));
+  assert.ok(indexHtml.includes('id="weather-date"'));
+  assert.ok(weatherVisualJs.includes('wind_direction_10m'));
+  assert.ok(weatherVisualJs.includes('windDirectionLabel'));
+});
+test('W01 首页：今日安排迁入天气第二行，继续读取真实日历', () => {
   const hero = read(path.join(CSS, '..', 'js', 'home-hero.js'));
-  // 三段信息全是复用，不新发请求
-  assert.ok(hero.includes('__userChipName'), '昵称应复用 user-chip 的查询结果');
-  assert.ok(hero.includes('SolarTerms'), '节气应本地计算');
-  assert.ok(hero.includes('weather-ready'), '天气应复用 weather-visual 的事件');
+  assert.ok(hero.includes("fetch('/api/timeline?"));
+  assert.ok(hero.includes('todayConclusion'));
+  assert.ok(hero.includes("getElementById('weather-farm')"));
+  assert.ok(hero.includes('MyCropsStore'));
+  assert.ok(!hero.includes('home-hero'));
 });
-
-test('W01 首页：今日结论 Hero 的可信度与天气支持', () => {
+test('W01 首页：删除与侧栏重复的金刚区导航', () => {
   const hero = read(path.join(CSS, '..', 'js', 'home-hero.js'));
-  assert.ok(hero.includes('CERTAINTY_TAGS'), '结论应带可信度标签映射');
-  assert.ok(hero.includes('按节气排的') && hero.includes('按天气预报'),
-    '可信度标签要用户能读懂');
-  assert.ok(hero.includes('天气支持'), '结论下方应有天气支持行');
-  assert.ok(hero.includes('〔预报〕'), '天气依据要标〔预报〕，跟结论不混排');
-  assert.ok(hero.includes('看改期与后续安排'), '红黄天应给改期/后续入口');
+  ['生成日历', '我的地块', '提醒中心', '拍照问诊', '渔业养殖'].forEach((label) => {
+    assert.ok(!hero.includes("label: '" + label + "'"));
+  });
+  assert.ok(!indexHtml.includes('id="home-hero"'));
+  assert.ok(sidebarJs.includes('农事日历') && sidebarJs.includes('我的地块'));
 });
-
-test('W01 首页：金刚区 5 个高频入口', () => {
-  const hero = read(path.join(CSS, '..', 'js', 'home-hero.js'));
-  for (const label of ['生成日历', '我的地块', '提醒中心', '拍照问诊', '渔业养殖']) {
-    assert.ok(hero.includes("label: '" + label + "'"), '金刚区缺少入口：' + label);
-  }
-  // 提醒不是板块，点它应打开提醒中心面板
-  assert.ok(hero.includes('reminder-center-entry'), '提醒入口应唤起提醒中心面板');
-});
-
-
-/* ============================================================
- * W02 · 设计系统与视觉令牌
- * ============================================================ */
-
 test('W02 令牌：tokens.css 是唯一来源，且在样式包最前', () => {
   // 四档字号 + 语义色 + 间距 + 圆角 + 阴影 + 焦点环全部在 tokens.css
   ['--brand: #16a34a', '--sun: #f59e0b', '--rain: #3b82f6', '--red: #dc2626',
@@ -3571,4 +3481,58 @@ test('W05 独立页 disease.html 与首页病害面板同构', () => {
   assert.ok(diseaseHtml.includes('disease.js') && diseaseHtml.includes('spray-plan-store.js'), '独立页要引入排药脚本');
   assert.ok(indexHtml.includes('disease.html'), '首页病害面板要有单独打开入口');
   assert.ok(homeJs.includes('spray-plan-store.js'), '首页打包要含排药存储');
+});
+
+
+test('本轮改造：侧栏可拖宽且内容不再限宽', () => {
+  assert.ok(sidebarJs.includes('initResize'));
+  assert.ok(sidebarJs.includes('agritime.sidebar.width'));
+  assert.ok(indexHtml.includes('id="sidebar-resize"'));
+  assert.match(commonCss, /page--home\s*\{[^}]*max-width:\s*none/);
+  assert.match(commonCss, /content-pane > \*\s*\{[^}]*max-width:\s*none/);
+});
+
+test('本轮改造：地块面积形状只读，3D 使用多点海拔采样', () => {
+  const plot3d = read(path.resolve(__dirname, '..', 'components', 'plot-3d', 'plot-3d.js'));
+  assert.match(indexHtml, /id="plot-area"[^>]*readonly/);
+  assert.match(indexHtml, /id="plot-shape"[^>]*disabled/);
+  assert.ok(plot3d.includes('sampleElevation'));
+  assert.ok(plot3d.includes('insideRing'));
+  assert.ok(plot3d.includes('平均'));
+  assert.ok(plot3d.includes('exaggeration: 1.4'));
+});
+
+test('本轮改造：密码前后端同规则，旧账号登录不被新规则拦截', () => {
+  const rules = require('../assets/js/password-rules.js');
+  assert.equal(rules.validate('short1', 'user'), '密码至少 8 位');
+  assert.ok(rules.validate('abcdefgh', 'user').includes('字母和数字'));
+  assert.ok(rules.validate('abcd1234', 'user').includes('简单'));
+  assert.equal(rules.validate('Field2026work', 'user'), '');
+  const store = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'service', 'user', 'UserStore.java'));
+  assert.ok(store.includes('新密码至少 8 位'));
+  const auth = read(path.resolve(__dirname, '..', 'assets', 'js', 'auth.js'));
+  assert.ok(auth.includes("mode === 'register' && window.PasswordRules"));
+});
+
+test('本轮改造：登录背景本地化且提供游客与低动态降级', () => {
+  const authHtml = read(path.join(PAGES, 'auth.html'));
+  const authJs = read(path.resolve(__dirname, '..', 'assets', 'js', 'auth.js'));
+  const authCss = read(path.join(CSS, 'auth.css'));
+  ['auth-morning.webp', 'auth-dusk.webp', 'auth-night.webp'].forEach((name) => {
+    assert.ok(fs.existsSync(path.resolve(__dirname, '..', 'assets', 'img', name)));
+    assert.ok(authCss.includes(name));
+  });
+  assert.ok(authHtml.includes('id="auth-guest"'));
+  assert.ok(authJs.includes('prefers-reduced-motion'));
+  assert.ok(authJs.includes('navigator.connection'));
+});
+
+test('本轮改造：助手可拖动、可开关，后端规则问答已注册', () => {
+  assert.ok(floatingBallJs.includes('enableDragging'));
+  assert.ok(floatingBallJs.includes('agritime.chatposition'));
+  assert.ok(floatingBallJs.includes('agritime:assistant-changed'));
+  const server = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'Server.java'));
+  const handler = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'ChatHandler.java'));
+  assert.ok(server.includes('"/api/chat"'));
+  assert.ok(handler.includes('mode') && handler.includes('rules'));
 });

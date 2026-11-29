@@ -344,6 +344,7 @@ public class AuthHandler implements HttpHandler {
         // 与改密共用一套规则，避免「注册能过、改密不让过」
         String pwdProblem = UserStore.passwordProblem(password);
         if (pwdProblem != null) return pwdProblem.replace("新密码", "密码");
+        if (password.toLowerCase().contains(username.toLowerCase())) return "密码中不要直接包含用户名";
         return null;
     }
 }

@@ -13,16 +13,6 @@
 (function () {
   'use strict';
 
-  /** F06：工时说人话——4 小时≈半天，8 小时≈一天，其余保留"约 N 小时" */
-  function hoursPhrase(hours) {
-    var h = Number(hours);
-    if (!isFinite(h) || h <= 0) return '';
-    if (h <= 2) return '约 ' + h + ' 小时';
-    if (h <= 4) return '半天';
-    if (h <= 8) return '约 1 天';
-    return '约 ' + Math.round(h / 8 * 10) / 10 + ' 天';
-  }
-
   /* ---- 节点完成状态：localStorage 按 作物|播期|节点|日期 记，换季自动失效 ---- */
   function doneStore() {
     try { return JSON.parse(localStorage.getItem('agritime.nodeDone') || '{}') || {}; }
@@ -56,6 +46,9 @@
 
     var card = doc.createElement('div');
     card.className = 'tl-card';
+    // F05 回填组件按节点定位；属性只做标识，不参与四段式渲染
+    if (node.nodeId) card.setAttribute('data-node-id', String(node.nodeId));
+    if (node.date) card.setAttribute('data-date', String(node.date));
     card.addEventListener('click', function () { card.classList.toggle('open'); });
 
     var doneKey = ctx.doneKeyFor ? ctx.doneKeyFor(node) : ((node.nodeId || index) + '|' + (node.date || ''));
@@ -116,7 +109,7 @@
       labor.className = 'tl-labor';
       var bits = [];
       if (node.labor.people) bits.push(node.labor.people + ' 人');
-      if (node.labor.hours) bits.push(hoursPhrase(node.labor.hours));
+      if (node.labor.hours) bits.push('约 ' + node.labor.hours + ' 小时');
       labor.textContent = '人工 · ' + bits.join(' · ')
         + ((node.labor.tools || []).length ? ' · 工具：' + node.labor.tools.join('、') : '');
       card.appendChild(labor);
@@ -285,7 +278,6 @@
   window.TimelineUI = {
     renderNode: renderNode,
     isDone: isDone,
-    toggleDone: toggleDone,
-    hoursPhrase: hoursPhrase
+    toggleDone: toggleDone
   };
 })();

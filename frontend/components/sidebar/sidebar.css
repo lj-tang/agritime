@@ -8,7 +8,7 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 216px;
+  width: var(--sidebar-width, 216px);
   background: var(--surface, #ffffff);
   border-right: 1px solid var(--line, #e4ddcb);
   display: flex;
@@ -185,3 +185,30 @@
   .sidebar-burger { display: flex; width: 44px; height: 44px; top: 8px; left: 8px; }
   body.sidebar-open .sidebar-burger { display: none; }
 }
+
+.sidebar-resize {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  bottom: 0;
+  width: 9px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 3;
+}
+.sidebar-resize::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 1px;
+  background: transparent;
+  transition: background .15s, width .15s;
+}
+.sidebar-resize:hover::after,
+.sidebar-resize:focus-visible::after,
+body.sidebar-resizing .sidebar-resize::after { background: var(--brand); width: 2px; }
+body.sidebar-resizing { cursor: col-resize; user-select: none; }
+body.sidebar-resizing .sidebar { transition: none; }
+@media (max-width: 767px) { .sidebar-resize { display: none; } }

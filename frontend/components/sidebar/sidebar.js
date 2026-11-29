@@ -1,6 +1,7 @@
 /**
  * 左侧栏导航组件（V4 T01）
- * 板块入口：农事日历/种植推荐/病害检查/渔业养殖/我的地块/我的作物/反馈
+ * 板块入口：农事日历/种植推荐/病害检查/我的地块/我的作物/反馈
+ * 养殖已并入农事日历（按地块种类切换），这里不再单独开入口。
  * 点击切换对应 content pane，移动端抽屉式折叠。
  */
 (function () {
@@ -9,9 +10,6 @@
     { id: 'calendar', label: '农事日历', icon: 'calendar', implemented: true },
     { id: 'recommend', label: '种植推荐', icon: 'sprout', implemented: true },
     { id: 'disease', label: '病害检查', icon: 'search', implemented: true },
-    // 渔业：独立板块做「品种规程 + 生产日历」；塘口档案/投喂成本仍在「我的地块 → 鱼塘」，
-    // 两边共用 /api/industry/*，不存两套品种口径
-    { id: 'industry', label: '渔业养殖', icon: 'fish', implemented: true },
     { id: 'my', label: '我的', icon: 'user', implemented: true, children: [
       { id: 'plots', label: '我的地块', icon: 'pin', implemented: true },
       { id: 'my-crops', label: '我的作物', icon: 'leaf', implemented: true }
@@ -178,8 +176,47 @@
     document.body.classList.toggle('sidebar-open', open);
   }
 
+  function initResize() {
+    var handle = document.getElementById('sidebar-resize');
+    if (!handle) return;
+    var MIN = 180, MAX = 320, KEY = 'agritime.sidebar.width';
+    var width = MIN;
+    try { width = Number(localStorage.getItem(KEY)) || 216; } catch (e) { width = 216; }
+    function apply(value, save) {
+      width = Math.max(MIN, Math.min(MAX, Math.round(value)));
+      document.body.style.setProperty('--sidebar-width', width + 'px');
+      handle.setAttribute('aria-valuenow', String(width));
+      if (save) { try { localStorage.setItem(KEY, String(width)); } catch (e) {} }
+    }
+    apply(width, false);
+    handle.addEventListener('pointerdown', function (ev) {
+      if (window.matchMedia('(max-width: 767px)').matches) return;
+      ev.preventDefault();
+      var startX = ev.clientX, startWidth = width;
+      handle.setPointerCapture(ev.pointerId);
+      document.body.classList.add('sidebar-resizing');
+      function move(e) { apply(startWidth + e.clientX - startX, false); }
+      function up() {
+        handle.removeEventListener('pointermove', move);
+        handle.removeEventListener('pointerup', up);
+        handle.removeEventListener('pointercancel', up);
+        document.body.classList.remove('sidebar-resizing');
+        apply(width, true);
+      }
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', up);
+      handle.addEventListener('pointercancel', up);
+    });
+    handle.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight' && ev.key !== 'Home') return;
+      ev.preventDefault();
+      apply(ev.key === 'Home' ? MIN : width + (ev.key === 'ArrowRight' ? 8 : -8), true);
+    });
+  }
+
   function init() {
     renderSidebar();
+    initResize();
     var burger = document.getElementById('sidebar-burger');
     if (burger) burger.addEventListener('click', function (e) {
       e.stopPropagation();

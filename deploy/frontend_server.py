@@ -5,7 +5,7 @@ FRONTEND_ASSETS = '/tmp/agritime-push/frontend/assets'
 BACKEND = ('localhost', 8080)
 
 CT_MAP = {'.js':'application/javascript','.css':'text/css','.json':'application/json',
-          '.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.html':'text/html;charset=utf-8',
+          '.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.html':'text/html;charset=utf-8',
           '.ico':'image/x-icon','.woff':'font/woff','.woff2':'font/woff2'}
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -24,7 +24,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if self.path.startswith('/assets/'):
             self.serve_file(FRONTEND_ASSETS + urllib.parse.unquote(self.path[7:])); return
         path = urllib.parse.unquote(self.path.split('?')[0])
-        if path == '/' or path == '': path = '/index.html'
+        if path == '/' or path == '': path = '/auth.html'
         self.serve_file(FRONTEND_PAGES + path)
     def serve_file(self, fpath):
         try:
@@ -37,7 +37,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(content)
         except FileNotFoundError:
             try:
-                with open(FRONTEND_PAGES + '/index.html', 'rb') as f: c = f.read()
+                with open(FRONTEND_PAGES + '/auth.html', 'rb') as f: c = f.read()
                 self.send_response(200); self.send_header('Content-Type','text/html;charset=utf-8')
                 self.send_header('Content-Length',str(len(c))); self.end_headers(); self.wfile.write(c)
             except Exception: self.send_error(404)

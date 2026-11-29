@@ -12,11 +12,14 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/common-logo.svg" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/common.css" />
+  <link rel="stylesheet" href="../assets/css/state.css" />
   <link rel="stylesheet" href="../assets/css/auth.css" />
   <link rel="stylesheet" href="../assets/css/theme-dark.css" />
   <link rel="stylesheet" href="../assets/css/theme-decor.css" />
+  <link rel="stylesheet" href="../assets/css/a11y.css" />
 </head>
 <body class="auth-body">
+  <a class="skip-link" href="#main">跳到主要内容</a>
 
   <div class="auth-shell">
     <aside class="auth-brand">
@@ -36,7 +39,7 @@
       <a class="auth-brand-back" href="./index.html">← 返回农事日历</a>
     </aside>
 
-    <main class="auth-main">
+    <main id="main" class="auth-main">
       <div class="auth-card account-card">
         <div class="account-head">
           <div class="account-avatar" id="acc-avatar" aria-hidden="true">·</div>
@@ -129,5 +132,7 @@
   <script src="../assets/js/ui-state.js"></script>
   <script src="../assets/js/account.js"></script>
   <script src="../assets/js/pwa.js"></script>
+  <script src="../assets/js/font-scale.js"></script>
+  <script src="../assets/js/a11y.js"></script>
 </body>
 </html>

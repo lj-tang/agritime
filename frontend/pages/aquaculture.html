@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../assets/js/file-guard.js"></script>
+  <script>(function(){try{var t=localStorage.getItem('agritime.theme')||'system';if(t==='ocean'||t==='forest')t='paddy';else if(t==='sunset')t='wheat';else if(t==='sepia')t='barn';var d=(t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);document.documentElement.setAttribute('data-theme',d);document.documentElement.style.colorScheme=d;}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <!-- 长辈模式在首帧前生效，避免页面先小字再放大 -->
+  <script>(function(){try{if(localStorage.getItem('agritime.fontscale')==='large'){document.documentElement.setAttribute('data-font-scale','elder');}else{document.documentElement.setAttribute('data-font-scale','normal');}}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f7f5" />
+  <title>知农时 · 渔业养殖</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/common-logo.svg" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/common.css" />
+  <link rel="stylesheet" href="../assets/css/aquaculture.css" />
+  <link rel="stylesheet" href="../assets/css/theme-dark.css" />
+  <link rel="stylesheet" href="../assets/css/theme-decor.css" />
+  <link rel="stylesheet" href="../assets/css/a11y.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <main id="main" class="page aq-page">
+    <header class="brand aq-brand">
+      <div class="brand-row">
+        <span class="brand-mark" aria-hidden="true">
+          <img class="brand-logo" src="../assets/img/common-logo.svg" width="24" height="24" alt="" aria-hidden="true" />
+        </span>
+        <div>
+          <div class="brand-name">知农时</div>
+          <div class="brand-sub">渔业养殖 · 先判塘口能不能养，再谈怎么养</div>
+        </div>
+        <a class="btn btn-ghost aq-back" href="index.html">返回首页</a>
+      </div>
+    </header>
+
+    <!-- 首屏：一眼看清这个塘能养什么、还差什么 -->
+    <section class="aq-hero" id="aq-hero" aria-live="polite">
+      <div class="aq-hero-head">
+        <h1 class="aq-hero-name" id="aq-hero-name">南塘 · 淡水塘</h1>
+        <button type="button" class="aq-hero-edit" data-tab="site">改塘口条件</button>
+      </div>
+      <p class="aq-hero-verdict" id="aq-hero-verdict">结论：正在核对塘口条件…</p>
+      <dl class="aq-hero-facts">
+        <div class="aq-hero-fact">
+          <dt>硬约束</dt>
+          <dd id="aq-hero-hard">—</dd>
+        </div>
+        <div class="aq-hero-fact">
+          <dt>待确认</dt>
+          <dd id="aq-hero-pending">—</dd>
+        </div>
+      </dl>
+      <p class="aq-hero-block" id="aq-hero-block" hidden></p>
+      <div class="aq-hero-actions">
+        <button type="button" class="btn btn-primary" data-tab="species">筛选品种</button>
+        <button type="button" class="btn btn-ghost" data-tab="today">看今日塘况</button>
+      </div>
+    </section>
+
+    <nav class="aq-tabs" role="tablist" aria-label="渔业页签">
+      <button type="button" class="aq-tab is-on" id="aq-tab-site" role="tab" aria-selected="true" aria-controls="aq-panel-site" data-tab="site">塘址评估</button>
+      <button type="button" class="aq-tab" id="aq-tab-species" role="tab" aria-selected="false" aria-controls="aq-panel-species" data-tab="species">品种筛选</button>
+      <button type="button" class="aq-tab" id="aq-tab-calendar" role="tab" aria-selected="false" aria-controls="aq-panel-calendar" data-tab="calendar">生产日历</button>
+      <button type="button" class="aq-tab" id="aq-tab-today" role="tab" aria-selected="false" aria-controls="aq-panel-today" data-tab="today">今日塘况</button>
+    </nav>
+
+    <!-- 页签 1：塘址评估 -->
+    <section class="aq-panel" id="aq-panel-site" role="tabpanel" aria-labelledby="aq-tab-site" data-panel="site">
+      <form class="aq-form" id="aq-site-form">
+        <div class="aq-grid">
+          <label class="aq-field" for="aq-name">
+            <span>塘口名称</span>
+            <input type="text" id="aq-name" name="name" maxlength="20" placeholder="例：南塘" autocomplete="off" />
+          </label>
+          <label class="aq-field" for="aq-watertype">
+            <span>水类型</span>
+            <select id="aq-watertype" name="waterType">
+              <option value="fresh">淡水塘</option>
+              <option value="brackish">半咸水塘</option>
+              <option value="sea">海水塘</option>
+            </select>
+          </label>
+          <label class="aq-field" for="aq-salinity">
+            <span>盐度（‰）</span>
+            <input type="number" id="aq-salinity" name="salinityPpt" min="0" max="45" step="0.1" placeholder="例：0.2" />
+          </label>
+          <label class="aq-field" for="aq-area">
+            <span>面积（亩）</span>
+            <input type="number" id="aq-area" name="areaMu" min="0.1" max="9999" step="0.1" placeholder="例：12" />
+          </label>
+          <label class="aq-field" for="aq-depth">
+            <span>水深（m）</span>
+            <input type="number" id="aq-depth" name="depthM" min="0.2" max="30" step="0.1" placeholder="例：1.8" />
+          </label>
+          <label class="aq-field" for="aq-transport">
+            <span>距主干道（km）</span>
+            <input type="number" id="aq-transport" name="transportKm" min="0" max="200" step="0.5" placeholder="例：3" />
+          </label>
+        </div>
+
+        <fieldset class="aq-choice">
+          <legend>常年水源</legend>
+          <label class="aq-opt"><input type="radio" name="perennialWater" value="yes" /><span>有保障</span></label>
+          <label class="aq-opt"><input type="radio" name="perennialWater" value="no" /><span>不稳定</span></label>
+          <label class="aq-opt"><input type="radio" name="perennialWater" value="unknown" /><span>不确定</span></label>
+        </fieldset>
+
+        <fieldset class="aq-choice">
+          <legend>合法水面</legend>
+          <label class="aq-opt"><input type="radio" name="legalSurface" value="yes" /><span>有养殖证</span></label>
+          <label class="aq-opt"><input type="radio" name="legalSurface" value="no" /><span>没有</span></label>
+          <label class="aq-opt"><input type="radio" name="legalSurface" value="unknown" /><span>不确定</span></label>
+        </fieldset>
+
+        <fieldset class="aq-choice">
+          <legend>塘底底质</legend>
+          <label class="aq-opt"><input type="radio" name="bottomType" value="unknown" /><span>未填</span></label>
+          <label class="aq-opt"><input type="radio" name="bottomType" value="mud" /><span>泥底</span></label>
+          <label class="aq-opt"><input type="radio" name="bottomType" value="sand" /><span>沙底</span></label>
+          <label class="aq-opt"><input type="radio" name="bottomType" value="loam" /><span>壤土</span></label>
+        </fieldset>
+
+        <p class="aq-hint">填得越全，结论越硬：没填的项会进「待确认」，不会当成已合格。</p>
+        <div class="aq-form-actions">
+          <button type="submit" class="btn btn-primary" id="aq-site-submit">评估这个塘口</button>
+          <button type="button" class="btn btn-ghost" id="aq-site-reset">恢复默认</button>
+        </div>
+      </form>
+      <div id="aq-site-result" class="aq-result"></div>
+    </section>
+
+    <!-- 页签 2：品种筛选 -->
+    <section class="aq-panel" id="aq-panel-species" role="tabpanel" aria-labelledby="aq-tab-species" data-panel="species" hidden>
+      <div class="aq-chips" role="group" aria-label="按水型筛选品种">
+        <button type="button" class="aq-chip is-on" data-wfilter="all">全部</button>
+        <button type="button" class="aq-chip" data-wfilter="fresh">淡水</button>
+        <button type="button" class="aq-chip" data-wfilter="sea">海水</button>
+      </div>
+      <p class="aq-list-summary" id="aq-species-summary">正在按塘口条件筛选…</p>
+      <div id="aq-species-list" class="aq-sp-list"></div>
+    </section>
+
+    <!-- 页签 3：生产日历 -->
+    <section class="aq-panel" id="aq-panel-calendar" role="tabpanel" aria-labelledby="aq-tab-calendar" data-panel="calendar" hidden>
+      <div class="aq-cal-form">
+        <label class="aq-field" for="aq-cal-species">
+          <span>品种</span>
+          <select id="aq-cal-species"></select>
+        </label>
+        <label class="aq-field" for="aq-cal-date">
+          <span>放苗日期</span>
+          <input type="date" id="aq-cal-date" />
+        </label>
+        <button type="button" class="btn btn-primary aq-cal-go" id="aq-cal-load">生成生产日历</button>
+      </div>
+      <p class="aq-hint" id="aq-cal-hint">日历按品种阶段推算：放苗 → 投喂 → 调水 → 病害 → 起捕；天气用放苗点位的气温近似，不是水温实测。</p>
+
+      <div class="aq-med">
+        <div class="aq-med-head">
+          <span class="aq-med-title">用药登记</span>
+          <span class="aq-med-sub">休药期内的起捕节点会灰显，避免药残</span>
+        </div>
+        <div class="aq-med-row">
+          <label class="aq-field" for="aq-med-type">
+            <span>药品类别</span>
+            <select id="aq-med-type"></select>
+          </label>
+          <label class="aq-field" for="aq-med-date">
+            <span>用药日期</span>
+            <input type="date" id="aq-med-date" />
+          </label>
+          <label class="aq-field" for="aq-med-days">
+            <span>休药期（天）</span>
+            <input type="number" id="aq-med-days" min="0" max="90" step="1" />
+          </label>
+          <button type="button" class="btn btn-ghost aq-med-add" id="aq-med-add">记录用药</button>
+        </div>
+        <p class="aq-hint">休药期按所用药品标签填，默认值只是常见口径，不是法规替你定的天数。</p>
+        <ul class="aq-med-list" id="aq-med-list"></ul>
+      </div>
+
+      <div class="aq-legend" id="aq-cal-legend"></div>
+      <div id="aq-cal-result" class="aq-result"></div>
+    </section>
+
+    <!-- 页签 4：今日塘况 -->
+    <section class="aq-panel" id="aq-panel-today" role="tabpanel" aria-labelledby="aq-tab-today" data-panel="today" hidden>
+      <form class="aq-form" id="aq-today-form">
+        <div class="aq-grid">
+          <label class="aq-field" for="aq-t-temp">
+            <span>水温（℃）</span>
+            <input type="number" id="aq-t-temp" step="0.1" placeholder="不填按气温估算" />
+          </label>
+          <label class="aq-field" for="aq-t-do">
+            <span>溶氧（mg/L）</span>
+            <input type="number" id="aq-t-do" step="0.1" placeholder="不填按模型估算" />
+          </label>
+          <label class="aq-field" for="aq-t-ph">
+            <span>pH</span>
+            <input type="number" id="aq-t-ph" step="0.1" placeholder="例：7.8" />
+          </label>
+          <label class="aq-field" for="aq-t-nh3">
+            <span>氨氮（mg/L）</span>
+            <input type="number" id="aq-t-nh3" step="0.01" placeholder="例：0.3" />
+          </label>
+          <label class="aq-field" for="aq-t-density">
+            <span>密度（尾/亩）</span>
+            <input type="number" id="aq-t-density" step="50" value="1000" />
+          </label>
+          <label class="aq-field" for="aq-t-weight">
+            <span>均重（g）</span>
+            <input type="number" id="aq-t-weight" step="10" value="250" />
+          </label>
+        </div>
+        <p class="aq-hint" id="aq-today-species">按「生产日历」里选中的品种计算；要换品种先去品种筛选或生产日历。</p>
+        <div class="aq-form-actions">
+          <button type="submit" class="btn btn-primary" id="aq-today-submit">看今日塘况</button>
+        </div>
+      </form>
+      <div id="aq-today-result" class="aq-result"></div>
+    </section>
+  </main>
+
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/theme-decor.js"></script>
+  <script src="../assets/js/my-plots-store.js"></script>
+  <script src="../assets/js/aquaculture.js"></script>
+  <script src="../assets/js/font-scale.js"></script>
+  <script src="../assets/js/a11y.js"></script>
+</body>
+</html>

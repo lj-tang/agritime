@@ -1,0 +1,152 @@
+/* 登录页补充层：按时间/天气选背景 + 密码规则提示
+   只作用于 auth.html / register.html，在 auth.css 之后加载。 */
+
+/* 底图交给背景层，::before 只保留浮动动画壳 */
+.auth-body::before { background-image: none !important; }
+
+/* 三张实拍按当前时段只显示一张：清晨、黄昏、夜里各对一段；不来回切 */
+.auth-bg-cycle {
+  position: fixed;
+  inset: -8% -5%;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  animation: auth-bg-float 26s ease-in-out infinite;
+}
+.auth-bg-cycle span {
+  position: absolute;
+  inset: 0;
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  transform: scale(1.05);
+}
+.auth-bg-cycle span.is-active { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-bg-cycle { animation: none; }
+}
+
+/* 游客与注册并排，都在登录按钮下面 */
+.auth-alt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.auth-alt a {
+  flex: 1 1 0;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  font-size: var(--font-body);
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.auth-alt-guest {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: transparent;
+}
+.auth-alt-guest:hover { background: var(--surface-2); }
+.auth-alt-reg {
+  border: 1px solid var(--line);
+  color: var(--accent-ink, #1f7a4d);
+  font-weight: 600;
+}
+.auth-alt-reg:hover { background: var(--surface-2); }
+
+:root[data-theme="dark"] .auth-alt-guest,
+:root[data-theme="amoled"] .auth-alt-guest {
+  color: rgba(245, 234, 212, 0.86);
+  border-color: rgba(245, 234, 212, 0.22);
+}
+:root[data-theme="dark"] .auth-alt-guest:hover,
+:root[data-theme="amoled"] .auth-alt-guest:hover { background: rgba(245, 234, 212, 0.08); }
+:root[data-theme="dark"] .auth-alt-reg,
+:root[data-theme="amoled"] .auth-alt-reg {
+  color: var(--lux-gold-hi);
+  border-color: rgba(212, 178, 106, 0.42);
+}
+:root[data-theme="dark"] .auth-alt-reg:hover,
+:root[data-theme="amoled"] .auth-alt-reg:hover { background: rgba(212, 178, 106, 0.10); }
+
+/* 密码规则：一行小字，满足条件时点亮 */
+.auth-pwd-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: -6px 0 14px;
+  font-size: var(--font-aux);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.auth-pwd-hint i {
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  font-size: 9px;
+  color: transparent;
+}
+.auth-pwd-hint.is-ok { color: var(--accent-ink, #1f7a4d); }
+.auth-pwd-hint.is-ok i {
+  border-color: var(--accent-ink, #1f7a4d);
+  background: var(--accent-ink, #1f7a4d);
+  color: #fff;
+}
+.auth-pwd-hint.is-ok i::before { content: "✓"; }
+
+/* 深色主题下登录页是暗绿底，规则小字要亮一点 */
+:root[data-theme="dark"] .auth-pwd-hint,
+:root[data-theme="amoled"] .auth-pwd-hint { color: rgba(245, 234, 212, 0.62); }
+:root[data-theme="dark"] .auth-pwd-hint.is-ok,
+:root[data-theme="amoled"] .auth-pwd-hint.is-ok { color: #9fd3a8; }
+:root[data-theme="dark"] .auth-pwd-hint.is-ok i,
+:root[data-theme="amoled"] .auth-pwd-hint.is-ok i {
+  border-color: #9fd3a8;
+  background: #9fd3a8;
+}
+:root[data-theme="dark"] .auth-pwd-hint.is-ok i::before,
+:root[data-theme="amoled"] .auth-pwd-hint.is-ok i::before { color: #14251c; }
+
+/* 背景换成了实拍，页头两个文字元素在任何一张照片上都要读得清 */
+.auth-top-back {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(14, 22, 17, 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.auth-logo-text { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
+
+/* 浅色主题背景是亮天光，金色小字浮在上面几乎看不见，改成墨绿压深 */
+:root[data-theme="light"] .auth-logo-text,
+:root[data-theme="paddy"] .auth-logo-text,
+:root[data-theme="wheat"] .auth-logo-text,
+:root[data-theme="rapeseed"] .auth-logo-text,
+:root[data-theme="terra"] .auth-logo-text,
+:root[data-theme="barn"] .auth-logo-text {
+  color: #1f2f26 !important;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9), 0 0 2px rgba(255, 255, 255, 0.7);
+  background-image: none !important;
+  -webkit-text-fill-color: #1f2f26;
+}
+
+/* 原来的卡面在 88% 7% 画了两圈同心金环，正好卡在右上角、还被裁掉一半，像画歪的圈；
+   去掉这层径向装饰，只留底渐变 */
+.auth-body .auth-card {
+  background: linear-gradient(160deg, var(--lux-card-1), var(--lux-card-2)) !important;
+  background-color: #fbf8f0;
+}
+:root[data-theme="dark"] .auth-body .auth-card,
+:root[data-theme="amoled"] .auth-body .auth-card { background-color: #101e17; }

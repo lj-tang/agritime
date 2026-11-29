@@ -196,7 +196,7 @@
    */
   function fetchWeather(lat, lon) {
     var qs = '?latitude=' + lat + '&longitude=' + lon +
-      '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m' +
+      '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m' +
       '&daily=sunrise,sunset&timezone=auto';
     return requestJson('/api/weather/now' + qs, REQUEST_TIMEOUT_MS).then(function (d) {
       if (d && d.current) { window.__weatherSource = 'proxy'; return d; }
@@ -217,6 +217,7 @@
       temp: c.temperature_2m,
       humidity: c.relative_humidity_2m,
       windSpeed: c.wind_speed_10m,
+      windDirection: c.wind_direction_10m,
       weather: weather,
       label: WEATHER_LABEL[weather] || '未知',
       season: inferSeason(month),
@@ -244,9 +245,18 @@
     return { level: 'ok', text: '今日适宜喷药、施肥和田间作业' };
   }
 
+  function windDirectionLabel(deg) {
+    if (deg == null || !isFinite(Number(deg))) return '';
+    var labels = ['北风', '东北风', '东风', '东南风', '南风', '西南风', '西风', '西北风'];
+    return labels[Math.round((((Number(deg) % 360) + 360) % 360) / 45) % 8];
+  }
+
   function renderCard(info, locationName, advice) {
     var card = document.getElementById('weather-card');
     if (!card) return;
+    var now = new Date();
+    var dateEl = document.getElementById('weather-date');
+    if (dateEl) dateEl.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 ' + ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][now.getDay()];
     if (!info) {
       card.hidden = true;
       return;
@@ -266,8 +276,13 @@
     }
     if (temp) temp.textContent = (info.temp != null ? Math.round(info.temp) + '°' : '--°');
     if (desc) desc.textContent = (WEATHER_ICON[info.weather] || '') + ' ' + info.label;
-    if (extra) extra.textContent = (info.humidity != null ? '湿度' + info.humidity + '%' : '') +
-      (info.windSpeed != null ? ' 风速' + Math.round(info.windSpeed) + 'km/h' : '');
+    if (extra) {
+      var wind = windDirectionLabel(info.windDirection);
+      var bits = [];
+      if (info.humidity != null) bits.push('湿度' + info.humidity + '%');
+      if (info.windSpeed != null) bits.push((wind ? wind + ' ' : '') + Math.round(info.windSpeed) + 'km/h');
+      extra.textContent = bits.join(' · ');
+    }
     renderFarmAdvice(advice || farmAdvice(info));
   }
 
@@ -320,6 +335,9 @@
       card.setAttribute('data-weather', 'default');
       card.setAttribute('data-season', 'auto');
       var loc = document.getElementById('weather-loc');
+      var dateEl = document.getElementById('weather-date');
+      var now = new Date();
+      if (dateEl) dateEl.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 ' + ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][now.getDay()];
       var temp = document.getElementById('weather-temp');
       var desc = document.getElementById('weather-desc');
       var extra = document.getElementById('weather-extra');

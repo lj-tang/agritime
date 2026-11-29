@@ -156,7 +156,7 @@ public final class UserStore {
     /** 超管重置密码：不需要旧密码，用于用户忘记密码 */
     public static boolean resetPassword(String userId, String password) {
         ensureLoaded();
-        if (password == null || password.length() < 6) return false;
+        if (passwordProblem(password) != null) return false;
         synchronized (LOCK) {
             User u = BY_ID.get(userId);
             if (u == null) return false;
@@ -206,14 +206,25 @@ public final class UserStore {
     }
 
     /**
-     * 密码强度：至少 6 位且同时含字母和数字。
-     * 不强制大小写与符号 —— 农户账号多半在手机上输入，规则太严会逼出「Aa123456」这种更好猜的密码。
+     * 密码强度：至少 8 位且同时含字母和数字，拒绝连续、重复与常见弱组合。
+     * 不强制大小写与符号；旧账号登录不受影响，新注册、改密和管理员重置统一走这里。
      */
     public static String passwordProblem(String pwd) {
         if (pwd == null || pwd.isEmpty()) return "请输入新密码";
-        if (pwd.length() < 6) return "新密码至少 6 位";
-        if (pwd.length() > 64) return "新密码过长";
+        if (pwd.length() < 8) return "新密码至少 8 位";
+        if (pwd.length() > 64) return "新密码最多 64 位";
         if (!pwd.matches(".*[A-Za-z].*") || !pwd.matches(".*\\d.*")) return "新密码需同时包含字母和数字";
+        if (pwd.matches("(.)\\1+")) return "新密码不能全部是同一个字符";
+        String lower = pwd.toLowerCase();
+        List<String> common = List.of("12345678", "123456789", "1234567890", "abcdefgh",
+                "qwerty123", "password1", "abc12345", "abcd1234", "a1234567", "agritime2026");
+        if (common.contains(lower)) return "新密码过于简单，请不要使用常见组合";
+        String[] chains = {"abcdefghijklmnopqrstuvwxyz", "01234567890", "qwertyuiop", "asdfghjkl"};
+        for (String chain : chains) {
+            String reverse = new StringBuilder(chain).reverse().toString();
+            if (chain.contains(lower) || reverse.contains(lower)) return "新密码过于简单，请不要使用连续组合";
+        }
+        if (pwd.matches("(.{2})\\1{2,}")) return "新密码不能由两个字符简单重复组成";
         return null;
     }
 

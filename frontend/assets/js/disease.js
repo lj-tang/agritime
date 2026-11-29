@@ -45,13 +45,13 @@
     var resetBtn = document.getElementById('disease-reset');
     if (resetBtn) resetBtn.addEventListener('click', reset);
 
-    showMessage('在左侧写下症状，点「开始判断」，这里会给出识别结果与处置类别');
+    showMessage('在上面写下症状，点「开始判断」，这里会给出识别结果与处置类别');
   }
 
   function reset() {
     form.reset();
     if (photoName) photoName.textContent = '';
-    showMessage('在左侧写下症状，点「开始判断」，这里会给出识别结果与处置类别');
+    showMessage('在上面写下症状，点「开始判断」，这里会给出识别结果与处置类别');
   }
 
   /**
@@ -358,48 +358,6 @@
     return hit;
   }
 
-  /**
-   * F02 增量：尽力取诊断日之后 5 天的天气，供后端打分选最佳打药日。
-   * 取不到（无坐标 / 网络失败 / 超时）就返回 null —— 后端老逻辑照常按诊断日排药，
-   * 绝不让"锦上添花"的天气功能挡住核心的排期闭环。
-   */
-  function buildForecast(rec, fromDate) {
-    var lat = (rec && rec.lat != null) ? rec.lat
-      : (window.__markerLatLon && window.__markerLatLon.lat);
-    var lon = (rec && rec.lon != null) ? rec.lon
-      : (window.__markerLatLon && window.__markerLatLon.lon);
-    if (lat == null || lon == null) return Promise.resolve(null);
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4500) : null;
-    var url = '/api/weather?latitude=' + encodeURIComponent(lat)
-      + '&longitude=' + encodeURIComponent(lon)
-      + '&daily=precipitation_sum,wind_speed_10m_max,temperature_2m_max,temperature_2m_min';
-    return fetch(url, ctrl ? { signal: ctrl.signal, credentials: 'same-origin' } : { credentials: 'same-origin' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (w) {
-        var d = w && w.daily;
-        if (!d || !Array.isArray(d.time)) return null;
-        var start = fromDate || todayStr();
-        var out = [];
-        for (var i = 0; i < d.time.length && out.length < 5; i++) {
-          if (d.time[i] < start) continue;
-          var tmax = Number(d.temperature_2m_max && d.temperature_2m_max[i]);
-          var tmin = Number(d.temperature_2m_min && d.temperature_2m_min[i]);
-          var tavg = (isFinite(tmax) && isFinite(tmin)) ? (tmax + tmin) / 2
-            : (isFinite(tmax) ? tmax : NaN);
-          out.push({
-            date: d.time[i],
-            rainMm: Number(d.precipitation_sum && d.precipitation_sum[i]) || 0,
-            windMs: Number(d.wind_speed_10m_max && d.wind_speed_10m_max[i]) || 0,
-            tempC: isFinite(tavg) ? tavg : null
-          });
-        }
-        return out.length ? out : null;
-      })
-      .catch(function () { return null; })
-      .then(function (v) { if (timer) clearTimeout(timer); return v; });
-  }
-
   function addToCalendar(m, btn, out) {
     var cropName = (cropSel && cropSel.value) || (m.registration && m.registration.crop) || '';
     if (!cropName) {
@@ -417,11 +375,7 @@
 
     var rec = findCropRecord(cropName);
     var payload = { diseaseId: m.id, sprayDate: todayStr() };
-    if (rec && rec.harvestDate) {
-      payload.harvestDate = rec.harvestDate;
-      // F02 增量：把所有原计划采收日一并交给后端核对后移（老字段 harvestDate 仍保留）
-      payload.harvestDates = [rec.harvestDate];
-    }
+    if (rec && rec.harvestDate) payload.harvestDate = rec.harvestDate;
 
     btn.disabled = true;
     var old = btn.textContent;
@@ -430,15 +384,11 @@
     out.innerHTML = '';
     out.appendChild(el('p', 'dz-plan-warn', '正在按登记类别计算安全间隔…'));
 
-    // F02 增量：先尽力取天气（失败就跳过），再按分析结果排期
-    buildForecast(rec, payload.sprayDate).then(function (forecast) {
-      if (forecast) payload.forecast = forecast;
-      return fetch(PLAN_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify(payload)
-      });
+    fetch(PLAN_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(payload)
     })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (body) {
@@ -482,27 +432,11 @@
       + '（安全间隔 ' + p.safetyIntervalDays + ' 天）';
     box.appendChild(line);
 
-    // F02 增量：天气打分选日说明（只在后端真的按天气改了打药日时显示）
-    if (p.weatherPick && p.weatherPick.date && p.weatherPick.date !== (p.weatherPick.fallbackDate || '')) {
-      var wp = el('p', 'dz-plan-shift');
-      wp.textContent = '已按未来天气选最佳打药日：' + p.weatherPick.date
-        + '（' + (p.weatherPick.reasons || []).join('、') + '，' + p.weatherPick.score + '/100 分）';
-      box.appendChild(wp);
-    }
-
     if (p.harvestShifted) {
       var shift = el('p', 'dz-plan-shift');
       shift.textContent = '采收日后移 ' + p.harvestShiftDays + ' 天：'
         + p.harvestDate + ' → ' + p.earliestHarvest;
       box.appendChild(shift);
-    }
-    // F02 增量：多采收节点后移，逐条列出（覆盖规划书"多采收节点都检查"）
-    if (p.harvestShifts && Array.isArray(p.harvestShifts.shifts) && p.harvestShifts.shifts.length > 1) {
-      p.harvestShifts.shifts.forEach(function (s) {
-        var one = el('p', 'dz-plan-shift');
-        one.textContent = '采收节点后移 ' + s.days + ' 天：' + s.originalDate + ' → ' + s.newDate;
-        box.appendChild(one);
-      });
     }
 
     var go = el('button', 'btn btn-ghost dz-plan-go', '查看时间线');
@@ -638,3 +572,4 @@
     else { document.addEventListener('DOMContentLoaded', init); }
   }
 })();
+

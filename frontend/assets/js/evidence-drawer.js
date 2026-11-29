@@ -33,7 +33,9 @@
   }
 
   function addButton(host, factor, label, extra) {
-    if (!host || injected[factor]) return;
+    if (!host) return;
+    // 结果区会被重绘，按钮跟着没了；每轮以“当前 DOM 里有没有”为准，重绘后能补回来
+    if (host.querySelector('[data-evidence="' + factor + '"]')) return;
     var btn = el('button', 'ev-trigger', label);
     btn.type = 'button';
     btn.setAttribute('data-evidence', factor);
@@ -53,8 +55,11 @@
     addButton(document.getElementById('conclusion-card'), 'region', '这条结论的依据', p);
     var analysis = document.querySelector('.plot-analysis-card, #plot-analysis-result, .plot-analysis');
     addButton(analysis, 'soilPH', '看地块土壤证据', p);
+    // 塘口证据只在水域地块下挂：种植模式下这块结果区是空的，别往里塞渔业入口
     var industry = document.getElementById('industry-result');
-    addButton(industry, 'waterType', '看塘口判定依据', p);
+    var typeSel = document.getElementById('plot-type-select');
+    var aquatic = !!(typeSel && /^(pond|freshwater|seawater)$/.test(typeSel.value));
+    if (aquatic) addButton(industry, 'waterType', '看塘口判定依据', p);
   }
 
   /** 抽屉外壳：遮罩 + 标题栏 + 滚动区，所有证据入口共用同一个视觉 */

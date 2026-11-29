@@ -293,13 +293,23 @@ public class DiseaseHandler implements HttpHandler {
         }
         double coverage = sum / symptoms.size();
         // 名称命中额外加权：用户常常直接写"晚疫病"
+        // 库里病名带作物前缀（水稻稻瘟病），用户只会写"稻瘟病"，所以整名和去前缀的短名都要认
         String name = normalize(str(disease.get("name")));
         boolean nameHit = !name.isEmpty() && text.contains(name);
+        if (!nameHit) {
+            String shortName = normalize(shortName(disease));
+            if (shortName.length() >= 3 && text.contains(shortName)) nameHit = true;
+        }
         if (nameHit) {
             coverage = Math.min(1.0, coverage + 0.35);
         }
         if (coverage < 0.12) {
-            return new Scored(disease, 0, coverage, matched, nameHit);
+            // 直接写了病名、症状一个都没对上：也要给出一条带"病名直接命中"依据的结果，
+            // 而不是让用户看到"未识别"——那等于是把人对面熟知的病名当成没听说
+            if (nameHit) {
+                return new Scored(disease, 0.62, Math.round(coverage * 1000) / 1000.0, matched, true);
+            }
+            return new Scored(disease, 0, coverage, matched, false);
         }
         // 置信度压在 0.35~0.95，避免出现"99% 确诊"这种不负责任的数字
         double conf = 0.35 + 0.6 * Math.min(1.0, coverage);

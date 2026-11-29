@@ -1,0 +1,298 @@
+/*
+ * 知农时 · 状态 / 空态 / 骨架 / 错误态（W08）
+ *
+ * 配色一律走 tokens.css + common.css 的语义变量（含深色主题），
+ * 这里只定义「一个状态长什么样」：
+ *   data-state="loading"    → .ui-skel-*  保留布局的灰块，不转圈
+ *   data-state="empty"      → .ui-panel--empty  插图 + 一句话 + CTA
+ *   data-state="error"      → .ui-panel--error  原因 + 重试
+ *   data-state="generating" → .ui-progress 进度条
+ *   data-stale="true"       → .ui-stale 顶部提示，内容照旧
+ *
+ * 两条无障碍要求：骨架对读屏隐藏（只留一句"正在加载"），
+ * 动效在 prefers-reduced-motion 下停掉。
+ */
+
+/* ---------------------------------------------------------------- 通用 */
+
+.ui-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+[data-state],
+[data-stale] {
+  position: relative;
+}
+
+/* ---------------------------------------------------------------- 骨架 */
+
+.ui-skel-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.ui-skel {
+  border-radius: 8px;
+  background: var(--skeleton-base, #eceade);
+  background-image: linear-gradient(
+    90deg,
+    var(--skeleton-base, #eceade) 0%,
+    var(--skeleton-shine, #f7f5ec) 45%,
+    var(--skeleton-base, #eceade) 90%
+  );
+  background-size: 220% 100%;
+  animation: ui-skel-shimmer 1.5s ease-in-out infinite;
+}
+
+/* 卡片档：和真实地块卡同高同结构，数据回来时不跳版 */
+.ui-skel-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line-soft, #efeade);
+  border-radius: var(--radius, 12px);
+  background: var(--card, #fff);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ui-skel--line { height: 12px; }
+.ui-skel--line.ui-skel--line:first-child { height: 16px; }
+.ui-skel--hero { height: 64px; border-radius: var(--radius, 12px); }
+.ui-skel--dot { width: 34px; height: 34px; border-radius: 50%; flex: none; }
+.ui-skel--pill { width: 72px; height: 28px; border-radius: 999px; }
+.ui-skel--text { height: 14px; }
+
+.ui-skel-foot {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.w-100 { width: 100%; }
+.w-70 { width: 70%; }
+.w-60 { width: 60%; }
+.w-45 { width: 45%; }
+.w-40 { width: 40%; }
+
+/* 行档：表格 / 清单 */
+.ui-skel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line-soft, #efeade);
+}
+
+.ui-skel-row:last-child { border-bottom: none; }
+
+.ui-skel-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 1.2 秒后才出现的「网络有点慢」，不打断骨架、不制造跳动 */
+.ui-skel-slow {
+  margin: 8px 0 0;
+  font-size: var(--font-aux);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@keyframes ui-skel-shimmer {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+/* ---------------------------------------------------------------- 空态 / 错误态 */
+
+.ui-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 30px 18px 32px;
+  border-radius: var(--radius, 12px);
+}
+
+.ui-panel--empty {
+  border: 1px dashed var(--line, #e3e0d4);
+  background: var(--surface-2, #faf9f3);
+}
+
+.ui-panel--error {
+  border: 1px dashed var(--danger-line, #f0c9c9);
+  background: var(--red-soft, #fdf1f1);
+}
+
+.ui-art {
+  color: var(--leaf, #16a34a);
+  opacity: 0.9;
+  line-height: 0;
+}
+
+.ui-art--error { color: var(--danger-text, #dc2626); opacity: 0.85; }
+
+.ui-title {
+  margin: 0;
+  font-size: var(--font-main);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 22em;
+}
+
+.ui-panel--error .ui-title { color: var(--danger-text, #b91c1c); }
+
+.ui-desc {
+  margin: 0;
+  font-size: var(--font-body);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 24em;
+}
+
+.ui-cta {
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 20px;
+  border: 1px solid var(--brand-line, #bcdcc8);
+  border-radius: var(--radius-sm, 10px);
+  background: var(--brand-soft, #e8f3ec);
+  color: var(--brand-hover, #14532d);
+  font-size: var(--font-main);
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ui-cta:hover { background: var(--brand, #16a34a); color: #fff; }
+
+.ui-cta--primary {
+  border-color: var(--brand, #16a34a);
+  background: var(--brand, #16a34a);
+  color: #fff;
+}
+
+.ui-cta--primary:hover { filter: brightness(1.06); }
+
+.ui-cta:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(22, 163, 74, 0.35));
+}
+
+@media (max-width: 560px) {
+  .ui-cta { min-height: 48px; width: 100%; max-width: 300px; }
+}
+
+/* ---------------------------------------------------------------- 进度 */
+
+.ui-progress {
+  padding: 6px 2px 10px;
+}
+
+.ui-progress-label {
+  margin: 0 0 8px;
+  font-size: var(--font-body);
+  color: var(--ink-soft);
+}
+
+.ui-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line-soft, #eceade);
+  overflow: hidden;
+}
+
+.ui-progress-bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--brand, #16a34a);
+  transition: width 0.35s ease;
+}
+
+.ui-progress.is-indeterminate .ui-progress-bar {
+  width: 35%;
+  animation: ui-progress-slide 1.3s ease-in-out infinite;
+}
+
+.ui-progress-pct {
+  margin: 6px 0 0;
+  font-size: var(--font-aux);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ui-progress-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+
+/* ---------------------------------------------------------------- 陈旧数据 */
+
+.ui-stale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--warn-line, #efd3a6);
+  border-radius: var(--radius-sm, 10px);
+  background: var(--warn-soft, #fff3df);
+  color: var(--warn-text, #8a4b06);
+  font-size: var(--font-body);
+  line-height: 1.6;
+}
+
+.ui-stale-icon { flex: none; }
+
+.ui-stale-text { flex: 1 1 auto; min-width: 0; }
+
+.ui-stale-retry {
+  flex: none;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: var(--font-aux);
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ui-stale-retry:disabled { opacity: 0.5; cursor: default; }
+
+/* ---------------------------------------------------------------- 动效与主题 */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skel { animation: none; background-image: none; }
+  .ui-progress-bar { transition: none; }
+  .ui-progress.is-indeterminate .ui-progress-bar { animation: none; width: 100%; opacity: 0.5; }
+}
+
+/* 深色：骨架换成深灰，避免白块刺眼（颜色变量已由 common.css 的主题覆盖） */
+:root[data-theme="dark"] {
+  --skeleton-base: #232a24;
+  --skeleton-shine: #2e362f;
+}
+
+/* 长辈模式：字号由 tokens 的四档整体上调，这里只把按钮热区抬到 60px */
+html[data-font-scale="elder"] .ui-cta { min-height: 60px; }

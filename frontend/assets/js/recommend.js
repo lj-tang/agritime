@@ -23,7 +23,7 @@
   var locStatus, resultBox, plotSel;
 
   /** 当前地点是否已解析成坐标；source=default 表示会用默认地点。 */
-  var locState = { lat: null, lon: null, name: '', source: 'default' };
+  var locState = { lat: null, lon: null, name: '', source: '' };
 
   function init() {
     form = document.getElementById('recommend-form');
@@ -67,13 +67,11 @@
   }
 
   function fillMonths() {
-    monthSel.innerHTML = '';
-    var now = new Date().getMonth() + 1;
+    monthSel.innerHTML = '<option value="">请选择月份</option>';
     MONTHS.forEach(function (label, i) {
       var opt = document.createElement('option');
       opt.value = String(i + 1);
       opt.textContent = label;
-      if (i + 1 === now) opt.selected = true;
       monthSel.appendChild(opt);
     });
   }
@@ -227,7 +225,7 @@
   function resolveLocation(loud) {
     var text = (locInput.value || '').trim();
     if (!text) {
-      clearLoc('未填地点，将按默认地点（山东济宁）计算', 'warn');
+      clearLoc('请选择地点或关联地块', 'warn');
       return;
     }
     if (locState.name === text && locState.lat != null) return; // 已经解析过
@@ -236,13 +234,13 @@
     geocode(text).then(function (res) {
       var hit = res.hit;
       if (!hit) {
-        clearLoc('没能解析「' + text + '」，将按默认地点（山东济宁）计算；可换成更具体的市名', 'error');
+        clearLoc('没能解析「' + text + '」，请改用市/县全称、地图标点或关联地块', 'error');
         return;
       }
       var lat = parseFloat(hit.lat);
       var lon = parseFloat(hit.lon);
       if (!(lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180)) {
-        clearLoc('解析结果坐标异常，将按默认地点计算', 'error');
+        clearLoc('解析结果坐标异常，请重新选择地点', 'error');
         return;
       }
       // 显示用户输入的地名，而不是 POI 全称，避免出现"XX矿业有限公司"
@@ -253,7 +251,7 @@
         + (hit.title && hit.title !== res.name ? '（' + hit.title + '）' : ''), 'ok');
       if (loud) showHint('地点已解析，可以获取推荐了');
     }).catch(function (err) {
-      clearLoc('地点解析服务不可用（' + (err.message || '网络异常') + '），将按默认地点计算', 'error');
+      clearLoc('地点解析服务不可用（' + (err.message || '网络异常') + '），请稍后重试或使用地图标点', 'error');
     });
   }
 
@@ -267,41 +265,63 @@
   /** 从选中地块里取适宜作物，拼成 "大蒜:86,小麦:74" */
   function plotContext() {
     if (!plotSel || !plotSel.value || !window.MyPlotsStore) {
-      return { id: '', name: '', crops: '', top: [] };
+      return { id: '', name: '', crops: '', top: [], lat: null, lon: null, location: '', type: '' };
     }
     var plot = null;
     try { plot = window.MyPlotsStore.getById(plotSel.value); } catch (e) { plot = null; }
-    if (!plot) return { id: '', name: '', crops: '', top: [] };
+    if (!plot) return { id: '', name: '', crops: '', top: [], lat: null, lon: null, location: '', type: '' };
     var top = (plot.analysis && plot.analysis.suitableCrops) || [];
     var crops = top.map(function (c) { return c.name + ':' + Math.round(c.score); }).join(',');
-    return { id: plot.plotId, name: plot.name || '未命名地块', crops: crops, top: top };
+    return { id: plot.plotId, name: plot.name || '未命名地块', crops: crops, top: top,
+      lat: plot.lat, lon: plot.lon, location: plot.location || plot.name || '', type: plot.type || '' };
   }
 
   function onSubmit(e) {
     e.preventDefault();
     var month = monthSel.value;
-
-    // 用户填了地点却没解析过，先解析再请求，避免"填了等于没填"
+    if (!month) {
+      showMessage('请先选择计划种植月份');
+      monthSel.focus();
+      return;
+    }
+    var plot = plotContext();
     var text = (locInput.value || '').trim();
+    if (!text && plot.id && plot.lat != null && plot.lon != null) {
+      locState = { lat: Number(plot.lat), lon: Number(plot.lon), name: plot.location, source: 'plot' };
+      locInput.value = plot.location;
+      latInput.value = Number(plot.lat).toFixed(4);
+      lonInput.value = Number(plot.lon).toFixed(4);
+      setStatus('已带入关联地块的位置', 'ok');
+      text = plot.location;
+    }
+    if (!text && locState.lat == null) {
+      setStatus('请选择地点或关联一个已有地块', 'error');
+      showMessage('填写地点、使用当前位置、地图标点，或选择关联地块后再获取推荐');
+      locInput.focus();
+      return;
+    }
     if (text && (locState.lat == null || locState.name !== text)) {
       setStatus('正在解析地点…');
       geocode(text).then(function (res) {
-        if (res.hit) {
-          var lat = parseFloat(res.hit.lat);
-          var lon = parseFloat(res.hit.lon);
-          if (lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
-            locState = { lat: lat, lon: lon, name: res.name, source: 'geocode' };
-            latInput.value = lat.toFixed(4);
-            lonInput.value = lon.toFixed(4);
-            setStatus('已解析「' + res.name + '」→ ' + lat.toFixed(2) + ', ' + lon.toFixed(2), 'ok');
-          }
-        } else {
-          clearLoc('没能解析「' + text + '」，本次按默认地点计算', 'error');
+        if (!res.hit) {
+          clearLoc('没能解析「' + text + '」，请改用市/县全称或地图标点', 'error');
+          showMessage('地点未能确认，本次没有生成推荐');
+          return;
         }
+        var lat = parseFloat(res.hit.lat);
+        var lon = parseFloat(res.hit.lon);
+        if (!(lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180)) {
+          clearLoc('解析结果坐标异常，请重新选择地点', 'error');
+          return;
+        }
+        locState = { lat: lat, lon: lon, name: res.name, source: 'geocode' };
+        latInput.value = lat.toFixed(4);
+        lonInput.value = lon.toFixed(4);
+        setStatus('已解析「' + res.name + '」→ ' + lat.toFixed(2) + ', ' + lon.toFixed(2), 'ok');
         doRequest(month);
       }).catch(function () {
-        clearLoc('地点解析服务不可用，本次按默认地点计算', 'error');
-        doRequest(month);
+        clearLoc('地点解析服务不可用，请稍后重试或使用地图标点', 'error');
+        showMessage('地点未能确认，本次没有生成推荐');
       });
       return;
     }
@@ -310,16 +330,20 @@
 
   function doRequest(month) {
     var resolved = locState.lat != null && locState.lon != null;
-    var lat = resolved ? locState.lat : DEFAULT_LAT;
-    var lon = resolved ? locState.lon : DEFAULT_LON;
+    if (!resolved) {
+      setStatus('请先确认地点或关联地块', 'error');
+      return;
+    }
+    var lat = locState.lat;
+    var lon = locState.lon;
     var plot = plotContext();
 
     var params = [
       'month=' + encodeURIComponent(month),
       'lat=' + encodeURIComponent(lat),
       'lon=' + encodeURIComponent(lon),
-      'locationSource=' + encodeURIComponent(resolved ? locState.source : 'default'),
-      'location=' + encodeURIComponent(resolved ? locState.name : DEFAULT_NAME)
+      'locationSource=' + encodeURIComponent(locState.source),
+      'location=' + encodeURIComponent(locState.name)
     ];
     if (plot.crops) {
       params.push('plotCrops=' + encodeURIComponent(plot.crops));
@@ -584,7 +608,16 @@
       locField.value = locState.name;
       locField.dispatchEvent(new Event('input', { bubbles: true }));
     }
-    if (plot.id) window.__timelinePlotId = plot.id;
+    if (plot.id) {
+      window.__timelinePlotId = plot.id;
+      var homePlot = document.getElementById('plot-select');
+      if (homePlot) {
+        homePlot.value = plot.id;
+        homePlot.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      var homeType = document.getElementById('plot-type-select');
+      if (homeType && plot.type) homeType.value = plot.type;
+    }
   }
 
   if (typeof window !== 'undefined') {

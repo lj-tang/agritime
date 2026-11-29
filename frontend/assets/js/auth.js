@@ -49,7 +49,7 @@
     form.addEventListener('submit', onSubmit);
     if (logoutEl) logoutEl.addEventListener('click', onLogout);
 
-    setMode('login');
+    setMode(window.AUTH_MODE === 'register' ? 'register' : 'login');
     checkSignedIn();
   }
 
@@ -62,9 +62,11 @@
     });
 
     titleEl.textContent = isReg ? '创建账号' : '欢迎回来';
-    subEl.textContent = isReg
-      ? '注册后，地块和作物会跟着账号走'
-      : '登录后，地块和作物会跟着账号走';
+    if (subEl) {
+      subEl.textContent = isReg
+        ? '注册后，地块和作物会跟着账号走'
+        : '登录后，地块和作物会跟着账号走';
+    }
     nicknameField.hidden = !isReg;
     passwordEl.setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
     submitEl.textContent = isReg ? '注册并登录' : '登录';
@@ -136,9 +138,8 @@
     fetch(API + '/logout', { method: 'POST' })
       .catch(function () { /* 就算请求失败，本地也按退出处理 */ })
       .then(function () {
-        signedEl.hidden = true;
-        form.hidden = false;
-        switchEl.hidden = false;
+        /* 重新加载，确保表单、按钮文案和登录态都回到干净状态 */
+        location.reload();
       });
   }
 
