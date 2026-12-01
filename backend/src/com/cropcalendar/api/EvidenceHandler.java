@@ -46,6 +46,7 @@ public class EvidenceHandler implements HttpHandler {
             ex.close();
             return;
         }
+        if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         double lat = HttpSupport.parseDouble(q.get("lat"), Double.NaN);
         double lon = HttpSupport.parseDouble(q.get("lon"), Double.NaN);

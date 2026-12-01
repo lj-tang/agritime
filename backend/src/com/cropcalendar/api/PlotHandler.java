@@ -59,6 +59,7 @@ public class PlotHandler implements HttpHandler {
             ex.close();
             return;
         }
+        if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         double lat = HttpSupport.parseDouble(q.get("lat"), 35.07);
         double lon = HttpSupport.parseDouble(q.get("lon"), 116.31);
@@ -165,7 +166,7 @@ public class PlotHandler implements HttpHandler {
             CACHE.put(cacheKey, body, CACHE_TTL_SECONDS);
             HttpSupport.write(ex, 200, body);
         } catch (Exception e) {
-            HttpSupport.write(ex, 500, Json.obj("error", Json.str("INTERNAL_ERROR"), "message", Json.str(String.valueOf(e.getMessage()))));
+            HttpSupport.write(ex, 500, HttpSupport.compatError("INTERNAL_ERROR", String.valueOf(e.getMessage())));
         }
     }
 

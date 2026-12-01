@@ -30,6 +30,8 @@ public class AquaHandler implements HttpHandler {
             ex.close();
             return;
         }
+        // D3：入口显式限制方法。以前 PUT/DELETE 会误走到 site-evaluate 返回 200。
+        if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;
         String path = ex.getRequestURI().getPath();
         if (path.endsWith("/site-evaluate")) {
             siteEvaluate(ex);

@@ -187,7 +187,7 @@ public class GeoHandler implements HttpHandler {
      */
     private void handleSuitability(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, err(405, "仅支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "仅支持 POST");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);

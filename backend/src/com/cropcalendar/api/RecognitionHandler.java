@@ -31,9 +31,7 @@ public class RecognitionHandler implements HttpHandler {
         }
 
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, Json.obj(
-                    "error", Json.str("INVALID_INPUT"),
-                    "message", Json.str("只支持 POST")));
+            HttpSupport.methodNotAllowed(ex, "只支持 POST");
             return;
         }
 
@@ -41,9 +39,7 @@ public class RecognitionHandler implements HttpHandler {
         try {
             bodyBytes = HttpSupport.bodyBytes(ex, 512 * 1024);
         } catch (IOException e) {
-            HttpSupport.write(ex, 413, Json.obj(
-                    "error", Json.str("INVALID_INPUT"),
-                    "message", Json.str("图片数据过大")));
+            HttpSupport.write(ex, 413, HttpSupport.compatError("INVALID_INPUT", "图片数据过大"));
             return;
         }
 

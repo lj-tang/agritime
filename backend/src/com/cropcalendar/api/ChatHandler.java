@@ -22,7 +22,7 @@ public class ChatHandler implements HttpHandler {
             return;
         }
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "只支持 POST");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);

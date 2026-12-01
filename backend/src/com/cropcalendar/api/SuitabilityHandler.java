@@ -30,6 +30,7 @@ public class SuitabilityHandler implements HttpHandler {
             ex.close();
             return;
         }
+        if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
 
         if ("1".equals(q.get("list")) || "true".equals(q.get("list"))) {

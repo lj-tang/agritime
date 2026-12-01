@@ -54,6 +54,7 @@ public class IndustryHandler implements HttpHandler {
             ex.close();
             return;
         }
+        if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;
         String path = ex.getRequestURI().getPath();
         if (path.endsWith("/species")) {
             listSpecies(ex);

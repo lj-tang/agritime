@@ -65,6 +65,7 @@ public class CropStatusHandler implements HttpHandler {
             ex.close();
             return;
         }
+        if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         String crop = HttpSupport.trimToNull(q.get("crop"));
         String sowDate = HttpSupport.trimToNull(q.get("sowDate"));
@@ -72,14 +73,14 @@ public class CropStatusHandler implements HttpHandler {
         double lon = HttpSupport.parseDouble(q.get("lon"), 116.31);
 
         if (crop == null || sowDate == null) {
-            HttpSupport.write(ex, 400, Json.obj("error", Json.str("缺少 crop 或 sowDate")));
+            HttpSupport.write(ex, 400, HttpSupport.compatError("缺少 crop 或 sowDate"));
             return;
         }
         LocalDate sow;
         try {
             sow = LocalDate.parse(sowDate, D);
         } catch (Exception e) {
-            HttpSupport.write(ex, 400, Json.obj("error", Json.str("sowDate 格式应为 yyyy-MM-dd")));
+            HttpSupport.write(ex, 400, HttpSupport.compatError("sowDate 格式应为 yyyy-MM-dd"));
             return;
         }
 
@@ -96,9 +97,9 @@ public class CropStatusHandler implements HttpHandler {
             CACHE.put(key, out, TTL_SECONDS);
             HttpSupport.write(ex, 200, out);
         } catch (IllegalArgumentException e) {
-            HttpSupport.write(ex, 404, Json.obj("error", Json.str(e.getMessage())));
+            HttpSupport.write(ex, 404, HttpSupport.compatError(e.getMessage()));
         } catch (Exception e) {
-            HttpSupport.write(ex, 500, Json.obj("error", Json.str("状态计算失败：" + e.getMessage())));
+            HttpSupport.write(ex, 500, HttpSupport.compatError("状态计算失败：" + e.getMessage()));
         }
     }
 

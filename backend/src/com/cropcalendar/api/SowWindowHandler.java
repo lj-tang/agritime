@@ -40,7 +40,7 @@ public class SowWindowHandler implements HttpHandler {
             return;
         }
         if (!"GET".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, Json.obj("code", Json.str("40500"), "message", Json.str("只支持 GET")));
+            HttpSupport.methodNotAllowed(ex, "只支持 GET");
             return;
         }
 

@@ -57,6 +57,7 @@ public class RecommendHandler implements HttpHandler {
             ex.close();
             return;
         }
+        if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;
 
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         int month = (int) HttpSupport.parseDouble(q.get("month"), 0);
