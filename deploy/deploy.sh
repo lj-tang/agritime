@@ -24,6 +24,17 @@ command -v javac >/dev/null 2>&1 || die "找不到 javac（apt install default-j
 cd "$APP_DIR"
 [ -d .git ] || die "$APP_DIR 不是 git 仓库，先执行一次 deploy/init-server.sh"
 
+# G4：MariaDB 驱动 jar 被 .gitignore 忽略，新克隆按 README 自动下载，避免编译失败
+LIB_DIR="$APP_DIR/lib"
+JAR="$LIB_DIR/mariadb-java-client-3.3.3.jar"
+if [ ! -s "$JAR" ]; then
+  mkdir -p "$LIB_DIR"
+  log "下载 MariaDB 驱动（lib/ 不入库）"
+  curl -fsSL --retry 3 -o "$JAR" \
+    https://repo.maven.apache.org/maven2/org/mariadb/jdbc/mariadb-java-client/3.3.3/mariadb-java-client-3.3.3.jar \
+    || die "驱动下载失败，请手动放到 $JAR"
+fi
+
 PREV="$(git rev-parse HEAD)"
 log "当前版本 ${PREV:0:7}（$(git log -1 --format=%s "$PREV" | cut -c1-40)）"
 
@@ -54,6 +65,10 @@ if [ "${SKIP_PULL:-0}" != "1" ]; then
     log "警告：跳过 reset，按当前工作区部署；请尽快补推，否则下次正常部署会回退"
   elif git merge-base --is-ancestor "$PREV" "$TARGET"; then
     log "更新代码 ${PREV:0:7} -> ${TARGET:0:7}"
+    # G6：reset 前留一个可找回的标签，避免覆盖服务器上的临时改动
+    WIP_TAG="wip/pre-deploy-$(date +%Y%m%d-%H%M%S)"
+    git tag "$WIP_TAG" "$PREV" 2>/dev/null || true
+    log "已打保护标签 $WIP_TAG（git reset --hard $WIP_TAG 可找回部署前状态）"
     # 服务器是纯部署端，本地改动一律丢弃，以仓库为准
     git reset --hard "origin/$BRANCH"
   else

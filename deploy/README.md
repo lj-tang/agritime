@@ -12,7 +12,7 @@
  nginx  ── /            → /agritime/frontend/pages   （静态页，直接读文件，无构建）
          ── /assets/    → /agritime/frontend/assets
          ── /components/→ /agritime/frontend/components
-         ── /api/       → 127.0.0.1:8080           （限流 30 次/分钟，超限 429）
+         ── /api/       → 127.0.0.1:8080           （限流 120 次/分钟 burst 30，超限 429）
                           │
                           ▼
                     crop-calendar.service（systemd 托管 Java，Restart=always）
@@ -105,7 +105,7 @@ DOMAIN=agritime.example.com bash /agritime/deploy/enable-https.sh
 | 资源 | 策略 | 说明 |
 |---|---|---|
 | `.html` | `Cache-Control: no-cache` | 页面始终回源校验，改完刷新就能看到 |
-| `/assets/`、`/components/` | `max-age=300` | 静态资源缓存 5 分钟，部署后最多 5 分钟内生效 |
+| `/assets/`、`/components/` | 未设置 `expires`（等同 `expires -1`） | 静态资源不缓存，改完刷新即生效 |
 | gzip | 开启（`gzip_comp_level 5`） | js/css/json/svg 都压，实测 `crop-map.js` 21KB → 6.4KB |
 
 > 改缓存策略时注意：**不要用 `add_header Cache-Control`**，location 里一旦出现
