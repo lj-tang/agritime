@@ -260,7 +260,7 @@
       if (window.Prefs) window.Prefs.set(pref, on);
       if (pref === 'elder') {
         document.documentElement.setAttribute('data-font-scale', on ? 'elder' : 'normal');
-        try { localStorage.setItem('agritime.fontscale', on ? 'large' : 'standard'); } catch (e) { /* 忽略 */ }
+        try { localStorage.setItem('agritime.fontscale', on ? 'large' : 'normal'); } catch (e) { /* 忽略 */ }
       }
       if (pref === 'assistant') {
         document.dispatchEvent(new CustomEvent('agritime:assistant-changed', { detail: { enabled: on } }));
