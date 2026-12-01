@@ -102,7 +102,7 @@ public final class AppConfig {
 
     /** 计算层是否还在用 mock（乙未交付时为 true） */
     public static boolean mockMode() {
-        return boolOf("compute.mock", true);
+        return boolOf("compute.mock", false);
     }
 
     /** 节点前后各取几天的天气窗口 —— 打分用 */

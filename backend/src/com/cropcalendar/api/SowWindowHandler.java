@@ -55,8 +55,8 @@ public class SowWindowHandler implements HttpHandler {
 
         double lat = HttpSupport.parseDouble(q.get("lat"), 35.07);
         double lon = HttpSupport.parseDouble(q.get("lon"), 116.31);
-        if (lat < -90 || lat > 90) lat = 35.07;
-        if (lon < -180 || lon > 180) lon = 116.31;
+        if (!Double.isFinite(lat) || lat < -90 || lat > 90) lat = 35.07;
+        if (!Double.isFinite(lon) || lon < -180 || lon > 180) lon = 116.31;
 
         LocalDate today = AppTime.today();
         String standard = CropRegistry.standardName(crop);

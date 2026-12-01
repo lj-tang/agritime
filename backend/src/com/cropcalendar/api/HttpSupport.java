@@ -192,7 +192,8 @@ final class HttpSupport {
     static double parseDouble(String s, double fallback) {
         if (s == null || s.isBlank()) return fallback;
         try {
-            return Double.parseDouble(s.trim());
+            double v = Double.parseDouble(s.trim());
+            return Double.isFinite(v) ? v : fallback;
         } catch (NumberFormatException e) {
             return fallback;
         }

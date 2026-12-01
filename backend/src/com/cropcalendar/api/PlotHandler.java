@@ -122,7 +122,7 @@ public class PlotHandler implements HttpHandler {
                     "soil", Json.str(wc.soilMoist0to1() != null || wc.soilTemp0() != null
                             ? "open-meteo.soil" : "region-rule"),
                     "soilType", Json.str("region-rule"),
-                    "waterQuality", Json.str(waterGrade != null ? "river-reference" : "none"),
+                    "waterQuality", Json.str(waterGrade != null ? "estimated-rule(fixed-river-reference)" : "none"),
                     "hydrology", Json.str(hydro != null ? "open-meteo.flood(GloFAS)" : "none")));
 
             parts.add("\"hydrology\":" + hydrologyJson(hydro));
@@ -132,7 +132,8 @@ public class PlotHandler implements HttpHandler {
                 riverJson.add(Json.obj(
                         "name", Json.str(r.name),
                         "distance", String.valueOf(r.distance),
-                        "waterGrade", Json.str(r.grade)));
+                        "waterGrade", Json.str(r.grade),
+                        "estimated", "true"));
             }
             parts.add("\"nearbyRivers\":" + Json.arr(riverJson));
             parts.add("\"waterQualityGrade\":" + Json.str(waterGrade));
@@ -253,6 +254,7 @@ public class PlotHandler implements HttpHandler {
     };
     private static final double[] RIVER_LAT = {36.0, 35.2, 30.5, 32.0, 33.0, 23.1, 46.0, 39.0, 42.0, 30.0};
     private static final double[] RIVER_LON = {110.5, 115.0, 112.3, 118.8, 116.3, 113.3, 126.5, 117.2, 123.5, 120.5};
+    // 固定参考点的历史等级（非实测数据，P0-7c）：仅作展示，禁止进入适宜度评分。
     private static final String[] RIVER_GRADES = {"Ⅲ类", "Ⅲ类", "Ⅱ类", "Ⅱ类", "Ⅳ类", "Ⅲ类", "Ⅲ类", "Ⅳ类", "Ⅳ类", "Ⅱ类"};
 
     private List<RiverInfo> findNearbyRivers(double lat, double lon) {
@@ -468,15 +470,8 @@ public class PlotHandler implements HttpHandler {
         weights.add(0.30);
         notes.add(soilNote(wc, soil));
 
-        Double water = waterScore(waterGrade);
-        if (water != null) {
-            keys.add("water");
-            labels.add("水质");
-            scores.add(water);
-            weights.add(0.20);
-            notes.add("最近水体水质 " + waterGrade);
-        }
-
+        // P0-7c：水质等级来自固定参考点（非实测），不得进入适宜度评分。
+        // 分数只由气候/土壤/地形/地块类型加权得出；水质在 factors 与摘要中单独说明。
         keys.add("terrain");
         labels.add("地形");
         scores.add(terrainScore(angle, slope, terrace));
@@ -519,7 +514,8 @@ public class PlotHandler implements HttpHandler {
 
     private String suitabilitySummary(String level, String soil, String waterGrade, double slope) {
         StringBuilder sb = new StringBuilder();
-        sb.append("综合").append(waterGrade != null ? "水质、" : "").append("土壤墒情、气候与地形，当前评定为").append(level);
+        sb.append("综合土壤墒情、气候与地形，当前评定为").append(level);
+        if (waterGrade != null) sb.append("；附近参考水体水质 ").append(waterGrade).append("（固定参考值，非实测，未计入评分）");
         // 土壤类型是区域规则推断，措辞上不要说得像实测结论
         if ("红壤".equals(soil) || "黄绵土".equals(soil)) {
             sb.append("；土壤类型按区域规则推断为").append(soil)
@@ -690,8 +686,8 @@ public class PlotHandler implements HttpHandler {
             case "economic" -> 90;
             case "greenhouse" -> 88;
             case "orchard" -> 88;
-            case "paddy" -> waterGrade == null ? 72 : 90; // 水稻田依赖水源
-            case "fishpond" -> waterGrade == null ? 55 : 92; // 鱼塘没有水质数据就是硬伤
+            case "paddy" -> 78; // 水稻田依赖水源；水质非实测，不作加分依据
+            case "fishpond" -> 70; // 鱼塘水质未实测，按中性值处理
             default -> 85;
         };
     }
@@ -724,7 +720,7 @@ public class PlotHandler implements HttpHandler {
             else f.add("湿度偏低（" + wc.humidity + "%）");
         }
         if (waterGrade != null) {
-            f.add("水质等级：" + waterGrade + "（参考" + rivers.get(0).name + "）");
+            f.add("附近参考水体" + rivers.get(0).name + "水质 " + waterGrade + "（固定参考值，非实测，未计入评分）");
         } else {
             f.add("水质：附近无可参考监测水体");
         }
