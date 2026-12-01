@@ -232,7 +232,7 @@ public final class UserStore {
     public static boolean isInitialPassword(User u) {
         if (u == null) return false;
         String init = AppConfig.authAdminPassword();
-        if (init == null || init.isBlank()) init = "agritime@2026";
+        if (init == null || init.isBlank()) return false;
         return verify(u, init);
     }
 
@@ -369,7 +369,7 @@ public final class UserStore {
         if (!BY_ID.isEmpty()) return;
         String pwd = AppConfig.authAdminPassword();
         if (pwd == null || pwd.isBlank()) {
-            pwd = "agritime@2026";
+            throw new IllegalStateException("AUTH_ADMIN_PASSWORD 未设置：拒绝用弱默认密码创建超管账号");
         }
         User admin = new User("u_super_admin", "super_admin", "超级管理员",
                 hash(pwd), "admin", now(), "", 0, false);
