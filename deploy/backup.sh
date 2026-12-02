@@ -18,6 +18,10 @@
 #   17 3 * * * /agritime/deploy/backup.sh >> /var/log/agritime-backup.log 2>&1
 set -euo pipefail
 
+# K12: 归档包含 /etc/agritime.env 与 users.json（令牌签名密钥），必须以 600 落盘。
+# 显式 umask + 强制 chmod，避免 cron 的 umask 022 生成 644 归档。
+umask 077
+
 # 可选告警配置：在 /etc/agritime-backup.env 里设 BACKUP_ALERT_WEBHOOK=<机器人地址>
 # （企业微信/钉钉群机器人均可，按企业微信 text 消息格式发送），也可以直接 export。
 [ -f /etc/agritime-backup.env ] && . /etc/agritime-backup.env
@@ -51,6 +55,7 @@ alert_fail() {
 trap 'alert_fail "第 ${LINENO} 行：${BASH_COMMAND}"' ERR
 
 mkdir -p "$DEST"
+chmod 700 "$DEST"
 
 # 1) 文件备份：规则数据 + 账号/用户运行数据 + 配置与敏感环境
 tar -czf "$TARBALL" -C / \
@@ -60,6 +65,7 @@ tar -czf "$TARBALL" -C / \
   agritime/deploy/nginx/agritime.conf \
   etc/agritime.env \
   etc/nginx/sites-enabled/agritime
+chmod 600 "$TARBALL"
 
 # 2) MySQL 全量备份：账号密码从敏感环境文件读取，不回显、
 #    不写进命令行（走 MYSQL_PWD，避免 ps 泄露）
@@ -88,6 +94,7 @@ if [ -n "${DB_USER:-}" ] && [ -n "${DB_PASS:-}" ]; then
     alert_fail "MySQL 导出为空，放弃本次备份"
   fi
   gzip -t "$SQLGZ"
+  chmod 600 "$SQLGZ"
 else
   log "未配置 STORE_MYSQL_USER/PASSWORD，跳过 MySQL 导出（文件备份已生成）"
 fi

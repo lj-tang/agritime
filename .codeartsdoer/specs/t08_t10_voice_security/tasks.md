@@ -183,7 +183,7 @@
 
 ## 4. T10 nginx 限流 + 安全头 + 访问日志配置（服务器操作）
 
-> 对应 design.md 改动点 S-01~S-03/S-05~S-11/S-13~S-15、关键决策 D-TVS-10~D-TVS-14。在服务器 `115.175.44.27` 上操作。
+> 对应 design.md 改动点 S-01~S-03/S-05~S-11/S-13~S-15、关键决策 D-TVS-10~D-TVS-14。在服务器 `<ECS-IP>` 上操作。
 > 目标：在 nginx 层配置 IP 限流（30 次/分钟/IP）、429 友好响应、安全头、自定义访问日志格式、server_tokens 隐藏、logrotate 保留 30 天。
 
 ### 4.1 修改 nginx.conf 启用 server_tokens off
@@ -233,7 +233,7 @@
 
 ## 5. T10 ufw 端口加固（服务器操作）
 
-> 对应 design.md 改动点 S-17~S-22、关键决策 D-TVS-12。在服务器 `115.175.44.27` 上操作。
+> 对应 design.md 改动点 S-17~S-22、关键决策 D-TVS-12。在服务器 `<ECS-IP>` 上操作。
 > 目标：启用 ufw 防火墙，仅开放 80（HTTP）/22（SSH），拒绝 8080 外部直连，保留当前 SSH 会话不断开。
 > **⚠️ 高风险操作**：必须严格按顺序执行，先放行 22 再 deny 再 enable，防止 SSH 断开（风险 R-TVS-11）。
 
@@ -259,8 +259,8 @@
 ### 5.5 验证端口加固效果
 - [ ] 验证当前 SSH 会话仍保持连接（未断开）
 - [ ] 执行 `ufw status verbose` 确认规则：allow 22/tcp、allow 80/tcp、deny 8080/tcp、default deny incoming
-- [ ] 从外部尝试 `curl http://115.175.44.27:8080` 确认连接被拒绝/超时
-- [ ] 从外部尝试 `curl http://115.175.44.27` 确认 80 端口正常访问
+- [ ] 从外部尝试 `curl http://<ECS-IP>:8080` 确认连接被拒绝/超时
+- [ ] 从外部尝试 `curl http://<ECS-IP>` 确认 80 端口正常访问
 - [ ] 执行 `ss -tlnp` 确认 8080 仍监听但被 ufw 拒绝外部访问（或后端改为监听 127.0.0.1:8080）
 - [ ] 验收条件：SSH 不断；80 可访问；8080 外部不可连；ufw active（REQ-TVS-UBI-033/034/035/037）
 
@@ -284,16 +284,16 @@
 ### 6.3 新增 robots.txt 文件
 - [ ] 在服务器 `/agritime/frontend/pages/` 目录下新建 `robots.txt` 文件，内容为 `User-agent: *\nDisallow: /api/\nAllow: /`
 - [ ] 声明不允许爬虫抓取 `/api/` 路径，允许抓取静态页面内容
-- [ ] 验收条件：访问 `http://115.175.44.27/robots.txt` 返回 200 且内容含 `Disallow: /api/`（REQ-TVS-UBI-044）
+- [ ] 验收条件：访问 `http://<ECS-IP>/robots.txt` 返回 200 且内容含 `Disallow: /api/`（REQ-TVS-UBI-044）
 
 ### 6.4 nginx 配置语法测试与热加载
 - [ ] 执行 `nginx -t` 测试配置语法，确认通过后执行 `nginx -s reload`
 - [ ] 验收条件：`nginx -t` 通过；reload 后服务正常（风险 R-TVS-12）
 
 ### 6.5 验证防爬策略效果
-- [ ] 发送空 User-Agent 请求 `curl -H "User-Agent: " http://115.175.44.27/` 确认返回 403
-- [ ] 发送爬虫 UA 请求 `curl -H "User-Agent: Scrapy/2.0" http://115.175.44.27/` 确认返回 403
-- [ ] 发送正常浏览器 UA 请求 `curl -H "User-Agent: Mozilla/5.0 (Chrome)" http://115.175.44.27/` 确认返回 200
+- [ ] 发送空 User-Agent 请求 `curl -H "User-Agent: " http://<ECS-IP>/` 确认返回 403
+- [ ] 发送爬虫 UA 请求 `curl -H "User-Agent: Scrapy/2.0" http://<ECS-IP>/` 确认返回 403
+- [ ] 发送正常浏览器 UA 请求 `curl -H "User-Agent: Mozilla/5.0 (Chrome)" http://<ECS-IP>/` 确认返回 200
 - [ ] 验收条件：空 UA/爬虫 UA 返回 403；主流浏览器 UA 返回 200；正常用户不被误伤（REQ-TVS-EVT-045/UNW-047）
 
 ---
@@ -329,19 +329,19 @@
 ### 7.4 服务器端口安全验证
 - [ ] 执行 `ufw status verbose` 确认 active + allow 22/80 + deny 8080 + default deny incoming
 - [ ] 执行 `ss -tlnp` 确认对外暴露端口仅 80/22，8080 被防火墙拒绝外部访问
-- [ ] 从外部尝试直连 `115.175.44.27:8080` 确认连接被拒绝/超时
+- [ ] 从外部尝试直连 `<ECS-IP>:8080` 确认连接被拒绝/超时
 - [ ] 确认 SSH 仍可正常连接
 - [ ] 验收条件：ufw active；仅 80/22 对外；8080 外部不可连；SSH 正常（REQ-TVS-UBI-033/034/035/037）
 
 ### 7.5 访问日志与安全头验证
-- [ ] 执行 `curl -I http://115.175.44.27/` 检查响应头含 `X-Content-Type-Options: nosniff`、`X-Frame-Options: SAMEORIGIN`、`X-XSS-Protection: 1; mode=block`；`Server` 头不含版本号
+- [ ] 执行 `curl -I http://<ECS-IP>/` 检查响应头含 `X-Content-Type-Options: nosniff`、`X-Frame-Options: SAMEORIGIN`、`X-XSS-Protection: 1; mode=block`；`Server` 头不含版本号
 - [ ] 检查 `/var/log/nginx/agritime.access.log` 日志文件存在且有写入内容，每条日志含 IP/时间/方法/路径/状态码/响应大小/Referer/UA 字段
 - [ ] 确认日志格式不含 `$request_body`（不记录请求体敏感信息）
 - [ ] 确认日志文件权限为 640（`ls -l /var/log/nginx/agritime.access.log`）
 - [ ] 验收条件：3 个安全头存在且值正确；Server 无版本号；日志含全部字段无 request_body；权限 640（REQ-TVS-UBI-038/041/048/049/UNW-042）
 
 ### 7.6 防爬策略验证
-- [ ] 访问 `http://115.175.44.27/robots.txt` 确认返回 200 且含 `Disallow: /api/`
+- [ ] 访问 `http://<ECS-IP>/robots.txt` 确认返回 200 且含 `Disallow: /api/`
 - [ ] 发送空 UA 请求确认返回 403；发送爬虫 UA 请求确认返回 403；发送正常浏览器 UA 确认返回 200
 - [ ] 验收条件：robots.txt 可访问；空/爬虫 UA 返回 403；正常 UA 返回 200（REQ-TVS-UBI-044/EVT-045/UNW-047）
 

@@ -270,6 +270,6 @@
 ### 9.3 交付与推送
 - [ ] 确认所有迁移提交信息含 T00 任务编号（对应 spec 7.5 交付任务第 1 条）
 - [ ] 执行 `git push` 推送至 GitHub 仓库 `lj-tang/agritime`（对应 spec 7.5 交付任务第 1 条）
-- [ ] 确认项目可同步至目标服务器 115.175.44.27 的 `/agritime`，nginx root 路径仍有效（对应 spec 7.5 交付任务第 2 条）
+- [ ] 确认项目可同步至目标服务器 <ECS-IP> 的 `/agritime`，nginx root 路径仍有效（对应 spec 7.5 交付任务第 2 条）
 - [ ] 最终运行 `node --test frontend/tests/pages.test.js` 确认 41/41 全绿（对应 spec 7.5 交付任务第 3 条）
 - [ ] 验收：代码已推送，服务器部署兼容，前端测试全绿，T00 任务交付完成

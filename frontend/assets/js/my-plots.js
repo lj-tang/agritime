@@ -180,9 +180,16 @@
     }
     var head = document.createElement('div');
     head.className = 'plot-cropfit-head ' + (v.applicable ? 'is-ok' : 'is-bad');
-    head.innerHTML = '<span class="plot-cropfit-badge">' + v.verdict + '</span>'
-      + '<strong>' + v.crop + '</strong>'
-      + (v.applicable ? '<span class="plot-cropfit-score">' + v.score + ' 分</span>' : '');
+    var badge = document.createElement('span');
+    badge.className = 'plot-cropfit-badge'; badge.textContent = v.verdict || '';
+    head.appendChild(badge);
+    var strong = document.createElement('strong');
+    strong.textContent = v.crop || ''; head.appendChild(strong);
+    if (v.applicable) {
+      var score = document.createElement('span');
+      score.className = 'plot-cropfit-score'; score.textContent = v.score + ' 分';
+      head.appendChild(score);
+    }
     out.appendChild(head);
 
     (v.failures || []).forEach(function (f) {

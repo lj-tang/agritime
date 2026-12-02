@@ -69,7 +69,7 @@
 - **后端识别接口（`POST /api/recognition`）**：请求 JSON `{image: base64}`，返回 `{needConfirm, candidates[{crop, confidence}], fallback}`，其中 `crop` 为**中文名**。
 - **mock-data.js**：离线兜底数据来源，字段 null 占位，**不得硬编码假数据**。
 - **首页（index.html）**：表单页，跳转 timeline.html 并传递查询参数。
-- **目标服务器（115.175.44.27 的 /agritime）与 GitHub 仓库（lj-tang/agritime）**：交付目标。
+- **目标服务器（<ECS-IP> 的 /agritime）与 GitHub 仓库（lj-tang/agritime）**：交付目标。
 
 ## **3.3 交互上下文**
 ```plantuml
@@ -356,6 +356,6 @@ end
 5. 已确认：无对应 cropId 的作物（如"番茄"）以**中文名**发起请求，走后端大模型生成分支（用户决策）。
 
 ## **7.3 交付任务**
-1. **上传服务器**：修改后的前端代码须能上传至目标服务器 115.175.44.27 的 `/agritime`（依赖 7.2 的 nginx 前提）。
+1. **上传服务器**：修改后的前端代码须能上传至目标服务器 <ECS-IP> 的 `/agritime`（依赖 7.2 的 nginx 前提）。
 2. **Git 提交**：修改后同步提交并推送至 GitHub 仓库 `lj-tang/agritime`。
 3. 以上交付任务以 7.1 前端代码修改完成为前置。

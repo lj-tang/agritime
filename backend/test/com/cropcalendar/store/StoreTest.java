@@ -20,6 +20,14 @@ public class StoreTest {
     public static void main(String[] args) throws Exception {
         // ---- 1. 文件后端 round-trip ----
         Path dir = Files.createTempDirectory("store-test");
+        // G8: 测试退出（含失败/异常）时递归清理临时目录，避免 /tmp/store-test* 残留
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            try (java.util.stream.Stream<Path> s = Files.walk(dir)) {
+                s.sorted(java.util.Comparator.reverseOrder()).forEach(p -> {
+                    try { Files.deleteIfExists(p); } catch (Exception ignored) { }
+                });
+            } catch (Exception ignored) { }
+        }));
         BlobStore file = new FileBlobStore(dir.toString());
         eq("file", file.backend(), "文件后端标识");
         eq("{}", file.read("nobody"), "不存在的键应返回 {}");

@@ -6421,10 +6421,15 @@
 
     var head = document.createElement('div');
     head.className = 'industry-verdict-head';
-    head.innerHTML = '<span class="industry-verdict-badge">不适用</span>'
-      + '<strong>' + (v.species || '') + '</strong>'
-      + '<span class="industry-verdict-type">需要 ' + (v.waterTypeLabel || '—')
-      + '，当前 ' + (v.siteWaterTypeLabel || '—') + '</span>';
+    var badge = document.createElement('span');
+    badge.className = 'industry-verdict-badge'; badge.textContent = '不适用';
+    head.appendChild(badge);
+    var strong = document.createElement('strong');
+    strong.textContent = v.species || ''; head.appendChild(strong);
+    var type = document.createElement('span');
+    type.className = 'industry-verdict-type';
+    type.textContent = '需要 ' + (v.waterTypeLabel || '—') + '，当前 ' + (v.siteWaterTypeLabel || '—');
+    head.appendChild(type);
     card.appendChild(head);
 
     (v.failures || []).forEach(function (f) {
@@ -10426,8 +10431,8 @@
     head.innerHTML =
       '<span class="user-menu-avatar" aria-hidden="true">' + avatarText(name, avatar) + '</span>'
       + '<div class="user-menu-id">'
-      + '<div class="user-menu-name">' + name + '</div>'
-      + '<div class="user-menu-sub">' + user.username + ' · ' + (user.role === 'admin' ? '管理员' : '普通用户') + '</div>'
+      + '<div class="user-menu-name">' + escapeHtml(name || '') + '</div>'
+      + '<div class="user-menu-sub">' + escapeHtml(user.username || '') + ' · ' + (user.role === 'admin' ? '管理员' : '普通用户') + '</div>'
       + '</div>';
     menu.appendChild(head);
 

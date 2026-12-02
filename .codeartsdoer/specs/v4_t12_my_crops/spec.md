@@ -901,6 +901,6 @@ test -> tester : 既有 69 断言全绿 + 新增断言全绿
 
 ## **7.5 交付任务**
 1. **Git 提交**：完成后须提交并推送至 GitHub 仓库 `lj-tang/agritime`，提交信息须体现 T12 任务编号。
-2. **服务器同步**：修改后的项目须能同步至目标服务器 115.175.44.27 的 `/agritime`，且 nginx root `/agritime/frontend/pages` 路径仍有效。
+2. **服务器同步**：修改后的项目须能同步至目标服务器 <ECS-IP> 的 `/agritime`，且 nginx root `/agritime/frontend/pages` 路径仍有效。
 3. **测试验证**：交付前须运行 `node --test frontend/tests/pages.test.js` 确认既有 69 项断言全绿 + 新增断言通过。
 4. **功能验证**：交付前须验证（a）左侧栏点击「我的作物」切换至业务页面、（b）添加/编辑/删除作物记录全流程、（c）拍照分析复用既有弹层并回填、（d）确认播种事件触发自动新增、（e）按作物/地块分组展示切换、（f）localStorage 不可用时降级不白屏。
