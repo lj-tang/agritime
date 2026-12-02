@@ -55,6 +55,28 @@
     return statsBox;
   }
 
+  // U8：数字从 0 滚到目标值；reduced-motion 或不支持 rAF 时直接显示终值
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(node, target, suffix) {
+    var to = Number(target) || 0;
+    if (reduceMotion || !window.requestAnimationFrame) {
+      node.textContent = to + (suffix || '');
+      return;
+    }
+    var start = null;
+    var dur = 600;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      // easeOutCubic：前快后慢，读数不晃眼
+      var eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = Math.round(to * eased) + (suffix || '');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    node.textContent = '0' + (suffix || '');
+    requestAnimationFrame(step);
+  }
+
   function renderStats() {
     var box = ensureStatsBox();
     var planned = document.querySelectorAll('.tl-card[data-node-id]').length;
@@ -75,7 +97,9 @@
          ['规避坏天气率', d.avoidanceRate]].forEach(function (m) {
           var cell = el('div', 'f05-metric');
           cell.appendChild(el('span', 'f05-metric-label', m[0]));
-          cell.appendChild(el('b', 'f05-metric-value', Math.round(Number(m[1]) * 100) + '%'));
+          var valueNode = el('b', 'f05-metric-value', '0%');
+          cell.appendChild(valueNode);
+          countUp(valueNode, Math.round(Number(m[1]) * 100), '%');
           cell.appendChild(el('span', 'f05-metric-sub',
             '样本 ' + d.sample + ' · ' + d.formulas.split('；')[0].split('=')[1]));
           row.appendChild(cell);

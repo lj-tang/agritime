@@ -45,11 +45,13 @@
     thermo: '<path d="M14 4a2 2 0 0 0-4 0v10.6a4 4 0 1 0 4 0z"/><path d="M12 9v7"/>'
   };
 
-  function svg(name, size) {
+  function svg(name, size, animate) {
     var inner = PATHS[name];
     if (!inner) return '';
     var s = size || 18;
-    return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+    // U7：显式传 animate=true 才加呼吸 class，默认图标行为完全不变
+    var cls = animate ? ' class="icon-breathe"' : '';
+    return '<svg' + cls + ' viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
   }
 
   window.Icons = { svg: svg, names: Object.keys(PATHS) };

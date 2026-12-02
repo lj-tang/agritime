@@ -976,7 +976,7 @@ body[data-layout="app"] .content-pane > * {
   border: 1px solid transparent;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease,
-    box-shadow 0.15s ease, transform 0.06s ease;
+    box-shadow 0.15s ease, transform 0.28s var(--spring, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
 
 .btn svg { width: 16px; height: 16px; }
@@ -1003,7 +1003,8 @@ html[data-font="large"] .btn {
   padding: 0 var(--space-6);
 }
 
-.btn:active:not(:disabled) { transform: translateY(1px); }
+/* U2：按下微缩 + 抬升，松开用 spring 回弹；reduced-motion 下退化为原来的位移 */
+.btn:active:not(:disabled) { transform: translateY(1px) scale(0.96); }
 
 /* 主按钮：纯色叶片绿，hover 加深，去掉过时的大渐变
    W09：白字压在 #16a34a 上只有 3.3:1，改用 --brand-fill（5.02:1），深色主题另有深绿档 */
@@ -3576,4 +3577,21 @@ body[data-layout="app"] .sidebar-item.sidebar-item--sub.sidebar-item--active {
 }
 body[data-layout="app"] .sidebar-item.sidebar-item--active {
   color: var(--ink) !important;
+}
+
+/* ============================================================
+   U 类交互美化（U2 按钮弹性 / U7 图标呼吸）
+   ============================================================ */
+@keyframes icon-breathe {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.68; }
+}
+.icon-breathe { animation: icon-breathe 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* U2：长辈/前庭敏感用户取消缩放回弹，只保留颜色反馈 */
+  .btn { transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important; }
+  .btn:active:not(:disabled) { transform: translateY(1px) !important; }
+  /* U7：图标停止呼吸 */
+  .icon-breathe { animation: none !important; }
 }
