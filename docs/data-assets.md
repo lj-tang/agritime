@@ -78,7 +78,9 @@ python3 deploy/tools/check-data-assets.py --list # 打印每个文件的消费�
 1. 后端编译（`javac`）
 2. 后端回归测试（`bash backend/test/run.sh`）
 3. 前端页面测试（`node frontend/tests/pages.test.js`）
-4. 契约校验（`node shared/constants/validate-contracts.js`）
-5. 数据资产接线检查（`python3 deploy/tools/check-data-assets.py`）
+4. 浏览器 E2E 冒烟（`npm run test:e2e`，Playwright，fixture 拦截后端）
+5. 契约校验（`node shared/constants/validate-contracts.js`）
+6. 数据资产接线检查（`python3 deploy/tools/check-data-assets.py`）
+7. 数据源可达性实测（`bash deploy/tools/check-data-reachability.sh`）
 
 本地等价命令：Linux/macOS `bash deploy/tools/test-all.sh`，Windows `pwsh -File deploy/tools/test-all.ps1`。

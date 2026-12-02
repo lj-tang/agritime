@@ -54,6 +54,6 @@ public class ReminderHandler implements HttpHandler {
             }
             return;
         }
-        HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 GET / POST"));
+        HttpSupport.methodNotAllowed(ex, "只支持 GET / POST");
     }
 }

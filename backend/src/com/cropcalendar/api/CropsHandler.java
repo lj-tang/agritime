@@ -46,7 +46,7 @@ public class CropsHandler implements HttpHandler {
         }
 
         if (!"GET".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, Json.obj("error", Json.str("只支持 GET")));
+            HttpSupport.methodNotAllowed(ex, "只支持 GET");
             return;
         }
 

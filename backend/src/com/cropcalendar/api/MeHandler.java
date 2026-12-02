@@ -66,7 +66,7 @@ public class MeHandler implements HttpHandler {
             return;
         }
 
-        HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 GET / PUT"));
+        HttpSupport.methodNotAllowed(ex, "只支持 GET / PUT");
     }
 
     /** 只做形状校验，不解析内容：以 { 开头、} 结尾、能被解析器吃下去 */

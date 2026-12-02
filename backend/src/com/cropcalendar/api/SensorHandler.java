@@ -81,7 +81,7 @@ public class SensorHandler implements HttpHandler {
         }
 
         if (!"POST".equalsIgnoreCase(method)) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "不支持的方法"));
+            HttpSupport.methodNotAllowed(ex, "不支持的方法");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);
@@ -127,7 +127,7 @@ public class SensorHandler implements HttpHandler {
         }
 
         if (!"POST".equalsIgnoreCase(method)) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "不支持的方法"));
+            HttpSupport.methodNotAllowed(ex, "不支持的方法");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);
@@ -157,7 +157,7 @@ public class SensorHandler implements HttpHandler {
 
     private void poll(HttpExchange ex, String method, String userId) throws IOException {
         if (!"POST".equalsIgnoreCase(method)) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "仅支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "仅支持 POST");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);

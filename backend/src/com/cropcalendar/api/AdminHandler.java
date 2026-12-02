@@ -113,7 +113,7 @@ public class AdminHandler implements HttpHandler {
 
     private void ban(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "只支持 POST");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);
@@ -137,7 +137,7 @@ public class AdminHandler implements HttpHandler {
     /** 升/降管理员 */
     private void role(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "只支持 POST");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);
@@ -164,7 +164,7 @@ public class AdminHandler implements HttpHandler {
     /** 重置密码 */
     private void resetPassword(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "只支持 POST");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);
@@ -337,7 +337,7 @@ public class AdminHandler implements HttpHandler {
     /** 记录一条人工复核结论：通过 / 驳回 / 撤回（回到待复核）。 */
     private void reviewProtocol(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "只支持 POST");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);
@@ -401,7 +401,7 @@ public class AdminHandler implements HttpHandler {
             return;
         }
         if (!"PUT".equalsIgnoreCase(method) && !"POST".equalsIgnoreCase(method)) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 GET / PUT"));
+            HttpSupport.methodNotAllowed(ex, "只支持 GET / PUT");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);
@@ -465,7 +465,7 @@ public class AdminHandler implements HttpHandler {
             return;
         }
 
-        HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 GET / POST"));
+        HttpSupport.methodNotAllowed(ex, "只支持 GET / POST");
     }
 
     private void file(HttpExchange ex, String method) throws IOException {
@@ -502,6 +502,6 @@ public class AdminHandler implements HttpHandler {
             return;
         }
 
-        HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 GET / PUT / DELETE"));
+        HttpSupport.methodNotAllowed(ex, "只支持 GET / PUT / DELETE");
     }
 }

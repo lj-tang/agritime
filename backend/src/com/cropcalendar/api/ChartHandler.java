@@ -1,21 +1,20 @@
 package com.cropcalendar.api;
 
 import com.cropcalendar.compute.LlmService;
-import com.cropcalendar.util.Json;
 import com.cropcalendar.util.JsonParser;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * POST /api/chart —— 异步获取大模型生成的图表数据+卡通配文。
+ * POST /api/chart —— 异步获取大模型生成的图表数据与卡通配文。
  *
- * 拆分出来是为了让 /api/timeline 立即返回节点+天气打分，
- * 图表和配文在后台异步加载，用户不用等 20-30 秒。
+ * D1/D4：所有业务响应统一走 HttpSupport.write（自动 close、吞掉客户端断连），
+ * 用 responded 标志避免「sendResponseHeaders 之后异常 → catch 再写 500」导致
+ * "headers already sent"。图表 JSON 本身保持上游原样，不改形状。
  */
 public class ChartHandler implements HttpHandler {
 
@@ -31,12 +30,9 @@ public class ChartHandler implements HttpHandler {
             ex.close();
             return;
         }
+        if (!HttpSupport.requireMethod(ex, "POST")) return;
 
-        if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, Json.obj("error", Json.str("只支持 POST")));
-            return;
-        }
-
+        boolean responded = false;
         try {
             String body = HttpSupport.body(ex);
             Object parsed = JsonParser.parse(body);
@@ -49,21 +45,25 @@ public class ChartHandler implements HttpHandler {
                 if (d instanceof Number n) totalDays = n.intValue();
             }
 
-            String chartJson = CHART_CACHE.get(crop + ":" + totalDays);
+            String key = crop + ":" + totalDays;
+            String chartJson = CHART_CACHE.get(key);
             if (chartJson == null) {
                 chartJson = LlmService.generateChartData(crop, totalDays);
-                if (chartJson != null) {
-                    CHART_CACHE.put(crop + ":" + totalDays, chartJson);
-                }
+                if (chartJson != null) CHART_CACHE.put(key, chartJson);
             }
-            String response = chartJson != null ? chartJson : Json.obj("error", Json.str("大模型生成失败"));
-
-            byte[] respBytes = response.getBytes(StandardCharsets.UTF_8);
-            ex.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
-            ex.sendResponseHeaders(200, respBytes.length);
-            ex.getResponseBody().write(respBytes);
+            if (chartJson == null) {
+                HttpSupport.write(ex, 500, HttpSupport.error(50001, "大模型生成失败"));
+            } else {
+                HttpSupport.write(ex, 200, chartJson);
+            }
+            responded = true;
         } catch (Exception e) {
-            HttpSupport.write(ex, 500, Json.obj("error", Json.str("图表服务异常: " + e.getMessage())));
+            if (!responded) {
+                HttpSupport.write(ex, 500, HttpSupport.error(50002, "图表服务异常: " + e.getMessage()));
+                responded = true;
+            }
+        } finally {
+            if (!responded) ex.close();
         }
     }
 }

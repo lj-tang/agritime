@@ -111,7 +111,7 @@ public class TimelineHandler implements HttpHandler {
             lon = HttpSupport.parseDouble(q.get("lon"), 116.31);
             areaMu = HttpSupport.parseDouble(q.get("areaMu"), 0);
         } else {
-            HttpSupport.write(ex, 405, errJson("INVALID_INPUT", "只支持 GET 或 POST"));
+            HttpSupport.methodNotAllowed(ex, "只支持 GET 或 POST");
             return;
         }
 
@@ -529,7 +529,7 @@ public class TimelineHandler implements HttpHandler {
     }
 
     private static String errJson(String code, String msg) {
-        return Json.obj("error", Json.str(code), "message", Json.str(msg));
+        return HttpSupport.compatError(code, msg);
     }
 
     /** 规程还在后台生成：统一的 202 响应，前端据此轮询（retryAfter 秒）。 */

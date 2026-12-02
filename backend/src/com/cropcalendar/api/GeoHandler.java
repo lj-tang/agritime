@@ -58,7 +58,7 @@ public class GeoHandler implements HttpHandler {
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         double lat = HttpSupport.parseDouble(q.get("lat"), Double.NaN);
         double lon = HttpSupport.parseDouble(q.get("lon"), Double.NaN);
-        if (Double.isNaN(lat) || Double.isNaN(lon)) {
+        if (!Double.isFinite(lat) || !Double.isFinite(lon)) {
             HttpSupport.write(ex, 400, Json.obj("code", Json.str("400"),
                     "message", Json.str("缺少 lat / lon"), "data", "null"));
             return;
@@ -187,7 +187,7 @@ public class GeoHandler implements HttpHandler {
      */
     private void handleSuitability(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, err(405, "仅支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "仅支持 POST");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);

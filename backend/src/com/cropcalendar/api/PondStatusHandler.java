@@ -114,7 +114,7 @@ public class PondStatusHandler implements HttpHandler {
             CACHE.put(key, out, TTL_SECONDS);
             HttpSupport.write(ex, 200, out);
         } catch (Exception e) {
-            HttpSupport.write(ex, 500, Json.obj("error", Json.str("鱼塘状态计算失败：" + e.getMessage())));
+            HttpSupport.write(ex, 500, HttpSupport.compatError("鱼塘状态计算失败：" + e.getMessage()));
         }
     }
 

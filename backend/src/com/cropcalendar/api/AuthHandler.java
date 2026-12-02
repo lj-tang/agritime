@@ -76,7 +76,7 @@ public class AuthHandler implements HttpHandler {
 
     private void register(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "只支持 POST");
             return;
         }
         if (!com.cropcalendar.config.AppConfig.authAllowRegister()) {
@@ -113,7 +113,7 @@ public class AuthHandler implements HttpHandler {
 
     private void login(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "只支持 POST");
             return;
         }
 
@@ -226,7 +226,7 @@ public class AuthHandler implements HttpHandler {
     /** 改密：先验旧密码，再按强度规则校验新密码；成功后重签令牌，当前会话不断 */
     private void changePassword(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "只支持 POST");
             return;
         }
         User u = Auth.current(ex);
@@ -258,7 +258,7 @@ public class AuthHandler implements HttpHandler {
     /** 改昵称：只改展示名，登录名不变 */
     private void updateProfile(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "只支持 POST");
             return;
         }
         User u = Auth.current(ex);
@@ -287,7 +287,7 @@ public class AuthHandler implements HttpHandler {
      */
     private void deleteAccount(HttpExchange ex) throws IOException {
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, HttpSupport.error(405, "只支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "只支持 POST");
             return;
         }
         User u = Auth.current(ex);

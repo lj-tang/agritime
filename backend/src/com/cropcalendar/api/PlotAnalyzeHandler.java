@@ -96,17 +96,17 @@ public class PlotAnalyzeHandler implements HttpHandler {
         try {
             root = JsonParser.parse(raw);
         } catch (Exception e) {
-            HttpSupport.write(ex, 400, Json.obj("error", Json.str("请求体不是合法 JSON")));
+            HttpSupport.write(ex, 400, HttpSupport.compatError("请求体不是合法 JSON"));
             return;
         }
         if (!(root instanceof Map<?, ?> rm)) {
-            HttpSupport.write(ex, 400, Json.obj("error", Json.str("请求体不是合法 JSON")));
+            HttpSupport.write(ex, 400, HttpSupport.compatError("请求体不是合法 JSON"));
             return;
         }
 
         List<double[]> ring = readRing(rm.get("polygon"));
         if (ring == null) {
-            HttpSupport.write(ex, 400, Json.obj("error", Json.str("polygon 至少 3 个顶点，格式 [[lon,lat],...]")));
+            HttpSupport.write(ex, 400, HttpSupport.compatError("polygon 至少 3 个顶点，格式 [[lon,lat],...]"));
             return;
         }
         String type = rm.get("type") instanceof String s ? s : "farmland";
@@ -135,7 +135,7 @@ public class PlotAnalyzeHandler implements HttpHandler {
             CACHE.put(key, out, TTL_SECONDS);
             HttpSupport.write(ex, 200, out);
         } catch (Exception e) {
-            HttpSupport.write(ex, 500, Json.obj("error", Json.str("分析失败：" + e.getMessage())));
+            HttpSupport.write(ex, 500, HttpSupport.compatError("分析失败：" + e.getMessage()));
         }
     }
 
@@ -1372,7 +1372,7 @@ public class PlotAnalyzeHandler implements HttpHandler {
             }
             // 先经后纬是 GeoJSON 约定；若用户误填成 [lat,lon]，靠范围纠正
             if (Math.abs(lon) <= 90 && Math.abs(lat) > 90) { double tmp = lon; lon = lat; lat = tmp; }
-            if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+            if (!Double.isFinite(lat) || !Double.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
             ring.add(new double[]{lon, lat});
         }
         return ring.size() >= 3 ? ring : null;

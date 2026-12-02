@@ -26,7 +26,7 @@ public class WorkLogHandler implements HttpHandler {
             return;
         }
         if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            HttpSupport.write(ex, 405, HttpSupport.error(40500, "仅支持 POST"));
+            HttpSupport.methodNotAllowed(ex, "仅支持 POST");
             return;
         }
         Map<String, Object> body = HttpSupport.jsonBody(ex);

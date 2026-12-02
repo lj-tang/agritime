@@ -45,7 +45,7 @@ public class WeatherHandler implements HttpHandler {
     public void handle(HttpExchange ex) throws IOException {
         try {
             if (!"GET".equalsIgnoreCase(ex.getRequestMethod())) {
-                HttpSupport.write(ex, 405, "{\"code\":\"405\",\"message\":\"仅支持 GET\"}");
+                HttpSupport.methodNotAllowed(ex, null);
                 return;
             }
             Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());

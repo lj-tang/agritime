@@ -76,12 +76,12 @@ public class SowCheckHandler implements HttpHandler {
             try {
                 body = HttpSupport.body(ex);
             } catch (IOException e) {
-                HttpSupport.write(ex, 413, Json.obj("error", Json.str("请求体过大")));
+                HttpSupport.write(ex, 413, HttpSupport.compatError("请求体过大"));
                 return;
             }
             Object parsed = JsonParser.parse(body);
             if (!(parsed instanceof Map<?, ?> map)) {
-                HttpSupport.write(ex, 400, Json.obj("error", Json.str("请求体不是合法 JSON")));
+                HttpSupport.write(ex, 400, HttpSupport.compatError("请求体不是合法 JSON"));
                 return;
             }
             crop = HttpSupport.trimToNull(str(map.get("crop")));
@@ -100,7 +100,7 @@ public class SowCheckHandler implements HttpHandler {
         }
 
         if (crop == null) {
-            HttpSupport.write(ex, 400, Json.obj("error", Json.str("缺少 crop")));
+            HttpSupport.write(ex, 400, HttpSupport.compatError("缺少 crop"));
             return;
         }
         // 先看是不是精确认识这个作物。standardName 对认不出的输入会原样返回，
@@ -141,7 +141,7 @@ public class SowCheckHandler implements HttpHandler {
         try {
             sow = sowRaw == null ? null : LocalDate.parse(sowRaw);
         } catch (Exception e) {
-            HttpSupport.write(ex, 400, Json.obj("error", Json.str("sowDate 格式应为 yyyy-MM-dd")));
+            HttpSupport.write(ex, 400, HttpSupport.compatError("sowDate 格式应为 yyyy-MM-dd"));
             return;
         }
 
