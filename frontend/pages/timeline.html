@@ -144,8 +144,8 @@
         var p = new URLSearchParams(search);
         var cropName = (p.get('crop') || '').trim();
         var sowDate = p.get('sowDate') || CONFIG.DEFAULTS.sowDate;
-        var lat = Number(p.get('lat'));
-        var lon = Number(p.get('lon'));
+        var lat = p.has('lat') ? Number(p.get('lat')) : NaN;
+        var lon = p.has('lon') ? Number(p.get('lon')) : NaN;
         if (!isFinite(lat) || lat < -90 || lat > 90) lat = CONFIG.DEFAULTS.lat;
         if (!isFinite(lon) || lon < -180 || lon > 180) lon = CONFIG.DEFAULTS.lon;
         return {

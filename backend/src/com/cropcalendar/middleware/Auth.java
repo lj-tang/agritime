@@ -53,7 +53,13 @@ public final class Auth {
         } catch (IllegalArgumentException e) {
             return null;
         }
-        if (!MessageDigest.isEqual(sign(payload), Base64.getUrlDecoder().decode(sig))) {
+        byte[] sigBytes;
+        try {
+            sigBytes = Base64.getUrlDecoder().decode(sig);
+        } catch (IllegalArgumentException e) {
+            return null; // 畸形签名：按未登录处理，不能让请求级异常打断连接
+        }
+        if (!MessageDigest.isEqual(sign(payload), sigBytes)) {
             return null;
         }
 

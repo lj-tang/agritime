@@ -95,7 +95,7 @@
     fetch(API + '/me')
       .then(function (r) {
         if (r.status === 401) {
-          location.replace('./auth.html?redirect=' + encodeURIComponent('./account.html'));
+          location.replace('./auth.html?next=' + encodeURIComponent('./account.html'));
           return null;
         }
         return r.json()

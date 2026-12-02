@@ -68,6 +68,29 @@ final class HttpSupport {
         }
     }
 
+    /**
+     * D2：全站唯一的 405 出口。HTTP 状态 405，业务码统一为数字 40500。
+     * 不再出现 "405" / "40500" 字符串 / {"error":...} 三种写法。
+     */
+    static void methodNotAllowed(HttpExchange ex, String allowed) {
+        String msg = allowed == null || allowed.isBlank()
+                ? "方法不允许（40500）" : "方法不允许（40500）：" + allowed;
+        write(ex, 405, error(40500, msg));
+    }
+
+    /**
+     * D3：Handler 入口显式限制方法。调用前请自行处理 OPTIONS 预检。
+     * 返回 false 时已经写出 405，调用方应立即 return。
+     */
+    static boolean requireMethod(HttpExchange ex, String... allowed) {
+        String method = ex.getRequestMethod().toUpperCase();
+        for (String a : allowed) {
+            if (a.equalsIgnoreCase(method)) return true;
+        }
+        methodNotAllowed(ex, String.join(" / ", allowed));
+        return false;
+    }
+
     /** 解析 ?a=1&b=2，自动做 URL 解码（中文作物名靠它） */
     static Map<String, String> query(String rawQuery) {
         Map<String, String> m = new HashMap<>();
@@ -153,10 +176,24 @@ final class HttpSupport {
                 + com.cropcalendar.util.Json.str(message) + ",\"data\":null}";
     }
 
+    /**
+     * D1 兼容出口：部分老前端读 {"error":...}（如 my-plots.js 的错误分支），
+     * 形状仍由 HttpSupport 统一生成，避免各 Handler 手写 JSON 产生漂移。
+     */
+    static String compatError(String message) {
+        return "{\"error\":" + com.cropcalendar.util.Json.str(message) + "}";
+    }
+
+    static String compatError(String code, String message) {
+        return "{\"error\":" + com.cropcalendar.util.Json.str(code)
+                + ",\"message\":" + com.cropcalendar.util.Json.str(message) + "}";
+    }
+
     static double parseDouble(String s, double fallback) {
         if (s == null || s.isBlank()) return fallback;
         try {
-            return Double.parseDouble(s.trim());
+            double v = Double.parseDouble(s.trim());
+            return Double.isFinite(v) ? v : fallback;
         } catch (NumberFormatException e) {
             return fallback;
         }
