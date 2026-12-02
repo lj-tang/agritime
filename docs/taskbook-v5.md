@@ -118,6 +118,21 @@ agritime/
 
 **验证（两批合计）**：后端编译通过、后端 214 全过、前端 247 全过（0 失败）、契约校验通过、多模态脚本 11/11、空 catch 0 处、PLACEHOLDER 0 处、对外文档明文 IP 0 处、打包 21/40 一致、gzip 194.7 KB（<200 KB）。
 
+### 二点五·补二、U 类交互美化状态（2026-12-02）
+
+| 编号 | 美化点 | 状态 |
+| --- | --- | --- |
+| U1 | 骨架屏实时反馈 | ✅ 已有（state.css 6 处、ui-state.js 7 处），无需改 |
+| U2 | 按钮弹性手感 | ✅ 完成——`.btn:active` scale(.96) + `--spring` 回弹令牌，reduced-motion 退化为原位移 |
+| U3 | 卡片错落入场 | ✅ 完成——`.tl-node` 前 8 个 nth-child 递增延迟，之后统一 0.3s；spring 曲线 |
+| U4 | 动效可打断 | ✅ 已有（ui-state.js 7 处 abort/cancel） |
+| U5 | 长辈降级 | ✅ 已有（23 处 prefers-reduced-motion），U 类新增动画均纳入降级 |
+| U6 | hover/focus 抬升 | ✅ 已有（`--focus-ring`） |
+| U7 | 图标呼吸 | ✅ 完成——`.icon-breathe` 2.4s 极轻微 opacity 呼吸；`Icons.svg(name,size,animate)` 第 3 参数可选，默认行为不变 |
+| U8 | 数字滚动 | ✅ 完成——三统计 easeOutCubic 从 0 滚到目标，reduced-motion 直接终值 |
+
+**U 类验证**：后端 214 / 前端 247 全过、契约与脚本通过、打包 21/40、gzip 194.9 KB（<200 KB）；产物中 spring 2 处、icon-breathe 3 处、stagger 1 处、countUp 2 处。
+
 ---
 
 ## 三、功能任务拆解
