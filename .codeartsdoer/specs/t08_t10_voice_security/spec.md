@@ -531,7 +531,7 @@ end
    a. 验收条件：[审查服务器端口监听 `ss -tlnp` + 防火墙规则] → [对外暴露端口仅 80/22（及 443 如启用 HTTPS）；8080 仅监听 127.0.0.1 或被防火墙拒绝外部访问]
 
 2. **REQ-TVS-UBI-034（Ubiquitous）**：后端 Java 服务 8080 端口须**不对外网暴露**，仅允许 nginx 本地回环（127.0.0.1）访问；当前 8080 监听 `*:8080`（所有接口）的状态须改为 `127.0.0.1:8080` 或通过防火墙规则拒绝外部对 8080 的直接连接。
-   a. 验收条件：[从外网尝试直连 115.175.44.27:8080] → [连接被拒绝/超时]；[nginx 本地 proxy_pass http://localhost:8080] → [正常访问]
+   a. 验收条件：[从外网尝试直连 <ECS-IP>:8080] → [连接被拒绝/超时]；[nginx 本地 proxy_pass http://localhost:8080] → [正常访问]
 
 3. **REQ-TVS-UBI-035（Ubiquitous）**：服务器防火墙（ufw 或 iptables）须启用并配置规则，默认拒绝入站流量，仅放行 80/22（及 443 如启用）；当前 ufw inactive 的状态须改为 active。
    a. 验收条件：[审查 ufw status] → [Status: active；规则含 allow 80/tcp、allow 22/tcp（及 allow 443/tcp 如启用 HTTPS）；default deny incoming]

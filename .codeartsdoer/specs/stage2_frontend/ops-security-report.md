@@ -3,7 +3,7 @@
 > 文档性质：**分析报告 + 建议修改项清单**。本次**不落地任何服务器配置变更**。
 > 范围：`/opt/crop-calendar`（后端 8080）、`/agritime/frontend`（前端 80）、nginx、systemd、日志。
 > 安全红线：本报告**不回显任何真实密钥/口令/内网凭据**，仅描述风险与整改方向。
-> 采集时间：2026-10-17 · 目标主机：115.175.44.27（华为云 FlexusL）
+> 采集时间：2026-10-17 · 目标主机：<ECS-IP>（华为云 FlexusL）
 
 ---
 
@@ -19,7 +19,7 @@
 | nginx 版本 | **对外暴露** `Server: nginx/1.24.0 (Ubuntu)` | 响应头 `Server` |
 | 后端配置 | `application.properties`，权限 `644`，含明文密钥字段 | `ls -la` / `grep -c` |
 | 关键超时 | `upstream.timeout.ms=5000`、`llm.timeout.ms=60000` | 配置项核对 |
-| 公网入口 | `http://115.175.44.27/`（仅 HTTP，无 TLS） | 部署说明 |
+| 公网入口 | `http://<ECS-IP>/`（仅 HTTP，无 TLS） | 部署说明 |
 
 ---
 

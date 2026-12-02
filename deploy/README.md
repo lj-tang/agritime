@@ -1,6 +1,6 @@
 # 部署与运维
 
-> 线上地址：<http://115.175.44.27/>（华为云 ECS，Ubuntu 24.04）
+> 线上地址：<http://<ECS-IP>/>（华为云 ECS，Ubuntu 24.04）
 > 本文替代旧版说明——旧版写的 Node.js `orchestration/` + FunctionGraph 已不再使用，实际是 **Java + nginx + systemd**。
 
 ## 一、线上架构
@@ -229,7 +229,7 @@ grep -q '^AUTH_ALLOW_REGISTER=' /etc/agritime.env \
   || echo 'AUTH_ALLOW_REGISTER=false' >> /etc/agritime.env
 systemctl restart crop-calendar.service
 curl -s -o /dev/null -w '%{http_code}\n' -X POST http://127.0.0.1:8080/api/auth/register \
-  -H 'Content-Type: application/json' -d '{"username":"demo_probe","password":"DemoProbe123"}'
+  -H 'Content-Type: application/json' -d '{"username":"demo_probe","password":"<your-password>"}'
 # 期望 403（当前未开放注册，请联系管理员）
 ```
 
@@ -256,8 +256,8 @@ bash /agritime/deploy/tools/reset-demo-data.sh --yes --keep nonghu01   # 保留�
 ### 4. 演示前自检
 
 ```bash
-curl -s -o /dev/null -w 'home %{http_code}\n' http://115.175.44.27/
-curl -s -o /dev/null -w 'health %{http_code}\n' http://115.175.44.27/health
-curl -s -o /dev/null -w 'crops %{http_code}\n' http://115.175.44.27/api/crops
+curl -s -o /dev/null -w 'home %{http_code}\n' http://<ECS-IP>/
+curl -s -o /dev/null -w 'health %{http_code}\n' http://<ECS-IP>/health
+curl -s -o /dev/null -w 'crops %{http_code}\n' http://<ECS-IP>/api/crops
 # 后台用 super_admin 登录，确认 /api/admin/stats 里 users 只剩超管
 ```

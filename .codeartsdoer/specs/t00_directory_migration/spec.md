@@ -69,7 +69,7 @@
 
 ## **3.2 外部系统**
 - **Git 仓库（lj-tang/agritime）**：迁移须经 `git mv` 提交，保留文件历史。
-- **目标服务器（115.175.44.27 的 /agritime）**：部署目标，迁移后 nginx root `/agritime/frontend/pages` 须仍能正确指向前端页面。
+- **目标服务器（<ECS-IP> 的 /agritime）**：部署目标，迁移后 nginx root `/agritime/frontend/pages` 须仍能正确指向前端页面。
 - **后端 Java 服务（/opt/crop-calendar，8080）**：独立部署于服务器，本次迁移**不触碰**该工程；项目内 `backend/` 目录仅为骨架预留。
 - **前端测试运行时（node --test）**：迁移后须能正常执行 `frontend/tests/pages.test.js` 且 41 项断言全绿。
 
@@ -529,5 +529,5 @@ dev -> git : commit "数据层重组"
 
 ## **7.5 交付任务**
 1. **Git 提交**：迁移完成后须提交并推送至 GitHub 仓库 `lj-tang/agritime`，提交信息须体现 T00 任务编号。
-2. **服务器同步**：修改后的项目须能同步至目标服务器 115.175.44.27 的 `/agritime`，且 nginx root 路径仍有效。
+2. **服务器同步**：修改后的项目须能同步至目标服务器 <ECS-IP> 的 `/agritime`，且 nginx root 路径仍有效。
 3. **测试验证**：交付前须运行 `node --test frontend/tests/pages.test.js` 确认 41/41 全绿。

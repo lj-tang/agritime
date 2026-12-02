@@ -154,7 +154,7 @@
 
 ### 1.2.4 服务器 nginx 配置现状分析
 
-> 以下基于 2026-10-23 SSH 实地探查服务器 `115.175.44.27`（Ubuntu 24.04.4 LTS / nginx 1.24.0）获得。
+> 以下基于 2026-10-23 SSH 实地探查服务器 `<ECS-IP>`（Ubuntu 24.04.4 LTS / nginx 1.24.0）获得。
 
 - **`/etc/nginx/nginx.conf`**（http 块关键配置）：
   - `user www-data; worker_processes auto;`

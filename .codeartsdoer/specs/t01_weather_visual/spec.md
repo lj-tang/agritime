@@ -536,6 +536,6 @@ index -> user : 默认主题 + 中性提示
 
 ## **7.5 交付任务**
 1. **Git 提交**：完成后须提交并推送至 GitHub 仓库 `lj-tang/agritime`，提交信息须体现 T01 任务编号。
-2. **服务器同步**：修改后的项目须能同步至目标服务器 115.175.44.27 的 `/agritime`，且 nginx root `/agritime/frontend/pages` 路径仍有效（因 frontend/pages/ 位置不变）。
+2. **服务器同步**：修改后的项目须能同步至目标服务器 <ECS-IP> 的 `/agritime`，且 nginx root `/agritime/frontend/pages` 路径仍有效（因 frontend/pages/ 位置不变）。
 3. **测试验证**：交付前须运行 `node --test frontend/tests/pages.test.js` 确认既有 41 项断言全绿 + 新增断言通过。
 4. **视觉验证**：交付前须在晴天/雨天/多云/雪天四类天气下分别验证主页背景、主题色、微动效切换无卡顿，并在天气不可用时验证降级默认主题不白屏。
