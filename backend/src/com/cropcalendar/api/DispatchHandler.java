@@ -1,5 +1,6 @@
 package com.cropcalendar.api;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.util.AppTime;
 import com.cropcalendar.util.Json;
 import com.cropcalendar.util.JsonParser;
@@ -41,10 +42,10 @@ public class DispatchHandler implements HttpHandler {
 
     private static final String[] CONFIG_PATHS = {
             "../data/dispatch/config.json", "data/dispatch/config.json",
-            "/agritime/data/dispatch/config.json"};
+            AppConfig.siteRoot() + "/data/dispatch/config.json"};
     private static final String[] STORE_PATHS = {
             "../var/dispatch/records.json", "var/dispatch/records.json",
-            "/agritime/var/dispatch/records.json"};
+            AppConfig.siteRoot() + "/var/dispatch/records.json"};
 
     @Override
     public void handle(HttpExchange ex) throws IOException {
@@ -349,7 +350,7 @@ public class DispatchHandler implements HttpHandler {
             Path path = Path.of(p);
             if (Files.exists(path.getParent())) return path;
         }
-        return Path.of("/agritime/var/dispatch/records.json");
+        return Path.of(AppConfig.siteRoot() + "/var/dispatch/records.json");
     }
 
     private Map<String, Object> configMap() {

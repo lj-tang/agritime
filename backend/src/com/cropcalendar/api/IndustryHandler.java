@@ -1,5 +1,6 @@
 package com.cropcalendar.api;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.compute.ComputeStub;
 import com.cropcalendar.compute.ComputeStub.WeatherWindow;
 import com.cropcalendar.orchestration.CacheStore;
@@ -37,7 +38,7 @@ public class IndustryHandler implements HttpHandler {
     private static final String[] PATHS = {
             "../data/industries/aquaculture/species.json",
             "data/industries/aquaculture/species.json",
-            "/agritime/data/industries/aquaculture/species.json"
+            AppConfig.siteRoot() + "/data/industries/aquaculture/species.json"
     };
 
     private static volatile List<Map<String, Object>> speciesCache;

@@ -15,8 +15,8 @@
   var GEO = '/api/geo/search';
   var MONTHS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
 
-  var DEFAULT_LAT = 35.07;
-  var DEFAULT_LON = 116.31;
+  var DEFAULT_LAT = (window.AgriDefaults||{}).lat || 35.07;
+  var DEFAULT_LON = (window.AgriDefaults||{}).lon || 116.31;
   var DEFAULT_NAME = '山东济宁（默认）';
 
   var form, monthSel, locInput, latInput, lonInput, locBtn, resolveBtn, mapBtn;
@@ -449,7 +449,7 @@
         + Number(loc.lon).toFixed(2) + '）计算';
       locLine.classList.add('is-ok');
     } else {
-      locLine.textContent = '未解析到地点，本次按默认地点（山东济宁 35.07, 116.31）计算';
+      locLine.textContent = '未解析到地点，本次按默认地点（' + DEFAULT_LAT + ', ' + DEFAULT_LON + '）计算';
       locLine.classList.add('is-warn');
     }
     box.appendChild(locLine);

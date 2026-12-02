@@ -1,5 +1,6 @@
 package com.cropcalendar.service.geo;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.util.JsonParser;
 
 import java.nio.charset.StandardCharsets;
@@ -41,7 +42,7 @@ public final class CnGazetteer {
     private static final String[] PATHS = {
             "../data/geo/places-cn.json",
             "data/geo/places-cn.json",
-            "/agritime/data/geo/places-cn.json"
+            AppConfig.siteRoot() + "/data/geo/places-cn.json"
     };
 
     /** 区县名只在标点附近才可信，太远就只用市名，避免张冠李戴 */

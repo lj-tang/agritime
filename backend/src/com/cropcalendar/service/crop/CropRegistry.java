@@ -1,5 +1,6 @@
 package com.cropcalendar.service.crop;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.util.JsonParser;
 
 import java.nio.charset.StandardCharsets;
@@ -38,13 +39,13 @@ public final class CropRegistry {
     private static final String[] ALIAS_PATHS = {
             "../data/crop-base/alias.json",
             "data/crop-base/alias.json",
-            "/agritime/data/crop-base/alias.json"
+            AppConfig.siteRoot() + "/data/crop-base/alias.json"
     };
     private static final String[] PROTOCOL_PATHS = {
             "crop-protocols.json",
             "backend/crop-protocols.json",
             "../backend/crop-protocols.json",
-            "/agritime/backend/crop-protocols.json"
+            AppConfig.siteRoot() + "/backend/crop-protocols.json"
     };
 
     private static volatile List<Entry> entries;

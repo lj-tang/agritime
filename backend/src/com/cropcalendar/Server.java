@@ -124,7 +124,8 @@ public class Server {
         System.out.println("  会看天的农事日历 · 后端骨架服务已启动");
         System.out.println("  ========================================");
         System.out.println("  健康检查    " + base + "/health");
-        System.out.println("  时间线      " + base + "/api/timeline?crop=dry_garlic&sowDate=2025-03-15");
+        System.out.println("  时间线      " + base + "/api/timeline?crop=dry_garlic&sowDate="
+                + com.cropcalendar.util.AppTime.today().plusDays(30));
         System.out.println("  识别        " + base + "/api/recognition (POST)");
         System.out.println("  上游超时    " + AppConfig.upstreamTimeoutMs() + " ms");
         System.out.println("  缓存 TTL    " + AppConfig.cacheTtlSeconds() + " s");
@@ -149,7 +150,7 @@ public class Server {
     private static void startWarmup(int port) {
         Thread t = new Thread(() -> {
             String[] urls = {
-                    "http://127.0.0.1:" + port + "/api/plots/environment?lat=35.07&lon=116.31&type=farmland",
+                    "http://127.0.0.1:" + port + "/api/plots/environment?lat=" + AppConfig.defaultLat() + "&lon=" + AppConfig.defaultLon() + "&type=farmland",
                     "http://127.0.0.1:" + port + "/api/plots/environment?lat=30.33&lon=112.24&type=fishpond",
                     "http://127.0.0.1:" + port + "/api/crops"
             };

@@ -1,5 +1,6 @@
 package com.cropcalendar.api;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.compute.ComputeStub;
 import com.cropcalendar.compute.ComputeStub.CropInfo;
 import com.cropcalendar.service.crop.AgroZone;
@@ -191,7 +192,7 @@ public class CropsHandler implements HttpHandler {
         if (p == null) return "未限定";
         // 野生/共生菌没有播期，别在库里显示"7–9 月"，那会被当成能种
         if ("wild".equals(p.precision())) return "不适用（野生/共生）";
-        Set<Integer> months = PlantingWindow.monthsFor(p, 35.07, 116.31);
+        Set<Integer> months = PlantingWindow.monthsFor(p, AppConfig.defaultLat(), AppConfig.defaultLon());
         return AgroZone.monthsText(months);
     }
 

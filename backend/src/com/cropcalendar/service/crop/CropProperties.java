@@ -1,5 +1,6 @@
 package com.cropcalendar.service.crop;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.compute.ComputeStub.RawNode;
 import com.cropcalendar.util.JsonParser;
 
@@ -113,7 +114,7 @@ public final class CropProperties {
     private static final String[] PATHS = {
             "../data/crop-base/properties.json",
             "data/crop-base/properties.json",
-            "/agritime/data/crop-base/properties.json"
+            AppConfig.siteRoot() + "/data/crop-base/properties.json"
     };
 
     private static volatile Map<String, Props> byName;

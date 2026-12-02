@@ -1,5 +1,6 @@
 package com.cropcalendar.api;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.service.crop.AgroZone;
 import com.cropcalendar.service.crop.SuitabilityProfiles;
 import com.cropcalendar.service.aqua.SpeciesCatalog;
@@ -35,7 +36,7 @@ public class EvidenceHandler implements HttpHandler {
     private static volatile List<Map<String, Object>> REGISTRY;
     private static volatile Map<String, Integer> COUNTS;
     private static final String[] DATA_PATHS = {
-            "../data", "data", "/agritime/data"
+            "../data", "data", AppConfig.siteRoot() + "/data"
     };
 
     @Override
@@ -299,7 +300,7 @@ public class EvidenceHandler implements HttpHandler {
             c.put("species", SpeciesCatalog.all().size());
             c.put("profiles", SuitabilityProfiles.all().size());
             for (String p : new String[]{"../backend/crop-protocols.json", "crop-protocols.json",
-                    "/agritime/backend/crop-protocols.json"}) {
+                    AppConfig.siteRoot() + "/backend/crop-protocols.json"}) {
                 try {
                     Path path = Path.of(p);
                     if (!Files.isReadable(path)) continue;
@@ -331,7 +332,7 @@ public class EvidenceHandler implements HttpHandler {
             List<Map<String, Object>> list = new ArrayList<>();
             for (String p : new String[]{"../data/region/dataset-provenance.json",
                     "data/region/dataset-provenance.json",
-                    "/agritime/data/region/dataset-provenance.json"}) {
+                    AppConfig.siteRoot() + "/data/region/dataset-provenance.json"}) {
                 try {
                     Path path = Path.of(p);
                     if (!Files.isReadable(path)) continue;

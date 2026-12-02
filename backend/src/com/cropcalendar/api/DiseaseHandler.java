@@ -1,5 +1,6 @@
 package com.cropcalendar.api;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.util.Json;
 import com.cropcalendar.util.JsonParser;
 import com.sun.net.httpserver.HttpExchange;
@@ -537,7 +538,7 @@ public class DiseaseHandler implements HttpHandler {
             if (RULES != null) return RULES;
             Map<String, Object> rules = new LinkedHashMap<>();
             for (String p : new String[]{"../data/disease/spray-rules.json",
-                    "data/disease/spray-rules.json", "/agritime/data/disease/spray-rules.json"}) {
+                    "data/disease/spray-rules.json", AppConfig.siteRoot() + "/data/disease/spray-rules.json"}) {
                 try {
                     Path path = Path.of(p);
                     if (!Files.isReadable(path)) continue;
@@ -585,7 +586,7 @@ public class DiseaseHandler implements HttpHandler {
             if (REGISTRATION != null) return REGISTRATION;
             Map<String, Map<String, Object>> out = new LinkedHashMap<>();
             for (String p : new String[]{REG_PATH, "data/disease/registration.json",
-                    "/agritime/data/disease/registration.json"}) {
+                    AppConfig.siteRoot() + "/data/disease/registration.json"}) {
                 try {
                     Path path = Path.of(p);
                     if (!Files.isReadable(path)) continue;

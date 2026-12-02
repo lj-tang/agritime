@@ -1,5 +1,6 @@
 package com.cropcalendar.service.crop;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.compute.ComputeStub;
 import com.cropcalendar.compute.ComputeStub.TermHint;
 import com.cropcalendar.util.JsonParser;
@@ -36,7 +37,7 @@ public final class SowAdvisor {
     private static final String[] PATHS = {
             "../data/guidance/solar-term-farming.json",
             "data/guidance/solar-term-farming.json",
-            "/agritime/data/guidance/solar-term-farming.json"
+            AppConfig.siteRoot() + "/data/guidance/solar-term-farming.json"
     };
 
     private static volatile Map<String, List<String>> termCrops;

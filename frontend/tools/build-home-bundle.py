@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-W01 首屏性能：把首页 18 个 CSS 与 38 个 JS 按原有引入顺序打包成
+W01 首屏性能：把首页 21 个 CSS 与 40 个 JS 按原有引入顺序打包成
 frontend/assets/css/home.css 与 frontend/assets/js/home.js，
 让 index.html 的静态资源请求从 50+ 降到 3 个（html + home.css + home.js）。
 
@@ -33,6 +33,7 @@ def resolve(src):
 CSS_SOURCES = [
     "assets/css/tokens.css",  # W02：令牌必须在最前，common.css 的主题衍生值才能正确覆盖
     "assets/css/common.css",
+    "assets/css/state.css",   # 四态/骨架屏（K10：产物中位于 common 之后）
     "components/voice-input/voice-input.css",
     "components/sidebar/sidebar.css",
     "assets/css/auth.css",
@@ -50,6 +51,7 @@ CSS_SOURCES = [
     "components/reminder-center/reminder-center.css",
     "assets/css/theme-dark.css",
     "assets/css/theme-decor.css",
+    "assets/css/a11y.css",    # 无障碍/长辈模式（K10：产物中位于主题之后）
 ]
 
 JS_SOURCES = [
@@ -90,6 +92,7 @@ JS_SOURCES = [
     "assets/js/user-sync.js",
     "assets/js/site-config.js",
     "assets/js/font-scale.js",
+    "assets/js/a11y.js",      # 无障碍逻辑（K10：产物中位于 font-scale 之后）
     "assets/js/pwa.js",
     "assets/js/home-hero.js",
 ]

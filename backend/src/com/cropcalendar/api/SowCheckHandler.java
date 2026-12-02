@@ -1,5 +1,6 @@
 package com.cropcalendar.api;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.util.AppTime;
 import com.cropcalendar.service.crop.AgroZone;
 import com.cropcalendar.service.crop.CropProperties;
@@ -86,16 +87,16 @@ public class SowCheckHandler implements HttpHandler {
             }
             crop = HttpSupport.trimToNull(str(map.get("crop")));
             sowRaw = HttpSupport.trimToNull(str(map.get("sowDate")));
-            lat = num(map.get("lat"), 35.07);
-            lon = num(map.get("lon"), 116.31);
+            lat = num(map.get("lat"), AppConfig.defaultLat());
+            lon = num(map.get("lon"), AppConfig.defaultLon());
             plotId = HttpSupport.trimToNull(str(map.get("plotId")));
             records = recordsOf(map.get("records"));
         } else {
             Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
             crop = HttpSupport.trimToNull(q.get("crop"));
             sowRaw = HttpSupport.trimToNull(q.get("sowDate"));
-            lat = HttpSupport.parseDouble(q.get("lat"), 35.07);
-            lon = HttpSupport.parseDouble(q.get("lon"), 116.31);
+            lat = HttpSupport.parseDouble(q.get("lat"), AppConfig.defaultLat());
+            lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
             plotId = HttpSupport.trimToNull(q.get("plotId"));
         }
 

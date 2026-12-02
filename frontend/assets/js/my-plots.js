@@ -78,7 +78,7 @@
     } catch (e) { existing = null; }
 
     window.Plot3D.open({
-      center: isFinite(lat) && isFinite(lon) ? { lat: lat, lon: lon } : { lat: 35.07, lon: 116.31 },
+      center: isFinite(lat) && isFinite(lon) ? { lat: lat, lon: lon } : { lat: (window.AgriDefaults||{}).lat || 35.07, lon: (window.AgriDefaults||{}).lon || 116.31 },
       polygon: existing,
       onConfirm: function (res) {
         setPlotLocation(res);
@@ -1555,7 +1555,7 @@
 
     btn.addEventListener('click', function () {
       out.textContent = '正在获取水温与天气…';
-      var qs = 'lat=' + encodeURIComponent(plot.lat || 35.07) + '&lon=' + encodeURIComponent(plot.lon || 116.31)
+      var qs = 'lat=' + encodeURIComponent(plot.lat || (window.AgriDefaults||{}).lat || 35.07) + '&lon=' + encodeURIComponent(plot.lon || (window.AgriDefaults||{}).lon || 116.31)
         + '&species=' + encodeURIComponent(sel.value)
         + '&areaMu=' + encodeURIComponent(num('pond-area', 5))
         + '&densityPerMu=' + encodeURIComponent(num('pond-density', 1000))
@@ -1615,8 +1615,8 @@
       if (!sd) { cOut.textContent = '请先选放养日期'; return; }
       var url = '/api/industry/timeline?species=' + encodeURIComponent(sel.value)
         + '&stockDate=' + encodeURIComponent(sd)
-        + '&lat=' + encodeURIComponent(plot.lat || 35.07)
-        + '&lon=' + encodeURIComponent(plot.lon || 116.31);
+        + '&lat=' + encodeURIComponent(plot.lat || (window.AgriDefaults||{}).lat || 35.07)
+        + '&lon=' + encodeURIComponent(plot.lon || (window.AgriDefaults||{}).lon || 116.31);
       fetch(url).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
@@ -2254,8 +2254,13 @@
       item.className = 'my-plots-env-item';
       var l = document.createElement('div'); l.className = 'my-plots-env-label'; l.textContent = label; item.appendChild(l);
       var v = document.createElement('div'); v.className = 'my-plots-env-value';
-      v.textContent = (value != null ? value : '--') + (unit ? '<span class="my-plots-env-unit">' + unit + '</span>' : '');
-      v.innerHTML = (value != null ? value : '--') + (unit ? '<span class="my-plots-env-unit">' + unit + '</span>' : '');
+      v.textContent = (value != null ? value : '--');  // K16：去掉被 innerHTML 覆盖的死代码，避免 XSS
+      if (unit) {
+        var u = document.createElement('span');
+        u.className = 'my-plots-env-unit';
+        u.textContent = unit;
+        v.appendChild(u);
+      }
       item.appendChild(v);
       return item;
     }

@@ -1,5 +1,6 @@
 package com.cropcalendar.service.guidance;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.compute.ComputeStub.WeatherWindow;
 import com.cropcalendar.util.Json;
 import com.cropcalendar.util.JsonParser;
@@ -28,12 +29,12 @@ public final class GuidanceService {
     private static final String[] GUIDANCE_PATHS = {
             "../data/guidance/guidance.json",
             "data/guidance/guidance.json",
-            "/agritime/data/guidance/guidance.json"
+            AppConfig.siteRoot() + "/data/guidance/guidance.json"
     };
     private static final String[] DISEASE_PATHS = {
             "../data/disease/library.json",
             "data/disease/library.json",
-            "/agritime/data/disease/library.json"
+            AppConfig.siteRoot() + "/data/disease/library.json"
     };
 
     private static volatile Map<String, Object> guidance;

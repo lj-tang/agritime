@@ -1,5 +1,6 @@
 package com.cropcalendar.api;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.util.AppTime;
 import com.cropcalendar.service.crop.CropProperties;
 import com.cropcalendar.service.crop.CropRegistry;
@@ -12,7 +13,6 @@ import com.sun.net.httpserver.HttpHandler;
 
 import java.io.IOException;
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 
@@ -28,8 +28,6 @@ import java.util.Map;
  * 积温取不到时不影响窗口给答案，只是少一层修正，gddAvailable=false 如实说明。
  */
 public class SowWindowHandler implements HttpHandler {
-
-    private static final ZoneId SHANGHAI = ZoneId.of("Asia/Shanghai");
 
     @Override
     public void handle(HttpExchange ex) throws IOException {
@@ -53,10 +51,10 @@ public class SowWindowHandler implements HttpHandler {
             return;
         }
 
-        double lat = HttpSupport.parseDouble(q.get("lat"), 35.07);
-        double lon = HttpSupport.parseDouble(q.get("lon"), 116.31);
-        if (!Double.isFinite(lat) || lat < -90 || lat > 90) lat = 35.07;
-        if (!Double.isFinite(lon) || lon < -180 || lon > 180) lon = 116.31;
+        double lat = HttpSupport.parseDouble(q.get("lat"), AppConfig.defaultLat());
+        double lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
+        if (!Double.isFinite(lat) || lat < -90 || lat > 90) lat = AppConfig.defaultLat();
+        if (!Double.isFinite(lon) || lon < -180 || lon > 180) lon = AppConfig.defaultLon();
 
         LocalDate today = AppTime.today();
         String standard = CropRegistry.standardName(crop);

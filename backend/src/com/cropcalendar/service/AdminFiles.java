@@ -39,7 +39,7 @@ public final class AdminFiles {
 
     public static Path root() {
         String configured = AppConfig.adminFsRoot();
-        Path r = Path.of(configured.isBlank() ? "/agritime" : configured).toAbsolutePath().normalize();
+        Path r = Path.of(configured).toAbsolutePath().normalize();
         return r;
     }
 

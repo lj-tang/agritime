@@ -19,6 +19,7 @@ public class HealthHandler implements HttpHandler {
 
     private static final DateTimeFormatter TS = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static final String STARTED_AT = AppTime.now().format(TS);
+    private static final String VERSION = "0.2.0";  // K14：health 与 health/detail 统一版本
 
     @Override
     public void handle(HttpExchange ex) throws IOException {
@@ -39,7 +40,7 @@ public class HealthHandler implements HttpHandler {
             body = Json.obj(
                     "status", Json.str("ok"),
                     "service", Json.str("crop-calendar-api"),
-                    "version", Json.str("0.2.0"),
+                    "version", Json.str(VERSION),
                     "computeLayer", Json.str(AppConfig.mockMode() ? "mock" : "real"),
                     "upstreamTimeoutMs", String.valueOf(AppConfig.upstreamTimeoutMs()),
                     "llmTimeoutMs", String.valueOf(AppConfig.llmTimeoutMs()),
@@ -56,7 +57,7 @@ public class HealthHandler implements HttpHandler {
             body = Json.obj(
                     "status", Json.str("ok"),
                     "service", Json.str("crop-calendar-api"),
-                    "version", Json.str("0.1.0"),
+                    "version", Json.str(VERSION),
                     "computeLayer", Json.str(AppConfig.mockMode() ? "mock（乙未交付）" : "real"),
                     "upstreamTimeoutMs", String.valueOf(AppConfig.upstreamTimeoutMs()),
                     "startedAt", Json.str(STARTED_AT),

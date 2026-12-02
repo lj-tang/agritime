@@ -28,7 +28,7 @@ public class CacheStore {
             return null;
         }
         if (System.currentTimeMillis() > e.expireAtMs()) {
-            map.remove(key);
+            map.remove(key, e);  // K14：条件删除，避免误删其他线程刚 put 的新值
             return null;
         }
         return type.cast(e.value());

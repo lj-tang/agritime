@@ -100,6 +100,16 @@ public final class AppConfig {
         return intOf("sensor.offline.cycles", 3);
     }
 
+    /** 默认地点：用户未传坐标时的兜底（K1：全站唯一来源） */
+    public static double defaultLat() {
+        return doubleOf("site.default.lat", 35.07);
+    }
+
+    /** 默认地点经度（K1：全站唯一来源） */
+    public static double defaultLon() {
+        return doubleOf("site.default.lon", 116.31);
+    }
+
     /** 计算层是否还在用 mock（乙未交付时为 true） */
     public static boolean mockMode() {
         return boolOf("compute.mock", false);
@@ -214,6 +224,15 @@ public final class AppConfig {
     }
 
     /**
+     * 站点根目录（K2：数据文件绝对路径兜底的统一来源），默认 /agritime。
+     * 换部署目录时只改 site.root 配置，代码里的绝对路径兜底随之变化。
+     */
+    public static String siteRoot() {
+        String v = raw("site.root");
+        return (v != null && !v.isBlank()) ? v.trim() : "/agritime";
+    }
+
+    /**
      * 后台文件管理的根目录，默认 /agritime（整站）。
      * 改成 / 就等于把整机文件读写暴露给超管接口，只在演示机上这么干。
      */
@@ -254,6 +273,18 @@ public final class AppConfig {
             return Integer.parseInt(v);
         } catch (NumberFormatException e) {
             System.err.println("[config] " + key + " = " + v + " 不是整数，回退到默认值 " + fallback);
+            return fallback;
+        }
+    }
+
+    private static double doubleOf(String key, double fallback) {
+        String v = raw(key);
+        if (v == null || v.isBlank()) return fallback;
+        try {
+            double d = Double.parseDouble(v);
+            return Double.isFinite(d) ? d : fallback;
+        } catch (NumberFormatException e) {
+            System.err.println("[config] " + key + " = " + v + " 不是数字，回退到默认值 " + fallback);
             return fallback;
         }
     }

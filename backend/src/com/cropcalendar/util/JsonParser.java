@@ -39,8 +39,11 @@ public final class JsonParser {
     }
 
     private static final class P {
+        /** K15：递归深度上限，防止深层嵌套 JSON 触发 StackOverflowError */
+        private static final int MAX_DEPTH = 128;
         private final String s;
         private int pos = 0;
+        private int depth = 0;
 
         private P(String s) {
             this.s = s;
@@ -80,6 +83,17 @@ public final class JsonParser {
         }
 
         private Object value() {
+            if (++depth > MAX_DEPTH) {
+                throw new IllegalArgumentException("JSON 嵌套过深（超过 " + MAX_DEPTH + " 层）");
+            }
+            try {
+                return valueInner();
+            } finally {
+                depth--;
+            }
+        }
+
+        private Object valueInner() {
             skipWs();
             return switch (peek()) {
                 case '{' -> object();

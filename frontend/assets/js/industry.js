@@ -181,7 +181,7 @@
               var name = d.title || d.name || '';
               if (name) { locInput.value = name; showLocHint('已定位：' + name); }
             })
-            .catch(function () {});
+            .catch(function (e) { console.warn('[industry] 定位失败：', e && e.message); });
         }).catch(function () {
           locateBtn.textContent = old;
           showLocHint('定位失败，请检查权限，或直接选地块');

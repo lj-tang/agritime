@@ -43,10 +43,12 @@ import java.util.concurrent.Executors;
  *   3. 每个模块附带 fixture：输入 → 期望输出，可独立验证
  *   4. 任何模块都可以被 mock 顶替，因此不占关键路径
  *
- * 当前状态：buildNodes 已改为读取规程表（数据驱动，见 crop-protocols.json），
- * 其余五个仍是 stub，返回写死的假数据。
- * 这套 stub 就是「甲的开发不依赖乙的进度」的实现方式 ——
- * 乙交付后把这里的实现换掉即可，甲的编排代码一行都不用改。
+ * 当前状态（2026-12-02 核实，K3）：
+ *   · buildNodes         —— 读取规程表（数据驱动，crop-protocols.json），无规程时调盘古生成
+ *   · fetchWindowWeather —— 真实上游 + 失败降级（降级结果标 degraded，不伪造数值）
+ *   · identifyCrop       —— stub：无识别服务时返回按名称匹配的候选，不认图（见 J1）
+ *   · 其余规则函数       —— 数据驱动/配置化，不再是写死假数据
+ * 这套分层让「编排」与「计算实现」解耦：替换某个计算模块时，编排代码不用改。
  */
 public final class ComputeStub {
 

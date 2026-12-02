@@ -37,7 +37,7 @@ self.addEventListener('install', function (event) {
       // 逐个加入：个别文件 404 不应让整个安装失败
       return Promise.all(
         SHELL.map(function (url) {
-          return cache.add(new Request(url, { cache: 'reload' })).catch(function () {});
+          return cache.add(new Request(url, { cache: 'reload' })).catch(function (e) { console.warn('[sw] 预缓存失败：', url, e && e.message); });
         })
       );
     }).then(function () { return self.skipWaiting(); })

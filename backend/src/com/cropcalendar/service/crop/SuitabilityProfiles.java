@@ -1,5 +1,6 @@
 package com.cropcalendar.service.crop;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.util.JsonParser;
 
 import java.nio.charset.StandardCharsets;
@@ -37,7 +38,7 @@ public final class SuitabilityProfiles {
     private static final String[] PATHS = {
             "../data/crop-base/suitability-profiles.json",
             "data/crop-base/suitability-profiles.json",
-            "/agritime/data/crop-base/suitability-profiles.json"
+            AppConfig.siteRoot() + "/data/crop-base/suitability-profiles.json"
     };
 
     private static volatile List<Profile> cache;

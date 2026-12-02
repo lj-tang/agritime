@@ -4,6 +4,7 @@ import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.util.JsonParser;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;
@@ -103,7 +104,10 @@ public final class LlmService {
                 return null;
             }
 
-            byte[] resp = conn.getInputStream().readNBytes(MAX_RESPONSE_BYTES + 1);
+            byte[] resp;
+            try (InputStream is = conn.getInputStream()) {  // K14：流必须关闭
+                resp = is.readNBytes(MAX_RESPONSE_BYTES + 1);
+            }
             if (resp.length > MAX_RESPONSE_BYTES) {
                 System.err.println("[llm] 图表响应过大，已丢弃");
                 return null;
@@ -177,7 +181,10 @@ public final class LlmService {
             return null;
         }
 
-        byte[] resp = conn.getInputStream().readNBytes(MAX_RESPONSE_BYTES + 1);
+        byte[] resp;
+        try (InputStream is = conn.getInputStream()) {  // K14：流必须关闭
+            resp = is.readNBytes(MAX_RESPONSE_BYTES + 1);
+        }
         if (resp.length > MAX_RESPONSE_BYTES) {
             System.err.println("[llm] 响应过大，已丢弃");
             return null;

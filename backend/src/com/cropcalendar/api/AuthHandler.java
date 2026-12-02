@@ -140,9 +140,13 @@ public class AuthHandler implements HttpHandler {
         User u = UserStore.findByName(username);
         if (u == null || !UserStore.verify(u, password)) {
             guardCapacity();
-            int[] fails = FAILS.computeIfAbsent(key, k -> new int[1]);
-            fails[0]++;
-            if (fails[0] >= MAX_FAILS) {
+            // K14：fails[0]++ 非原子，并发失败可绕过 5 次锁定；整段同步
+            int count;
+            synchronized (FAILS) {
+                int[] fails = FAILS.computeIfAbsent(key, k -> new int[1]);
+                count = ++fails[0];
+            }
+            if (count >= MAX_FAILS) {
                 LOCK_UNTIL.put(key, System.currentTimeMillis() + LOCK_MS);
                 FAILS.remove(key);
                 HttpSupport.write(ex, 429, HttpSupport.error(429, "密码错误次数过多，请 60 秒后再试"));

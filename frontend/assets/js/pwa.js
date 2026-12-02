@@ -55,7 +55,7 @@
 
   if ('serviceWorker' in navigator) {
     var register = function () {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function (e) { console.warn('[pwa] serviceWorker 注册失败：', e && e.message); });
     };
     if (document.readyState === 'complete') {
       register();

@@ -1,5 +1,6 @@
 package com.cropcalendar.service.aqua;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.util.JsonParser;
 
 import java.nio.charset.StandardCharsets;
@@ -22,7 +23,7 @@ public final class SpeciesCatalog {
     private static final String[] PATHS = {
             "../data/industries/aquaculture/species.json",
             "data/industries/aquaculture/species.json",
-            "/agritime/data/industries/aquaculture/species.json"
+            AppConfig.siteRoot() + "/data/industries/aquaculture/species.json"
     };
 
     private static volatile List<Map<String, Object>> cache;

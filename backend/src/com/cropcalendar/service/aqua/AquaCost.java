@@ -1,5 +1,6 @@
 package com.cropcalendar.service.aqua;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.util.JsonParser;
 
 import java.nio.charset.StandardCharsets;
@@ -30,7 +31,7 @@ public final class AquaCost {
     private static final String[] PATHS = {
             "../data/industries/aquaculture/cost-model.json",
             "data/industries/aquaculture/cost-model.json",
-            "/agritime/data/industries/aquaculture/cost-model.json"
+            AppConfig.siteRoot() + "/data/industries/aquaculture/cost-model.json"
     };
     private static final double MIN_AREA = 0.1;
     private static final double MAX_AREA = 1000;

@@ -5,6 +5,9 @@
  * 而不是等用户输入完再报错。开关本身由服务端裁决，前端只是配合。
  */
 (function () {
+  // K1：全站默认地点唯一来源。后端 AppConfig.defaultLat/defaultLon 是对应服务端定义。
+  window.AgriDefaults = window.AgriDefaults || { lat: 35.07, lon: 116.31 };
+
   function apply(cfg) {
     window.AgriSiteConfig = cfg;
 

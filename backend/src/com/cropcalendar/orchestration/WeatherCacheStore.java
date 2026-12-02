@@ -1,5 +1,6 @@
 package com.cropcalendar.orchestration;
 
+import com.cropcalendar.config.AppConfig;
 import com.cropcalendar.compute.ComputeStub.WeatherWindow;
 import com.cropcalendar.compute.ComputeStub.WeatherWindow.Daily;
 import com.cropcalendar.util.Json;
@@ -26,7 +27,7 @@ public final class WeatherCacheStore {
     private static final Path[] PATHS = {
             Path.of("var/weather-cache.json"),
             Path.of("../var/weather-cache.json"),
-            Path.of("/agritime/backend/var/weather-cache.json")
+            Path.of(AppConfig.siteRoot() + "/backend/var/weather-cache.json")
     };
 
     /** dataTime 为上游数据时间文案，expireAtMs 为过期时刻。 */
