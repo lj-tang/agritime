@@ -9414,8 +9414,6 @@
     { id: 'admin', label: '管理后台', icon: 'gear', implemented: true, adminOnly: true }
   ];
 
-  var PLACEHOLDER_TEXT = '该板块正在开发中，敬请期待';
-
   function iconSvg(name) {
     if (window.Icons && window.Icons.svg) return window.Icons.svg(name);
     return '';
@@ -9532,17 +9530,6 @@
     panes.forEach(function (pane) {
       pane.classList.toggle('content-pane--active', pane.getAttribute('data-module') === id);
     });
-    var entry = findEntry(id);
-    if (entry && !entry.implemented) {
-      var ph = document.getElementById('module-placeholder');
-      if (ph) {
-        ph.style.display = 'block';
-        ph.textContent = PLACEHOLDER_TEXT;
-      }
-    } else {
-      var ph2 = document.getElementById('module-placeholder');
-      if (ph2) ph2.style.display = 'none';
-    }
     closeDrawer();
   }
 

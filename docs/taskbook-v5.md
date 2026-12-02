@@ -102,7 +102,7 @@ agritime/
 | K1 | 默认坐标三套值打架 | ✅ 完成——后端 `AppConfig.defaultLat()/defaultLon()` 唯一来源（配置 `default.lat/lon`，环境变量 `DEFAULT_LAT/LON` 可覆盖；8 Handler + PlantingWindow + Server 全改），前端 `window.AgriDefaults` 唯一来源；业务数据（山东金乡大蒜产地、城市坐标表）保留 |
 | K2 | 绝对路径 `/agritime/...` | ✅ 完成——新增 `AppConfig.siteRoot()`，13 个文件的绝对路径兜底改为配置拼接；注释与 adminFsRoot 默认值除外 |
 | K3 | stub 口径矛盾 | ✅ 完成——`ComputeStub` 头注释改为逐模块真实状态 |
-| K4 | 重复 str() 31 处 | ⏸ 第二批（赛后） |
+| K4 | 重复 str() 方法 | ⊘ 经核查不重构——23 个定义有 4 种语义（null→null / null→空串 / trim+归一化 / 空串+trim），强行统一会改行为；HttpSupport 是 package-private 跨包不可用。留代码评审记录，赛后按语义分类迁移 |
 | K5 | 占位死代码 | ⏸ 第二批（赛后） |
 | K6 | 空 catch | ✅ 完成——4 处加 console.warn，产物重打包后为 0 |
 | K7 | 写死演示日期 | ✅ 完成——`TimelineHandler`/`Server` 改为 `AppTime.today().plusDays(30)` 动态生成 |

@@ -19,8 +19,6 @@
     { id: 'admin', label: '管理后台', icon: 'gear', implemented: true, adminOnly: true }
   ];
 
-  var PLACEHOLDER_TEXT = '该板块正在开发中，敬请期待';
-
   /** 图标统一走 SVG 库，避免 emoji 在深色/不同平台下观感不一 */
   function iconSvg(name) {
     if (window.Icons && window.Icons.svg) return window.Icons.svg(name);
@@ -143,17 +141,7 @@
     panes.forEach(function (pane) {
       pane.classList.toggle('content-pane--active', pane.getAttribute('data-module') === id);
     });
-    var entry = findEntry(id);
-    if (entry && !entry.implemented) {
-      var ph = document.getElementById('module-placeholder');
-      if (ph) {
-        ph.style.display = 'block';
-        ph.textContent = PLACEHOLDER_TEXT;
-      }
-    } else {
-      var ph2 = document.getElementById('module-placeholder');
-      if (ph2) ph2.style.display = 'none';
-    }
+    // K5：所有菜单项均已实现，占位机制（永不触发的死代码）已移除
     closeDrawer();
   }
 
