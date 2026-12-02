@@ -29,6 +29,9 @@
 
   /* ---- 形状与阴影：全站只用这一档阴影 ---- */
   --radius: 12px;
+  /* 圆角柔化：全站统一（原先只在 home-layout.css 且限首页，其他 11 页无圆角） */
+  --soft-card-radius: 18px;
+  --soft-control-radius: 12px;
   --space-1: 4px;
   --space-2: 8px;
   --space-4: 16px;
@@ -65,4 +68,39 @@
   --font-main: 24px;
   --font-body: 20px;
   --font-aux: 16px;
+}
+
+/* ============================================================
+   圆角柔化（全站统一）
+   原先这段只在 home-layout.css 且限定 body[data-layout="app"]，
+   导致只有首页圆角、其他 11 页仍是硬角。移到 tokens.css 让全站生效。
+   ============================================================ */
+.card,
+.today-bar,
+.home-form,
+.weather-card,
+.tl-card,
+.industry-card,
+.aq-card,
+.admin-card,
+.service-card,
+.f05-stats,
+.detail-card {
+  border-radius: var(--soft-card-radius) !important;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: var(--soft-control-radius) !important;
+}
+.btn,
+.btn-primary,
+.btn-ghost,
+.sow-auto-edit,
+.home-form .crop-media-btn,
+.home-form .crop-media-item {
+  border-radius: var(--soft-control-radius) !important;
+}
+.home-form .crop-media-menu {
+  border-radius: var(--soft-card-radius) !important;
 }

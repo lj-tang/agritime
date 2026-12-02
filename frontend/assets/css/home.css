@@ -27,6 +27,8 @@
   --muted: #66706a;      /* 辅助文字，白底对比度 5.13:1 */
 
   --radius: 12px;
+  --soft-card-radius: 18px;
+  --soft-control-radius: 12px;
   --space-1: 4px;
   --space-2: 8px;
   --space-4: 16px;
@@ -57,6 +59,36 @@
   --font-main: 24px;
   --font-body: 20px;
   --font-aux: 16px;
+}
+
+.card,
+.today-bar,
+.home-form,
+.weather-card,
+.tl-card,
+.industry-card,
+.aq-card,
+.admin-card,
+.service-card,
+.f05-stats,
+.detail-card {
+  border-radius: var(--soft-card-radius) !important;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: var(--soft-control-radius) !important;
+}
+.btn,
+.btn-primary,
+.btn-ghost,
+.sow-auto-edit,
+.home-form .crop-media-btn,
+.home-form .crop-media-item {
+  border-radius: var(--soft-control-radius) !important;
+}
+.home-form .crop-media-menu {
+  border-radius: var(--soft-card-radius) !important;
 }
 
 /* ==== assets/css/common.css ==== */
@@ -7624,6 +7656,17 @@ legend,
 
 button { min-height: var(--tap) !important; min-width: var(--tap) !important; }
 button.floating-ball-hide { min-width: 28px !important; min-height: 28px !important; }
+button.switch {
+  min-width: 36px !important;
+  min-height: 20px !important;
+}
+button.switch::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 44px; height: 44px;
+  transform: translate(-50%, -50%);
+}
 .crop-chip { min-height: var(--tap); }
 
 .leaflet-control-zoom-in,

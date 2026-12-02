@@ -799,33 +799,9 @@ body.ball-dragging .floating-ball { transition: none; }
 }
 
 
-/* ==== 圆角柔化：把首页各框从 2px 硬角改成柔和圆弧（覆盖奢华主题的派生小圆角） ==== */
-:root {
-  --soft-card-radius: 18px;
-  --soft-control-radius: 12px;
-}
-body[data-layout="app"] .card,
-body[data-layout="app"] .today-bar,
-body[data-layout="app"] .home-form {
-  border-radius: var(--soft-card-radius) !important;
-}
-body[data-layout="app"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-body[data-layout="app"] select,
-body[data-layout="app"] textarea {
-  border-radius: var(--soft-control-radius) !important;
-}
-body[data-layout="app"] .btn,
-body[data-layout="app"] .btn-primary,
-body[data-layout="app"] .btn-ghost,
-body[data-layout="app"] .sow-auto-edit,
-body[data-layout="app"] .home-form .crop-media-btn,
-body[data-layout="app"] .home-form .crop-media-item {
-  border-radius: var(--soft-control-radius) !important;
-}
-body[data-layout="app"] .home-form .crop-media-menu {
-  border-radius: var(--soft-card-radius) !important;
-}
-
+/* ==== 圆角柔化已移到 tokens.css（全站生效）====
+   原先这里限定 body[data-layout="app"]，只有首页有圆角、其他 11 页是硬角。
+   令牌 --soft-card-radius / --soft-control-radius 也在 tokens.css 定义。 */
 
 /* ==== 圆角光泽：给柔化后的框角加高光、釉面反射与按钮扫光 ==== */
 :root {

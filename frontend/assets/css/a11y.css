@@ -294,6 +294,18 @@ legend,
    每次都可能漏。这里兜底：button 一律 ≥44px；只放过悬浮球上那个 28px 的收起角标。 */
 button { min-height: var(--tap) !important; min-width: var(--tap) !important; }
 button.floating-ball-hide { min-width: 28px !important; min-height: 28px !important; }
+/* switch 例外：视觉保持 36×20 药丸形，用伪元素把点击区扩到 44px（触摸目标仍达标） */
+button.switch {
+  min-width: 36px !important;
+  min-height: 20px !important;
+}
+button.switch::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 44px; height: 44px;
+  transform: translate(-50%, -50%);
+}
 .crop-chip { min-height: var(--tap); }
 
 /* 地图缩放按钮是 30×30 的 <a>，老人点不准，放大到 44 */
