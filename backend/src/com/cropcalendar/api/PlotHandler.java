@@ -61,8 +61,8 @@ public class PlotHandler implements HttpHandler {
         }
         if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
-        double lat = HttpSupport.parseDouble(q.get("lat"), 35.07);
-        double lon = HttpSupport.parseDouble(q.get("lon"), 116.31);
+        double lat = HttpSupport.parseDouble(q.get("lat"), AppConfig.defaultLat());
+        double lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
         String type = HttpSupport.trimToNull(q.get("type"));
         if (type == null) type = "farmland";
         // 地块建模参数（T06）：倾角/坡度/梯田参与适宜度评分

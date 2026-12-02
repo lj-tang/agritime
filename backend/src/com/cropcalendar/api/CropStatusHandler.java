@@ -69,8 +69,8 @@ public class CropStatusHandler implements HttpHandler {
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         String crop = HttpSupport.trimToNull(q.get("crop"));
         String sowDate = HttpSupport.trimToNull(q.get("sowDate"));
-        double lat = HttpSupport.parseDouble(q.get("lat"), 35.07);
-        double lon = HttpSupport.parseDouble(q.get("lon"), 116.31);
+        double lat = HttpSupport.parseDouble(q.get("lat"), AppConfig.defaultLat());
+        double lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
 
         if (crop == null || sowDate == null) {
             HttpSupport.write(ex, 400, HttpSupport.compatError("缺少 crop 或 sowDate"));

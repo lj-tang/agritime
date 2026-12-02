@@ -1,5 +1,7 @@
 package com.cropcalendar.service.crop;
 
+import com.cropcalendar.config.AppConfig;
+
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
@@ -154,7 +156,7 @@ public final class PlantingWindow {
      * 后者会把"五月播春茬"也放行，而这在多熟制地区已经是夏茬了）。
      */
     public static Set<Integer> monthsFor(CropProperties.Props p) {
-        return monthsFor(p, 35.0, 116.31);
+        return monthsFor(p, AppConfig.defaultLat(), AppConfig.defaultLon());
     }
 
     /**
@@ -166,7 +168,7 @@ public final class PlantingWindow {
      * 整段窗口都落在霜期里，推荐日和校验必然打架。
      */
     public static Set<Integer> monthsFor(CropProperties.Props p, double lat) {
-        return monthsFor(p, lat, 116.31);
+        return monthsFor(p, lat, AppConfig.defaultLon());
     }
 
     /**

@@ -149,7 +149,7 @@ public class Server {
     private static void startWarmup(int port) {
         Thread t = new Thread(() -> {
             String[] urls = {
-                    "http://127.0.0.1:" + port + "/api/plots/environment?lat=35.07&lon=116.31&type=farmland",
+                    "http://127.0.0.1:" + port + "/api/plots/environment?lat=" + AppConfig.defaultLat() + "&lon=" + AppConfig.defaultLon() + "&type=farmland",
                     "http://127.0.0.1:" + port + "/api/plots/environment?lat=30.33&lon=112.24&type=fishpond",
                     "http://127.0.0.1:" + port + "/api/crops"
             };

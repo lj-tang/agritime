@@ -61,8 +61,8 @@ public class RecommendHandler implements HttpHandler {
 
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         int month = (int) HttpSupport.parseDouble(q.get("month"), 0);
-        double lat = HttpSupport.parseDouble(q.get("lat"), 35.07);
-        double lon = HttpSupport.parseDouble(q.get("lon"), 116.31);
+        double lat = HttpSupport.parseDouble(q.get("lat"), AppConfig.defaultLat());
+        double lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
 
         // 地点来源必须如实回传：用户填了"山东济宁"却没解析出坐标时，
         // 前端要能提示"按默认地点计算"，而不是让用户以为推荐是济宁的。

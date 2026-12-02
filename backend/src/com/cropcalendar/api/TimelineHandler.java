@@ -97,18 +97,18 @@ public class TimelineHandler implements HttpHandler {
             areaMu = num(map.get("areaMu"), 0);
             Object locObj = map.get("location");
             if (locObj instanceof Map<?, ?> loc) {
-                lat = num(loc.get("latitude"), 35.07);
-                lon = num(loc.get("longitude"), 116.31);
+                lat = num(loc.get("latitude"), AppConfig.defaultLat());
+                lon = num(loc.get("longitude"), AppConfig.defaultLon());
             } else {
-                lat = 35.07;
-                lon = 116.31;
+                lat = AppConfig.defaultLat();
+                lon = AppConfig.defaultLon();
             }
         } else if ("GET".equalsIgnoreCase(ex.getRequestMethod())) {
             Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
             cropId = HttpSupport.trimToNull(q.get("crop"));
             sowDate = HttpSupport.trimToNull(q.get("sowDate"));
-            lat = HttpSupport.parseDouble(q.get("lat"), 35.07);
-            lon = HttpSupport.parseDouble(q.get("lon"), 116.31);
+            lat = HttpSupport.parseDouble(q.get("lat"), AppConfig.defaultLat());
+            lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
             areaMu = HttpSupport.parseDouble(q.get("areaMu"), 0);
         } else {
             HttpSupport.methodNotAllowed(ex, "只支持 GET 或 POST");

@@ -84,8 +84,8 @@ public class PondStatusHandler implements HttpHandler {
             }
         }
 
-        double lat = HttpSupport.parseDouble(q.get("lat"), 35.07);
-        double lon = HttpSupport.parseDouble(q.get("lon"), 116.31);
+        double lat = HttpSupport.parseDouble(q.get("lat"), AppConfig.defaultLat());
+        double lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
         String species = HttpSupport.trimToNull(q.get("species"));
         double areaMu = HttpSupport.parseDouble(q.get("areaMu"), 5);
         double density = HttpSupport.parseDouble(q.get("densityPerMu"), 1000);
