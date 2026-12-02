@@ -1,4 +1,8 @@
 {
+  "source": "知农时项目组实测",
+  "sourceUrl": "",
+  "generatedAt": "2026-11-25T16:03:00+08:00",
+  "sourceNote": "curl 对 25 个数据源的可达性探测结果，环境为华为云 ECS",
   "checkedAt": "2026-11-25T16:21:57+08:00",
   "method": "curl -L -o /dev/null -s -w %{http_code} --max-time 12",
   "environment": "华为云 ECS /agritime",

@@ -58,10 +58,21 @@ DECLARATION_ONLY = {
 }
 
 
+def is_backup(path: Path) -> bool:
+    """识别 *.bak / *.bak.<日期|标记> 残留，避免 *.bak.20261125 这类被 suffix 漏掉。"""
+    n = path.name.lower()
+    return ".bak" in n
+
+
 def iter_assets() -> list[Path]:
     files: list[Path] = []
     for path in sorted(DATA_DIR.rglob("*")):
-        if path.is_file() and path.suffix.lower() in ASSET_EXTS:
+        if not path.is_file():
+            continue
+        if is_backup(path):
+            print("[备份残留] " + rel(path) + "（应删除，不计入数据资产）")
+            continue
+        if path.suffix.lower() in ASSET_EXTS:
             files.append(path)
     for name in ("crop-protocols.json", "market-festivals.json"):
         p = BACKEND_DIR / name
@@ -78,6 +89,8 @@ def iter_consumers() -> list[Path]:
             continue
         for path in base.rglob("*"):
             if not path.is_file():
+                continue
+            if is_backup(path):
                 continue
             if rel(path) in DECLARATION_ONLY:
                 continue

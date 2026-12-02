@@ -1,4 +1,8 @@
 {
+  "source": "知农时项目组自编",
+  "sourceUrl": "",
+  "generatedAt": "2026-11-25T16:03:00+08:00",
+  "sourceNote": "项目内规则库，作物标准名与常见俗名映射，非外部采集数据",
   "version": "2.1.0",
   "comment": "作物别名映射库 V2.1 —— 400 条作物；常见作物补入真实俗名与拼音，其余条目仅含 canonical 与标准名（不造假数据）。由 backend CropRegistry 加载，任何接口收到俗称都先归一到 displayName。",
   "mappings": [

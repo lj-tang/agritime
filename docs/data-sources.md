@@ -1,7 +1,33 @@
 # 知农时 · 数据来源清单与许可合规说明
 
-> 与 `data/dataset-provenance.json` 台账一一对应。
+> 与 `data/region/dataset-provenance.json` 台账一一对应。
 > 更新日期：2026-10-09 | 契约版本：v3
+
+---
+
+## 〇、文件级来源对照（数组型数据文件）
+
+> 以下文件顶层为数组，对应 schema 均设 `additionalProperties: false`，不能往元素里加 `source` 字段；来源在此统一登记，不写入数据本身，以免破坏契约校验。
+
+| 数据文件 | 来源 |
+|---|---|
+| `data/crop-base/crop-schedule.json` | 国家农业科学数据中心 / CGIAR / 全国农技中心（逐条见 provenance 台账） |
+| `data/crop-base/phenology-stage.json` | 国家农业科学数据中心 / CGIAR / 全国农技中心（逐条见 provenance 台账） |
+| `data/geo-baseline-computed.json` | 知农时项目组自编规则 |
+| `data/guidance/festival-rule.json` | 知农时项目组自编规则 |
+| `data/guidance/operation-threshold.json` | 知农时项目组自编规则 |
+| `data/guidance/solar-term-farming.json` | 知农时项目组自编规则 |
+| `data/guidance/status-copy.json` | 知农时项目组自编规则 |
+| `data/region/data-quality-report.json` | 知农时项目组离线数据管线生成 |
+| `data/region/dataset-provenance.json` | 各数据源官方公开页面（逐条见本文件 sourceUrl/publisher） |
+
+---
+
+## 〇、数据时间口径
+
+- 所有 dict 型数据文件以 `generatedAt`（ISO 8601 带时区）为**唯一生成时间口径**，不再并存 `updated` 等重复字段。
+- 快照类字段保留各自语义：`priceDate` 为价格对应日期、`checkedAt` 为可达性实测时间、`capturedAt` 为逐条采集时间、`acquiredDate` 为来源获取日期——它们是业务字段，不是文件生成时间，不与 `generatedAt` 混用。
+- 数据为离线快照，不代表实时值；界面展示时须标注"数据截至"，避免把快照说成实时。
 
 ---
 
@@ -95,4 +121,4 @@
 |---------|---------|---------|
 | 某商业农业数据接口（未授权转载） | 未知第三方 | 许可不明确，无法确认允许再利用，按合规红线拒绝引入 |
 
-该拒绝记录在 `data/dataset-provenance.json` 中以 `status: "rejected"` 登记，对应数据未写入任何数据表。
+该拒绝记录在 `data/region/dataset-provenance.json` 中以 `status: "rejected"` 登记，对应数据未写入任何数据表。

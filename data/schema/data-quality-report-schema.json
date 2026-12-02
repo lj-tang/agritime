@@ -1,20 +1,67 @@
 {
+  "source": "知农时项目组自编",
+  "sourceUrl": "",
+  "generatedAt": "2026-11-25T16:03:00+08:00",
+  "sourceNote": "数据契约 JSON Schema（draft-07）",
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "data-quality-report",
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["tableName", "checkType", "result", "sourceCoverage", "generatedAt"],
+    "required": [
+      "tableName",
+      "checkType",
+      "result",
+      "sourceCoverage",
+      "generatedAt"
+    ],
     "additionalProperties": false,
     "properties": {
-      "tableName": { "type": "string", "minLength": 1 },
-      "checkType": { "enum": ["schema", "contract", "prediction", "increment"] },
-      "result": { "enum": ["pass", "fail"] },
-      "failureDetails": { "type": "array", "items": { "type": "string" } },
-      "sourceCoverage": { "type": "number", "minimum": 0, "maximum": 100 },
-      "generatedAt": { "type": "string", "minLength": 1 }
+      "tableName": {
+        "type": "string",
+        "minLength": 1
+      },
+      "checkType": {
+        "enum": [
+          "schema",
+          "contract",
+          "prediction",
+          "increment"
+        ]
+      },
+      "result": {
+        "enum": [
+          "pass",
+          "fail"
+        ]
+      },
+      "failureDetails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sourceCoverage": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "generatedAt": {
+        "type": "string",
+        "minLength": 1
+      }
     },
-    "if": { "properties": { "result": { "const": "fail" } } },
-    "then": { "required": ["failureDetails"] }
+    "if": {
+      "properties": {
+        "result": {
+          "const": "fail"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "failureDetails"
+      ]
+    }
   }
 }

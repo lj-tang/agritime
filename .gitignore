@@ -19,6 +19,7 @@ data/support/
 *.pid
 # 部署时手工留的页面备份
 *.bak
+*.bak.*
 
 # 工具临时数据（CodeArts 索引 / 抓取数据集，非源码）
 .codeartsdoer/temp/
