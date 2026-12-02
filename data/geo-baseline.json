@@ -1,4 +1,8 @@
 {
+  "source": "知农时项目组自编",
+  "sourceUrl": "",
+  "generatedAt": "2026-11-25T16:03:00+08:00",
+  "sourceNote": "地理抽检回归基线，面积按球面多边形公式确定性计算",
   "version": 1,
   "purpose": "地理抽检回归基线：面积由球面多边形公式确定性计算，可自动回归；坡度/坡向依赖外部 90m DEM，需人工核对后回填 referenceSlopeDeg / referenceAspectDeg",
   "plots": [

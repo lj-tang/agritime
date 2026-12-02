@@ -1,13 +1,27 @@
 {
+  "generatedAt": "2026-11-25T16:03:00+08:00",
+  "source": "知农时项目组自编",
+  "sourceUrl": "",
+  "sourceNote": "派工外发渠道配置，未接入渠道如实标 unconfigured",
   "version": "1.0",
-  "updated": "2026-11-25",
   "comment": "派工外发配置。渠道只有「免登录链接」是通的：短信/服务号没有接入资质，配置里如实标 unconfigured，不假装能发。",
   "sendTime": "18:30",
   "timezone": "Asia/Shanghai",
   "channels": {
-    "link": { "enabled": true, "label": "免登录链接（微信可打开）" },
-    "sms": { "enabled": false, "label": "短信", "reason": "未接入短信服务商，需先完成实名与模板报备" },
-    "wechat": { "enabled": false, "label": "服务号模板消息", "reason": "需认证服务号与模板审核" }
+    "link": {
+      "enabled": true,
+      "label": "免登录链接（微信可打开）"
+    },
+    "sms": {
+      "enabled": false,
+      "label": "短信",
+      "reason": "未接入短信服务商，需先完成实名与模板报备"
+    },
+    "wechat": {
+      "enabled": false,
+      "label": "服务号模板消息",
+      "reason": "需认证服务号与模板审核"
+    }
   },
   "tokenTtlDays": 7,
   "maxTasks": 3,

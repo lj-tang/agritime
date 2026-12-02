@@ -1,4 +1,8 @@
 {
+  "source": "国家农业科学数据中心 / FAOSTAT / 项目组校核",
+  "sourceUrl": "",
+  "generatedAt": "2026-11-25T16:03:00+08:00",
+  "sourceNote": "作物属性库，400 作物基础属性；部分字段为项目组校核，见 data-sources.md",
   "version": "2.1.0",
   "comment": "作物属性体系（T07）。全部 400 种作物均带 growthCycle/lifespan/croppingSystem；source=manual 为人工校准（常见作物），source=category-rule 为按作物类别推定，不声称是实测农艺参数。croppingSystem=double 的作物会生成两轮农事周期，lifespan=perennial 的作物会追加翌年管理节点。 ｜ V5.4：常见作物播期校核扩到 50 种（含育苗起点，华北/华中基准）。 ｜ V5.5：校核播期扩到 100 种，并为常见作物补南方窗口。 ｜ V5.6：播期扩到 200 种（其中 100 种为按类别/近缘作物推定），新增西南窗口。 ｜ V6.0：补齐作物库播期层——品种/近义条目继承母本，芽苗菜与食用菌按栽培方式，其余按类别通用期推定并标注 derived；未校核的一律不冒充实测。",
   "crops": [

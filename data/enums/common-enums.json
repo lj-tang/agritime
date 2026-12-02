@@ -1,4 +1,8 @@
 {
+  "source": "知农时项目组自编",
+  "sourceUrl": "",
+  "generatedAt": "2026-11-25T16:03:00+08:00",
+  "sourceNote": "作业类型/因子类型枚举，供契约校验交叉引用",
   "enums": {
     "operationType": {
       "pesticide": "打药",

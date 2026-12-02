@@ -100,16 +100,6 @@ public final class AppConfig {
         return intOf("sensor.offline.cycles", 3);
     }
 
-    /** 默认地点：用户未传坐标时的兜底（K1：全站唯一来源） */
-    public static double defaultLat() {
-        return doubleOf("site.default.lat", 35.07);
-    }
-
-    /** 默认地点经度（K1：全站唯一来源） */
-    public static double defaultLon() {
-        return doubleOf("site.default.lon", 116.31);
-    }
-
     /** 计算层是否还在用 mock（乙未交付时为 true） */
     public static boolean mockMode() {
         return boolOf("compute.mock", false);
@@ -257,6 +247,47 @@ public final class AppConfig {
         return boolOf("auth.allow.register", true);
     }
 
+    /**
+     * 默认坐标：用户未定位时的统一兜底点。
+     * 以前 12+ Handler 各写 35.07/116.31，改一处漏一处；现在全站唯一来源。
+     * 可用环境变量 DEFAULT_LAT / DEFAULT_LON 覆盖。
+     */
+    public static double defaultLat() {
+        return doubleOf("default.lat", 35.07);
+    }
+
+    public static double defaultLon() {
+        return doubleOf("default.lon", 116.31);
+    }
+
+    private static double doubleOf(String key, double fallback) {
+        String v = raw(key);
+        if (v == null || v.isBlank()) return fallback;
+        try {
+            double d = Double.parseDouble(v.trim());
+            return Double.isFinite(d) ? d : fallback;
+        } catch (NumberFormatException e) {
+            System.err.println("[config] " + key + " = " + v + " 不是数字，回退到默认值 " + fallback);
+            return fallback;
+        }
+    }
+
+    /** 是否启用多模态桥接（识图/语音转文字后交文本模型推理）；失败自动降级到 stub。 */
+    public static boolean multimodalEnabled() {
+        return boolOf("multimodal.enabled", true);
+    }
+
+    /** 多模态桥接脚本路径 */
+    public static String multimodalBridgePath() {
+        String v = raw("multimodal.bridge.path");
+        return (v != null && !v.isBlank()) ? v.trim() : "/agritime/deploy/tools/multimodal-bridge.py";
+    }
+
+    /** 多模态桥接超时（毫秒），超时即降级 */
+    public static int multimodalTimeoutMs() {
+        return intOf("multimodal.timeout.ms", 20000);
+    }
+
     private static String raw(String key) {
         String envKey = key.toUpperCase().replace('.', '_').replace('-', '_');
         String env = System.getenv(envKey);
@@ -273,18 +304,6 @@ public final class AppConfig {
             return Integer.parseInt(v);
         } catch (NumberFormatException e) {
             System.err.println("[config] " + key + " = " + v + " 不是整数，回退到默认值 " + fallback);
-            return fallback;
-        }
-    }
-
-    private static double doubleOf(String key, double fallback) {
-        String v = raw(key);
-        if (v == null || v.isBlank()) return fallback;
-        try {
-            double d = Double.parseDouble(v);
-            return Double.isFinite(d) ? d : fallback;
-        } catch (NumberFormatException e) {
-            System.err.println("[config] " + key + " = " + v + " 不是数字，回退到默认值 " + fallback);
             return fallback;
         }
     }

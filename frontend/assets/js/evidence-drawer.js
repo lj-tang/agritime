@@ -99,6 +99,21 @@
     (items || []).forEach(function (it) { body.appendChild(renderItem(it)); });
     body.appendChild(el('p', 'ev-summary', footer
       || '以上数据来自地块分析快照：每条都标注来源、方法与分辨率，估算值不当实测用'));
+    // F10: 补数据时间口径，避免把离线快照说成实时
+    var asOf = el('p', 'ev-summary', '数据截至：读取中…');
+    body.appendChild(asOf);
+    if (window.fetch) {
+      window.fetch('/api/health/detail', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (h) {
+          if (h && h.dataAsOf) {
+            asOf.textContent = '数据截至：' + String(h.dataAsOf).replace('T', ' ').slice(0, 16);
+          } else {
+            asOf.textContent = '数据截至：以各数据源标注时间为准（离线快照）';
+          }
+        })
+        .catch(function () { asOf.textContent = '数据截至：离线快照'; });
+    }
     return s.mask;
   }
 

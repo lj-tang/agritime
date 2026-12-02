@@ -1,4 +1,8 @@
 {
+  "source": "知农时项目组自编",
+  "sourceUrl": "",
+  "generatedAt": "2026-11-25T16:03:00+08:00",
+  "sourceNote": "数据契约 JSON Schema（draft-07）",
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "status-copy",
   "type": "array",
@@ -6,13 +10,31 @@
   "maxItems": 3,
   "items": {
     "type": "object",
-    "required": ["status", "copy", "tone", "color"],
+    "required": [
+      "status",
+      "copy",
+      "tone",
+      "color"
+    ],
     "additionalProperties": false,
     "properties": {
-      "status": { "enum": ["green", "yellow", "red"] },
-      "copy": { "type": "string", "minLength": 1 },
-      "tone": { "type": "string" },
-      "color": { "type": "string" }
+      "status": {
+        "enum": [
+          "green",
+          "yellow",
+          "red"
+        ]
+      },
+      "copy": {
+        "type": "string",
+        "minLength": 1
+      },
+      "tone": {
+        "type": "string"
+      },
+      "color": {
+        "type": "string"
+      }
     }
   }
 }

@@ -1,6 +1,9 @@
 {
+  "generatedAt": "2026-11-25T16:03:00+08:00",
+  "source": "知农时项目组自编",
+  "sourceUrl": "",
+  "sourceNote": "数据集来源总表，URL 与 deploy/data-source-urls.txt 对应",
   "version": "1.0",
-  "updated": "2026-11-25",
   "note": "S01 数据集来源总表。URL 与 deploy/data-source-urls.txt 一一对应；reachability 由 S02 脚本实测写入 data/region/reachability-latest.json。",
   "datasets": [
     {
