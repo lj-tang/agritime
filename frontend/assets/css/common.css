@@ -3124,7 +3124,7 @@ body[data-layout="app"] .sidebar-name {
 }
 body[data-layout="app"] .sidebar-item {
   color: rgba(242, 232, 212, 0.72);
-  border-radius: calc(var(--radius) / 3);
+  border-radius: var(--soft-control-radius);
 }
 body[data-layout="app"] .sidebar-item:hover {
   color: #fff8e9;
@@ -3197,7 +3197,7 @@ body[data-layout="app"] .term-tip::before { color: var(--lux-gold); }
 /* ---- 通用卡片：收掉圆角，改发丝金边 + 釉面渐变 + 双层柔光 ---- */
 body[data-layout="app"] .card {
   border-color: var(--lux-gold-line);
-  border-radius: calc(var(--radius) / 3);
+  border-radius: var(--soft-card-radius);
   background: linear-gradient(155deg, var(--surface), var(--surface-2));
   box-shadow: 0 14px 34px -26px rgba(16, 28, 22, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
@@ -3209,7 +3209,7 @@ body[data-layout="app"] .home-hero {
   margin-bottom: 28px;
   overflow: hidden;
   border: 1px solid var(--lux-gold-line);
-  border-radius: calc(var(--radius) / 3);
+  border-radius: var(--soft-card-radius);
   background:
     radial-gradient(circle at 86% 8%, rgba(217, 186, 126, 0.16), transparent 44%),
     linear-gradient(145deg, #1d3028 0%, #101c16 62%, #0a1310 100%);
@@ -3248,7 +3248,7 @@ body[data-layout="app"] .hero-meta { color: rgba(245, 234, 212, 0.70); }
 body[data-layout="app"] .btn-primary,
 body[data-layout="app"] .hero-cta {
   border: 1px solid var(--lux-gold) !important;
-  border-radius: calc(var(--radius) / 3) !important;
+  border-radius: var(--soft-control-radius) !important;
   color: #f8edd6 !important;
   background: linear-gradient(180deg, #264134 0%, #14251c 100%) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 10px 22px -14px rgba(0, 0, 0, 0.60);
@@ -3301,7 +3301,7 @@ body[data-layout="app"] .card {
 /* Hero 磁贴：黑金玻璃卡，替换原来的白底亮绿图标 */
 body[data-layout="app"] .home-hero .hero-tile {
   border-color: var(--lux-gold-line);
-  border-radius: calc(var(--radius) / 3);
+  border-radius: var(--soft-card-radius);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015));
   color: #f5ead4;
 }
@@ -3326,7 +3326,7 @@ body[data-layout="app"] #chat-send {
   background-image: linear-gradient(180deg, #264134 0%, #14251c 100%) !important;
   color: #f8edd6 !important;
   border: 1px solid var(--lux-gold) !important;
-  border-radius: calc(var(--radius) / 3) !important;
+  border-radius: var(--soft-control-radius) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
   letter-spacing: 0.06em;
 }
@@ -3421,7 +3421,7 @@ body[data-layout="app"] .home-hero {
   padding: 50px 52px 42px !important;
   margin-bottom: 32px !important;
   border: 1px solid var(--lux-gold-line) !important;
-  border-radius: calc(var(--radius) / 6) !important;
+  border-radius: var(--soft-card-radius) !important;
   background:
     radial-gradient(circle at 87% 20%, transparent 0 52px, var(--lux-gold-line) 52px 53px, transparent 53px 66px, var(--lux-gold-line) 66px 67px, transparent 67px),
     linear-gradient(108deg, rgba(255, 255, 255, 0.045) 0%, transparent 34%, rgba(255, 255, 255, 0.02) 62%, transparent 100%),
@@ -3458,7 +3458,7 @@ body[data-layout="app"] .hero-weather,
 body[data-layout="app"] .hero-evidence { color: rgba(245, 234, 212, 0.72) !important; }
 body[data-layout="app"] .home-hero .hero-tile {
   border: 1px solid var(--lux-gold-line) !important;
-  border-radius: calc(var(--radius) / 6) !important;
+  border-radius: var(--soft-control-radius) !important;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015)) !important;
 }
 body[data-layout="app"] .home-hero .hero-tile:hover { border-color: var(--lux-gold-hi) !important; }
@@ -3476,7 +3476,7 @@ body[data-layout="app"] .home-hero .hero-tile-desc { color: rgba(245, 234, 212, 
 /* ---- 卡片 / 表单：底色走主题的 --lux-card-*，浅色象牙、深色墨玉 ---- */
 body[data-layout="app"] .card {
   border: 1px solid var(--lux-gold-line) !important;
-  border-radius: calc(var(--radius) / 6) !important;
+  border-radius: var(--soft-card-radius) !important;
   background: linear-gradient(160deg, var(--lux-card-1), var(--lux-card-2)) !important;
   box-shadow: 0 22px 52px -34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
 }
@@ -3486,7 +3486,7 @@ body[data-layout="app"] textarea {
   background: var(--surface-2) !important;
   color: var(--ink) !important;
   border: 1px solid var(--lux-gold-line) !important;
-  border-radius: calc(var(--radius) / 6) !important;
+  border-radius: var(--soft-control-radius) !important;
 }
 body[data-layout="app"] input::placeholder,
 body[data-layout="app"] textarea::placeholder { color: var(--muted) !important; }
@@ -3506,7 +3506,7 @@ body[data-layout="app"] #chat-send {
   background-image: linear-gradient(180deg, #1d2b23, #0c1410) !important;
   color: #f7eedc !important;
   border: 1px solid var(--lux-gold) !important;
-  border-radius: calc(var(--radius) / 6) !important;
+  border-radius: var(--soft-control-radius) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 28px -18px rgba(0, 0, 0, 0.6) !important;
   letter-spacing: 0.08em;
 }

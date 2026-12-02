@@ -832,7 +832,7 @@
 .auth-body .auth-card {
   background: linear-gradient(160deg, rgba(25, 41, 33, 0.97), rgba(11, 22, 17, 0.98)) !important;
   border: 1px solid var(--lux-gold-line) !important;
-  border-radius: calc(var(--radius) / 3) !important;
+  border-radius: var(--soft-card-radius) !important;
   box-shadow: 0 34px 72px -32px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
   padding: 38px 36px 30px !important;
 }
@@ -840,7 +840,7 @@
   padding: 5px;
   background: rgba(255, 255, 255, 0.05) !important;
   border: 1px solid var(--lux-gold-line) !important;
-  border-radius: calc(var(--radius) / 3) !important;
+  border-radius: var(--soft-card-radius) !important;
 }
 .auth-body .auth-tab {
   color: rgba(245, 234, 212, 0.62) !important;
@@ -866,7 +866,7 @@
   color: #f7ecd8 !important;
   background: rgba(255, 255, 255, 0.05) !important;
   border: 1px solid var(--lux-gold-line) !important;
-  border-radius: calc(var(--radius) / 3) !important;
+  border-radius: var(--soft-card-radius) !important;
 }
 .auth-body .auth-field input::placeholder { color: rgba(245, 234, 212, 0.40) !important; }
 .auth-body .auth-field input:focus {
@@ -878,7 +878,7 @@
   background-image: linear-gradient(180deg, #264134, #14251c) !important;
   color: #f8edd6 !important;
   border: 1px solid var(--lux-gold) !important;
-  border-radius: calc(var(--radius) / 3) !important;
+  border-radius: var(--soft-card-radius) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
   letter-spacing: 0.12em;
 }
@@ -933,14 +933,14 @@
     radial-gradient(circle at 88% 7%, transparent 0 44px, var(--lux-gold-line) 44px 45px, transparent 45px 56px, var(--lux-gold-line) 56px 57px, transparent 57px),
     linear-gradient(160deg, var(--lux-card-1), var(--lux-card-2)) !important;
   border: 1px solid var(--lux-gold-line) !important;
-  border-radius: calc(var(--radius) / 6) !important;
+  border-radius: var(--soft-control-radius) !important;
   box-shadow: 0 32px 70px -38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
   padding: 46px 42px 36px !important;
 }
 .auth-body .auth-tabs {
   background: var(--surface-2) !important;
   border: 1px solid var(--lux-gold-line) !important;
-  border-radius: calc(var(--radius) / 6) !important;
+  border-radius: var(--soft-control-radius) !important;
 }
 .auth-body .auth-tab {
   color: var(--muted) !important;
@@ -967,7 +967,7 @@
   background: var(--surface-2) !important;
   color: var(--ink) !important;
   border: 1px solid var(--lux-gold-line) !important;
-  border-radius: calc(var(--radius) / 6) !important;
+  border-radius: var(--soft-control-radius) !important;
 }
 .auth-body .auth-field input::placeholder { color: var(--muted) !important; }
 .auth-body .auth-field input:focus {
@@ -979,7 +979,7 @@
   background-image: linear-gradient(180deg, #1d2b23, #0c1410) !important;
   color: #f7eedc !important;
   border: 1px solid var(--lux-gold) !important;
-  border-radius: calc(var(--radius) / 6) !important;
+  border-radius: var(--soft-control-radius) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 28px -18px rgba(0, 0, 0, 0.6) !important;
   letter-spacing: 0.14em;
 }
