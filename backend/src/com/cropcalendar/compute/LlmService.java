@@ -34,6 +34,20 @@ public final class LlmService {
             {"cropEmoji":"🧄","cropColor":"#8bc34a","growthCurve":[{"day":0,"growth":5,"phase":"播种"}],"weatherAdvice":"建议","riskForecast":"风险","cartoonTexts":{"sowing":"🌱配文","irrigation":"💧配文","fertilize":"🍚配文","pesticide":"🛡️配文","harvest":"🌾配文"}}
             生长曲线%s天10-15点(growth 0-100)，卡通配文带emoji15字内。""";
 
+    /**
+     * 农事问答的系统提示词：把盘古约束成「知农时」助手，只回答系统能力范围内的问题。
+     * 明确不提供具体药名/剂量/复配，不编造数据，不冒充实时天气或实测值——
+     * 与规则助手的边界保持一致（诚实原则，避免模型自由发挥误导农户）。
+     */
+    private static final String CHAT_SYSTEM_PROMPT = """
+            你是「知农时」农事日历系统的助手，服务农户。用简体中文回答，控制在 120 字以内，语气朴实。
+            系统功能：①农事日历（按地点/品种/播期生成逐日安排与依据）；②种植推荐（按月份和地点给作物建议）；
+            ③病害检查（填症状得处置类别与安全间隔期）；④渔业养殖（品种/水温/盐度适宜度）；⑤我的地块（地图/3D框地、面积海拔）。
+            严格边界：不推荐具体农药名、剂量、品牌或复配方案（只说处置类别与咨询农技部门）；
+            不编造实时天气/价格/产量数字；不给出无依据的病名诊断；不承诺产量。
+            对用户的问题，尽量结合上面的功能给出「去哪做、看什么、注意什么」的可操作指引；
+            超出范围的问题，简短说明帮不上并引导回农事话题。不要输出 markdown、列表符号或表情。""";
+
     /** 上游大模型响应体上限：正常返回远小于此，超出视为异常，避免 OOM */
     private static final int MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 
@@ -118,6 +132,93 @@ public final class LlmService {
             System.err.println("[llm] 图表数据生成失败：" + e.getMessage());
             return null;
         }
+    }
+
+    /**
+     * 农事开放式问答：用盘古生成回答，失败返回 null（由调用方降级到规则库）。
+     *
+     * 与规程/图表不同，问答直接返回纯文本而非 JSON，系统会用 CHAT_SYSTEM_PROMPT
+     * 严格约束模型边界，避免给出药名剂量或无依据的断言。
+     *
+     * @param question 用户问题（已由调用方做长度与空值校验）
+     * @return 模型回答文本；未配置/被禁用/调用失败返回 null
+     */
+    public static String answerQuestion(String question) {
+        String url = AppConfig.llmApiUrl();
+        String key = AppConfig.llmApiKey();
+        if (url.isEmpty() || key.isEmpty()) return null;
+        if (!com.cropcalendar.service.SettingsStore.llmEnabled()) return null;
+        if (question == null || question.isBlank()) return null;
+
+        try {
+            String body = buildChatRequestBody(question);
+            HttpURLConnection conn = (HttpURLConnection) URI.create(url).toURL().openConnection();
+            conn.setRequestMethod("POST");
+            conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+            conn.setRequestProperty("Authorization", "Bearer " + key);
+            conn.setConnectTimeout(AppConfig.llmTimeoutMs());
+            conn.setReadTimeout(AppConfig.llmTimeoutMs());
+            conn.setDoOutput(true);
+
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(body.getBytes(StandardCharsets.UTF_8));
+            }
+
+            int code = conn.getResponseCode();
+            if (code != 200) {
+                System.err.println("[llm] 问答 HTTP " + code);
+                return null;
+            }
+
+            byte[] resp;
+            try (InputStream is = conn.getInputStream()) {  // K14：流必须关闭
+                resp = is.readNBytes(MAX_RESPONSE_BYTES + 1);
+            }
+            if (resp.length > MAX_RESPONSE_BYTES) {
+                System.err.println("[llm] 问答响应过大，已丢弃");
+                return null;
+            }
+            return extractAnswerText(new String(resp, StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            System.err.println("[llm] 问答失败：" + e.getMessage());
+            return null;
+        }
+    }
+
+    /** 构造 system+user 两消息的请求体；问答温度用 0.5，兼顾稳定与自然 */
+    private static String buildChatRequestBody(String question) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("{\"model\":\"").append(escapeJson(AppConfig.llmModel()));
+        sb.append("\",\"messages\":[");
+        sb.append("{\"role\":\"system\",\"content\":\"").append(escapeJson(CHAT_SYSTEM_PROMPT)).append("\"},");
+        sb.append("{\"role\":\"user\",\"content\":\"").append(escapeJson(question)).append("\"}");
+        sb.append("],\"temperature\":0.5}");
+        return sb.toString();
+    }
+
+    /**
+     * 从 chat/completions 响应中提取首条 message.content 纯文本。
+     * 兼容模型偶尔包裹的 markdown 代码块标记。
+     */
+    private static String extractAnswerText(String response) {
+        Object parsed = JsonParser.parse(response);
+        if (!(parsed instanceof Map)) return null;
+        Map<String, Object> root = (Map<String, Object>) parsed;
+        Object choicesObj = root.get("choices");
+        if (!(choicesObj instanceof List) || ((List<?>) choicesObj).isEmpty()) return null;
+        Object first = ((List<?>) choicesObj).get(0);
+        if (!(first instanceof Map)) return null;
+        Object messageObj = ((Map<?, ?>) first).get("message");
+        if (!(messageObj instanceof Map)) return null;
+        Object contentObj = ((Map<?, ?>) messageObj).get("content");
+        if (!(contentObj instanceof String)) return null;
+        String content = ((String) contentObj).trim();
+        // 去掉模型偶尔输出的最外层 ``` 代码块围栏
+        if (content.startsWith("```") && content.endsWith("```") && content.length() > 6) {
+            int nl = content.indexOf('\n');
+            if (nl > 0) content = content.substring(nl + 1, content.length() - 3).trim();
+        }
+        return content.isEmpty() ? null : content;
     }
 
     /**

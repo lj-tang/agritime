@@ -8,9 +8,10 @@ import java.io.IOException;
 import java.util.Map;
 
 /**
- * 农事问答的零外部依赖入口。
- * 当前是基于产品功能与农事边界的规则助手，不冒称已接入大模型；
- * 后续接入模型服务时可在此替换编排，前端 /api/chat 协议保持不变。
+ * 农事问答入口。
+ * 优先调华为云 MaaS 盘古（LlmService.answerQuestion，系统提示词约束边界）；
+ * 模型未配置/被禁用/失败时降级到内置规则库，保证零外部依赖也能用。
+ * 响应 mode 字段如实标注 llm/rules，前端 /api/chat 协议保持不变。
  */
 public class ChatHandler implements HttpHandler {
     @Override
@@ -35,10 +36,19 @@ public class ChatHandler implements HttpHandler {
             HttpSupport.write(ex, 400, HttpSupport.error(400, "问题过长，请控制在 500 字以内"));
             return;
         }
-        String answer = answer(question);
+        // 优先用盘古生成更自然的回答；未配置/被禁用/调用失败时降级到内置规则库。
+        // mode 如实标注来源（llm/rules），不把规则回答冒充成大模型。
+        String answer = com.cropcalendar.compute.LlmService.answerQuestion(question);
+        String mode;
+        if (answer != null && !answer.isBlank()) {
+            mode = "llm";
+        } else {
+            answer = answer(question);
+            mode = "rules";
+        }
         HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj(
                 "answer", Json.str(answer),
-                "mode", Json.str("rules"))));
+                "mode", Json.str(mode))));
     }
 
     private static String answer(String q) {
