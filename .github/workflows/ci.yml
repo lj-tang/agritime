@@ -15,7 +15,9 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          # 代码使用 Java 21 语法（instanceof 模式匹配 305 处、record 74 个、switch -> 261 处）
+          # 用 17 会在编译阶段失败（CI 曾因此全红）；本地 Java 26 可编译，选 21 为最低兼容版本
+          java-version: '21'
 
       - name: Setup Node
         uses: actions/setup-node@v4

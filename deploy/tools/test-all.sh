@@ -10,9 +10,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
-echo "== 1/6 后端编译 =="
+echo "== 1/6 后端编译（按 Java 21 兼容性校验，避免本地高版本 JDK 掩盖 CI 失败）=="
 mkdir -p backend/build/classes
-javac -encoding UTF-8 -d backend/build/classes $(find backend/src -name '*.java')
+javac --release 21 -encoding UTF-8 -d backend/build/classes $(find backend/src -name '*.java')
 
 echo "== 2/6 后端回归测试 =="
 bash backend/test/run.sh
