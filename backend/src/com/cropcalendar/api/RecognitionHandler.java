@@ -182,7 +182,7 @@ public class RecognitionHandler implements HttpHandler {
         }
         List<String> cJson = candidates.stream().map(c -> Json.obj(
                 "crop", Json.str(c.name()),
-                "confidence", String.valueOf(c.confidence())
+                "confidence", Json.num(Double.isFinite(c.confidence()) ? c.confidence() : 0)
         )).toList();
         HttpSupport.write(ex, 200, Json.obj(
                 "needConfirm", "true",

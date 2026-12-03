@@ -166,7 +166,8 @@ public class TimelineHandler implements HttpHandler {
         LocalDate todayDate = AppTime.today();
         LocalDate minDate = todayDate.minusYears(2);
         LocalDate maxDate = todayDate.plusDays(400);
-        if (sowDateProvided && (sowLocal.isBefore(minDate) || sowLocal.isAfter(maxDate))) {
+        // K15：系统推算的播期同样要校验窗口，不能因非用户提供就跳过
+        if (sowLocal.isBefore(minDate) || sowLocal.isAfter(maxDate)) {
             HttpSupport.write(ex, 400, errJson("INVALID_INPUT",
                     "sowDate 只支持近两年内至未来 400 天内（" + minDate + " ~ " + maxDate
                             + "），收到：" + sowDate));

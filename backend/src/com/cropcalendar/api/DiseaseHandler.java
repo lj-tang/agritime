@@ -440,15 +440,15 @@ public class DiseaseHandler implements HttpHandler {
                 }
             }
         }
-        int minInterval = (int) dbl(rules.get("minIntervalDays"), 3);
-        int defaultInterval = (int) dbl(rules.get("defaultIntervalDays"), 7);
+        int minInterval = clampDays(dbl(rules.get("minIntervalDays"), 3));
+        int defaultInterval = clampDays(dbl(rules.get("defaultIntervalDays"), 7));
         // W05：安全间隔期以「登记药剂类别」为准；没有登记记录才退回病害库。
         // 生理性病害（如脐腐病喷钙）intervalDays=0，表示没有农药安全间隔期，不再抬到 3 天。
         Map<String, Object> reg = registration(str(disease.get("id")));
         boolean covered = reg != null && isTrue(reg.get("covered"));
         int interval = covered
-                ? (int) dbl(reg.get("intervalDays"), defaultInterval)
-                : (int) dbl(disease.get("safetyInterval"), defaultInterval);
+                ? clampDays(dbl(reg.get("intervalDays"), defaultInterval))
+                : clampDays(dbl(disease.get("safetyInterval"), defaultInterval));
         if (interval > 0 && interval < minInterval) interval = minInterval;
         if (interval < 0) interval = 0;
 
@@ -703,5 +703,13 @@ public class DiseaseHandler implements HttpHandler {
             System.out.println("[disease] 病害库已加载：" + out.size() + " 条");
             return out;
         }
+    }
+
+    /** K15：安全间隔期天数换算，拒绝 NaN/Infinity 并 clamp 到 [0,365] */
+    private static int clampDays(double v) {
+        if (!Double.isFinite(v)) return 7;
+        if (v >= 365) return 365;
+        if (v <= 0) return 0;
+        return (int) v;
     }
 }

@@ -69,9 +69,9 @@ public final class WeatherCacheStore {
         if (loaded) return;
         synchronized (WeatherCacheStore.class) {
             if (loaded) return;
-            loaded = true;
             path();
             readFile();
+            loaded = true;  // K15：初始化完成后才发布标志，避免并发首批读空缓存
         }
     }
 

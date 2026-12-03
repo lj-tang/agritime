@@ -154,13 +154,19 @@
 
     out.region = region ? region.name : null;
 
-    var working = out.text;
-    words.forEach(function (w) {
-      if (!w.from || !w.to || w.from === w.to) return;
-      if (working.indexOf(w.from) === -1) return;
-      working = working.split(w.from).join(w.to);
+    var working = '', last = 0, text = out.text;
+    var re = new RegExp(words.filter(function (w) { return w.from && w.to && w.from !== w.to; })
+      .map(function (w) { return w.from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); })
+      .sort(function (a, b) { return b.length - a.length; }).join('|'), 'g');
+    var hit = null;
+    while ((hit = re.exec(text)) !== null) {
+      var w = words.find(function (x) { return x.from === hit[0]; });
+      if (!w) continue;
+      working += text.slice(last, hit.index) + w.to;
       out.corrections.push({ from: w.from, to: w.to });
-    });
+      last = hit.index + hit[0].length;
+    }
+    working += text.slice(last);
 
     out.text = working;
     out.matched = out.corrections.length > 0;
@@ -7844,6 +7850,9 @@
     var panel = document.createElement('div');
     panel.className = 'chat-panel';
     panel.id = 'chat-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', '农事问答');
     panel.innerHTML = '<div class="chat-header"><span>农事问答</span><button type="button" class="chat-close" id="chat-close" aria-label="关闭问答">×</button></div><div class="chat-messages" id="chat-messages"></div><div class="chat-input-area"><input type="text" id="chat-input" placeholder="询问功能或农事问题…" /><button type="button" id="chat-send">发送</button></div>';
     document.body.appendChild(panel);
     document.getElementById('chat-close').addEventListener('click', function () { panel.classList.remove('chat-panel--open'); });

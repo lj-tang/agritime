@@ -44,7 +44,7 @@ public final class UserStore {
     private static byte[] secret;
     private static final Map<String, User> BY_ID = new LinkedHashMap<>();
     private static final Map<String, String> ID_BY_NAME = new LinkedHashMap<>();
-    private static boolean loaded = false;
+    private static volatile boolean loaded = false;
 
     // ---------------- 对外接口 ----------------
 
@@ -89,8 +89,12 @@ public final class UserStore {
         String name = norm(username);
         synchronized (LOCK) {
             if (ID_BY_NAME.containsKey(name)) return null;
-            String id = "u_" + Long.toString(System.currentTimeMillis(), 36)
-                    + Integer.toString(RANDOM.nextInt(1296), 36);
+            // K15：同一毫秒+相同随机数会碰撞覆盖账号，循环直到唯一
+            String id;
+            do {
+                id = "u_" + Long.toString(System.currentTimeMillis(), 36)
+                        + Integer.toString(RANDOM.nextInt(1296), 36);
+            } while (BY_ID.containsKey(id));
             User u = new User(id, username.trim(), nickname == null ? "" : nickname.trim(),
                     hash(password), role, now(), "", 0, false);
             BY_ID.put(id, u);
@@ -110,8 +114,14 @@ public final class UserStore {
         } catch (NumberFormatException e) {
             return false;
         }
-        byte[] salt = Base64.getDecoder().decode(parts[2]);
-        byte[] expect = Base64.getDecoder().decode(parts[3]);
+        if (iter < 1 || iter > 1_000_000) return false;  // K15：防篡改 hash 触发二十亿次 PBKDF2
+        byte[] salt, expect;
+        try {
+            salt = Base64.getDecoder().decode(parts[2]);
+            expect = Base64.getDecoder().decode(parts[3]);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
         byte[] actual = pbkdf2(password, salt, iter, expect.length);
         // 定长比较，避免按字节提前返回泄露信息
         return MessageDigest.isEqual(expect, actual);

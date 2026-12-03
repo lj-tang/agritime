@@ -129,7 +129,7 @@ public class CropStatusHandler implements HttpHandler {
         }
 
         // 积温与降水：实测（今年）+ 常年基准（去年同一窗口），两路并行
-        int n = (int) Math.max(0, daysSince);
+        int n = (int) Math.min(Integer.MAX_VALUE, Math.max(0, daysSince));
         CompletableFuture<Series> actualF = CompletableFuture.supplyAsync(() -> fetchSeries(lat, lon, sow, today));
         CompletableFuture<Series> normalF = CompletableFuture.supplyAsync(
                 () -> fetchSeries(lat, lon, sow.minusYears(1), today.minusYears(1)));

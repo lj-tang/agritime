@@ -63,7 +63,10 @@ public final class Json {
     /** 数字：整数不显示小数点，小数保留两位。 */
     public static String num(double d) {
         if (Double.isNaN(d) || Double.isInfinite(d)) return "null";
-        if (d == Math.rint(d)) return String.valueOf((long) d);
+        if (d == Math.rint(d)) {
+            if (d > Long.MAX_VALUE || d < Long.MIN_VALUE) return String.valueOf(d);
+            return String.valueOf((long) d);
+        }
         return String.valueOf(Math.round(d * 100.0) / 100.0);
     }
 

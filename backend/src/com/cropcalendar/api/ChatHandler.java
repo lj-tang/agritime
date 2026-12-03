@@ -32,7 +32,8 @@ public class ChatHandler implements HttpHandler {
             HttpSupport.write(ex, 400, HttpSupport.error(400, "请输入问题"));
             return;
         }
-        if (question.length() > 500) {
+        // K15：按 Unicode code point 计数，emoji/组合字符不再算两个
+        if (question.codePointCount(0, question.length()) > 500) {
             HttpSupport.write(ex, 400, HttpSupport.error(400, "问题过长，请控制在 500 字以内"));
             return;
         }

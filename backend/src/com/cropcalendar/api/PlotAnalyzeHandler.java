@@ -376,9 +376,13 @@ public class PlotAnalyzeHandler implements HttpHandler {
                 cy += (y[i] + y[j]) * cross;
             }
             g.areaM2 = Math.abs(a2) / 2.0;
-            if (a2 != 0) {
+            if (Math.abs(a2) > 1e-6) {  // K15：近共线时 a2 极小，质心会飞到数万公里外
                 cx /= (3 * a2);
                 cy /= (3 * a2);
+            } else {
+                cx = cy = 0;
+                for (int i = 0; i < n; i++) { cx += x[i]; cy += y[i]; }
+                cx /= n; cy /= n;  // 退化多边形回退到顶点均值
             }
             double per = 0;
             for (int i = 0; i < n; i++) {

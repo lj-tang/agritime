@@ -119,6 +119,10 @@
     var panel = document.createElement('div');
     panel.className = 'chat-panel';
     panel.id = 'chat-panel';
+    // K16：可访问性——抽屉语义化，读屏能识别为对话框
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', '农事问答');
     panel.innerHTML = '<div class="chat-header"><span>农事问答</span><button type="button" class="chat-close" id="chat-close" aria-label="关闭问答">×</button></div><div class="chat-messages" id="chat-messages"></div><div class="chat-input-area"><input type="text" id="chat-input" placeholder="询问功能或农事问题…" /><button type="button" id="chat-send">发送</button></div>';
     document.body.appendChild(panel);
     document.getElementById('chat-close').addEventListener('click', function () { panel.classList.remove('chat-panel--open'); });

@@ -103,11 +103,13 @@ public class Server {
         server.createContext("/api/dispatch", new DispatchHandler());
         // 作业回填三统计（F05）：回填记录由前端持有，这里只做纯计算
         server.createContext("/api/worklog", new WorkLogHandler());
-        server.setExecutor(Executors.newFixedThreadPool(8));
+        java.util.concurrent.ExecutorService pool = Executors.newFixedThreadPool(8);
+        server.setExecutor(pool);
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             System.out.println("\n[server] 正在停止...");
             server.stop(0);
+            pool.shutdown();  // K15：非守护线程不关会让 JVM 挂住
         }));
 
         server.start();

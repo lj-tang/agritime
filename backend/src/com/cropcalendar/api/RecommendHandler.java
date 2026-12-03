@@ -265,6 +265,7 @@ public class RecommendHandler implements HttpHandler {
         // 市场需求热度（0~100）折算，最高 +15
         double market = 0;
         try { market = Double.parseDouble(str(rule.get("market"))); } catch (NumberFormatException ignore) { }
+        if (!Double.isFinite(market)) market = 0;
         double marketPoints = market / 100.0 * 15;
         s += marketPoints;
         if (market > 0) {

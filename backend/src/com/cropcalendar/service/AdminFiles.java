@@ -49,10 +49,12 @@ public final class AdminFiles {
         String clean = rel == null ? "" : rel.trim();
         if (clean.startsWith("/")) clean = clean.substring(1);
         Path p = r.resolve(clean).normalize();
-        if (!p.startsWith(r)) {
+        // K15：normalize 不解析符号链接，toRealPath 后才能挡住软链穿越
+        Path real = p.toRealPath();
+        if (!real.startsWith(r.toRealPath())) {
             throw new IOException("路径越界：" + rel);
         }
-        return p;
+        return real;
     }
 
     /** 相对根目录的展示路径，统一用 / 开头 */

@@ -2268,8 +2268,6 @@
           hideGenLoading();
           if (btn) { btn.disabled = false; delete btn.dataset.busy; }
           setDemoBusy(false);
-          var isDemo = window.__demoMode === true;
-          window.__demoMode = false;
           renderSowCheck(box, d, function () {
             goTimeline(cropName, location, sowDate, termInfo);
           });
@@ -2291,7 +2289,6 @@
           }
         }).catch(function (err) {
           hideGenLoading();
-          window.__demoMode = false;
           setDemoBusy(false);
           // 校验服务不可用时不阻断用户 —— 但要说明这次没校验过
           if (btn) { btn.disabled = false; delete btn.dataset.busy; }
@@ -2433,19 +2430,11 @@
       }
 
       // ---- 快捷作物 / 一键示例：首屏不打字也能看到结果 ----
-      var DEMO_CROP = '水稻';
-      var DEMO_LOCATION = '江苏省南京市';
-      // 示例地点写死南京市中心：演示不该卡在地名解析上，也不该被解析到"高淳区检察院"这种点上
-      var DEMO_LL = { lat: 32.0603, lon: 118.7969 };
 
       // 推算积温要几秒，按钮得给个"在干活"的反馈，否则看起来像没反应
-      var demoBtn = document.getElementById('demo-btn');
-      var demoBtnLabel = demoBtn ? demoBtn.innerHTML : '';
+      // K16：一键示例按钮已移除，setDemoBusy 保留为空操作以兼容现有调用
       function setDemoBusy(on) {
-        if (!demoBtn) return;
-        demoBtn.disabled = !!on;
-        if (on) demoBtn.textContent = '正在生成时间线…';
-        else demoBtn.innerHTML = demoBtnLabel;
+        /* K16：按钮已下线，保留空实现避免改动多处调用 */
       }
 
       (function bindQuickPick() {
@@ -2462,33 +2451,6 @@
             cropInput.value = name;
             setInvalid('field-crop', false);
             warmCropProtocol(name);
-          });
-        }
-        var demo = document.getElementById('demo-btn');
-        if (demo) {
-          demo.addEventListener('click', function () {
-            cropInput.value = DEMO_CROP;
-            locationInput.value = DEMO_LOCATION;
-            locationInput.dataset.autofill = '';
-            // 上一次若展开过「手动指定」，旧的播期会一路带到校验里，示例可能被误判为不合理
-            if (manualBox) manualBox.hidden = true;
-            var editBtn = document.getElementById('sow-auto-edit');
-            if (editBtn) editBtn.textContent = '手动指定';
-            sowingInput.value = '';
-            suggestedSowDate = '';
-            var checkBox = document.getElementById('sow-check');
-            if (checkBox) checkBox.hidden = true;
-            // 示例地点固定南京：坐标直接给，省掉一次地名解析，也避免解析到远郊的点
-            window.__resolvedLL = {
-              lat: DEMO_LL.lat, lon: DEMO_LL.lon, title: DEMO_LOCATION, text: DEMO_LOCATION
-            };
-            window.__geoUnresolved = false;
-            window.__demoMode = true;
-            setInvalid('field-crop', false);
-            warmCropProtocol(DEMO_CROP);
-            showToast('示例：水稻 · 江苏南京，正在推算播期…', 'info');
-            setDemoBusy(true);
-            handleSubmit();
           });
         }
       })();

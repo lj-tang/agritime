@@ -67,9 +67,8 @@ public class CropsHandler implements HttpHandler {
             // 之前前端「全部品种」下拉拿到的就是这个残缺列表，用户看到的库是不完整的。
             // 每条带类别、生育期、播期窗口与精度，前端可直接按类别分组浏览。
             String category = HttpSupport.trimToNull(q.get("category"));
-            int limit = (int) HttpSupport.parseDouble(q.get("limit"), 0);
-            int offset = (int) HttpSupport.parseDouble(q.get("offset"), 0);
-            if (offset < 0) offset = 0;
+            int limit = clampInt(HttpSupport.parseDouble(q.get("limit"), 0), 0, 500);
+            int offset = clampInt(HttpSupport.parseDouble(q.get("offset"), 0), 0, Integer.MAX_VALUE - 500);
             if (limit < 0) limit = 0;
 
             List<LibItem> lib = new ArrayList<>();
@@ -209,6 +208,14 @@ public class CropsHandler implements HttpHandler {
             if (s != null && !s.isBlank()) out.add(Json.str(s));
         }
         return out;
+    }
+
+    /** K15：limit/offset 安全换算，拒绝 NaN/Infinity 并 clamp 到 [min,max] */
+    private static int clampInt(double v, int min, int max) {
+        if (!Double.isFinite(v)) return min;
+        if (v >= max) return max;
+        if (v <= min) return min;
+        return (int) v;
     }
 
     private record LibItem(CropRegistry.Entry entry, CropProperties.Props props,

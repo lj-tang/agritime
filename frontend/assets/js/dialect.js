@@ -70,14 +70,20 @@
 
     out.region = region ? region.name : null;
 
-    var working = out.text;
-    words.forEach(function (w) {
-      if (!w.from || !w.to || w.from === w.to) return;
-      if (working.indexOf(w.from) === -1) return;
-      // 已经是标准名（如"番茄"）不要再被替换成自己
-      working = working.split(w.from).join(w.to);
+    // K16：单遍扫描——一次匹配后不再处理已替换片段，避免 A→B→C 链式二次替换
+    var working = '', last = 0, text = out.text;
+    var re = new RegExp(words.filter(function (w) { return w.from && w.to && w.from !== w.to; })
+      .map(function (w) { return w.from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); })
+      .sort(function (a, b) { return b.length - a.length; }).join('|'), 'g');
+    var hit = null;
+    while ((hit = re.exec(text)) !== null) {
+      var w = words.find(function (x) { return x.from === hit[0]; });
+      if (!w) continue;
+      working += text.slice(last, hit.index) + w.to;
       out.corrections.push({ from: w.from, to: w.to });
-    });
+      last = hit.index + hit[0].length;
+    }
+    working += text.slice(last);
 
     out.text = working;
     out.matched = out.corrections.length > 0;

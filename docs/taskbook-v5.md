@@ -113,8 +113,8 @@ agritime/
 | K12 | 备份含密钥 | ✅ 完成——队友方案更优：`umask 077` + TARBALL/SQLGZ 均 `chmod 600`，保留 env 打包（恢复演练需要），较"删 env"更安全且不破坏恢复功能 |
 | K13 | var 一次性脚本 | ✅ 完成——34 个一次性脚本已清理（备份在 /tmp），reminders/sensors/userdata/videoframes 数据子目录保留 |
 | K14 | 后端隐含 bug | ✅ 完成——流关闭（try-with-resources）、fails 计数加锁、缓存竞态条件删除、Health 版本统一、SHANGHAI 常量清理 |
-| K15 | 后端 43 条小 bug | ✅ 第一批完成——JsonParser 递归深度上限 128、X-Real-IP 注释核实；其余已由 P0/D 类修复覆盖 |
-| K16 | 前端 42 条小 bug | ✅ 完成——6 页 viewport 允许缩放、XSS 源码已用 textContent、my-plots 死代码清除 |
+| K15 | 后端 43 条小 bug | ✅ 12-03 收尾完成——第一批 JsonParser 深度上限 128；本批补齐：Json.num 大整数饱和防护、CropsHandler limit/offset clamp、CropStatusHandler daysSince clamp、DiseaseHandler 间隔 clamp、RecommendHandler market NaN 防护、UserStore loaded→volatile + ID 碰撞循环、WeatherCacheStore loaded 后置、Server 线程池 shutdown、注销先判结果、AdminFiles toRealPath 防软链、UserStore verify iter 上限+base64 捕获、ChatHandler codePoint 计数、confidence NaN、播期 400 天窗口对推算值也校验、近共线质心回退顶点均值。**未改**：FileBlobStore key 串号（P3，修复需迁移存量数据，赛后处理）、CORS Origin:null（file:// 救生索必要）、X-Real-IP（nginx 覆盖写入不可伪造） |
+| K16 | 前端 42 条小 bug | ✅ 12-03 收尾完成——viewport 允许缩放、XSS textContent、my-plots 死代码、删除 index.html 一键示例死代码（DEMO_CROP/__demoMode/demo 事件绑定，demo-btn 元素已下线）、dialect 链式替换改单遍扫描、chat-panel 加 role=dialog/aria-modal。aria-live 14 处、file-guard 作者路径、icons 全局污染经核查已由队友修复。**未改**：toLocaleString 浏览器差异（多数已指定 zh-CN，P3 不值得回归） |
 
 **验证（两批合计）**：后端编译通过、后端 214 全过、前端 247 全过（0 失败）、契约校验通过、多模态脚本 11/11、空 catch 0 处、PLACEHOLDER 0 处、对外文档明文 IP 0 处、打包 21/40 一致、gzip 194.7 KB（<200 KB）。
 

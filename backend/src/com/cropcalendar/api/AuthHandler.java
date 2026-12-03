@@ -252,6 +252,10 @@ public class AuthHandler implements HttpHandler {
         }
         // 密码变了，旧令牌的指纹全部失效；当前这台设备要重新签一个，否则会被自己踢掉
         User fresh = UserStore.findById(u.id());
+        if (fresh == null) {  // K15：并发删号时避免 issue(null) NPE
+            HttpSupport.write(ex, 401, HttpSupport.error(401, "账号已不存在"));
+            return;
+        }
         Auth.setCookie(ex, Auth.issue(fresh));
         INIT_PWD.clear();
         HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj(
@@ -314,13 +318,14 @@ public class AuthHandler implements HttpHandler {
             return;
         }
         boolean removed = UserStore.delete(u.id());
-        ReminderStore.delete(u.id());
-        com.cropcalendar.service.plot.PlotHistory.delete(u.id());
-        com.cropcalendar.service.sensor.SensorStore.purge(u.id());
         if (!removed) {
             HttpSupport.write(ex, 404, HttpSupport.error(404, "账号不存在或已注销"));
             return;
         }
+        // K15：先判删除结果再级联清理，避免账号已并发删除时留下孤儿数据
+        ReminderStore.delete(u.id());
+        com.cropcalendar.service.plot.PlotHistory.delete(u.id());
+        com.cropcalendar.service.sensor.SensorStore.purge(u.id());
         Auth.clearCookie(ex);
         HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj("message", Json.str("账号已注销"))));
     }
