@@ -154,8 +154,10 @@
 
     out.region = region ? region.name : null;
 
+    var usable = words.filter(function (w) { return w.from && w.to && w.from !== w.to; });
+    if (!usable.length) return out;
     var working = '', last = 0, text = out.text;
-    var re = new RegExp(words.filter(function (w) { return w.from && w.to && w.from !== w.to; })
+    var re = new RegExp(usable
       .map(function (w) { return w.from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); })
       .sort(function (a, b) { return b.length - a.length; }).join('|'), 'g');
     var hit = null;

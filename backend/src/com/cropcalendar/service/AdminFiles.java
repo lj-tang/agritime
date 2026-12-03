@@ -49,8 +49,22 @@ public final class AdminFiles {
         String clean = rel == null ? "" : rel.trim();
         if (clean.startsWith("/")) clean = clean.substring(1);
         Path p = r.resolve(clean).normalize();
-        // K15：normalize 不解析符号链接，toRealPath 后才能挡住软链穿越
-        Path real = p.toRealPath();
+        // K15：normalize 不解析符号链接，toRealPath 后才能挡住软链穿越。
+        // 但 write/create 的目标尚不存在，toRealPath 会抛 NoSuchFileException——
+        // 此时改为校验最近的已存在祖先（软链只可能藏在祖先里），再拼回剩余路径。
+        Path probe = p;
+        java.util.Deque<String> tail = new java.util.ArrayDeque<>();
+        while (!Files.exists(probe) && probe.getParent() != null) {
+            tail.push(probe.getFileName().toString());
+            probe = probe.getParent();
+        }
+        Path real;
+        try {
+            real = probe.toRealPath();
+        } catch (IOException e) {
+            throw new IOException("路径越界：" + rel, e);
+        }
+        while (!tail.isEmpty()) real = real.resolve(tail.pop());
         if (!real.startsWith(r.toRealPath())) {
             throw new IOException("路径越界：" + rel);
         }
