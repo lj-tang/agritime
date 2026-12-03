@@ -196,12 +196,12 @@ async function launch() {
         viewport: window.innerWidth,
         page: document.documentElement.scrollWidth,
         hero: !!document.getElementById('home-hero'),
-        generationHidden: document.getElementById('home-generation').hidden
+        generationHidden: getComputedStyle(document.getElementById('timeline-pane')).display === 'none'
       }));
       assert.ok(dimensions.page <= dimensions.viewport + 1,
         width + 'px 首页横向溢出：' + dimensions.page + ' > ' + dimensions.viewport);
       assert.strictEqual(dimensions.hero, false, '重复 Hero 不应再渲染');
-      assert.strictEqual(dimensions.generationHidden, true, '未推算前不显示空白结果区');
+      assert.strictEqual(dimensions.generationHidden, true, '未推算前结果区应隐藏');
       assert.strictEqual(await page.locator('#continue-card').count(), 0, '首屏不再插入继续上次卡片');
       assert.strictEqual(await page.locator('#region-picker').isVisible(), false, '省/市弹层默认必须收起');
       if (shotDir) await page.screenshot({ path: path.join(shotDir, 'home-' + width + '.png'), fullPage: true });
@@ -209,7 +209,7 @@ async function launch() {
 
     await page.setViewportSize({ width: 1440, height: 960 });
     const oldSidebarWidth = await page.locator('#sidebar').evaluate((el) => el.getBoundingClientRect().width);
-    await page.locator('#sidebar-resize').focus();
+    await page.locator('#sidebar-resizer').focus();
     await page.keyboard.press('ArrowRight');
     const newSidebarWidth = await page.locator('#sidebar').evaluate((el) => el.getBoundingClientRect().width);
     assert.ok(newSidebarWidth > oldSidebarWidth, '键盘应能调宽侧栏');
@@ -217,7 +217,7 @@ async function launch() {
     for (const [module, form, result] of [
       ['recommend', '#recommend-form', '#recommend-result'],
       ['disease', '#disease-form', '#disease-result'],
-      ['industry', '#industry-form', '#industry-result']
+      ['plots', '#my-plots-form', '#my-plots-list']
     ]) {
       await page.evaluate((name) => window.Sidebar.switchModule(name), module);
       await page.waitForSelector('#' + module + '-pane.content-pane--active');
@@ -239,10 +239,10 @@ async function launch() {
     await page.goto(base + '/auth.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#auth-form');
     assert.strictEqual(await page.locator('.auth-tabs').count(), 0, '登录注册不应再顶部并列');
-    assert.ok(await page.locator('#auth-guest').isVisible(), '游客入口应保留');
-    assert.strictEqual(await page.locator('#auth-switch a').textContent(), '立即注册');
-    assert.ok(await page.locator('.auth-scene').evaluate((el) => getComputedStyle(el).backgroundImage.includes('auth-')),
-      '登录背景应使用本地高清场景');
+    assert.ok(await page.locator('.auth-alt-guest').isVisible(), '游客入口应保留');
+    assert.ok((await page.locator('.auth-alt').textContent()).includes('立即注册'), '注册入口应保留');
+    assert.ok(await page.locator('.auth-bg-cycle span').first().evaluate((el) => (el.style.backgroundImage || '').includes('auth-')),
+      '登录背景应使用本地 auth-*.webp 场景图');
     if (shotDir) await page.screenshot({ path: path.join(shotDir, 'auth-1440.png'), fullPage: true });
 
     assert.deepStrictEqual(errors, [], '页面不应有未捕获异常：' + errors.join(' | '));

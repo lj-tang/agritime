@@ -7494,22 +7494,37 @@
 
   var REQUEST_TIMEOUT_MS = window.Api ? window.Api.TIMEOUT_MS : 20000;
 
-  function get(url) {
-    return window.Api.get(url, { timeout: REQUEST_TIMEOUT_MS }).catch(function (err) {
-      if (err && err.name === 'AbortError') {
-        throw new Error('请求超时（' + (REQUEST_TIMEOUT_MS / 1000) + ' 秒），请检查网络后重试');
-      }
+  function withTimeout(url, opts, onAbort) {
+    if (window.Api) {
+      var isPost = opts && opts.method === 'POST';
+      var fn = isPost ? window.Api.post : window.Api.get;
+      var p = isPost ? fn.call(window.Api, url, opts.body, opts) : fn.call(window.Api, url, opts);
+      return p.catch(function (err) {
+        if (err && err.name === 'AbortError') throw new Error(onAbort);
+        throw err;
+      });
+    }
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, REQUEST_TIMEOUT_MS);
+    var init = Object.assign({}, opts || {});
+    if (ctrl) init.signal = ctrl.signal;
+    return fetch(url, init).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') throw new Error(onAbort);
       throw err;
-    });
+    }).finally(function () { clearTimeout(timer); });
+  }
+
+  function get(url) {
+    return withTimeout(url, { timeout: REQUEST_TIMEOUT_MS },
+      '请求超时（' + (REQUEST_TIMEOUT_MS / 1000) + ' 秒），请检查网络后重试');
   }
 
   function post(url, body) {
-    return window.Api.post(url, body, { timeout: REQUEST_TIMEOUT_MS }).catch(function (err) {
-      if (err && err.name === 'AbortError') {
-        throw new Error('请求超时（' + (REQUEST_TIMEOUT_MS / 1000) + ' 秒），请检查网络后重试');
-      }
-      throw err;
-    });
+    return withTimeout(url, Object.assign({ method: 'POST', body: body }, { timeout: REQUEST_TIMEOUT_MS }),
+      '请求超时（' + (REQUEST_TIMEOUT_MS / 1000) + ' 秒），请检查网络后重试');
   }
 
   if (typeof window !== 'undefined') {
