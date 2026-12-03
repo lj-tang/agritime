@@ -100,7 +100,7 @@ agritime/
 | 编号 | 问题 | 状态 |
 | --- | --- | --- |
 | K1 | 默认坐标三套值打架 | ✅ 完成——后端 `AppConfig.defaultLat()/defaultLon()` 唯一来源（配置 `default.lat/lon`，环境变量 `DEFAULT_LAT/LON` 可覆盖；8 Handler + PlantingWindow + Server 全改），前端 `window.AgriDefaults` 唯一来源；业务数据（山东金乡大蒜产地、城市坐标表）保留 |
-| K2 | 绝对路径 `/agritime/...` | ✅ 完成——新增 `AppConfig.siteRoot()`，13 个文件的绝对路径兜底改为配置拼接；注释与 adminFsRoot 默认值除外 |
+| K2 | 绝对路径 `/agritime/...` | ✅ 完成——新增 `AppConfig.siteRoot()`，14 个文件的绝对路径兜底/工作目录改为配置拼接；12-03 复查补修 `RecognitionHandler:118` 桥接脚本工作目录漏网。业务代码 0 处写死，仅剩 AppConfig 三处默认值定义（唯一来源，正确） |
 | K3 | stub 口径矛盾 | ✅ 完成——`ComputeStub` 头注释改为逐模块真实状态 |
 | K4 | 重复 str() 方法 | ⊘ 经核查不重构——23 个定义有 4 种语义（null→null / null→空串 / trim+归一化 / 空串+trim），强行统一会改行为；HttpSupport 是 package-private 跨包不可用。留代码评审记录，赛后按语义分类迁移 |
 | K5 | 占位死代码 | ✅ 完成——删除 sidebar.js 永不触发的 PLACEHOLDER_TEXT 占位机制，产物重打包后 0 处 |
@@ -117,6 +117,8 @@ agritime/
 | K16 | 前端 42 条小 bug | ✅ 完成——6 页 viewport 允许缩放、XSS 源码已用 textContent、my-plots 死代码清除 |
 
 **验证（两批合计）**：后端编译通过、后端 214 全过、前端 247 全过（0 失败）、契约校验通过、多模态脚本 11/11、空 catch 0 处、PLACEHOLDER 0 处、对外文档明文 IP 0 处、打包 21/40 一致、gzip 194.7 KB（<200 KB）。
+
+**12-03 K 类逐项复核**：对 K1–K16 逐项实测代码（非只看状态表），发现并补修 1 处漏网——`RecognitionHandler:118` 识图桥接脚本的工作目录仍写死 `new File("/agritime")`，改为 `AppConfig.siteRoot()`。复核结果：K1 后端写死坐标 0、K2 业务代码写死路径 0（仅 AppConfig 三处默认值定义）、K3/K5/K6/K7/K8/K9/K13/K14/K15/K16 全部到位，K4 维持"核查后不重构"决策。
 
 ### 二点五·补二、U 类交互美化状态（2026-12-02）
 

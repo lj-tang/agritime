@@ -115,7 +115,7 @@ public class RecognitionHandler implements HttpHandler {
 
             ProcessBuilder pb = new ProcessBuilder(
                     "python3", AppConfig.multimodalBridgePath(), "image", "--file", tmp.toString());
-            pb.directory(new File("/agritime"));
+            pb.directory(new File(AppConfig.siteRoot()));
             // stderr 单独落盘，避免日志混进 stdout 污染 JSON 解析
             pb.redirectError(new File(tmp.toString() + ".err"));
             Process proc = pb.start();
