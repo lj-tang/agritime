@@ -49,6 +49,7 @@ public class DiseaseHandler implements HttpHandler {
             return;
         }
 
+                if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;  // bugfix：PUT/DELETE 应返 405
         String path = ex.getRequestURI().getPath();
         if (path.endsWith("/plan")) {
             plan(ex);

@@ -68,6 +68,7 @@ public class PondStatusHandler implements HttpHandler {
             ex.close();
             return;
         }
+                if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;  // bugfix：PUT/DELETE 应返 405
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         if ("POST".equalsIgnoreCase(ex.getRequestMethod())) {
             try {

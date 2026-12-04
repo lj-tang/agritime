@@ -807,7 +807,15 @@ public final class ComputeStub {
                 sb.append("]}");
             }
             sb.append("]}");
-            Files.writeString(path, sb.toString(), StandardCharsets.UTF_8);
+            // 原子写：先落 tmp 再 rename，避免写一半崩溃留下损坏缓存
+            Path tmp = path.resolveSibling(path.getFileName() + ".tmp");
+            Files.writeString(tmp, sb.toString(), StandardCharsets.UTF_8);
+            try {
+                Files.move(tmp, path, java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                        java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+            } catch (java.nio.file.AtomicMoveNotSupportedException e2) {
+                Files.move(tmp, path, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
         } catch (Exception e) {
             System.err.println("[compute] 写入大模型规程缓存失败：" + e.getMessage());
         }

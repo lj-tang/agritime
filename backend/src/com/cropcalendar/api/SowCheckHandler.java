@@ -66,6 +66,7 @@ public class SowCheckHandler implements HttpHandler {
             ex.close();
             return;
         }
+        if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;  // bugfix：PUT/DELETE 应返 405
         String crop;
         String sowRaw;
         double lat;

@@ -33,6 +33,7 @@ public class GeoHandler implements HttpHandler {
             ex.close();
             return;
         }
+        if (!HttpSupport.requireMethod(ex, "GET")) return;  // bugfix：PUT/DELETE 不该返回 200
         String path = ex.getRequestURI().getPath();
         if (path.endsWith("/search")) {
             handleSearch(ex);
