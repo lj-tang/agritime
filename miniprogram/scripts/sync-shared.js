@@ -7,7 +7,9 @@
  *
  *   node miniprogram/scripts/sync-shared.js
  *
- * 同步过来的文件在 miniprogram/utils/shared/，已被 .gitignore 忽略（构建产物）。
+ * 同步过来的文件在 miniprogram/utils/shared/，已纳入版本管理（I3）：
+ * 这样克隆后无需先跑本脚本也能直接用，且两处内容漂移会在 git diff 中暴露。
+ * 修改 shared/utils 下的源文件后，务必重跑本脚本并提交同步结果。
  */
 const fs = require('fs');
 const path = require('path');

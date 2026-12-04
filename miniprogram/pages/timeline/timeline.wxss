@@ -4,6 +4,7 @@
 .head { padding: 8rpx 8rpx 24rpx; }
 .head-title { display: block; font-size: 40rpx; font-weight: 700; color: #2f4f3a; }
 .head-sub { display: block; margin-top: 8rpx; font-size: 24rpx; color: #7a7f78; }
+.head-note { display: block; margin-top: 10rpx; font-size: 22rpx; color: #9aa09b; }
 
 .timeline { position: relative; padding-left: 28rpx; }
 .timeline::before {

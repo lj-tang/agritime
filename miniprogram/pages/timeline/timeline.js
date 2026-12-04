@@ -1,4 +1,5 @@
 const api = require('../../utils/api');
+const config = require('../../config');
 
 // 把后端节点拍平成 WXML 能直接渲染的结构（WXML 里不做复杂表达式）
 function toView(n, index) {
@@ -32,12 +33,39 @@ function toView(n, index) {
   };
 }
 
+// I4：先取真实定位；失败（拒绝授权 / 系统关闭 / 模拟器）回退到与后端一致的默认坐标。
+// 同时把"坐标来自哪里"回传给用户，避免默认坐标被误当成用户所在地。
+function resolveLocation() {
+  return new Promise(function (resolve) {
+    wx.getLocation({
+      type: 'gcj02',
+      success: function (res) {
+        resolve({
+          lat: res.latitude,
+          lon: res.longitude,
+          source: 'gps',
+          note: '已按你的当前位置计算'
+        });
+      },
+      fail: function () {
+        resolve({
+          lat: config.defaultLat,
+          lon: config.defaultLon,
+          source: 'default',
+          note: '未获取到定位，按默认地点计算（可在系统设置中允许位置权限）'
+        });
+      }
+    });
+  });
+}
+
 Page({
   data: {
     loading: true,
     error: '',
     cropName: '',
     propsText: '',
+    locationNote: '',
     nodes: []
   },
 
@@ -51,19 +79,22 @@ Page({
     }
     wx.setNavigationBarTitle({ title: crop + ' · 农事日历' });
 
-    api.timeline(crop, sowDate, 35.07, 116.31).then(function (data) {
-      const nodes = (data.nodes || []).map(toView);
-      const p = data.cropProperties || null;
-      const propsText = p
-        ? [p.lifespan === 'perennial' ? '多年生' : '一年生',
-           p.croppingSystem === 'single' ? '一年一熟' : (p.croppingSystem === 'double' ? '一年多熟' : '一年多茬'),
-           '全生育期约 ' + p.totalDays + ' 天'].join(' · ')
-        : '';
-      self.setData({
-        loading: false,
-        cropName: data.cropName || crop,
-        propsText: propsText,
-        nodes: nodes
+    resolveLocation().then(function (loc) {
+      self.setData({ locationNote: loc.note });
+      return api.timeline(crop, sowDate, loc.lat, loc.lon).then(function (data) {
+        const nodes = (data.nodes || []).map(toView);
+        const p = data.cropProperties || null;
+        const propsText = p
+          ? [p.lifespan === 'perennial' ? '多年生' : '一年生',
+             p.croppingSystem === 'single' ? '一年一熟' : (p.croppingSystem === 'double' ? '一年多熟' : '一年多茬'),
+             '全生育期约 ' + p.totalDays + ' 天'].join(' · ')
+          : '';
+        self.setData({
+          loading: false,
+          cropName: data.cropName || crop,
+          propsText: propsText,
+          nodes: nodes
+        });
       });
     }).catch(function (err) {
       self.setData({ loading: false, error: err.message || '加载失败' });
