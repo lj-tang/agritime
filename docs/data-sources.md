@@ -1,6 +1,7 @@
 # 知农时 · 数据来源清单与许可合规说明
 
-> 与 `data/region/dataset-provenance.json` 台账一一对应。
+> **唯一事实源**：逐条来源以 `data/region/dataset-provenance.json`（41 条台账）为准。
+> 本清单 16 行是按数据表汇总的阅读版，`dataset-catalog.json`（25 条）是接入状态清单，三者口径不同不互相覆盖；有出入时以 provenance 台账为准。
 > 更新日期：2026-10-09 | 契约版本：v3
 
 ---
@@ -18,7 +19,7 @@
 | `data/guidance/operation-threshold.json` | 知农时项目组自编规则 |
 | `data/guidance/solar-term-farming.json` | 知农时项目组自编规则 |
 | `data/guidance/status-copy.json` | 知农时项目组自编规则 |
-| `data/region/data-quality-report.json` | 知农时项目组离线数据管线生成 |
+| `data/region/data-quality-report.json` | 知农时项目组离线数据管线生成（**2026-10-09 一次性快照**，18 条全 pass 且 generatedAt 均为此日期；非实时报告，引用时须带这个"数据截至"口径） |
 | `data/region/dataset-provenance.json` | 各数据源官方公开页面（逐条见本文件 sourceUrl/publisher） |
 
 ---

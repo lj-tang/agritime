@@ -90,7 +90,8 @@ public final class PlotHistory {
     /** 账号注销时清掉这份档案，与提醒/作物/传感器档案一起删。 */
     public static void delete(String userId) {
         synchronized (LOCK) {
-            try { store().delete(userId); } catch (IOException ignored) { }
+            try { store().delete(userId); }
+            catch (IOException e) { System.err.println("[store] 删除 " + userId + " 档案失败：" + e.getMessage()); }  // E5
         }
     }
 

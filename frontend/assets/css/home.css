@@ -2587,7 +2587,7 @@ body[data-layout="app"] .home-hero {
 }
 
 body[data-layout="app"] .hero-kicker {
-  font-size: 11px;
+  font-size: var(--font-aux);
   letter-spacing: 0.16em;
   font-weight: 700;
   color: var(--premium-accent);
@@ -2642,7 +2642,7 @@ body[data-layout="app"] .hero-tile-icon {
 }
 body[data-layout="app"] .hero-tile-icon svg { width: 18px; height: 18px; }
 body[data-layout="app"] .hero-tile-label { font-size: 14px; }
-body[data-layout="app"] .hero-tile-desc { font-size: 11px; margin-top: 2px; }
+body[data-layout="app"] .hero-tile-desc { font-size: var(--font-aux); margin-top: 2px; }
 
 body[data-layout="app"] .btn-primary {
   border-radius: 11px;
@@ -2751,7 +2751,7 @@ body[data-layout="app"] .home-top {
 body[data-layout="app"] .home-hello {
   margin-bottom: 12px;
   color: var(--premium-accent);
-  font-size: 11px;
+  font-size: var(--font-aux);
   font-weight: 600;
   letter-spacing: 0.14em;
 }
@@ -2780,7 +2780,7 @@ body[data-layout="app"] .onboard {
 }
 body[data-layout="app"] .onboard-head { margin-bottom: 8px; }
 body[data-layout="app"] .onboard-title {
-  font-size: 11px;
+  font-size: var(--font-aux);
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--premium-accent);
@@ -2798,7 +2798,7 @@ body[data-layout="app"] .onboard-step-n {
   background: var(--surface-2);
   border: 1px solid var(--premium-line);
   color: var(--premium-accent);
-  font-size: 10px;
+  font-size: var(--font-aux);
   line-height: 17px;
   text-align: center;
 }
@@ -2976,7 +2976,7 @@ body[data-layout="app"] .home-top {
 }
 body[data-layout="app"] .home-hello {
   color: var(--lux-gold) !important;
-  font-size: 11px;
+  font-size: var(--font-aux);
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -3197,7 +3197,7 @@ body[data-layout="app"] .home-top {
 }
 body[data-layout="app"] .home-hello {
   color: var(--lux-gold) !important;
-  font-size: 10px !important;
+  font-size: var(--font-aux) !important;
   letter-spacing: 0.28em !important;
 }
 body[data-layout="app"] .home-hello::before {
@@ -3251,7 +3251,7 @@ body[data-layout="app"] .home-hero::after {
 body[data-layout="app"] .hero-kicker {
   color: var(--lux-gold-hi) !important;
   letter-spacing: 0.26em !important;
-  font-size: 10px !important;
+  font-size: var(--font-aux) !important;
 }
 body[data-layout="app"] .hero-claim {
   font-family: var(--lux-serif) !important;

@@ -52,7 +52,8 @@ public final class ReminderStore {
     /** 账号注销时删掉这份档案（V5 T28 的数据删除要求，提醒先落地）。 */
     public static void delete(String userId) {
         synchronized (LOCK) {
-            try { store().delete(userId); } catch (IOException ignored) { }
+            try { store().delete(userId); }
+            catch (IOException e) { System.err.println("[store] 删除 " + userId + " 档案失败：" + e.getMessage()); }  // E5
         }
     }
 
