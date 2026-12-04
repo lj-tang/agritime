@@ -72,7 +72,7 @@ public final class SuitabilityProfiles {
                                 str(m.get("crop")),
                                 ph[0], ph[1],
                                 dbl(m.get("slopeMaxDeg"), 15),
-                                (int) dbl(m.get("floodDays"), 1),
+                                clampInt(dbl(m.get("floodDays"), 1)),
                                 Boolean.TRUE.equals(m.get("aquatic")),
                                 strList(m.get("textures")),
                                 dbl(m.get("salinityMaxDsM"), 2),
@@ -171,5 +171,9 @@ public final class SuitabilityProfiles {
         } catch (Exception e) {
             return def;
         }
+    }
+    private static int clampInt(double v) {
+        if (!Double.isFinite(v)) return 1;
+        return (int) Math.max(0, Math.min(365, v));
     }
 }

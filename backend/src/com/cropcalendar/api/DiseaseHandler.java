@@ -144,9 +144,9 @@ public class DiseaseHandler implements HttpHandler {
             Map<String, Object> reg = registration(str(d.get("id")));
             boolean covered = reg != null && isTrue(reg.get("covered"));
             String categoryLabel = covered ? joinCategories(reg) : null;
-            int interval = covered ? (int) dbl(reg.get("intervalDays"), 0)
-                    : (int) dbl(d.get("safetyInterval"), 0);
-            int minInterval = (int) dbl(sprayRules().get("minIntervalDays"), 3);
+            int interval = covered ? clampDays(dbl(reg.get("intervalDays"), 0))
+                    : clampDays(dbl(d.get("safetyInterval"), 0));  // bugfix：防溢出/NaN
+            int minInterval = clampDays(dbl(sprayRules().get("minIntervalDays"), 3));
             if (interval > 0 && interval < minInterval) interval = minInterval;
             String earliest = interval > 0 ? AppTime.today().plusDays(interval).toString() : null;
             String level = confidenceLevel(s.score);
@@ -675,7 +675,7 @@ public class DiseaseHandler implements HttpHandler {
                 "target", Json.str(str(reg.get("target"))),
                 "categories", reg.get("categories") instanceof List<?> l && !l.isEmpty()
                         ? Json.arr(l.stream().map(o -> Json.str(str(o))).toList()) : "[]",
-                "intervalDays", String.valueOf((int) dbl(reg.get("intervalDays"), 0)),
+                "intervalDays", String.valueOf(clampDays(dbl(reg.get("intervalDays"), 0))),
                 "intervalNote", Json.str(str(reg.get("intervalNote"))),
                 "source", Json.str(str(reg.get("source"))),
                 "reason", reg.get("reason") == null ? "null" : Json.str(str(reg.get("reason"))),

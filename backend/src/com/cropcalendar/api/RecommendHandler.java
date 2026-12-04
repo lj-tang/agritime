@@ -173,13 +173,13 @@ public class RecommendHandler implements HttpHandler {
         String body = Json.obj(
                 "month", String.valueOf(month),
                 "cached", "false",
-                "lat", Json.num(lat),
-                "lon", Json.num(lon),
+                "lat", Json.coord(lat),
+                "lon", Json.coord(lon),
                 "total", String.valueOf(items.size()),
                 "location", Json.obj(
                         "name", Json.str(locationName == null ? "默认地点" : locationName),
-                        "lat", Json.num(lat),
-                        "lon", Json.num(lon),
+                        "lat", Json.coord(lat),
+                        "lon", Json.coord(lon),
                         "source", Json.str(locationSource),
                         "resolved", "default".equals(locationSource) ? "false" : "true"),
                 "plot", Json.obj(

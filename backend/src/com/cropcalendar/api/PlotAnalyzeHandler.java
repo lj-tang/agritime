@@ -419,10 +419,9 @@ public class PlotAnalyzeHandler implements HttpHandler {
                 "perimeterM", Json.num((double) Math.round(g.perimeterM)),
                 "vertexCount", Json.num((double) g.vertexCount),
                 "compactness", Json.num(Math.round(g.compactness * 100) / 100.0),
-                "centroid", Json.obj("lat", Json.num(Math.round(g.centroidLat * 1e6) / 1e6),
-                        "lon", Json.num(Math.round(g.centroidLon * 1e6) / 1e6)),
-                "bbox", Json.arr(List.of(Json.num(g.minLon), Json.num(g.minLat),
-                        Json.num(g.maxLon), Json.num(g.maxLat))));
+                "centroid", Json.obj("lat", Json.coord(g.centroidLat), "lon", Json.coord(g.centroidLon)),
+                "bbox", Json.arr(List.of(Json.coord(g.minLon), Json.coord(g.minLat),
+                        Json.coord(g.maxLon), Json.coord(g.maxLat))));
     }
 
     /** 内部网格采样点：先按 bbox 撒格，再只保留落在多边形内的点，最后补顶点。 */

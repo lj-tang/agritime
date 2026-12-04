@@ -88,7 +88,14 @@ public class TimelineHandler implements HttpHandler {
                 HttpSupport.write(ex, 413, errJson("INVALID_INPUT", "请求体过大"));
                 return;
             }
-            Object parsed = JsonParser.parse(body);
+            // bugfix：畸形 JSON 会让 JsonParser 抛 IllegalArgumentException，
+            // 不捕获会逃出 handle 导致连接重置（HTTP 000）而非 400
+            Object parsed;
+            try { parsed = JsonParser.parse(body); }
+            catch (RuntimeException e) {
+                HttpSupport.write(ex, 400, errJson("INVALID_INPUT", "请求体不是合法 JSON"));
+                return;
+            }
             if (!(parsed instanceof Map<?, ?> map)) {
                 HttpSupport.write(ex, 400, errJson("INVALID_INPUT", "请求体不是合法 JSON"));
                 return;

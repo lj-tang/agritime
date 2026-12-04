@@ -70,6 +70,15 @@ public final class Json {
         return String.valueOf(Math.round(d * 100.0) / 100.0);
     }
 
+    /**
+     * 经纬度专用：保留最多 6 位小数（约 0.1m 精度），避免 num() 两位小数
+     * 把 89.999 截成 90.0、把 116.123456 截成 116.12（约 1km 误差）。
+     */
+    public static String coord(double d) {
+        if (!Double.isFinite(d)) return "null";
+        return String.valueOf(Math.round(d * 1e6) / 1e6);
+    }
+
     public static String bool(boolean b) {
         return String.valueOf(b);
     }

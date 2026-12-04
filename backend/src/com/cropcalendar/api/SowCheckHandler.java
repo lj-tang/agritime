@@ -81,7 +81,13 @@ public class SowCheckHandler implements HttpHandler {
                 HttpSupport.write(ex, 413, HttpSupport.compatError("请求体过大"));
                 return;
             }
-            Object parsed = JsonParser.parse(body);
+            // bugfix：畸形 JSON 抛 IllegalArgumentException 会逃出 handle 导致 HTTP 000
+            Object parsed;
+            try { parsed = JsonParser.parse(body); }
+            catch (RuntimeException e) {
+                HttpSupport.write(ex, 400, HttpSupport.compatError("请求体不是合法 JSON"));
+                return;
+            }
             if (!(parsed instanceof Map<?, ?> map)) {
                 HttpSupport.write(ex, 400, HttpSupport.compatError("请求体不是合法 JSON"));
                 return;
