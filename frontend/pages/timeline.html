@@ -87,6 +87,7 @@
     </div>
 
     <section class="timeline" id="timeline" hidden></section>
+    <div id="worklog-host"></div>  <!-- F05/B2：作业回填面板 -->
 
     <section class="empty-state" id="empty-state" hidden>
       <p>未生成节点，请检查作物或日期</p>
@@ -1071,6 +1072,8 @@
         overrides = loadOverrides(overrideScope);
         currentNodes = window.TimelineLogic.applyOverrides(protocolNodes, overrides);
         renderTimelineNodes();
+        // F05/B2：节点渲染后挂载作业回填面板（模块未加载时静默跳过）
+        if (window.WorkLog && window.WorkLog.mount) window.WorkLog.mount(currentNodes);
         document.getElementById('footer').hidden = false;
       }
 
@@ -1197,6 +1200,7 @@
     })();
   </script>
   <script src="../assets/js/evidence-drawer.js"></script>
+  <script src="../assets/js/worklog.js"></script>  <!-- F05/B2：作业回填接线 -->
   <script src="../assets/js/completion.js"></script>
   <script src="../assets/js/pwa.js"></script>
   <script src="../assets/js/font-scale.js"></script>
