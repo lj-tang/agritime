@@ -35,16 +35,16 @@ public final class StoreFactory {
     }
 
     private static boolean mysqlAvailable() {
-        // 兼容两种驱动：Oracle 的 mysql-connector-j 与 MariaDB 的 mariadb-java-client。
-        // 只要 classpath 上有其一，DriverManager 就会自动加载并连库。
-        for (String driver : new String[]{"com.mysql.cj.jdbc.Driver", "org.mariadb.jdbc.Driver"}) {
-            try {
-                Class.forName(driver);
-                return true;
-            } catch (ClassNotFoundException ignore) {
-                // 试下一个
-            }
+        // E4：不能只测驱动——驱动在 classpath 但数据库没起来时仍会误判可用。
+        // 真实建立一次短超时连接（2 秒），失败即回落 file，保证服务能启动。
+        String url = AppConfig.mysqlJdbcUrl();
+        if (url == null || url.isBlank()) return false;
+        try (java.sql.Connection c = java.sql.DriverManager.getConnection(
+                url, AppConfig.mysqlUser(), AppConfig.mysqlPassword())) {
+            return c.isValid(2);
+        } catch (Exception e) {
+            System.err.println("[store] MySQL 连接探测失败，回落 file：" + e.getMessage());
+            return false;
         }
-        return false;
     }
 }

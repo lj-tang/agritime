@@ -5,7 +5,7 @@
  */
 (function () {
   var API = '/api/support';
-  var STATUS_LABEL = { open: '待回复', replied: '已回复', closed: '已关闭' };
+  var STATUS_LABEL = { open: '待处理', processing: '处理中', resolved: '已解决' };  // B5：对齐后端三态，清V4旧值
 
   var loginBox, panel, listBox, detailBox, filterSel, countEl, refreshBtn;
 

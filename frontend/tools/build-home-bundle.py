@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-W01 首屏性能：把首页 21 个 CSS 与 40 个 JS 按原有引入顺序打包成
+W01 首屏性能：把首页 21 个 CSS 与 41 个 JS 按原有引入顺序打包成
 frontend/assets/css/home.css 与 frontend/assets/js/home.js，
 让 index.html 的静态资源请求从 50+ 降到 3 个（html + home.css + home.js）。
 
@@ -79,6 +79,7 @@ JS_SOURCES = [
     "assets/js/disease.js",
     "assets/js/industry.js",
     "assets/js/recommend.js",
+    "assets/js/auth-guard.js",  # B2：登录守卫打包进 home.js（首页外链仍只 2 个）
     "assets/js/service.js",
     "assets/js/admin.js",
     "components/floating-ball/floating-ball.js",

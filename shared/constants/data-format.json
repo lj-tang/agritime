@@ -9,6 +9,7 @@
     "min": -180,
     "max": 180
   },
+  "cropIdEnumNote": "F2：示例枚举（5 个代表作物），非全量清单。全量 400 作物 ID 以 data/crop-base/properties.json 为准，本字段仅供格式示例与契约校验参考。",
   "cropIdEnum": [
     "dry_garlic",
     "wheat_winter",

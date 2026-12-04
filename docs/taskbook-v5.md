@@ -108,7 +108,7 @@ agritime/
 | K7 | 写死演示日期 | ✅ 完成——`TimelineHandler`/`Server` 改为 `AppTime.today().plusDays(30)` 动态生成 |
 | K8 | 重复数据/配置 | ✅ 完成——队友 F8 提交已删 species.json.bak，data/ 下无 .bak/.orig 残留 |
 | K9 | 公网 IP 明文 | ✅ 完成——队友提交已对 4 份对外文档脱敏（deploy/README、项目目录说明、项目现状、线上线下对比），实测这些文档 0 处明文 IP |
-| K10 | 打包脚本数字漂移 | ✅ 完成——补回 state.css/a11y.css/a11y.js，脚本 21/40 = 产物 21/40，注释一致 |
+| K10 | 打包脚本数字漂移 | ✅ 完成——补回 state.css/a11y.css/a11y.js；12-04 为接线 B2 把 auth-guard.js 加入打包，现脚本 21/41 = 产物 21/41，注释一致；首页外链仍 CSS 2 + JS 2（W01 验收线） |
 | K11 | 数据/文档矛盾 | ✅ 完成——注册限流注释 10→30 与代码一致 |
 | K12 | 备份含密钥 | ✅ 完成——队友方案更优：`umask 077` + TARBALL/SQLGZ 均 `chmod 600`，保留 env 打包（恢复演练需要），较"删 env"更安全且不破坏恢复功能 |
 | K13 | var 一次性脚本 | ✅ 完成——34 个一次性脚本已清理（备份在 /tmp），reminders/sensors/userdata/videoframes 数据子目录保留 |
