@@ -9,6 +9,12 @@
     "navigationBarTextStyle": "black",
     "backgroundColor": "#f7f4ec"
   },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于按你所在位置计算农事日历的天气与播期"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"],
   "style": "v2",
   "sitemapLocation": "sitemap.json"
 }
