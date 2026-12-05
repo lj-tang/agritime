@@ -2759,6 +2759,114 @@
     }
 
     apply(typeSel.value || 'dryland');
+
+    // 首页水域模式的「生成农事日历」：原来调 window.__aquaGenerate 但该函数
+    // 随 industry.js 改成独立页后丢失，点按钮什么都不会发生。这里在首页就地实现，
+    // 直接调后端 /api/industry/timeline 并把阶段日历渲染到 #industry-result，
+    // 与作物日历同屏同位，不在首页和渔业页之间来回跳。
+    function aquaStatusLabel(s) {
+      return s === 'ok' ? '适宜' : s === 'caution' ? '需注意' : '无数据';
+    }
+
+    function renderAquaCalendar(data) {
+      var out = document.getElementById('industry-result');
+      if (!out) return;
+      out.innerHTML = '';
+      var head = document.createElement('div');
+      head.className = 'industry-head';
+      var title = document.createElement('div');
+      title.className = 'industry-head-title';
+      title.textContent = data.species + ' · 生产日历';
+      var meta = document.createElement('div');
+      meta.className = 'industry-head-meta';
+      meta.textContent = '放养 ' + data.stockDate + ' · ' + (data.stockUnit || '')
+        + ' · 适宜水温 ' + data.waterTempMin + '~' + data.waterTempMax + '℃';
+      head.appendChild(title);
+      head.appendChild(meta);
+      out.appendChild(head);
+      if (data.tips) {
+        var tip = document.createElement('p');
+        tip.className = 'industry-tip';
+        tip.textContent = '养殖要点：' + data.tips;
+        out.appendChild(tip);
+      }
+      var list = document.createElement('div');
+      list.className = 'industry-nodes';
+      (data.nodes || []).forEach(function (n) {
+        var card = document.createElement('div');
+        card.className = 'industry-node status-' + (n.status || 'unknown');
+        var body = document.createElement('div');
+        body.className = 'industry-node-body';
+        var top = document.createElement('div');
+        top.className = 'industry-node-top';
+        var name = document.createElement('span');
+        name.className = 'name';
+        name.textContent = n.title || '';
+        var date = document.createElement('span');
+        date.className = 'date';
+        date.textContent = n.date + '（第 ' + n.dayOffset + ' 天）';
+        top.appendChild(name); top.appendChild(date); body.appendChild(top);
+        var detail = document.createElement('p');
+        detail.className = 'industry-detail';
+        detail.textContent = n.detail || '';
+        body.appendChild(detail);
+        var badge = document.createElement('span');
+        badge.className = 'industry-badge';
+        badge.textContent = aquaStatusLabel(n.status);
+        body.appendChild(badge);
+        if (n.advice) {
+          var advice = document.createElement('p');
+          advice.className = 'industry-advice';
+          advice.textContent = n.advice;
+          body.appendChild(advice);
+        }
+        card.appendChild(body);
+        list.appendChild(card);
+      });
+      out.appendChild(list);
+      if (data.tempNote) {
+        var note = document.createElement('p');
+        note.className = 'industry-note';
+        note.textContent = data.tempNote;
+        out.appendChild(note);
+      }
+    }
+
+    window.__aquaGenerate = function () {
+      var out = document.getElementById('industry-result');
+      var name = crop ? crop.value.trim() : '';
+      if (!name) {
+        if (out) out.innerHTML = '<div class="industry-empty">先填品种</div>';
+        return;
+      }
+      var stock = stockInput && stockInput.value ? stockInput.value : todayStr();
+      if (stockInput && !stockInput.value) stockInput.value = stock;
+      var genBtn = document.getElementById('generate-btn');
+      if (out) out.innerHTML = '<div class="industry-empty">正在生成' + name + '的生产日历…</div>';
+      if (genBtn) genBtn.disabled = true;
+      // 坐标优先用地图选点 / 已解析地点，都没有则用默认地点。
+      // 不跨 IIFE 依赖 resolveLocationLL（那个函数在别的闭包里）；水域日历对地点
+      // 精度要求低于作物播期，默认地点只影响天气窗口，返回里会如实标注。
+      var mk = window.__markerLatLon || {};
+      var ll = (mk.lat != null) ? mk : (window.__resolvedLL || {});
+      var lat = (ll.lat != null) ? ll.lat : ((window.AgriDefaults || {}).lat || 35.07);
+      var lon = (ll.lon != null) ? ll.lon : ((window.AgriDefaults || {}).lon || 116.31);
+      fetch('/api/industry/timeline?species=' + encodeURIComponent(name)
+        + '&stockDate=' + encodeURIComponent(stock)
+        + '&lat=' + lat + '&lon=' + lon, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (body) {
+          if (genBtn) genBtn.disabled = false;
+          var d = body && body.data;
+          if (body && body.code === '0' && d && d.nodes) { renderAquaCalendar(d); return; }
+          if (out) out.innerHTML = '<div class="industry-empty">'
+            + '没能生成日历：' + ((body && body.message) || '服务暂不可用') + '</div>';
+        })
+        .catch(function () {
+          if (genBtn) genBtn.disabled = false;
+          if (out) out.innerHTML = '<div class="industry-empty">生成失败，请稍后重试</div>';
+        });
+    };
   })();
   </script>  <!-- 侧栏拖宽：拖动右边缘的把手，宽度记在本机，双击复位 -->
   <script>

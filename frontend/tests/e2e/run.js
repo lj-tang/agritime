@@ -278,8 +278,24 @@ async function launch() {
     assert.strictEqual(await aquaPage.locator('#crop').inputValue(), '草鱼',
       '田→水切换应保留已输入的品种（农业渔业互通），不能被清空');
     assert.strictEqual(await aquaPage.evaluate(() => window.__homeAquaMode), true);
-    await aquaCtx.close();
     console.log('  ✓ 农业渔业互通：田→水切换保留品种');
+    // 水域生成：点"生成农事日历"应调 /api/industry/timeline 并渲染阶段节点
+    let aquaTimelineCalled = false;
+    await aquaCtx.route('**/api/industry/timeline**', (route) => {
+      aquaTimelineCalled = true;
+      route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
+        code: '0', data: { species: '草鱼', stockDate: '2026-12-05', stockUnit: '夏花',
+          waterTempMin: 18, waterTempMax: 30,
+          nodes: [{ status: 'ok', title: '放苗', date: '2026-12-05', dayOffset: 0, detail: '下塘' }] }
+      }) });
+    });
+    await aquaPage.locator('#generate-btn').click();
+    await aquaPage.waitForTimeout(400);
+    assert.ok(aquaTimelineCalled, '水域点生成应调用 /api/industry/timeline');
+    assert.ok((await aquaPage.locator('#industry-result').textContent()).includes('草鱼 · 生产日历'),
+      '水域生成结果应渲染生产日历');
+    await aquaCtx.close();
+    console.log('  ✓ 水域生成：调用产业接口并渲染阶段日历');
 
     // 8. 插点页定位：点地图标点不应抛 Api.json undefined（首页不加载 api.js）
     const mapCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
