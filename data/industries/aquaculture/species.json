@@ -206,7 +206,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -221,7 +221,7 @@
       ],
       "minDepthM": 1.2,
       "doMinMgL": 3.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "silver_carp",
@@ -258,7 +258,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -273,7 +273,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 3.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "bighead_carp",
@@ -310,7 +310,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -325,7 +325,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 3.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "tilapia",
@@ -362,7 +362,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -378,7 +378,7 @@
       ],
       "minDepthM": 1.2,
       "doMinMgL": 3.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "blunt_snout_bream",
@@ -415,7 +415,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -430,7 +430,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "black_carp",
@@ -467,7 +467,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -482,7 +482,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "catfish",
@@ -519,7 +519,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -534,7 +534,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 3.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "yellow_catfish",
@@ -571,7 +571,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -586,7 +586,7 @@
       ],
       "minDepthM": 1.2,
       "doMinMgL": 3.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "snakehead",
@@ -623,7 +623,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -638,7 +638,7 @@
       ],
       "minDepthM": 1.2,
       "doMinMgL": 3.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "mandarin_fish",
@@ -675,7 +675,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -690,7 +690,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 4.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "loach",
@@ -727,7 +727,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -742,7 +742,7 @@
       ],
       "minDepthM": 0.5,
       "doMinMgL": 3.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "swamp_eel",
@@ -779,7 +779,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -794,7 +794,7 @@
       ],
       "minDepthM": 0.6,
       "doMinMgL": 3.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "freshwater_bass",
@@ -831,7 +831,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -846,7 +846,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 4.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "dace",
@@ -883,7 +883,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -898,7 +898,7 @@
       ],
       "minDepthM": 1.2,
       "doMinMgL": 3.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "topmouth_culter",
@@ -935,7 +935,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -951,7 +951,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "channel_catfish",
@@ -988,7 +988,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -1004,7 +1004,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 3.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "tench",
@@ -1041,7 +1041,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -1056,7 +1056,7 @@
       ],
       "minDepthM": 1.2,
       "doMinMgL": 3.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "wuchang_bream",
@@ -1093,7 +1093,7 @@
           "detail": "注意常见细菌病，控制投喂、及时捞残饵"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达到上市规格后分批起捕，错峰上市"
@@ -1108,7 +1108,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "large_yellow_croaker",
@@ -1145,7 +1145,7 @@
           "detail": "防寄生虫与细菌病，保持水质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
@@ -1160,7 +1160,7 @@
       ],
       "minDepthM": 5.0,
       "doMinMgL": 5.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "flounder",
@@ -1197,7 +1197,7 @@
           "detail": "防寄生虫与细菌病，保持水质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
@@ -1213,7 +1213,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 5.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "turbot",
@@ -1250,7 +1250,7 @@
           "detail": "防寄生虫与细菌病，保持水质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
@@ -1266,7 +1266,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 5.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "tongue_sole",
@@ -1303,7 +1303,7 @@
           "detail": "防寄生虫与细菌病，保持水质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
@@ -1319,7 +1319,7 @@
       ],
       "minDepthM": 1.2,
       "doMinMgL": 5.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "sea_bass",
@@ -1356,7 +1356,7 @@
           "detail": "防寄生虫与细菌病，保持水质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
@@ -1372,7 +1372,7 @@
       ],
       "minDepthM": 1.8,
       "doMinMgL": 5.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "red_seabream",
@@ -1409,7 +1409,7 @@
           "detail": "防寄生虫与细菌病，保持水质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
@@ -1425,7 +1425,7 @@
       ],
       "minDepthM": 3.0,
       "doMinMgL": 5.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "black_seabream",
@@ -1462,7 +1462,7 @@
           "detail": "防寄生虫与细菌病，保持水质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
@@ -1478,7 +1478,7 @@
       ],
       "minDepthM": 1.8,
       "doMinMgL": 4.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "pufferfish",
@@ -1515,7 +1515,7 @@
           "detail": "防寄生虫与细菌病，保持水质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
@@ -1531,7 +1531,7 @@
       ],
       "minDepthM": 1.8,
       "doMinMgL": 5.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "grouper",
@@ -1568,7 +1568,7 @@
           "detail": "防寄生虫与细菌病，保持水质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
@@ -1584,7 +1584,7 @@
       ],
       "minDepthM": 4.0,
       "doMinMgL": 5.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "cobia",
@@ -1621,7 +1621,7 @@
           "detail": "防寄生虫与细菌病，保持水质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达上市规格分批起捕"
@@ -1636,7 +1636,7 @@
       ],
       "minDepthM": 8.0,
       "doMinMgL": 6.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "swimming_crab",
@@ -1661,19 +1661,19 @@
           "detail": "配合饲料 + 螺蛳小鱼，日投喂率 5%~8%"
         },
         {
-          "dayOffset": 90,
-          "opType": "health",
-          "title": "蜕壳期管理",
-          "detail": "蜕壳高峰期减量投喂，补钙稳水位"
-        },
-        {
           "dayOffset": 45,
           "opType": "water",
           "title": "水质与水草",
           "detail": "每 7~10 天换水 1/4，水草覆盖 40%~50%"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 90,
+          "opType": "health",
+          "title": "蜕壳期管理",
+          "detail": "蜕壳高峰期减量投喂，补钙稳水位"
+        },
+        {
+          "dayOffset": 150,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "膏满后分批地笼起捕"
@@ -1689,7 +1689,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 5.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "mud_crab",
@@ -1714,19 +1714,19 @@
           "detail": "配合饲料 + 螺蛳小鱼，日投喂率 5%~8%"
         },
         {
-          "dayOffset": 90,
-          "opType": "health",
-          "title": "蜕壳期管理",
-          "detail": "蜕壳高峰期减量投喂，补钙稳水位"
-        },
-        {
           "dayOffset": 45,
           "opType": "water",
           "title": "水质与水草",
           "detail": "每 7~10 天换水 1/4，水草覆盖 40%~50%"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 90,
+          "opType": "health",
+          "title": "蜕壳期管理",
+          "detail": "蜕壳高峰期减量投喂，补钙稳水位"
+        },
+        {
+          "dayOffset": 150,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "膏满后分批地笼起捕"
@@ -1742,7 +1742,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "white_shrimp",
@@ -1779,7 +1779,7 @@
           "detail": "防白斑、弧菌等，脱壳期补钙"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 120,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
@@ -1794,7 +1794,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "giant_freshwater_prawn",
@@ -1831,7 +1831,7 @@
           "detail": "防白斑、弧菌等，脱壳期补钙"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 120,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
@@ -1846,7 +1846,7 @@
       ],
       "minDepthM": 1.2,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "freshwater_shrimp",
@@ -1883,7 +1883,7 @@
           "detail": "防白斑、弧菌等，脱壳期补钙"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 120,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
@@ -1898,7 +1898,7 @@
       ],
       "minDepthM": 1.0,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "black_tiger_shrimp",
@@ -1935,7 +1935,7 @@
           "detail": "防白斑、弧菌等，脱壳期补钙"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 120,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
@@ -1950,7 +1950,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "chinese_shrimp",
@@ -1987,7 +1987,7 @@
           "detail": "防白斑、弧菌等，脱壳期补钙"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 120,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
@@ -2002,7 +2002,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 4.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "crayfish",
@@ -2039,7 +2039,7 @@
           "detail": "防白斑、弧菌等，脱壳期补钙"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 120,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格地笼或拉网起捕"
@@ -2055,7 +2055,7 @@
       ],
       "minDepthM": 1.0,
       "doMinMgL": 3.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "scallop",
@@ -2086,7 +2086,7 @@
           "detail": "防敌害与污染，保持底质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格采捕上市"
@@ -2101,7 +2101,7 @@
       ],
       "minDepthM": 5.0,
       "doMinMgL": 4.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "oyster",
@@ -2132,7 +2132,7 @@
           "detail": "防敌害与污染，保持底质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格采捕上市"
@@ -2148,7 +2148,7 @@
       ],
       "minDepthM": 3.0,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "clam",
@@ -2179,7 +2179,7 @@
           "detail": "防敌害与污染，保持底质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格采捕上市"
@@ -2195,7 +2195,7 @@
       ],
       "minDepthM": 3.0,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "mussel",
@@ -2226,7 +2226,7 @@
           "detail": "防敌害与污染，保持底质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格采捕上市"
@@ -2241,7 +2241,7 @@
       ],
       "minDepthM": 5.0,
       "doMinMgL": 4.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "blood_clam",
@@ -2272,7 +2272,7 @@
           "detail": "防敌害与污染，保持底质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格采捕上市"
@@ -2287,7 +2287,7 @@
       ],
       "minDepthM": 1.0,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "ark_clam",
@@ -2318,7 +2318,7 @@
           "detail": "防敌害与污染，保持底质清洁"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 180,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格采捕上市"
@@ -2333,7 +2333,7 @@
       ],
       "minDepthM": 1.0,
       "doMinMgL": 4.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "sea_cucumber",
@@ -2364,10 +2364,10 @@
           "detail": "防腐皮，保持水质"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 200,
           "opType": "harvest",
           "title": "起捕上市",
-          "detail": "达规格采捕"
+          "detail": "达到品种上市规格后分批起捕，捕前停食 1 天，避开高温与雨天"
         }
       ],
       "waterType": "sea",
@@ -2380,7 +2380,7 @@
       ],
       "minDepthM": 1.5,
       "doMinMgL": 5.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "soft_shell_turtle",
@@ -2411,10 +2411,10 @@
           "detail": "防腐皮与白眼，保持水质"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 200,
           "opType": "harvest",
           "title": "起捕上市",
-          "detail": "达规格起捕"
+          "detail": "达到品种上市规格后分批起捕，捕前停食 1 天，避开高温与雨天"
         }
       ],
       "waterType": "fresh",
@@ -2426,7 +2426,7 @@
       ],
       "minDepthM": 1.0,
       "doMinMgL": 3.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "bullfrog",
@@ -2457,10 +2457,10 @@
           "detail": "防红腿病，保持水质"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 120,
           "opType": "harvest",
           "title": "起捕上市",
-          "detail": "达规格起捕"
+          "detail": "达到品种上市规格后分批起捕，捕前停食 1 天，避开高温与雨天"
         }
       ],
       "waterType": "fresh",
@@ -2472,7 +2472,7 @@
       ],
       "minDepthM": 0.5,
       "doMinMgL": 3.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "snail",
@@ -2503,7 +2503,7 @@
           "detail": "保持水质与底质清洁，防敌害"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 120,
           "opType": "harvest",
           "title": "起捕上市",
           "detail": "达规格采捕上市"
@@ -2518,7 +2518,7 @@
       ],
       "minDepthM": 0.8,
       "doMinMgL": 3.5,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     },
     {
       "id": "kelp",
@@ -2549,7 +2549,7 @@
           "detail": "防绿烂与敌害，及时清理附着物"
         },
         {
-          "dayOffset": 30,
+          "dayOffset": 90,
           "opType": "harvest",
           "title": "采收",
           "detail": "达规格采收晾晒"
@@ -2564,7 +2564,7 @@
       ],
       "minDepthM": 10.0,
       "doMinMgL": 5.0,
-      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）"
+      "suitabilitySource": "中国水产养殖品种志·各品种养殖技术规范（盐度/水深/溶氧区间整理）；起捕期按类别常识下限设定，具体以品种实际规格与养殖条件为准"
     }
   ]
 }

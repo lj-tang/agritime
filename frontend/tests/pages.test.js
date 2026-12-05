@@ -1202,6 +1202,38 @@ test('T09 渔业：3 个品类且阶段覆盖放苗/投喂/换水/捕捞', () =>
     });
   });
   ['stock', 'feed', 'water', 'harvest'].forEach((k) => assert.ok(ops.has(k), '缺少 ' + k + ' 阶段'));
+  // 阶段必须按 dayOffset 递增：47 个品种曾把"起捕"写成第30天却排在第90天后面，
+  // 后端按数组顺序生成日历，导致时间倒流。
+  lib.species.forEach((s) => {
+    const offs = s.stages.map((st) => st.dayOffset);
+    assert.deepStrictEqual(offs, [...offs].sort((a, b) => a - b),
+      s.name + ' 阶段 dayOffset 应按时间递增：' + offs.join(','));
+  });
+});
+
+test('数据质量：规程描述具体化（带播期/月数/生育期，不空话）', () => {
+  const p = JSON.parse(read(path.resolve(__dirname, '..', '..', 'backend', 'crop-protocols.json')));
+  const prop = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'properties.json')));
+  const pm = {};
+  prop.crops.forEach((c) => { pm[c.cropId] = c; });
+  let checked = 0;
+  p.crops.forEach((c) => {
+    const at = pm[c.cropId];
+    if (!at) return; // 13 个有专属详细规程的作物跳过
+    checked++;
+    assert.ok(c.nodes.length > 0, c.name + ' 无节点');
+    const first = c.nodes[0].desc || '';
+    assert.ok(/播期\d+(-|、|\d|月)/.test(first),
+      c.name + ' 播种节点应含播期月份：' + first);
+    c.nodes.forEach((n) => {
+      const d = n.desc || '';
+      assert.ok(!(d === n.title || ['防除杂草', '促进生长', '保障水分', '促幼苗生长', '保障生长需水'].includes(d)),
+        c.name + ' 不应残留空话描述：' + d);
+      assert.ok(!(n.opType === 'harvest' && /打药|防病|防虫/.test(n.title)),
+        c.name + ' 打药节点不应标成 harvest');
+    });
+  });
+  assert.ok(checked >= 380, '应检查至少 380 个模板规程，实际 ' + checked);
 });
 
 test('T09 渔业：接口注册与水质口径声明', () => {
