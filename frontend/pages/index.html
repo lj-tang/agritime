@@ -2198,21 +2198,46 @@
         var goAqua = function () {
           if (window.__aquaGenerate) window.__aquaGenerate();
         };
-        var blockAquaOnPlot = function () {
+        var clearMismatch = function () {
           var fld = document.getElementById('field-plot-type');
           var err = document.getElementById('error-plot-type');
           var cropFld = document.getElementById('field-crop');
           if (cropFld) cropFld.classList.remove('invalid');
           if (fld) fld.classList.add('invalid');
-          if (err) err.textContent = '「' + cropName + '」是水产，请把地块种类改成水域（鱼塘 / 淡水 / 海水）';
-          showToast('「' + cropName + '」是水产，请改选水域地块后再生成', 'error');
-          if (typeEl) typeEl.focus();
           var box = document.getElementById('sow-check');
           if (box) { box.hidden = true; box.innerHTML = ''; }
           var out = document.getElementById('industry-result');
           if (out) out.innerHTML = '';
+          if (typeEl) typeEl.focus();
+          return err;
         };
-        if (aquaticPlot) { goAqua(); return; }
+        var blockAquaOnPlot = function () {
+          var err = clearMismatch();
+          if (err) err.textContent = '「' + cropName + '」是水产，请把地块种类改成水域（鱼塘 / 淡水 / 海水）';
+          showToast('「' + cropName + '」是水产，请改选水域地块后再生成', 'error');
+        };
+        var blockPlantOnWater = function () {
+          var err = clearMismatch();
+          if (err) err.textContent = '「' + cropName + '」不是水产，请把地块种类改成旱地 / 水田等作物地块';
+          showToast('「' + cropName + '」不是水产，请改选作物地块后再生成', 'error');
+        };
+
+        // 水域地块：必须是水产名才生成；作物名/乱名拦住，别发注定失败的请求
+        //（后端 /api/industry/timeline 对非水产返回 404，原来显示成"服务暂不可用"）
+        if (aquaticPlot) {
+          if (!cropName) { goPlant(); return; }
+          if (isAquaName(window.__AQUA_SPECIES)) { goAqua(); return; }
+          if (typeof window.__loadAquaSpecies === 'function' && !window.__AQUA_SPECIES) {
+            showGenLoading('正在识别品种…');
+            window.__loadAquaSpecies(function (list) {
+              hideGenLoading();
+              if (isAquaName(list)) goAqua(); else blockPlantOnWater();
+            });
+            return;
+          }
+          blockPlantOnWater();
+          return;
+        }
         if (!cropName) { goPlant(); return; }
         if (isAquaName(window.__AQUA_SPECIES)) { blockAquaOnPlot(); return; }
         if (typeof window.__loadAquaSpecies === 'function' && !window.__AQUA_SPECIES) {
@@ -2382,14 +2407,9 @@
             if (box) box.hidden = true;
             goTimeline(cropName, location, sowDate, termInfo);
           } else if (d.verdict === 'warn') {
-            // 示例是给人一分钟内看到效果的：warn（如"属于远期计划"）直接放行，
-            // 别让人卡在「仍然生成」上；block 一律照旧拦住 —— 排一份不成立的计划更糟。
-            if (isDemo) {
-              if (box) box.hidden = true;
-              showToast('示例已按推荐播期 ' + sowDate + ' 排期', 'info');
-              goTimeline(cropName, location, sowDate, termInfo);
-              return;
-            }
+            // warn（如"属于远期计划"）保留提示，由用户点 sow-check 卡片上的
+            // 「仍然生成」决定。示例按钮已移除，原来引用 isDemo 的分支会抛
+            // ReferenceError 落进 catch，导致 warn 永远显示成"校验暂不可用"。
             showToast('有几项提醒，确认无误后再点一次生成', 'info');
           } else {
             showToast('这个播期安排不合理，已阻止生成', 'error');

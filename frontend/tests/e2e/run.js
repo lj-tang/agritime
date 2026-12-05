@@ -343,8 +343,18 @@ async function launch() {
     await crossPage.locator('#generate-btn').click();
     await crossPage.waitForTimeout(300);
     assert.ok(crossAquaCalled, '改水域后应生成养殖日历');
+    // 对称场景：水域地块填作物名，应拦住并提示改作物地块（原来发404请求显示"服务暂不可用"）
+    await crossPage.locator('#plot-type-select').selectOption('freshwater');
+    await crossPage.waitForTimeout(200);
+    await crossPage.locator('#crop').fill('大蒜');
+    crossAquaCalled = false;
+    await crossPage.locator('#generate-btn').click();
+    await crossPage.waitForTimeout(400);
+    assert.ok(!crossAquaCalled, '水域填作物名不应生成养殖日历');
+    assert.ok((await crossPage.locator('#error-plot-type').textContent()).includes('不是水产'),
+      '应提示作物名不是水产');
     await crossCtx.close();
-    console.log('  ✓ 品种地块匹配：旱地水产被拦+提示，改水域后可生成');
+    console.log('  ✓ 品种地块匹配：旱地水产/水域作物双向拦截');
 
     // 水域 + 地图精确点在城区核心：应调 landuse 拦住并给确认出口；确认后可生成
     const cityCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -365,9 +375,17 @@ async function launch() {
           nodes: [{ status: 'ok', title: '放苗', date: '2026-12-05', dayOffset: 0, detail: '下塘' }] }
       }) });
     });
+    await cityCtx.route('**/api/aqua/species**', (route) => route.fulfill({
+      status: 200, contentType: 'application/json',
+      body: JSON.stringify({ code: 0, data: { species: [
+        { id: 'grass_carp', name: '草鱼', waterType: 'fresh', waterTypeLabel: '淡水鱼' }
+      ] } })
+    }));
+    // IP 粗定位保持挂起：既不成功也不失败，避免任何异步回调覆盖地图精确点
+    await cityCtx.route('**/api/geo/ip**', async () => {});
     const cityPage = await cityCtx.newPage();
     await cityPage.goto(base + '/index.html?guest=1', { waitUntil: 'domcontentloaded' });
-    await cityPage.waitForTimeout(1800); // 等 IP 粗定位回来后再设精确点，避免被覆盖
+    await cityPage.waitForTimeout(1800);
     await cityPage.evaluate(() => { window.__markerLatLon = { lat: 30.58, lon: 114.26, src: 'map' }; });
     await cityPage.locator('#crop').fill('草鱼');
     await cityPage.locator('#plot-type-select').selectOption('freshwater');
@@ -400,6 +418,30 @@ async function launch() {
       '搜索地点或输入地名', '插点页 placeholder 不应写死具体地名示例');
     await mapCtx.close();
     console.log('  ✓ 插点页定位：无 JS 异常、无硬编码地名示例');
+
+    // 作物播期 warn 分支：原来引用已删除的 isDemo 抛 ReferenceError，
+    // 落进 catch 后 toast 显示"播期校验暂不可用"，用户看不到提醒也无法继续。
+    const warnCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await installMocks(warnCtx, state);
+    await warnCtx.route('**/api/sow-check**', (route) => route.fulfill({
+      status: 200, contentType: 'application/json',
+      body: JSON.stringify({ verdict: 'warn', crop: '大蒜', items: [
+        { level: 'warn', code: 'far-future', title: '远期计划', detail: '距离播种还有318天' }
+      ] })
+    }));
+    const warnPage = await warnCtx.newPage();
+    const warnErrors = [];
+    warnPage.on('pageerror', (e) => warnErrors.push(e.message));
+    await warnPage.goto(base + '/index.html?guest=1', { waitUntil: 'domcontentloaded' });
+    await warnPage.locator('#crop').fill('大蒜');
+    await warnPage.locator('#location').fill('山东金乡');
+    await warnPage.locator('#generate-btn').click();
+    await warnPage.waitForTimeout(600);
+    const warnToast = await warnPage.locator('#toast').textContent();
+    assert.ok(!warnToast.includes('校验暂不可用'), 'warn 不应误报"校验暂不可用"：' + warnToast);
+    assert.deepStrictEqual(warnErrors, [], 'warn 分支不应有 JS 异常：' + warnErrors.join(' | '));
+    await warnCtx.close();
+    console.log('  ✓ 播期 warn 分支：不再误报校验暂不可用');
 
     assert.deepStrictEqual(errors, [], '页面不应有未捕获异常：' + errors.join(' | '));
     console.log('E2E PASS（首页 / 时间线 / 错误重试 / 游客入口，无 JS 异常）');
