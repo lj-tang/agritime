@@ -65,6 +65,13 @@
   margin-top: 12px;
   box-shadow: none;
 }
+/* bugfix：.toast.show 的 wb-toast-in 动画终点带 translateX(-50%) 且 forwards
+   永久保留；静态布局的 toast 因此被推到屏幕左外(x<0)。表单内改用无水平位移动画。 */
+.home-form .toast.show { animation-name: wb-toast-in-inline; }
+@keyframes wb-toast-in-inline {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 .legacy-form-controls[hidden] { display: none; }
 
 .weather-card {

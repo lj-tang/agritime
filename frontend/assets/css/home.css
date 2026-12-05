@@ -6615,6 +6615,11 @@ html[data-font-scale="elder"] .dz-actions .btn { min-height: 60px; }
   margin-top: 12px;
   box-shadow: none;
 }
+.home-form .toast.show { animation-name: wb-toast-in-inline; }
+@keyframes wb-toast-in-inline {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 .legacy-form-controls[hidden] { display: none; }
 
 .weather-card {

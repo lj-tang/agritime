@@ -328,6 +328,14 @@ async function launch() {
       '应提示把地块种类改成水域');
     assert.ok(await crossPage.locator('#field-plot-type').evaluate(e => e.classList.contains('invalid')),
       '应高亮地块种类字段');
+    // 视觉回归：toast 不能飘到卡片外（.toast.show 动画的 translateX(-50%) 曾把它推到 x<0）
+    const toastBox = await crossPage.locator('#toast').evaluate((t) => {
+      const r = t.getBoundingClientRect();
+      const f = document.getElementById('timeline-form').getBoundingClientRect();
+      return { x: r.x, right: r.right, w: r.width, fx: f.x, fright: f.right };
+    });
+    assert.ok(toastBox.x >= toastBox.fx - 2 && toastBox.right <= toastBox.fright + 2,
+      '错误提示条应待在表单卡片内，不能飘到屏幕左边缘：' + JSON.stringify(toastBox));
     // 改成水域后应能生成，且按钮要从拦截态恢复
     await crossPage.locator('#plot-type-select').selectOption('freshwater');
     await crossPage.waitForTimeout(300);
