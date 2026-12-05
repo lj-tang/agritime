@@ -263,6 +263,24 @@ async function launch() {
     await guestCtx.close();
     console.log('  ✓ 游客入口：不被守卫踢回登录页');
 
+    // 7. 农业/渔业互通：田模式输入水产名"草鱼"，切到水域后品种不能被清空
+    const aquaCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await installMocks(aquaCtx, state);
+    await aquaCtx.route('**/api/aqua/species', (route) => route.fulfill({
+      status: 200, contentType: 'application/json',
+      body: JSON.stringify({ code: 0, data: { species: [{ id: 'grass_carp', name: '草鱼', waterType: 'fresh' }] } })
+    }));
+    const aquaPage = await aquaCtx.newPage();
+    await aquaPage.goto(base + '/index.html', { waitUntil: 'domcontentloaded' });
+    await aquaPage.locator('#crop').fill('草鱼');
+    await aquaPage.locator('#plot-type-select').selectOption('freshwater');
+    await aquaPage.waitForTimeout(300);
+    assert.strictEqual(await aquaPage.locator('#crop').inputValue(), '草鱼',
+      '田→水切换应保留已输入的品种（农业渔业互通），不能被清空');
+    assert.strictEqual(await aquaPage.evaluate(() => window.__homeAquaMode), true);
+    await aquaCtx.close();
+    console.log('  ✓ 农业渔业互通：田→水切换保留品种');
+
     assert.deepStrictEqual(errors, [], '页面不应有未捕获异常：' + errors.join(' | '));
     console.log('E2E PASS（首页 / 时间线 / 错误重试 / 游客入口，无 JS 异常）');
   } finally {

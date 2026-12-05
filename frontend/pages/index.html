@@ -989,6 +989,42 @@
       /** 水域模式下品种这一格填的是鱼虾名，下拉不能再给作物表 */
       function inAquaMode() { return !!window.__homeAquaMode; }
 
+      // 水产品种表：懒加载 /api/aqua/species（首屏不发请求），与作物表并列而非割裂。
+      // 上次重构把 __AQUA_SPECIES 的赋值漏了，导致水域模式候选永远为空——这里补上。
+      var aquaLoading = false;
+      var aquaLoaded = false;
+      function loadAquaSpecies(cb) {
+        var list = window.__AQUA_SPECIES;
+        if (list && list.length) { if (cb) cb(list); return; }
+        if (aquaLoaded) { if (cb) cb([]); return; }  // 加载过但为空：不重试，避免递归
+        if (!aquaLoading) {
+          aquaLoading = true;
+          fetch('/api/aqua/species', { credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+              var arr = d && d.data && d.data.species ? d.data.species : [];
+              window.__AQUA_SPECIES = arr.map(function (s) {
+                return {
+                  id: s.id, name: s.name,
+                  category: s.waterTypeLabel || (s.waterType === 'fresh' ? '淡水鱼' : ''),
+                  season: '', waterType: s.waterType
+                };
+              });
+              aquaLoaded = true;
+              if (cb) cb(window.__AQUA_SPECIES);
+            })
+            .catch(function () {
+              aquaLoaded = true;
+              window.__AQUA_SPECIES = [];
+              if (cb) cb([]);
+            })
+            .finally(function () { aquaLoading = false; });
+        } else if (cb) {
+          // 正在加载：稍后回调，避免候选区空白
+          setTimeout(function () { loadAquaSpecies(cb); }, 120);
+        }
+      }
+
       function aquaSpeciesList() {
         var list = window.__AQUA_SPECIES;
         return (list && list.length) ? list : [];
@@ -1037,7 +1073,7 @@
         // 通用作物名（"水稻""小麦"）在作物库里有、但没有产地，city 为空；
         // 只在有产地时填地点，别把用户已填或已定位的地点清成空串
         // 水产名不在作物库里，也不该按作物去预热规程
-        if (!inAquaMode()) {
+        if (!inAquaMode() && !c.aqua) {
           if (c.city) locationInput.value = c.city;
           warmCropProtocol(c.name);
         } else if (typeof window.__refreshStockDate === 'function') {
@@ -1069,14 +1105,33 @@
         // T02：联想走后端 /api/crops?q=，别名/拼音/模糊由 CropRegistry 统一处理；
         // 网络失败时退回本地 matchCrop，保证离线也能打字。
         requestCropSuggestions(kw, function (matches) {
-          renderSuggestionList(matches, kw);
+          // 农业/渔业互通：田模式下也补水产候选，输入"草鱼"同样能选中标准名。
+          // 水产项标记 aqua:true，选中时不会误走作物规程预热。
+          loadAquaSpecies(function (aquaList) {
+            var extra = (aquaList || []).filter(function (s) { return s.name.indexOf(kw) !== -1; })
+              .map(function (s) {
+                return { name: s.name, category: s.category, window: s.season, aqua: true };
+              });
+            var names = {};
+            matches.forEach(function (m) { names[typeof m === 'string' ? m : m.name] = 1; });
+            extra.forEach(function (e) { if (!names[e.name]) matches.push(e); });
+            renderSuggestionList(matches, kw);
+          });
         });
       }
 
       /** 水域下的品种候选：直接用接口给的 50 个水产名（含类别和放养季），不再问作物库 */
       function renderAquaSuggestions(kw) {
         var all = aquaSpeciesList();
-        if (!all.length) { renderSuggestionList([], kw); return; }
+        if (!all.length) {
+          loadAquaSpecies(function (loaded) { renderAquaHits(loaded, kw); });
+          return;
+        }
+        renderAquaHits(all, kw);
+      }
+
+      function renderAquaHits(all, kw) {
+        if (!all || !all.length) { renderSuggestionList([], kw); return; }
         var hits = kw
           ? all.filter(function (s) { return s.name.indexOf(kw) !== -1; })
           : all.slice().sort(function (a, b) {
@@ -2643,11 +2698,14 @@
       var isAqua = !!AQUATIC[type];
       var anchor = document.getElementById('generate-btn');
       var beforeY = anchor ? anchor.getBoundingClientRect().top : 0;
-      // 作物名和水产名不是一回事，跨了这条线就把旧值清掉，免得拿着草鱼去排播期
+      // 田↔水切换保留已输入的品种（农业/渔业互通，不再是两套系统）。
+      // 以前这里一刀切清空，用户输入"草鱼"再切水域就没了——那是割裂而非互通。
+      // 切换后只需重新按新口径刷新候选和日期，不动输入框本身。
       if (prevAqua !== null && prevAqua !== isAqua && crop) {
-        crop.value = '';
         var sug = document.getElementById('crop-suggestions');
-        if (sug) sug.innerHTML = '';
+        if (sug) { sug.innerHTML = ''; sug.classList.remove('show'); }
+        // 已输入的品种保留：切到水域时若它是水产名，自动重算放养日期
+        if (isAqua && crop.value.trim() && typeof refreshStockDate === 'function') refreshStockDate();
       }
       prevAqua = isAqua;
       if (sub) sub.textContent = isAqua ? AQUA_SUB : PLANT_SUB;
