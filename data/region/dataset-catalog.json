@@ -406,7 +406,7 @@
       "consumers": [
         "P01"
       ],
-      "fallback": "https://hbba.sacinfo.org.cn / http://www.aqsc.org 全文查阅"
+      "fallback": "https://hbba.sacinfo.org.cn / https://ndls.org.cn(标准详情与摘要) / http://www.aqsc.org"
     },
     {
       "id": "DS29",
