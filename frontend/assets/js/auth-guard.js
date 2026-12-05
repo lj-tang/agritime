@@ -5,6 +5,8 @@
   var guest = false;
   try {
     guest = new URLSearchParams(location.search).get('guest') === '1' || localStorage.getItem('agritime.guest') === '1';
+    // 游客从 auth.html?guest=1 进来后记住状态：刷新/跳子页再回来不会被守卫反复踢回登录页
+    if (new URLSearchParams(location.search).get('guest') === '1') localStorage.setItem('agritime.guest', '1');
   } catch (e) { guest = new URLSearchParams(location.search).get('guest') === '1'; }
   fetch('/api/auth/me', { credentials: 'same-origin', cache: 'no-store' })
     .then(function (r) {

@@ -245,8 +245,26 @@ async function launch() {
       '登录背景应使用本地 auth-*.webp 场景图');
     if (shotDir) await page.screenshot({ path: path.join(shotDir, 'auth-1440.png'), fullPage: true });
 
+    // 6. 游客入口：未登录时点"先随便看看"应进首页而不是被 auth-guard 踢回登录页
+    const guestCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await installMocks(guestCtx, state);
+    await guestCtx.route('**/api/auth/me', (route) => route.fulfill({
+      status: 401, contentType: 'application/json',
+      body: JSON.stringify({ code: 401, message: '未登录', data: null })
+    }));
+    const guestPage = await guestCtx.newPage();
+    await guestPage.goto(base + '/auth.html', { waitUntil: 'domcontentloaded' });
+    await guestPage.locator('.auth-alt-guest').click();
+    await guestPage.waitForTimeout(600);
+    assert.ok(!guestPage.url().includes('auth.html'),
+      '游客点"先随便看看"应进首页，不应被登录守卫踢回：' + guestPage.url());
+    assert.strictEqual(await guestPage.evaluate(() => document.body.getAttribute('data-auth')),
+      'guest', '游客态应标记为 guest');
+    await guestCtx.close();
+    console.log('  ✓ 游客入口：不被守卫踢回登录页');
+
     assert.deepStrictEqual(errors, [], '页面不应有未捕获异常：' + errors.join(' | '));
-    console.log('E2E PASS（首页 / 时间线 / 错误重试，无 JS 异常）');
+    console.log('E2E PASS（首页 / 时间线 / 错误重试 / 游客入口，无 JS 异常）');
   } finally {
     await browser.close();
     server.close();
