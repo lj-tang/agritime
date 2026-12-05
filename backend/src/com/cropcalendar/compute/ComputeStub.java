@@ -57,7 +57,8 @@ public final class ComputeStub {
     // ============================================================
 
     /** 一个原始农事节点：只有相对播种日的天数，还没有绝对日期 */
-    public record RawNode(String cropId, String opType, int dayOffset, String title) {
+    /** desc 来自 crop-protocols.json 节点的具体描述；为空时前端显示 guidance 兜底。 */
+    public record RawNode(String cropId, String opType, int dayOffset, String title, String desc) {
     }
 
     /**
@@ -771,7 +772,8 @@ public final class ComputeStub {
                                 if (op == null || title == null) continue;
                                 Double dOff = dayOffsetOf(node.get("dayOffset"));
                                 if (dOff == null) continue;
-                                nodes.add(new RawNode(canonical, op, (int) (double) dOff, title));
+                                String desc = nonBlank(node.get("desc"));
+                                nodes.add(new RawNode(canonical, op, (int) (double) dOff, title, desc));
                             }
                             if (!nodes.isEmpty()) LLM_PROC_CACHE.put(canonical, nodes);
                         }
@@ -868,7 +870,7 @@ public final class ComputeStub {
                         System.err.println("[compute] 规程表 crop " + id + " 节点 opType 非法：" + op + "，已跳过（铁律 5）");
                         continue;
                     }
-                    nodes.add(new RawNode(id, op, (int) Math.rint(day), title));
+                    nodes.add(new RawNode(id, op, (int) Math.rint(day), title, nonBlank(node.get("desc"))));
                 }
                 nodes.sort(Comparator.comparingInt(RawNode::dayOffset));
                 out.put(id, List.copyOf(nodes));

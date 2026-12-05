@@ -237,7 +237,7 @@ public final class CropProperties {
             }
             if (!winterRisk) {
                 for (RawNode n : base) {
-                    out.add(new RawNode(n.cropId(), n.opType(), n.dayOffset() + shift, "第二季·" + n.title()));
+                    out.add(new RawNode(n.cropId(), n.opType(), n.dayOffset() + shift, "第二季·" + n.title(), n.desc()));
                 }
             }
         }
@@ -245,9 +245,9 @@ public final class CropProperties {
         if ("perennial".equals(p.lifespan()) && span < 300) {
             // 类别模板已经铺到自然年末（含越冬/修剪），再补这三个就重复了
             String id = base.get(0).cropId();
-            out.add(new RawNode(id, "overwinter", 330, "越冬管理（清园、涂白、防冻）"));
-            out.add(new RawNode(id, "fertilize", 365, "翌年萌芽肥"));
-            out.add(new RawNode(id, "prune", 395, "翌年修剪与花期管理"));
+            out.add(new RawNode(id, "overwinter", 330, "越冬管理（清园、涂白、防冻）", null));
+            out.add(new RawNode(id, "fertilize", 365, "翌年萌芽肥", null));
+            out.add(new RawNode(id, "prune", 395, "翌年修剪与花期管理", null));
         }
         return out;
     }

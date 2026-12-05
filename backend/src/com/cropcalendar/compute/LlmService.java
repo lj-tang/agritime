@@ -356,7 +356,7 @@ public final class LlmService {
             if (opType == null || opType.isBlank() || dayOffset < 0) continue;
             if (!isValidOpType(opType)) continue;
 
-            nodes.add(new ComputeStub.RawNode(cropId, opType, dayOffset, title));
+            nodes.add(new ComputeStub.RawNode(cropId, opType, dayOffset, title, null));
         }
 
         nodes.sort(Comparator.comparingInt(ComputeStub.RawNode::dayOffset));

@@ -68,7 +68,7 @@ public class TimelineOrchestrator {
     /** 预报可信期：超过这个天数就不再说"某天天气如何"。 */
     private static final int FORECAST_HORIZON_DAYS = 10;
 
-    public record NodeView(int dayOffset, String date, String opType, String title,
+    public record NodeView(int dayOffset, String date, String opType, String title, String desc,
                            String status, String suggest, String reason, String guidance,
                            boolean climateNormal, String precision, String outlook,
                            String weatherIcon, String suitability, List<String> weatherFactors) {
@@ -143,7 +143,7 @@ public class TimelineOrchestrator {
                 // T17：带上节点日期与面积，指导按未来 3 天降水调整，并给出亩均/总量
                 String guidance = GuidanceService.build(n.opType(), slice, cropNameForGuidance,
                         date, areaMu, false);
-                nodes.add(new NodeView(n.dayOffset(), date, n.opType(), n.title(),
+                nodes.add(new NodeView(n.dayOffset(), date, n.opType(), n.title(), n.desc(),
                         score.status(), score.suggest(), score.reason(), guidance, false,
                         "forecast", "",
                         weatherIconOf(slice), suitabilityOf(score.status()), weatherFactorsOf(slice)));
@@ -162,7 +162,7 @@ public class TimelineOrchestrator {
                 // 但天气结论留空，避免把"三个月后某天"说成预报
                 String guidance = GuidanceService.build(n.opType(), null, cropNameForGuidance,
                         date, areaMu, true);
-                nodes.add(new NodeView(n.dayOffset(), date, n.opType(), n.title(),
+                nodes.add(new NodeView(n.dayOffset(), date, n.opType(), n.title(), n.desc(),
                         "plan",
                         planSuggest(n.opType(), nodeDate, o, cropNameForGuidance),
                         outlookReason(nodeDate, o),

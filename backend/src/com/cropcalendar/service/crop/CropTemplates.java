@@ -241,7 +241,7 @@ public final class CropTemplates {
             int day = (int) Math.round(span * step[0]);
             if (day <= last) day = last + 1;   // 严格递增，比例算不准时也不倒序
             last = day;
-            out.add(new RawNode(cropId, opType(step[1]), day, title(step[1], g, per)));
+            out.add(new RawNode(cropId, opType(step[1]), day, title(step[1], g, per), null));
         }
         return out;
     }

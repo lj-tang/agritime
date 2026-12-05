@@ -325,7 +325,7 @@ public class TimelineHandler implements HttpHandler {
                     "date", Json.str(n.date()),
                     "operationType", Json.str(n.opType()),
                     "name", Json.str(n.title()),
-                    "description", Json.str(""),
+                    "description", Json.str(n.desc() != null ? n.desc() : ""),
                     "status", Json.str(status),
                     "copy", Json.str(n.suggest()),
                     // W03 四段式：②为什么 —— 每个节点都必须有，判定理由为空时给排期依据兜底
