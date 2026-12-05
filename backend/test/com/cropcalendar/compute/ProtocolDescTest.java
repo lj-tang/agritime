@@ -21,6 +21,21 @@ public class ProtocolDescTest {
         ok(json.contains("全生育期约45天"), "规程应含注入的生育期天数");
         ok(json.contains("中耕除草"), "空话节点应改写成具体除草描述");
 
+        // 1b. opType 必须在白名单内：写错一个字（如 planting）会被 readNodeList 静默丢弃，
+        //     节点集悄悄少一条，界面上看不出来，只有测试能拦住。
+        java.util.Set<String> allowed = java.util.Set.of(
+                "sowing", "irrigation", "fertilize", "pesticide", "harvest", "other");
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("\"opType\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+        java.util.Set<String> illegal = new java.util.TreeSet<>();
+        int ops = 0;
+        while (m.find()) {
+            ops++;
+            if (!allowed.contains(m.group(1))) illegal.add(m.group(1));
+        }
+        ok(ops > 1000, "规程表应含足量节点（实际 " + ops + "）");
+        ok(illegal.isEmpty(), "规程表存在非法 opType：" + illegal + "，会被静默丢弃");
+
         // 2. 代码层：RawNode 必须有 desc 字段且能构造
         boolean hasDesc = false;
         for (var r : ComputeStub.RawNode.class.getRecordComponents()) {
