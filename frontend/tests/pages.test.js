@@ -1242,8 +1242,11 @@ test('栽培方式：大棚/温室是独立规程，不再是"选了也白选"',
   p.crops.forEach((c) => { if (c.standardName) byStd[c.standardName] = c; });
 
   const OPS = ['sowing', 'irrigation', 'fertilize', 'pesticide', 'harvest', 'other'];
-  // 水稻的棚型用途是育秧，只登记 greenhouse；其余五种大宗棚栽作物两套都要有
-  const NEED = { '番茄': 2, '黄瓜': 2, '辣椒': 2, '茄子': 2, '草莓': 2, '水稻': 1 };
+  // 水稻的棚型用途是育秧，只登记 greenhouse；其余大宗棚栽作物两套都要有
+  const NEED = {
+    '番茄': 2, '黄瓜': 2, '辣椒': 2, '茄子': 2, '草莓': 2, '水稻': 1,
+    '西瓜': 2, '甜瓜': 2, '芹菜': 2, '西葫芦': 2,
+  };
   Object.keys(NEED).forEach((name) => {
     const c = byStd[name];
     assert.ok(c && c.modes, name + ' 应登记大棚/温室规程');

@@ -76,6 +76,29 @@ public class CultivationModeTest {
         ok(w != null && w.recommendedDate().startsWith("2027-08"), "推荐日应落在 8 月茬口内："
                 + (w == null ? "null" : w.recommendedDate()));
 
+        // ---- 5b. 第二批棚栽作物：西瓜/甜瓜/芹菜/西葫芦也必须有专用茬口 ----
+        String[][] batch2 = {{"watermelon", "西瓜"}, {"C071", "甜瓜"}, {"C024", "芹菜"}, {"C039", "西葫芦"}};
+        for (String[] pair : batch2) {
+            String id = pair[0];
+            List<RawNode> open = ComputeStub.protocolNodes(id, Cultivation.OPEN);
+            List<RawNode> gh = ComputeStub.protocolNodes(id, Cultivation.GREENHOUSE);
+            List<RawNode> fac = ComputeStub.protocolNodes(id, Cultivation.FACILITY);
+            ok(open != null && open.size() >= 6, pair[1] + " 露地规程应存在");
+            ok(gh != null && gh.size() >= 6, pair[1] + " 应有大棚专用规程");
+            ok(fac != null && fac.size() >= 5, pair[1] + " 应有温室专用规程");
+            ok(!descOf(gh, 0).equals(descOf(open, 0)), pair[1] + " 大棚播种节点不应照抄露地");
+            ok(!descOf(gh, 0).equals(descOf(fac, 0)), pair[1] + " 大棚与温室茬口不能是同一段话");
+            ComputeStub.ModePlan p = ComputeStub.modePlan(id, Cultivation.GREENHOUSE);
+            ok(p != null && !p.sowMonths().isEmpty(), pair[1] + " 大棚应给出棚内茬口月份");
+        }
+        ComputeStub.ModePlan wmGh = ComputeStub.modePlan("watermelon", Cultivation.GREENHOUSE);
+        ComputeStub.ModePlan wmFac = ComputeStub.modePlan("watermelon", Cultivation.FACILITY);
+        ok(wmGh != null && wmGh.sowMonths().contains(1), "西瓜大棚早春茬应含 1 月育苗");
+        ok(wmFac != null && wmFac.sowMonths().contains(12), "西瓜温室应含 12 月育苗");
+        Cultivation.Window wmWin = Cultivation.windowFor(wmGh.sowMonths(), LocalDate.of(2026, 12, 20), wmGh.source());
+        ok(wmWin != null && wmWin.recommendedDate().startsWith("2027-01"),
+                "12 月查西瓜大棚应顺延到次年 1 月茬口：" + (wmWin == null ? "null" : wmWin.recommendedDate()));
+
         // ---- 6. 水稻大棚育秧：继承露地本田管理，只改育秧阶段 ----
         List<RawNode> riceGh = ComputeStub.buildNodes("rice", "2026-04-10", 45.0, Cultivation.GREENHOUSE);
         ok(descOf(riceGh, 0).contains("插秧日提前30—35天") || descOf(riceGh, 0).contains("30—35天"),
