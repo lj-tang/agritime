@@ -155,6 +155,9 @@ public class RecognitionHandler implements HttpHandler {
             return new BridgeResult(List.of(), true, "多模态桥接不可用：" + e.getMessage(), "image");
         } finally {
             if (tmp != null) {
+                // bugfix：stderr 单独落盘到 tmp+".err"，原来只删 tmp，每次识图都泄漏一个 .err 文件
+                try { Files.deleteIfExists(java.nio.file.Path.of(tmp.toString() + ".err")); }
+                catch (IOException ignore) { }
                 try { Files.deleteIfExists(tmp); } catch (IOException ignore) { }
             }
         }
