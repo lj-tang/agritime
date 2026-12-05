@@ -162,6 +162,7 @@
           <option value="freshwater">水域 · 淡水</option>
           <option value="seawater">水域 · 海水</option>
         </select>
+        <div class="error" id="error-plot-type">水产品种请选水域地块</div>
       </div>
 
       <div class="field" id="field-location">
@@ -1421,6 +1422,10 @@
       function hideGenLoading() {
         var el = document.getElementById('gen-loading');
         if (el) el.classList.remove('show');
+        // showGenLoading 会 disable 按钮；这里必须对称恢复，否则"正在识别品种"
+        // 这类提前返回的分支会把生成按钮永久置灰
+        var btn = document.getElementById('generate-btn');
+        if (btn && !btn.dataset.busy) btn.disabled = false;
       }
 
       function findCrop(name) {
@@ -2177,22 +2182,40 @@
         });
         };  // /goPlant
 
-        // 路由：水域地块 → 养殖；旱地但填了水产名 → 也养殖；其余 → 作物播期检查
+        // 路由：品种与地块种类要匹配。
+        //   水域地块 + 水产名 → 养殖日历
+        //   旱地 + 水产名     → 拦住并提示改水域（不能用 sow-check 那套
+        //                       "作物库里没有、有相近的草果草莓"，那是错的）
+        //   其余             → 作物播期检查
         var isAquaName = function (list) {
           return (list || []).some(function (s) { return s.name === cropName; });
         };
         var goAqua = function () {
           if (window.__aquaGenerate) window.__aquaGenerate();
         };
+        var blockAquaOnPlot = function () {
+          var fld = document.getElementById('field-plot-type');
+          var err = document.getElementById('error-plot-type');
+          var cropFld = document.getElementById('field-crop');
+          if (cropFld) cropFld.classList.remove('invalid');
+          if (fld) fld.classList.add('invalid');
+          if (err) err.textContent = '「' + cropName + '」是水产，请把地块种类改成水域（鱼塘 / 淡水 / 海水）';
+          showToast('「' + cropName + '」是水产，请改选水域地块后再生成', 'error');
+          if (typeEl) typeEl.focus();
+          var box = document.getElementById('sow-check');
+          if (box) { box.hidden = true; box.innerHTML = ''; }
+          var out = document.getElementById('industry-result');
+          if (out) out.innerHTML = '';
+        };
         if (aquaticPlot) { goAqua(); return; }
         if (!cropName) { goPlant(); return; }
-        if (isAquaName(window.__AQUA_SPECIES)) { goAqua(); return; }
+        if (isAquaName(window.__AQUA_SPECIES)) { blockAquaOnPlot(); return; }
         if (typeof window.__loadAquaSpecies === 'function' && !window.__AQUA_SPECIES) {
-          // 水产列表还没加载（用户直接打字没点候选）：加载后重判，别误拦水产
+          // 水产列表还没加载（用户直接打字没点候选）：加载后重判，别误用作物库报错
           showGenLoading('正在识别品种…');
           window.__loadAquaSpecies(function (list) {
             hideGenLoading();
-            if (isAquaName(list)) goAqua(); else goPlant();
+            if (isAquaName(list)) blockAquaOnPlot(); else goPlant();
           });
           return;
         }
@@ -2736,6 +2759,11 @@
         if (isAqua && crop.value.trim() && typeof refreshStockDate === 'function') refreshStockDate();
       }
       prevAqua = isAqua;
+      // 用户改了地块种类：清掉上一次"水产请选水域"的拦截提示
+      var pf = document.getElementById('field-plot-type');
+      if (pf) pf.classList.remove('invalid');
+      var pe = document.getElementById('error-plot-type');
+      if (pe) pe.textContent = '';
       if (sub) sub.textContent = isAqua ? AQUA_SUB : PLANT_SUB;
       if (sowBrief) sowBrief.hidden = isAqua;
       if (stockField) stockField.hidden = !isAqua;

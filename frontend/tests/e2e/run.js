@@ -322,10 +322,21 @@ async function launch() {
     await crossPage.locator('#location').fill('山东金乡');
     await crossPage.locator('#generate-btn').click();
     await crossPage.waitForTimeout(500);
-    assert.ok(crossAquaCalled, '旱地填草鱼应走养殖生成，不能被"作物库没有"拦住');
-    assert.ok(!sowCheckCalled, '水产名不应走作物播期检查');
+    assert.ok(!crossAquaCalled, '旱地填草鱼应拦住，不应生成养殖日历');
+    assert.ok(!sowCheckCalled, '水产名不该走作物播期检查（那会报"作物库没有草鱼"）');
+    assert.ok((await crossPage.locator('#error-plot-type').textContent()).includes('草鱼'),
+      '应提示把地块种类改成水域');
+    assert.ok(await crossPage.locator('#field-plot-type').evaluate(e => e.classList.contains('invalid')),
+      '应高亮地块种类字段');
+    // 改成水域后应能生成，且按钮要从拦截态恢复
+    await crossPage.locator('#plot-type-select').selectOption('freshwater');
+    await crossPage.waitForTimeout(300);
+    assert.ok(await crossPage.locator('#generate-btn').isEnabled(), '改水域后生成按钮应恢复可用');
+    await crossPage.locator('#generate-btn').click();
+    await crossPage.waitForTimeout(300);
+    assert.ok(crossAquaCalled, '改水域后应生成养殖日历');
     await crossCtx.close();
-    console.log('  ✓ 品种决定路径：旱地填草鱼直接走养殖');
+    console.log('  ✓ 品种地块匹配：旱地水产被拦+提示，改水域后可生成');
 
     // 8. 插点页定位：点地图标点不应抛 Api.json undefined（首页不加载 api.js）
     const mapCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
