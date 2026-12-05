@@ -235,7 +235,9 @@
             <span class="sow-auto-sub" id="stock-auto-season" hidden></span>
           </div>
           <button type="button" class="sow-auto-edit" id="stock-auto-edit">手动改</button>
+          <button type="button" class="sow-auto-edit sow-auto-force" id="stock-urban-force" hidden>仍按这里生成</button>
         </div>
+        <p class="sow-risk" id="stock-urban-hint" hidden></p>
         <details class="home-advanced" id="stock-advanced">
           <summary>高级选项：手动指定放养日期</summary>
           <div class="sow-manual" id="stock-manual">
@@ -1427,6 +1429,9 @@
         var btn = document.getElementById('generate-btn');
         if (btn && !btn.dataset.busy) btn.disabled = false;
       }
+      // 暴露给其他 IIFE：水域生成路径也要显示/收起"正在核对…"
+      window.__showGenLoading = showGenLoading;
+      window.__hideGenLoading = hideGenLoading;
 
       function findCrop(name) {
         return CROPS.filter(function (c) { return c.name === name; })[0];
@@ -2888,6 +2893,21 @@
       }
     }
 
+    // 水域「仍按这里生成」：用户确认城区点后，记住坐标并重走生成
+    var stockForceBtn = document.getElementById('stock-urban-force');
+    if (stockForceBtn) {
+      stockForceBtn.addEventListener('click', function () {
+        var k = window.__aquaUrbanPending || '';
+        stockForceBtn.hidden = true;
+        var hint = document.getElementById('stock-urban-hint');
+        if (hint) { hint.hidden = true; hint.textContent = ''; }
+        if (!k) return;
+        window.__aquaUrbanConfirmed = k;
+        window.__aquaUrbanPending = null;
+        window.__aquaGenerate();
+      });
+    }
+
     window.__aquaGenerate = function () {
       var out = document.getElementById('industry-result');
       var name = crop ? crop.value.trim() : '';
@@ -2898,30 +2918,72 @@
       var stock = stockInput && stockInput.value ? stockInput.value : todayStr();
       if (stockInput && !stockInput.value) stockInput.value = stock;
       var genBtn = document.getElementById('generate-btn');
-      if (out) out.innerHTML = '<div class="industry-empty">正在生成' + name + '的生产日历…</div>';
-      if (genBtn) genBtn.disabled = true;
       // 坐标优先用地图选点 / 已解析地点，都没有则用默认地点。
-      // 不跨 IIFE 依赖 resolveLocationLL（那个函数在别的闭包里）；水域日历对地点
-      // 精度要求低于作物播期，默认地点只影响天气窗口，返回里会如实标注。
       var mk = window.__markerLatLon || {};
       var ll = (mk.lat != null) ? mk : (window.__resolvedLL || {});
       var lat = (ll.lat != null) ? ll.lat : ((window.AgriDefaults || {}).lat || 35.07);
       var lon = (ll.lon != null) ? ll.lon : ((window.AgriDefaults || {}).lon || 116.31);
-      fetch('/api/industry/timeline?species=' + encodeURIComponent(name)
-        + '&stockDate=' + encodeURIComponent(stock)
-        + '&lat=' + lat + '&lon=' + lon, { credentials: 'same-origin' })
-        .then(function (r) { return r.ok ? r.json() : null; })
+
+      var doGenerate = function () {
+        if (out) out.innerHTML = '<div class="industry-empty">正在生成' + name + '的生产日历…</div>';
+        if (genBtn) genBtn.disabled = true;
+        fetch('/api/industry/timeline?species=' + encodeURIComponent(name)
+          + '&stockDate=' + encodeURIComponent(stock)
+          + '&lat=' + lat + '&lon=' + lon, { credentials: 'same-origin' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (body) {
+            if (genBtn) genBtn.disabled = false;
+            var d = body && body.data;
+            if (body && body.code === '0' && d && d.nodes) { renderAquaCalendar(d); return; }
+            if (out) out.innerHTML = '<div class="industry-empty">'
+              + '没能生成日历：' + ((body && body.message) || '服务暂不可用') + '</div>';
+          })
+          .catch(function () {
+            if (genBtn) genBtn.disabled = false;
+            if (out) out.innerHTML = '<div class="industry-empty">生成失败，请稍后重试</div>';
+          });
+      };
+
+      // 位置判断：地图精确点(src=map)且是城区核心(core) → 先拦住问一句，
+      // 和作物路径一致，留「仍按这里生成」出口；edge/rural/IP 粗定位放行。
+      var precise = !!(mk && mk.src === 'map');
+      var key = lat + ',' + lon;
+      if (!precise || window.__aquaUrbanConfirmed === key) { doGenerate(); return; }
+      window.__showGenLoading('正在核对这个点是不是塘口…');
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 6000) : null;
+      var init = { credentials: 'same-origin' };
+      if (controller) init.signal = controller.signal;
+      fetch('/api/geo/landuse?lat=' + lat + '&lon=' + lon, init)
+        .then(function (r) { if (timer) clearTimeout(timer); return r.ok ? r.json() : null; })
         .then(function (body) {
-          if (genBtn) genBtn.disabled = false;
-          var d = body && body.data;
-          if (body && body.code === '0' && d && d.nodes) { renderAquaCalendar(d); return; }
-          if (out) out.innerHTML = '<div class="industry-empty">'
-            + '没能生成日历：' + ((body && body.message) || '服务暂不可用') + '</div>';
+          window.__hideGenLoading();
+          var d = (body && body.data) || {};
+          var level = d.level || (d.known && d.urban ? 'core' : 'rural');
+          if (level === 'core') {
+            // 拦住：在水域日期卡片里给出提示和确认按钮
+            var hint = document.getElementById('stock-urban-hint');
+            var fbtn = document.getElementById('stock-urban-force');
+            var main = document.getElementById('stock-auto-date');
+            if (main) main.textContent = '这里可能在城镇建成区内';
+            if (hint) {
+              hint.textContent = '系统按坐标判断：' + (d.label || '城区核心')
+                + '。' + (d.hint || '若这里不是塘口，建议换个位置。');
+              hint.hidden = false;
+            }
+            if (fbtn) { fbtn.hidden = false; }
+            window.__aquaUrbanPending = key;
+            if (out) out.innerHTML = '';
+            showToast('这个点在城区核心，确认是塘口请点「仍按这里生成」', 'info');
+            return;
+          }
+          window.__aquaUrbanConfirmed = null;
+          if (level === 'edge' && d.label) {
+            showToast(d.label + '：城郊位置，请确认这里是塘口', 'info');
+          }
+          doGenerate();
         })
-        .catch(function () {
-          if (genBtn) genBtn.disabled = false;
-          if (out) out.innerHTML = '<div class="industry-empty">生成失败，请稍后重试</div>';
-        });
+        .catch(function () { window.__hideGenLoading(); doGenerate(); });  // 接口不可用不阻塞生成
     };
   })();
   </script>  <!-- 侧栏拖宽：拖动右边缘的把手，宽度记在本机，双击复位 -->

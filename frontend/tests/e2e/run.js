@@ -346,6 +346,42 @@ async function launch() {
     await crossCtx.close();
     console.log('  ✓ 品种地块匹配：旱地水产被拦+提示，改水域后可生成');
 
+    // 水域 + 地图精确点在城区核心：应调 landuse 拦住并给确认出口；确认后可生成
+    const cityCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await installMocks(cityCtx, state);
+    let landuseCalled = false, cityAquaCalled = false;
+    await cityCtx.route('**/api/geo/landuse**', (route) => {
+      landuseCalled = true;
+      route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
+        code: '0', data: { known: true, urban: true, level: 'core',
+          label: '武汉市市中心 0.7 公里内', hint: '这里是城镇建成区核心' }
+      }) });
+    });
+    await cityCtx.route('**/api/industry/timeline**', (route) => {
+      cityAquaCalled = true;
+      route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
+        code: '0', data: { species: '草鱼', stockDate: '2026-12-05', stockUnit: '夏花',
+          waterTempMin: 18, waterTempMax: 30,
+          nodes: [{ status: 'ok', title: '放苗', date: '2026-12-05', dayOffset: 0, detail: '下塘' }] }
+      }) });
+    });
+    const cityPage = await cityCtx.newPage();
+    await cityPage.goto(base + '/index.html?guest=1', { waitUntil: 'domcontentloaded' });
+    await cityPage.waitForTimeout(1800); // 等 IP 粗定位回来后再设精确点，避免被覆盖
+    await cityPage.evaluate(() => { window.__markerLatLon = { lat: 30.58, lon: 114.26, src: 'map' }; });
+    await cityPage.locator('#crop').fill('草鱼');
+    await cityPage.locator('#plot-type-select').selectOption('freshwater');
+    await cityPage.locator('#generate-btn').click();
+    await cityPage.waitForTimeout(400);
+    assert.ok(landuseCalled, '水域地图标点应调 landuse 判断城区');
+    assert.ok(!cityAquaCalled, '城区核心点不应直接生成养殖日历');
+    assert.ok(await cityPage.locator('#stock-urban-force').isVisible(), '应给出「仍按这里生成」出口');
+    await cityPage.locator('#stock-urban-force').click();
+    await cityPage.waitForTimeout(400);
+    assert.ok(cityAquaCalled, '确认后应生成养殖日历');
+    await cityCtx.close();
+    console.log('  ✓ 水域城区标点：landuse 拦截+确认出口');
+
     // 8. 插点页定位：点地图标点不应抛 Api.json undefined（首页不加载 api.js）
     const mapCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await installMocks(mapCtx, state);
