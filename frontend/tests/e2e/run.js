@@ -281,6 +281,25 @@ async function launch() {
     await aquaCtx.close();
     console.log('  ✓ 农业渔业互通：田→水切换保留品种');
 
+    // 8. 插点页定位：点地图标点不应抛 Api.json undefined（首页不加载 api.js）
+    const mapCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await installMocks(mapCtx, state);
+    await mapCtx.route('**/api/geo/reverse**', (route) => route.fulfill({
+      status: 200, contentType: 'application/json',
+      body: JSON.stringify({ code: 0, data: { displayName: '测试省测试市测试路' } })
+    }));
+    const mapPage = await mapCtx.newPage();
+    const mapErrors = [];
+    mapPage.on('pageerror', (e) => mapErrors.push(e.message));
+    await mapPage.goto(base + '/index.html?guest=1', { waitUntil: 'domcontentloaded' });
+    await mapPage.locator('#map-picker-btn').click();
+    await mapPage.waitForTimeout(600);
+    assert.deepStrictEqual(mapErrors, [], '插点页地图不应有 JS 异常：' + mapErrors.join(' | '));
+    assert.strictEqual(await mapPage.locator('#map-search-input').getAttribute('placeholder'),
+      '搜索地点或输入地名', '插点页 placeholder 不应写死具体地名示例');
+    await mapCtx.close();
+    console.log('  ✓ 插点页定位：无 JS 异常、无硬编码地名示例');
+
     assert.deepStrictEqual(errors, [], '页面不应有未捕获异常：' + errors.join(' | '));
     console.log('E2E PASS（首页 / 时间线 / 错误重试 / 游客入口，无 JS 异常）');
   } finally {

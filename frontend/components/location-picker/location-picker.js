@@ -176,14 +176,26 @@
    * 后端接的是国内服务商（免 key 的高德网页版 + 离线省市县库），
    * 能返回到「省市区 + 最近道路」的中文地名，key 也不会落到浏览器里。
    */
+  // bugfix：首页不加载 api.js，window.Api 为 undefined，原来直接调 Api.json 会让
+  // 插点页一点就抛 "Cannot read properties of undefined (reading 'json')" 定位全挂。
+  // 改为自带超时的原生 fetch，不依赖任何全局请求层。
+  function fetchJson(url, timeoutMs, cb) {
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs) : null;
+    var init = { credentials: 'same-origin', cache: 'no-store' };
+    if (controller) init.signal = controller.signal;
+    fetch(url, init)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (body) { if (timer) clearTimeout(timer); cb(body); })
+      .catch(function () { if (timer) clearTimeout(timer); cb(null); });
+  }
+
   function reverseGeocode(lat, lon, cb) {
     var url = GEO_API + '?lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon);
-    window.Api.json(url, { timeout: 6000 })
-      .then(function (res) {
-        var d = res && res.data;
-        cb(d && d.displayName ? d : null);
-      })
-      .catch(function () { cb(null); });
+    fetchJson(url, 6000, function (res) {
+      var d = res && res.data;
+      cb(d && d.displayName ? d : null);
+    });
   }
 
   /** 地点搜索同样走后端，Nominatim 在国内不可达 */
@@ -193,12 +205,10 @@
     var w = center ? gcj02ToWgs84(center.lat, center.lng) : null;
     var url = GEO_SEARCH + '?q=' + encodeURIComponent(query)
       + (w ? '&lat=' + w.lat.toFixed(6) + '&lon=' + w.lon.toFixed(6) : '');
-    window.Api.json(url, { timeout: 8000 })
-      .then(function (res) {
-        var items = res && res.data && res.data.items;
-        cb(Array.isArray(items) ? items : []);
-      })
-      .catch(function () { cb(null); });
+    fetchJson(url, 8000, function (res) {
+      var items = res && res.data && res.data.items;
+      cb(Array.isArray(items) ? items : []);
+    });
   }
 
   function getCurrentLocation() {
@@ -270,7 +280,7 @@
       '<button type="button" class="map-mode-btn" id="map-mode-draw">' + ic('pencil') + ' 画地块</button>' +
       '</div>' +
       '<div class="map-search-area">' +
-      '<input type="text" id="map-search-input" autocomplete="off" placeholder="搜索地点，如「武汉大学」「金乡县」" />' +
+      '<input type="text" id="map-search-input" autocomplete="off" placeholder="搜索地点或输入地名" />' +
       '<button type="button" id="map-search-btn">搜索</button>' +
       '<button type="button" id="map-locate-btn" title="定位到当前位置">' + ic('locate') + '</button>' +
       '</div>' +
