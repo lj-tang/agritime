@@ -99,6 +99,37 @@ public class CultivationModeTest {
         ok(wmWin != null && wmWin.recommendedDate().startsWith("2027-01"),
                 "12 月查西瓜大棚应顺延到次年 1 月茬口：" + (wmWin == null ? "null" : wmWin.recommendedDate()));
 
+        // ---- 5c. 第三批：叶菜与豆类。大棚为主，温室只有豇豆登记 ----
+        String[][] batch3 = {{"C042", "豇豆", "2"}, {"C023", "菠菜", "1"},
+                {"C027", "韭菜", "1"}, {"C025", "生菜", "1"}};
+        for (String[] row : batch3) {
+            String id = row[0];
+            List<RawNode> open = ComputeStub.protocolNodes(id, Cultivation.OPEN);
+            List<RawNode> gh = ComputeStub.protocolNodes(id, Cultivation.GREENHOUSE);
+            ok(open != null && open.size() >= 6, row[1] + " 露地规程应存在");
+            ok(gh != null && gh.size() >= 5, row[1] + " 应有大棚专用规程");
+            ok(!descOf(gh, 0).equals(descOf(open, 0)), row[1] + " 大棚播种节点不应照抄露地");
+            ComputeStub.ModePlan p = ComputeStub.modePlan(id, Cultivation.GREENHOUSE);
+            ok(p != null && !p.sowMonths().isEmpty(), row[1] + " 大棚应给出棚内茬口月份");
+            if ("2".equals(row[2])) {
+                List<RawNode> fac = ComputeStub.protocolNodes(id, Cultivation.FACILITY);
+                ok(fac != null && fac.size() >= 5, row[1] + " 应有温室专用规程");
+                ok(!descOf(gh, 0).equals(descOf(fac, 0)), row[1] + " 大棚与温室茬口不能是同一段话");
+            } else {
+                ok(ComputeStub.modePlan(id, Cultivation.FACILITY) == null,
+                        row[1] + " 未登记温室规程时应返回 null，不能编一套");
+            }
+        }
+        ComputeStub.ModePlan cowGh = ComputeStub.modePlan("C042", Cultivation.GREENHOUSE);
+        ComputeStub.ModePlan cowFac = ComputeStub.modePlan("C042", Cultivation.FACILITY);
+        ok(cowGh != null && cowGh.sowMonths().contains(2), "豇豆大棚春提早应含 2 月");
+        ok(cowFac != null && cowFac.sowMonths().contains(9), "豇豆温室秋延后应含 9 月");
+        Cultivation.Window chWin = Cultivation.windowFor(
+                ComputeStub.modePlan("C027", Cultivation.GREENHOUSE).sowMonths(),
+                LocalDate.of(2026, 12, 5), "韭菜育苗");
+        ok(chWin != null && chWin.recommendedDate().startsWith("2027-03"),
+                "12 月查大棚韭菜应顺延到次年 3 月育苗茬口：" + (chWin == null ? "null" : chWin.recommendedDate()));
+
         // ---- 6. 水稻大棚育秧：继承露地本田管理，只改育秧阶段 ----
         List<RawNode> riceGh = ComputeStub.buildNodes("rice", "2026-04-10", 45.0, Cultivation.GREENHOUSE);
         ok(descOf(riceGh, 0).contains("插秧日提前30—35天") || descOf(riceGh, 0).contains("30—35天"),
