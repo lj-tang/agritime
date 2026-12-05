@@ -40,6 +40,8 @@
 
     <p class="crop-resolved-hint" id="crop-resolved-hint" hidden></p>
     <p class="crop-props-hint" id="crop-props-hint" hidden></p>
+    <!-- 栽培方式：大棚/温室/露地三套规程不能混着看，必须在页面上说清 -->
+    <p class="cultivation-hint" id="cultivation-hint" hidden></p>
 
     <section class="timeline-header" id="conclusion-card" hidden>
 
@@ -152,6 +154,8 @@
         return {
           crop: window.CropMap.buildCropParam(cropName),
           cropName: cropName,
+          // 栽培方式一路带到接口：大棚与露地是两套规程
+          plotType: p.get('plotType') || p.get('mode') || '',
           sowDate: sowDate,
           lat: lat,
           lon: lon,
@@ -171,6 +175,7 @@
         params.set('lat', String(query.lat));
         params.set('lon', String(query.lon));
         if (query.areaMu > 0) params.set('areaMu', String(query.areaMu));
+        if (query.plotType) params.set('plotType', query.plotType);
         return CONFIG.API_PATH + '?' + params.toString();
       }
 
@@ -1059,6 +1064,36 @@
               + (cp.source === 'category-rule' ? '（属性按类别推定）' : '');
           }
         }
+        // 栽培方式提示：说清这份日历是按哪种棚型排的；
+        // 没有专用参数时明确说"按露地规程"，不能让用户以为棚内参数已适配
+        if (data.cultivation) {
+          var cv = data.cultivation;
+          var cvEl = document.getElementById('cultivation-hint');
+          if (cvEl) {
+            cvEl.hidden = false;
+            var label = cv.label || (cv.mode === 'facility' ? '温室' : (cv.mode === 'greenhouse' ? '大棚' : '露地'));
+            if (cv.mode === 'open') {
+              cvEl.textContent = '露地规程：按露地栽培排期';
+              cvEl.className = 'cultivation-hint is-open';
+            } else if (cv.source === 'official') {
+              cvEl.textContent = label + '规程：' + (cv.note || '按' + label + '专用参数排期');
+              cvEl.className = 'cultivation-hint is-protected';
+            } else {
+              cvEl.textContent = label + '地块 · 暂无专用参数，以下按露地规程排期；'
+                + '棚内温度、湿度与放风需按棚型另行把握';
+              cvEl.className = 'cultivation-hint is-fallback';
+            }
+          }
+        } else if (query.plotType) {
+          var cvEl2 = document.getElementById('cultivation-hint');
+          if (cvEl2) {
+            cvEl2.hidden = false;
+            cvEl2.textContent = '已选' + (query.plotType === 'facility' ? '温室' : '大棚')
+              + '地块，但服务端未返回栽培方式参数，请以棚内实测温度为准';
+            cvEl2.className = 'cultivation-hint is-fallback';
+          }
+        }
+
         // W05：先把本地的病害排药节点读出来，再判断"是不是真的没东西可排"
         reloadSprayNodes(data);
         if (data.nodes.length === 0 && !sprayNodes.length) {

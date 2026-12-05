@@ -1,0 +1,102 @@
+package com.cropcalendar.compute;
+
+import com.cropcalendar.compute.ComputeStub.RawNode;
+import com.cropcalendar.service.crop.Cultivation;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 栽培方式因子测试。
+ *
+ * 背景：首页一直能选"大棚"，但 /api/timeline 从来没接收过这个参数，
+ * 大棚地块拿到的仍是露地规程 —— 用户指出"地块选大棚也用露天规程，显然不合理"。
+ * 本测试盯住三件事：
+ *   1) plotType 能归一到 open/greenhouse/facility，不认识的不擅自当设施；
+ *   2) 大棚与温室真是两套节点（不是同一份数据换个标签）；
+ *   3) 没有专用规程的作物必须如实 fallback，不能冒充。
+ */
+public class CultivationModeTest {
+    private static int passed = 0;
+    private static int failed = 0;
+
+    public static void main(String[] args) throws Exception {
+        // ---- 1. 归一 ----
+        ok(Cultivation.OPEN.equals(Cultivation.normalize(null)), "不传 plotType 应按露地处理");
+        ok(Cultivation.OPEN.equals(Cultivation.normalize("dryland")), "旱地应归露地");
+        ok(Cultivation.OPEN.equals(Cultivation.normalize("paddy")), "水田不并入设施");
+        ok(Cultivation.GREENHOUSE.equals(Cultivation.normalize("greenhouse")), "大棚应归一为 greenhouse");
+        ok(Cultivation.FACILITY.equals(Cultivation.normalize("facility")), "温室应归一为 facility");
+        ok(Cultivation.OPEN.equals(Cultivation.normalize("未知棚型")), "未知棚型必须退回露地，不能猜");
+
+        // ---- 2. 数据：大棚/温室各有一套，且内容不同 ----
+        Path proto = Files.isReadable(Path.of("crop-protocols.json"))
+                ? Path.of("crop-protocols.json") : Path.of("backend/crop-protocols.json");
+        ok(Files.readString(proto, StandardCharsets.UTF_8).contains("\"modes\""),
+                "规程表应含 modes 字段");
+        List<RawNode> tomatoOpen = ComputeStub.protocolNodes("tomato", Cultivation.OPEN);
+        List<RawNode> tomatoGh = ComputeStub.protocolNodes("tomato", Cultivation.GREENHOUSE);
+        List<RawNode> tomatoFac = ComputeStub.protocolNodes("tomato", Cultivation.FACILITY);
+        ok(tomatoOpen != null && tomatoOpen.size() >= 6, "番茄露地规程应存在");
+        ok(tomatoGh != null && tomatoGh.size() >= 6, "番茄应有大棚专用规程");
+        ok(tomatoFac != null && tomatoFac.size() >= 6, "番茄应有温室专用规程");
+        ok(tomatoGh != null && tomatoFac != null
+                && !descOf(tomatoGh, 45).equals(descOf(tomatoFac, 45)),
+                "大棚与温室的温度管理描述不应是同一句话");
+
+        // ---- 3. 编排：同一作物同一日期，选大棚必须换节点 ----
+        List<RawNode> asOpen = ComputeStub.buildNodes("tomato", "2026-08-20", 35.07, Cultivation.OPEN);
+        List<RawNode> asGh = ComputeStub.buildNodes("tomato", "2026-08-20", 35.07, Cultivation.GREENHOUSE);
+        List<RawNode> asFac = ComputeStub.buildNodes("tomato", "2026-08-20", 35.07, Cultivation.FACILITY);
+        ok(asGh.size() == tomatoGh.size(), "大棚排期应等于大棚节点集");
+        ok(!asOpen.isEmpty() && asGh.size() != asOpen.size() || !descOf(asGh, 45).equals(descOf(asOpen, 45)),
+                "选大棚必须真的换节点，不能只换标签");
+        ok(!descOf(asGh, 45).equals(descOf(asOpen, 45)), "大棚节点描述不应与露地相同");
+        ok(descOf(asFac, 45).contains("26—32"), "温室温度管理应含 26—32℃ 的原文参数");
+        ok(descOf(asGh, 45).contains("多层覆盖") || descOf(asGh, 45).contains("大棚+中棚+小棚"),
+                "大棚温度管理应体现多层覆盖，而不是温室的保温被");
+
+        // ---- 4. 无专用规程必须 fallback 且不冒充 ----
+        ok(ComputeStub.modePlan("wheat_winter", Cultivation.GREENHOUSE) == null,
+                "冬小麦没有大棚规程，应返回 null 而不是编一套");
+        List<RawNode> wheatGh = ComputeStub.buildNodes("wheat_winter", "2026-10-08", 35.07, Cultivation.GREENHOUSE);
+        List<RawNode> wheatOpen = ComputeStub.buildNodes("wheat_winter", "2026-10-08", 35.07, Cultivation.OPEN);
+        ok(wheatGh.size() == wheatOpen.size(), "无专用规程时应回落到露地节点集");
+
+        // ---- 5. 大棚茬口窗口：不套露地霜期，按棚内月份给推荐日 ----
+        ComputeStub.ModePlan plan = ComputeStub.modePlan("tomato", Cultivation.FACILITY);
+        ok(plan != null && plan.sowMonths().contains(8), "温室番茄茬口应含 8 月");
+        Cultivation.Window w = Cultivation.windowFor(plan.sowMonths(), LocalDate.of(2026, 12, 5), plan.source());
+        ok(w != null && LocalDate.parse(w.recommendedDate()).getYear() == 2027,
+                "12 月查温室番茄，推荐日应顺延到次年茬口而不是报不可种");
+        ok(w != null && w.recommendedDate().startsWith("2027-08"), "推荐日应落在 8 月茬口内："
+                + (w == null ? "null" : w.recommendedDate()));
+
+        // ---- 6. 水稻大棚育秧：继承露地本田管理，只改育秧阶段 ----
+        List<RawNode> riceGh = ComputeStub.buildNodes("rice", "2026-04-10", 45.0, Cultivation.GREENHOUSE);
+        ok(descOf(riceGh, 0).contains("插秧日提前30—35天") || descOf(riceGh, 0).contains("30—35天"),
+                "大棚水稻第 0 天应是倒推 30—35 天的育秧播期");
+        ok(riceGh.stream().anyMatch(n -> n.opType().equals("harvest")),
+                "大棚育秧后应保留本田的收获节点");
+
+        System.out.println("CultivationModeTest: " + passed + " PASS / " + failed + " FAIL");
+        if (failed > 0) System.exit(1);
+    }
+
+    private static String descOf(List<RawNode> nodes, int offset) {
+        if (nodes == null) return "";
+        for (RawNode n : nodes) {
+            if (n.dayOffset() == offset) return n.desc() == null ? "" : n.desc();
+        }
+        return "";
+    }
+
+    private static void ok(boolean cond, String msg) {
+        if (cond) passed++;
+        else { failed++; System.err.println("FAIL: " + msg); }
+    }
+}

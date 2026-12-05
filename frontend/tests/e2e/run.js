@@ -119,6 +119,17 @@ async function installMocks(context, state) {
       await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ code: 500, message: '服务暂时不可用' }) });
       return;
     }
+    // 大棚请求返回带 cultivation 的版本，验证日历页真的会区分棚型，
+    // 而不是把露地规程原样贴上来
+    if (pathname === '/api/timeline' && new URL(req.url()).searchParams.get('plotType') === 'greenhouse') {
+      const body = JSON.parse(JSON.stringify(TIMELINE));
+      body.cultivation = {
+        mode: 'greenhouse', label: '大棚', source: 'official',
+        note: '按大棚专用规程排期', sowMonths: [8, 9]
+      };
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+      return;
+    }
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -171,6 +182,14 @@ async function launch() {
     assert.strictEqual(nodes, 4, '时间线应渲染 4 个节点');
     assert.ok(editButtons >= 3, '具体日期节点应有改期入口');
     console.log('  ✓ 时间线渲染：' + nodes + ' 节点 / ' + editButtons + ' 个改期入口');
+
+    // 2.1 大棚：日历页必须标注棚型，不能把露地规程当棚内规程
+    await page.goto(base + '/timeline.html?crop=tomato&sowDate=2026-08-20&lat=35.07&lon=116.31&plotType=greenhouse',
+      { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#timeline .tl-node', { timeout: 10000 });
+    const cvHint = await page.locator('#cultivation-hint').textContent();
+    assert.ok(cvHint && cvHint.indexOf('大棚规程') >= 0, '大棚地块应显示大棚规程标识，实际：' + cvHint);
+    console.log('  ✓ 大棚规程标识：' + cvHint.trim().slice(0, 30));
 
     // 3. 错误态 + 重试恢复
     state.timelineFails = true;

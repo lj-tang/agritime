@@ -23,6 +23,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -163,6 +164,24 @@ public final class ComputeStub {
      * （双季稻只在华南成立，北方传 35.07 就不会多出一轮）。
      */
     public static List<RawNode> buildNodes(String cropId, String sowDate, double lat) {
+        return buildNodes(cropId, sowDate, lat, com.cropcalendar.service.crop.Cultivation.OPEN);
+    }
+
+    /**
+     * 带栽培方式的版本（大棚 / 温室 / 露地）。
+     *
+     * 有保护地专用节点集时直接用那套：它是按棚型手写的一整季茬口，
+     * 不再做「第二季平移」和多年生补节点 —— 平移会把人工排好的茬口打乱。
+     * 没有专用节点集时退回露地规程，并由上层如实标注「无大棚专用参数」，
+     * 绝不假装露地规程适用于棚里。
+     */
+    public static List<RawNode> buildNodes(String cropId, String sowDate, double lat, String mode) {
+        if (com.cropcalendar.service.crop.Cultivation.isProtected(mode)) {
+            List<RawNode> modeNodes = loadProtocols().get(modeKey(cropId, mode));
+            if (modeNodes != null && !modeNodes.isEmpty()) {
+                return modeNodes;
+            }
+        }
         List<RawNode> base = buildBaseNodes(cropId);
         return CropProperties.expand(base, CropProperties.of(cropId), lat, sowDate);
     }
@@ -714,6 +733,45 @@ public final class ComputeStub {
 
     private static volatile Map<String, ProtocolMeta> PROTOCOL_META;
 
+    /**
+     * 栽培方式元信息：一种作物在一种栽培方式下的茬口说明。
+     *
+     * @param hasNodes 是否真有专用节点集。false 时上层只能说「按露地规程排期」，
+     *                 不能把露地参数说成大棚参数。
+     * @param sowMonths 保护地茬口月份（如温室番茄秋冬茬 8—9 月），用于推荐播期；
+     *                  为空则沿用露地窗口。
+     */
+    public record ModePlan(String cropId, String mode, String label, String source,
+                           List<Integer> sowMonths, String note, boolean hasNodes) {
+    }
+
+    private static volatile Map<String, ModePlan> MODE_PLANS;
+
+    private static String modeKey(String cropId, String mode) {
+        return cropId + "|" + mode;
+    }
+
+    /**
+     * 直接取某作物某栽培方式的节点集（不做二季扩展），供上层核对与测试使用。
+     * 露地取基础节点集；保护地没有专用集时返回 null，调用方不得拿露地节点冒充。
+     */
+    public static List<RawNode> protocolNodes(String cropId, String mode) {
+        if (cropId == null) return null;
+        return loadProtocols().get(
+                com.cropcalendar.service.crop.Cultivation.isProtected(mode) ? modeKey(cropId, mode) : cropId);
+    }
+
+    /** 查某作物在某栽培方式下的茬口信息；没有登记返回 null。 */
+    public static ModePlan modePlan(String cropId, String mode) {
+        Map<String, ModePlan> plans = MODE_PLANS;
+        if (plans == null) {
+            loadProtocols();
+            plans = MODE_PLANS;
+        }
+        if (cropId == null || mode == null || plans == null) return null;
+        return plans.get(modeKey(cropId, mode));
+    }
+
     private static final ConcurrentHashMap<String, List<RawNode>> LLM_PROC_CACHE = new ConcurrentHashMap<>();
 
     /**
@@ -828,21 +886,40 @@ public final class ComputeStub {
         if (cached != null) return cached;
         synchronized (ComputeStub.class) {
             if (PROTOCOLS == null) {
-                PROTOCOLS = readProtocols("crop-protocols.json");
+                PROTOCOLS = readProtocols(resolveProtocolPath());
             }
             return PROTOCOLS;
         }
     }
 
+    /**
+     * 规程表路径：服务端 cwd 在 backend/ 时是 crop-protocols.json，
+     * 从仓库根目录跑测试时是 backend/crop-protocols.json。
+     * 写死单一路径会让测试读到空规程，测得"作物无节点"的假结论。
+     */
+    private static String resolveProtocolPath() {
+        for (String p : List.of("crop-protocols.json", "backend/crop-protocols.json",
+                AppConfig.siteRoot() + "/backend/crop-protocols.json")) {
+            try {
+                if (Files.isReadable(Path.of(p))) return p;
+            } catch (Exception ignored) {
+                // 路径非法就试下一个
+            }
+        }
+        return "crop-protocols.json";
+    }
+
     private static Map<String, List<RawNode>> readProtocols(String path) {
         Map<String, List<RawNode>> out = new LinkedHashMap<>();
         Map<String, ProtocolMeta> metas = new LinkedHashMap<>();
+        Map<String, ModePlan> plans = new LinkedHashMap<>();
         try {
             String text = Files.readString(Path.of(path), StandardCharsets.UTF_8);
             Object root = JsonParser.parse(text);
             if (!(root instanceof Map<?, ?> rootMap) || !(rootMap.get("crops") instanceof List<?> crops)) {
                 System.err.println("[compute] 规程表 " + path + " 结构不对（根节点应为对象且含 crops 数组），按空规程处理");
                 PROTOCOL_META = metas;
+                MODE_PLANS = plans;
                 return out;
             }
             for (Object c : crops) {
@@ -856,22 +933,7 @@ public final class ComputeStub {
                     System.err.println("[compute] 规程表 crop " + id + " 缺 nodes 数组，已跳过");
                     continue;
                 }
-                List<RawNode> nodes = new ArrayList<>();
-                for (Object n : list) {
-                    if (!(n instanceof Map<?, ?> node)) continue;
-                    String op = nonBlank(node.get("opType"));
-                    String title = nonBlank(node.get("title"));
-                    Double day = dayOffsetOf(node.get("dayOffset"));
-                    if (op == null || title == null || day == null) {
-                        System.err.println("[compute] 规程表 crop " + id + " 有节点缺 opType/dayOffset/title，已跳过");
-                        continue;
-                    }
-                    if (!ALLOWED_OPS.contains(op)) {
-                        System.err.println("[compute] 规程表 crop " + id + " 节点 opType 非法：" + op + "，已跳过（铁律 5）");
-                        continue;
-                    }
-                    nodes.add(new RawNode(id, op, (int) Math.rint(day), title, nonBlank(node.get("desc"))));
-                }
+                List<RawNode> nodes = readNodeList(id, list);
                 nodes.sort(Comparator.comparingInt(RawNode::dayOffset));
                 out.put(id, List.copyOf(nodes));
                 metas.put(id, new ProtocolMeta(
@@ -882,15 +944,96 @@ public final class ComputeStub {
                         textOf(crop.get("reviewStatus")),
                         nodes.size(),
                         stringList(crop.get("regions"))));
+
+                // ---- 栽培方式节点集 ----
+                // modes.<mode> 可以是「完整一套茬口」，也可以声明 base=open 在露地节点上覆盖/增删。
+                // 没有登记的栽培方式不编造，上层按「露地规程 + 明确标注」处理。
+                if (crop.get("modes") instanceof Map<?, ?> modes) {
+                    for (Map.Entry<?, ?> e : modes.entrySet()) {
+                        String rawMode = e.getKey() == null ? null : String.valueOf(e.getKey());
+                        String mode = com.cropcalendar.service.crop.Cultivation.normalize(rawMode);
+                        // 认不出的模式名不当成露地写进表里，直接跳过并提示，免得静默错配
+                        if (com.cropcalendar.service.crop.Cultivation.OPEN.equals(mode)
+                                && !"open".equalsIgnoreCase(rawMode)) {
+                            System.err.println("[compute] 规程表 crop " + id + " 有未知栽培方式：" + rawMode + "，已跳过");
+                            continue;
+                        }
+                        if (!(e.getValue() instanceof Map<?, ?> cfg)) continue;
+                        List<Object> raw = cfg.get("nodes") instanceof List<?> ml ? new ArrayList<>(ml) : List.of();
+                        List<RawNode> modeNodes;
+                        if (Boolean.TRUE.equals(cfg.get("base")) || "open".equals(cfg.get("base"))) {
+                            modeNodes = readNodeList(id, raw);
+                            modeNodes = mergeModeNodes(nodes, modeNodes, cfg.get("drop") instanceof List<?> dl ? dl : List.of());
+                        } else {
+                            modeNodes = readNodeList(id, raw);
+                        }
+                        modeNodes.sort(Comparator.comparingInt(RawNode::dayOffset));
+                        if (!modeNodes.isEmpty()) {
+                            out.put(modeKey(id, mode), List.copyOf(modeNodes));
+                        }
+                        plans.put(modeKey(id, mode), new ModePlan(
+                                id, mode,
+                                textOf(cfg.get("label")),
+                                textOf(cfg.get("source")),
+                                intList(cfg.get("sowMonths")),
+                                textOf(cfg.get("note")),
+                                !modeNodes.isEmpty()));
+                    }
+                }
             }
         } catch (Exception e) {
             System.err.println("[compute] 读取规程表 " + path + " 失败，按空规程处理（不抛异常）：" + e.getMessage());
             PROTOCOL_META = null;
+            MODE_PLANS = null;
             return new LinkedHashMap<>();
         }
         PROTOCOL_META = metas;
+        MODE_PLANS = plans;
         return out;
     }
+
+    /** 读一段节点数组，非法节点跳过（铁律 5：不因一条脏数据让整张规程表失效）。 */
+    private static List<RawNode> readNodeList(String id, List<?> list) {
+        List<RawNode> nodes = new ArrayList<>();
+        for (Object n : list) {
+            if (!(n instanceof Map<?, ?> node)) continue;
+            String op = nonBlank(node.get("opType"));
+            String title = nonBlank(node.get("title"));
+            Double day = dayOffsetOf(node.get("dayOffset"));
+            if (op == null || title == null || day == null) {
+                System.err.println("[compute] 规程表 crop " + id + " 有节点缺 opType/dayOffset/title，已跳过");
+                continue;
+            }
+            if (!ALLOWED_OPS.contains(op)) {
+                System.err.println("[compute] 规程表 crop " + id + " 节点 opType 非法：" + op + "，已跳过（铁律 5）");
+                continue;
+            }
+            nodes.add(new RawNode(id, op, (int) Math.rint(day), title, nonBlank(node.get("desc"))));
+        }
+        return nodes;
+    }
+
+    /**
+     * 在露地节点上应用保护地覆盖：同 dayOffset 的节点整条替换，新 dayOffset 插入，
+     * drop 里的 dayOffset 删除。用于「大棚育秧 + 本田管理」这类大部分相同的茬口，
+     * 避免把同一套节点抄两遍。
+     */
+    private static List<RawNode> mergeModeNodes(List<RawNode> base, List<RawNode> overlay, List<?> drop) {
+        Set<Integer> dropped = new LinkedHashSet<>();
+        for (Object d : drop) {
+            Double v = dayOffsetOf(d);
+            if (v != null) dropped.add((int) Math.rint(v));
+        }
+        Map<Integer, RawNode> byOffset = new LinkedHashMap<>();
+        for (RawNode n : base) {
+            if (!dropped.contains(n.dayOffset())) byOffset.put(n.dayOffset(), n);
+        }
+        for (RawNode n : overlay) {
+            byOffset.put(n.dayOffset(), n);
+        }
+        return new ArrayList<>(byOffset.values());
+    }
+
 
     private static String textOf(Object v) {
         return v instanceof String s ? s : "";
@@ -901,6 +1044,19 @@ public final class ComputeStub {
         List<String> out = new ArrayList<>();
         for (Object item : list) {
             if (item instanceof String s && !s.isBlank()) out.add(s);
+        }
+        return List.copyOf(out);
+    }
+
+    /** 解析 [8,9] 这类月份数组，非法值忽略。 */
+    private static List<Integer> intList(Object v) {
+        if (!(v instanceof List<?> list)) return List.of();
+        List<Integer> out = new ArrayList<>();
+        for (Object item : list) {
+            if (item instanceof Number n) {
+                int m = n.intValue();
+                if (m >= 1 && m <= 12) out.add(m);
+            }
         }
         return List.copyOf(out);
     }

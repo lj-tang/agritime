@@ -72,6 +72,7 @@ public class SowCheckHandler implements HttpHandler {
         double lat;
         double lon;
         String plotId = null;
+        String plotType = null;
         List<Map<String, Object>> records = List.of();
 
         if ("POST".equalsIgnoreCase(ex.getRequestMethod())) {
@@ -98,6 +99,7 @@ public class SowCheckHandler implements HttpHandler {
             lat = num(map.get("lat"), AppConfig.defaultLat());
             lon = num(map.get("lon"), AppConfig.defaultLon());
             plotId = HttpSupport.trimToNull(str(map.get("plotId")));
+            plotType = HttpSupport.trimToNull(str(map.get("plotType")));
             records = recordsOf(map.get("records"));
         } else {
             Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
@@ -106,6 +108,7 @@ public class SowCheckHandler implements HttpHandler {
             lat = HttpSupport.parseDouble(q.get("lat"), AppConfig.defaultLat());
             lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
             plotId = HttpSupport.trimToNull(q.get("plotId"));
+            plotType = HttpSupport.trimToNull(q.get("plotType"));
         }
 
         if (crop == null) {
@@ -157,6 +160,18 @@ public class SowCheckHandler implements HttpHandler {
         String region = AgroZone.regionOf(lat, lon);
         List<String> items = new ArrayList<>();
 
+        // ---- 0. 栽培方式：大棚/温室不是露地的替代品，霜期与播季判定必须换一套 ----
+        String mode = com.cropcalendar.service.crop.Cultivation.normalize(plotType);
+        boolean protectedMode = com.cropcalendar.service.crop.Cultivation.isProtected(mode);
+        String modeLabel = com.cropcalendar.service.crop.Cultivation.label(mode);
+        // 属性库的 cropId 是 C031 这类编号，规程表用的是 tomato 这类 id，
+        // 直接拿 props.cropId() 查会永远查不到棚型规程（实测把大棚判成 fallback）。
+        String protocolId = com.cropcalendar.service.crop.CropRegistry.protocolIdOf(standard);
+        com.cropcalendar.compute.ComputeStub.ModePlan modePlan =
+                com.cropcalendar.compute.ComputeStub.modePlan(
+                        protocolId != null ? protocolId : props.cropId(), mode);
+        boolean modeOfficial = protectedMode && modePlan != null && modePlan.hasNodes();
+
         // ---- 1. 区域是否对口 ----
         //
         // 这条不能一刀切判死：水稻的主产区写的是"华南、长江流域"，但华北有小站稻、
@@ -203,18 +218,33 @@ public class SowCheckHandler implements HttpHandler {
             // ---- 3. 播季是否对口 ----
             // 与 /api/sow-window 共用 PlantingWindow.monthsFor：推荐日和校验必须是同一套规则，
             // 否则会出现"系统推荐的日期，自己校验不通过"这种自相矛盾。
-            Set<Integer> months = PlantingWindow.monthsFor(props, lat, lon);
+            boolean modeSeason = protectedMode && modePlan != null && !modePlan.sowMonths().isEmpty();
+            Set<Integer> months = modeSeason
+                    ? new java.util.LinkedHashSet<>(modePlan.sowMonths())
+                    : PlantingWindow.monthsFor(props, lat, lon);
+            if (modeSeason && !months.contains(sow.getMonthValue())) {
+                // 棚内可以人为造温，播期本就可跨季；只说"与棚内常规茬口不同"，不判死
+                items.add(item("warn", "facility-season",
+                        "不在" + modeLabel + "常规茬口内",
+                        modeLabel + "常规茬口为 " + AgroZone.monthsText(months) + "，你选的是 "
+                                + sow.getMonthValue() + " 月。棚内温度可控，仍可安排，但要确认加温/保温能力。",
+                        "建议按棚内茬口安排；若确实要做反季节，确认夜间最低温能达到作物要求"));
+            }
             String seasonText = props.hasSowMonths()
                     ? AgroZone.monthsText(months) + "（精确播期）"
                     : "「" + props.suitableSeason() + "」（约 " + AgroZone.monthsText(months) + "）";
-            if (!months.isEmpty() && !months.contains(sow.getMonthValue())) {
+            // 保护地走上面的 facility-season 分支；这里只处理露地口径。
+            // 露地无专用茬口时，保护地也降级为提醒 —— 棚内能调温，直接判死是错的。
+            if (!modeSeason && !months.isEmpty() && !months.contains(sow.getMonthValue())) {
                 boolean nearEdge = months.contains(sow.getMonthValue() - 1) || months.contains(sow.getMonthValue() + 1)
                         || months.contains(sow.getMonthValue() + 11) || months.contains(sow.getMonthValue() - 11);
-                if (nearEdge) {
+                if (nearEdge || protectedMode) {
                     items.add(item("warn", "season-edge", "播期贴近适播窗口边缘",
-                            standard + " 的适播期是" + seasonText + "，你选的 " + sow.getMonthValue() + " 月 "
-                                    + sow.getDayOfMonth() + " 日在窗口外沿。",
-                            "窗口外沿播种风险可控，但建议加盖地膜或改用早熟品种"));
+                            standard + " 的露地适播期是" + seasonText + "，你选的 " + sow.getMonthValue() + " 月 "
+                                    + sow.getDayOfMonth() + " 日" + (nearEdge ? "在窗口外沿" : "不在窗口内")
+                                    + (protectedMode ? "；保护地可调温，仍可安排。" : "。"),
+                            protectedMode ? "棚内安排反季节生产，需确认保温与加温能力"
+                                    : "窗口外沿播种风险可控，但建议加盖地膜或改用早熟品种"));
                 } else {
                     items.add(item("block", "season-mismatch", "播期不在适播季",
                             standard + " 的适播期是" + seasonText + "，你选的是 " + sow.getMonthValue() + " 月。",
@@ -227,7 +257,10 @@ public class SowCheckHandler implements HttpHandler {
             // 喜温作物霜前收不了就是不能种；喜冷凉作物能耐轻霜，只提醒不强拦。
             // 多年生作物跳过：它的 totalDays 是"几年投产"（如苹果 3650），
             // 拿去和 187 天无霜期比毫无意义，而且春季定植本来就常安排在终霜前后。
-            if (!AgroZone.isColdHardy(props.tempRequirement())
+            // 保护地跳过霜期判定：棚内温度由覆盖、加温和放风决定，
+            // 拿"本地无霜期 187 天"去判大棚番茄能不能种，本身就是错的。
+            if (!protectedMode
+                    && !AgroZone.isColdHardy(props.tempRequirement())
                     && !"perennial".equals(props.lifespan())) {
                 int ff = AgroZone.frostFreeDays(lat);
                 boolean warm = AgroZone.isWarmLoving(props.tempRequirement());
@@ -271,7 +304,7 @@ public class SowCheckHandler implements HttpHandler {
             // ---- 5. 积温是否够 ----
             // 多年生不比：totalDays 是投产年限（苹果 3650 天），不是一季生育期
             int ff = AgroZone.frostFreeDays(lat);
-            if (total > ff && !AgroZone.isColdHardy(props.tempRequirement())
+            if (!protectedMode && total > ff && !AgroZone.isColdHardy(props.tempRequirement())
                     && !"perennial".equals(props.lifespan())) {
                 items.add(item("warn", "gdd-short", "生育期长于本地无霜期",
                         standard + " 需要 " + total + " 天，本地无霜期约 " + ff + " 天，积温可能不足以正常成熟。",
@@ -283,6 +316,16 @@ public class SowCheckHandler implements HttpHandler {
             items.add(item("ok", "suggest-window", "建议播种窗口",
                     months.isEmpty() ? "该作物未限定播季" : standard + " 适播期约 " + AgroZone.monthsText(months),
                     months.isEmpty() ? "可直接生成日历" : "点「按节气推荐」可自动填入最近的可播日期"));
+        }
+
+        if (protectedMode) {
+            String detail = modeOfficial && modePlan != null
+                    ? modeLabel + "按专用规程排期，不受露地霜期与露地播季限制"
+                        + (modePlan.note() == null || modePlan.note().isBlank() ? "" : "；" + modePlan.note())
+                    : "该作物暂无" + modeLabel + "专用规程，日历仍按露地规程排期，棚内温湿度与放风需另行把握";
+            items.add(item("ok", "facility-mode",
+                    modeLabel + "栽培", detail,
+                    modeOfficial ? "可直接生成日历" : "可生成日历，但请以棚内实际温度为准调整"));
         }
 
         // ---- 6. 茬口冲突（T19）：同地块重叠阻断、连作与跨地块农忙提醒 ----
@@ -320,7 +363,10 @@ public class SowCheckHandler implements HttpHandler {
         // 给一个可执行的替代日期：最近一个落在适播期内的日子；
         // 若地块还被上一季占着，取两者中更晚的那个 —— 早于腾地日期等于没建议
         String seasonSuggested = null;
-        Set<Integer> months = PlantingWindow.monthsFor(props, lat, lon);
+        // 建议日期也要跟着栽培方式走：大棚的"下一個合适日子"不该是露地窗口
+        Set<Integer> months = protectedMode && modePlan != null && !modePlan.sowMonths().isEmpty()
+                ? new java.util.LinkedHashSet<>(modePlan.sowMonths())
+                : PlantingWindow.monthsFor(props, lat, lon);
         if (sow != null && !months.isEmpty() && !months.contains(sow.getMonthValue())) {
             seasonSuggested = nearestSowDate(sow, months, today).toString();
         }
@@ -339,6 +385,11 @@ public class SowCheckHandler implements HttpHandler {
                 "frostFreeDays", Json.num((double) AgroZone.frostFreeDays(lat)),
                 "plotId", Json.str(plotId),
                 "plotVerdict", Json.str(plotVerdict),
+                "cultivation", Json.obj(
+                        "mode", Json.str(mode),
+                        "label", Json.str(modeLabel),
+                        "source", Json.str(!protectedMode ? "open-field"
+                                : (modeOfficial ? "official" : "fallback"))),
                 "suggestedSowDate", Json.str(suggested),
                 "items", Json.arr(js)));
     }

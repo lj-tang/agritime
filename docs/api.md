@@ -22,6 +22,7 @@
 | lat / lon | number | 否 | 纬度/经度；缺省按 35.07,116.31（华北基准）计算规程窗口，前端应尽量传真实坐标 |
 | location | string | 否 | 地点名，仅用于展示 |
 | areaMu | number | 否 | 地块面积（亩），夹取 0~100000 |
+| plotType | string | 否 | 地块种类：`dryland`（露地，默认）、`paddy`、`greenhouse`（大棚）、`facility`（温室）；温室/大棚决定用哪套规程 |
 
 POST 请求体：
 
@@ -40,6 +41,10 @@ POST 请求体：
     "dataTime": "string",
     "sowWindow": { "region": "长江以南", "months": [3, 4, 6, 7], "inWindow": true, "copy": "按长江以南常规播期（3–4、6–7 月），你填的 3 月在其内。" },
     "todayConclusion": { "nodeId": "1", "operationType": "sowing", "status": "green|yellow|red", "copy": "..." },
+    "cultivation": { "mode": "greenhouse|facility|open", "label": "大棚|温室|露地",
+                     "source": "official|fallback|open-field",
+                     "note": "该作物暂无大棚专用规程，以下按露地规程排期…",
+                     "sowMonths": [8, 9] },
     "nodes": [{
       "nodeId": "1", "nodeSeq": 1, "daysAfterSowing": 0, "date": "2026-12-05",
       "operationType": "sowing", "name": "播种育苗", "description": "...",
@@ -57,6 +62,10 @@ POST 请求体：
 「今天不在农事节点上；下一个节点「播种育苗」还有 12 天（2026-12-05）」；
 全部节点都已过去时文案为「本季农事节点已全部过去（最后节点「成熟收割」于 2026-07-28）；
 如需新一季，请调整播期后重新生成」。
+
+**栽培方式（cultivation）**：`plotType` 进入规程匹配。`source=official` 表示有大棚/温室专用节点集；
+`fallback` 表示该作物没有专用参数，日历仍按露地规程排期，前端必须如实标注（不能把露地参数当棚内参数）；
+`open-field` 即露地。未传 `plotType` 或取值无法识别时按露地处理。
 
 `operationType` 取值：`sowing`（播种）、`irrigation`（灌溉）、`fertilize`（施肥）、
 `pesticide`（打药/防治）、`harvest`（采收）、`other`（产区规程里的出苗、培土、搭架、
@@ -520,12 +529,15 @@ safetyNote / scope / source）、`needHuman`（无匹配时转人工）。
 茬口冲突校验：常识判定 + 同地块茬口 / 连作 / 跨地块农忙。
 
 ```json
-{ "crop": "小麦", "sowDate": "2026-10-10", "lat": 34.8, "lon": 114.3,
+{ "crop": "小麦", "sowDate": "2026-10-10", "lat": 34.8, "lon": 114.3, "plotType": "dryland",
   "plotId": "p1", "records": [ { "recordId": "r1", "plotId": "p1", "cropName": "玉米",
   "sowDate": "2026-06-01", "harvestDate": "2026-10-01" } ] }
 ```
 
-响应 `verdict`（ok/warn/block）+ `items[]` + `suggestedSowDate`（最早可排期）。
+响应 `verdict`（ok/warn/block）+ `items[]` + `suggestedSowDate`（最早可排期）+ `cultivation`（栽培方式与来源）。
+
+`plotType=greenhouse|facility` 时跳过露地霜期判定与露地播季阻断：棚内温度可控，用"本地无霜期 187 天"去判大棚番茄能不能种是错的。
+若该作物没有专用棚型规程，`cultivation.source=fallback`，仍按露地规程排期并如实提示。
 
 ## 17. GET /api/reminders
 

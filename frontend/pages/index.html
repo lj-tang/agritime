@@ -874,6 +874,11 @@
         main.hidden = true;
 
         var bits = [];
+        var cult = info && info.cultivation;
+        if (cult && cult.mode && cult.mode !== 'open') {
+          bits.push((cult.label || (cult.mode === 'facility' ? '温室' : '大棚')) + '茬口'
+            + (cult.source === 'fallback' ? '（无专用参数，按露地推算）' : ''));
+        }
         if (window.__geoUnresolved) bits.push('地点未解析，按默认地点估算');
         if (date) bits.push('建议 ' + fmtMD(date) + ' 播种');
         if (h.perennial) bits.push('定植后按年管理');
@@ -903,6 +908,23 @@
         }
         renderRisk();
       }
+
+      /**
+       * 切到大棚/温室后立即重算播期卡片。
+       * 不重算的话，卡片上还挂着露地推荐日（如 3 月播番茄），用户按它生成，
+       * 实际排出来的是棚内茬口，两处对不上。
+       */
+      window.__refreshSowWindowForType = function () {
+        if (!cropInput || !cropInput.value.trim()) return;
+        if (manualBox && !manualBox.hidden) return;   // 已手动指定日期，不覆盖
+        var loc = locationInput ? locationInput.value.trim() : '';
+        if (!loc) return;
+        fetchSowWindow(cropInput.value.trim(), function (err, info) {
+          if (err || !info) return;
+          applyWindowInfo(info);
+          if (info.sowDate) suggestedSowDate = info.sowDate;
+        });
+      };
 
       /**
        * 二十四节气尺。
@@ -1820,6 +1842,9 @@
         params.set('lat', String(opts.lat));
         params.set('lon', String(opts.lon));
         params.set('location', opts.location || '');
+        // 栽培方式是规程因子：不带它，大棚地块会拿到露地规程
+        var ptype = opts.plotType || currentPlotType();
+        if (ptype) params.set('plotType', ptype);
         // 从推荐页带来的地块要一路传到时间线，否则"按地块推荐"到日历就断了
         var pid = opts.plotId || window.__timelinePlotId || '';
         if (pid) params.set('plotId', pid);
@@ -1827,6 +1852,18 @@
         var area = opts.areaMu != null ? opts.areaMu : window.__timelineAreaMu;
         if (area) params.set('areaMu', String(area));
         return params.toString();
+      }
+
+      /**
+       * 当前栽培方式：关联地块的记录优先于表单选择。
+       * 只传给后端，不在这里做业务判断 —— 棚型与作物的匹配放在规程层，
+       * 前端各说各话就会重现"表单选了 compatible，接口却按露地算"的老问题。
+       */
+      function currentPlotType() {
+        var plot = currentPlot();
+        if (plot && plot.type) return plot.type;
+        var el = document.getElementById('plot-type-select');
+        return el ? el.value : '';
       }
 
       /**
@@ -1987,8 +2024,10 @@
         var lat = ll.lat, lon = ll.lon;
         var xhr = new XMLHttpRequest();
         // 积温要拉近三年归档气温，首次可能几秒，超时给宽一点；取不到会明确降级
+        var ptype = currentPlotType();
         xhr.open('GET', '/api/sow-window?crop=' + encodeURIComponent(cropName)
-          + '&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon), true);
+          + '&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon)
+          + (ptype ? '&plotType=' + encodeURIComponent(ptype) : ''), true);
         xhr.timeout = 15000;
         xhr.onload = function () {
           try {
@@ -2376,6 +2415,8 @@
           lat: lat,
           lon: lon,
           plotId: window.__timelinePlotId || null,
+          // 大棚走保护地判定：不套露地霜期，也不因为"不在露地播季"就判死
+          plotType: currentPlotType() || null,
           records: (window.MyCropsStore ? window.MyCropsStore.list() : []).map(function (r) {
             return {
               recordId: r.recordId,
@@ -2793,6 +2834,8 @@
       if (sowBrief) sowBrief.hidden = isAqua;
       if (stockField) stockField.hidden = !isAqua;
       if (isAqua) refreshStockDate();
+      // 棚型变了，播期窗口也要跟着变：大棚与露地不是同一套茬口
+      if (!isAqua && window.__refreshSowWindowForType) window.__refreshSowWindowForType();
       // 茬口那行是种地的说法，水模式换成塘口口径，位置和高度都不动，切换时版面不抽
       window.__homeAquaMode = isAqua;
       if (plotHint) {

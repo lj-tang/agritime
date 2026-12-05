@@ -79,6 +79,7 @@ public class TimelineHandler implements HttpHandler {
         double lat;
         double lon;
         double areaMu;
+        String plotType = null;
 
         if ("POST".equalsIgnoreCase(ex.getRequestMethod())) {
             String body;
@@ -103,6 +104,11 @@ public class TimelineHandler implements HttpHandler {
             cropId = str(map.get("crop"));
             sowDate = str(map.get("sowingDate"));
             areaMu = num(map.get("areaMu"), 0);
+            plotType = str(map.get("plotType"));
+            // 兼容前端传整块地块对象：plot.type
+            if (plotType == null && map.get("plot") instanceof Map<?, ?> plotObj) {
+                plotType = str(plotObj.get("type"));
+            }
             Object locObj = map.get("location");
             if (locObj instanceof Map<?, ?> loc) {
                 lat = num(loc.get("latitude"), AppConfig.defaultLat());
@@ -118,6 +124,8 @@ public class TimelineHandler implements HttpHandler {
             lat = HttpSupport.parseDouble(q.get("lat"), AppConfig.defaultLat());
             lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
             areaMu = HttpSupport.parseDouble(q.get("areaMu"), 0);
+            plotType = HttpSupport.trimToNull(q.get("plotType"));
+            if (plotType == null) plotType = HttpSupport.trimToNull(q.get("mode"));
         } else {
             HttpSupport.methodNotAllowed(ex, "只支持 GET 或 POST");
             return;
@@ -138,21 +146,40 @@ public class TimelineHandler implements HttpHandler {
         if (!(areaMu > 0)) areaMu = 0;
         if (areaMu > 100000) areaMu = 100000;
 
+        // 栽培方式：首页地块种类（大棚/温室）在这里转成规程因子。
+        // 不传或无法识别都按露地处理 —— 保守方向，不会把露地用户误送进棚内规程。
+        String mode = com.cropcalendar.service.crop.Cultivation.normalize(plotType);
+        String standardNameEarly = CropRegistry.standardName(cropId);
+        String protocolIdEarly = CropRegistry.protocolIdOf(standardNameEarly);
+        String buildCropIdEarly = protocolIdEarly != null ? protocolIdEarly : standardNameEarly;
+        ComputeStub.ModePlan modePlan = ComputeStub.modePlan(buildCropIdEarly, mode);
+
         // 播期可省略：用户只给作物和地点时，按适宜播期窗口自动取推荐日。
         // 前端新流程已经不传日期，老调用方仍可显式指定。
         // 注意：范围校验只针对「用户显式传入」的日期 —— 系统推荐的播期可能在未来
         // 几个月（如 11 月推荐水稻次年 4 月），用 30 天上限去卡它会导致默认流程全 400。
         boolean sowDateProvided = sowDate != null && !sowDate.isBlank();
         if (!sowDateProvided) {
-            CropProperties.Props wp = CropProperties.of(CropRegistry.standardName(cropId));
-            PlantingWindow.Window w = PlantingWindow.of(wp, lat, lon, AppTime.today());
-            if (w == null) {
-                HttpSupport.write(ex, 400, errJson("INVALID_INPUT",
-                        "无法推算该作物的播期，请显式提供 sowingDate"));
-                return;
+            // 保护地优先用棚内茬口月份：露地窗口的霜期约束在棚里不成立，
+            // 照搬会给出"3 月播番茄"这种与大棚实际茬口不符的推荐日。
+            com.cropcalendar.service.crop.Cultivation.Window cw =
+                    com.cropcalendar.service.crop.Cultivation.isProtected(mode) && modePlan != null
+                            ? com.cropcalendar.service.crop.Cultivation.windowFor(
+                                    modePlan.sowMonths(), AppTime.today(), modePlan.source())
+                            : null;
+            if (cw != null && cw.recommendedDate() != null) {
+                sowDate = cw.recommendedDate();
+            } else {
+                CropProperties.Props wp = CropProperties.of(standardNameEarly);
+                PlantingWindow.Window w = PlantingWindow.of(wp, lat, lon, AppTime.today());
+                if (w == null) {
+                    HttpSupport.write(ex, 400, errJson("INVALID_INPUT",
+                            "无法推算该作物的播期，请显式提供 sowingDate"));
+                    return;
+                }
+                // 本地露地难成熟的作物没有推荐日：退到参考日，仍能出日历（前端已先提示过）
+                sowDate = w.recommendedDate() != null ? w.recommendedDate() : w.fallbackDate();
             }
-            // 本地露地难成熟的作物没有推荐日：退到参考日，仍能出日历（前端已先提示过）
-            sowDate = w.recommendedDate() != null ? w.recommendedDate() : w.fallbackDate();
         }
 
         // 播期范围：近两年 ~ 未来 400 天（与 SowCheckHandler.HARD_FUTURE_DAYS 对齐）。
@@ -189,10 +216,11 @@ public class TimelineHandler implements HttpHandler {
             String protocolId = CropRegistry.protocolIdOf(standardName);
             String buildCropId = protocolId != null ? protocolId : standardName;
 
-            // 结果缓存：同作物同播期同地点同面积的重复请求直接命中，省掉冷启动拉天气
+            // 结果缓存：同作物同播期同地点同面积同栽培方式的重复请求直接命中。
+            // 栽培方式必须进 key：大棚与露地是两套节点集，混用缓存会串规程。
             String cacheKey = buildCropId + "|" + sowDate + "|"
                     + Math.round(lat * 100) / 100.0 + "|" + Math.round(lon * 100) / 100.0
-                    + "|" + areaMu + "|" + AppTime.today();
+                    + "|" + areaMu + "|" + mode + "|" + AppTime.today();
             long nowMs = System.currentTimeMillis();
             long ttlMs = Math.max(1, AppConfig.cacheTtlSeconds()) * 1000L;
             synchronized (CACHE) {
@@ -211,7 +239,7 @@ public class TimelineHandler implements HttpHandler {
             }
 
             CropProperties.Props props = CropProperties.of(buildCropId);
-            TimelineResult r = orchestrator.build(buildCropId, sowDate, lat, lon, areaMu);
+            TimelineResult r = orchestrator.build(buildCropId, sowDate, lat, lon, areaMu, mode);
 
             if (r.nodes().isEmpty()) {
                 // 大模型生成要 30 秒上下，不能同步等：先告诉前端"在生成，稍后再来"，
@@ -251,7 +279,7 @@ public class TimelineHandler implements HttpHandler {
                 return;
             }
 
-            String body = toContractJson(r, standardName, cropId, props, areaMu, sowLocal, lat, lon);
+            String body = toContractJson(r, standardName, cropId, props, areaMu, sowLocal, lat, lon, mode, modePlan);
             // 注入缓存标记（toContractJson 以 } 结尾），命中时把 false 翻成 true
             body = body.substring(0, body.length() - 1) + ",\"cached\":false}";
             synchronized (CACHE) {
@@ -271,12 +299,13 @@ public class TimelineHandler implements HttpHandler {
      * 转换成前端契约 v3 格式。
      */
     private static String toContractJson(TimelineResult r) {
-        return toContractJson(r, null, null, null, 0, null, 0, 0);
+        return toContractJson(r, null, null, null, 0, null, 0, 0, r.mode(), null);
     }
 
     private static String toContractJson(TimelineResult r, String cropName, String requestedCrop,
                                          CropProperties.Props props, double areaMu,
-                                         LocalDate sowDate, double lat, double lon) {
+                                         LocalDate sowDate, double lat, double lon,
+                                         String mode, ComputeStub.ModePlan modePlan) {
         LocalDate todayDate = AppTime.today();
         String today = todayDate.toString();
         String dataSource = mapDataSource(r.weatherStatus());
@@ -433,8 +462,16 @@ public class TimelineHandler implements HttpHandler {
                 "dataTime", dataTime != null ? Json.str(dataTime) : "null",
                 "weatherSummary", r.weatherSummary() != null ? Json.str(r.weatherSummary()) : "null",
                 "todayConclusion", todayConclusion,
+                // 栽培方式：前端据此显示「大棚规程 / 温室规程 / 露地规程」并提示是否专用
+                "cultivation", Json.obj(
+                        "mode", Json.str(r.mode()),
+                        "label", Json.str(r.modeLabel()),
+                        "source", Json.str(r.modeSource()),
+                        "note", r.modeNote() != null ? Json.str(r.modeNote()) : "null",
+                        "sowMonths", Json.arr(modePlan == null ? List.of()
+                                : modePlan.sowMonths().stream().map(String::valueOf).toList())),
                 // C1：非阻塞播期提示——作物适生区/播期窗口与用户地块的对照，不改变生成结果
-                "sowWindow", sowWindowJson(props, sowDate, lat, lon),
+                "sowWindow", sowWindowJson(props, sowDate, lat, lon, mode, modePlan),
                 "nodes", Json.arr(nodesJson),
                 "reminders", Json.arr(reminders));
     }
@@ -443,8 +480,29 @@ public class TimelineHandler implements HttpHandler {
      * 按纬度（西南看经度）挑选作物的常规播期窗口，与用户填写的播期对照。
      * 只做提示，不拦截请求：作物在非典型区域也可能试种，页面需要说明"仍按你填的日期生成"。
      */
-    private static String sowWindowJson(CropProperties.Props p, LocalDate sowDate, double lat, double lon) {
-        if (p == null || sowDate == null) return "null";
+    private static String sowWindowJson(CropProperties.Props p, LocalDate sowDate, double lat, double lon,
+                                       String mode, ComputeStub.ModePlan plan) {
+        if (sowDate == null) return "null";
+
+        // 保护地有茬口月份时，用棚内窗口对照，而不是露地窗口 ——
+        // 两者本来就不是一回事：温室番茄秋冬茬 8—9 月育苗，露地窗口是 3—4 月。
+        boolean protectedMode = com.cropcalendar.service.crop.Cultivation.isProtected(mode);
+        if (protectedMode && plan != null && plan.sowMonths() != null && !plan.sowMonths().isEmpty()) {
+            List<Integer> months = plan.sowMonths();
+            String label = plan.label() == null || plan.label().isBlank()
+                    ? com.cropcalendar.service.crop.Cultivation.label(mode) : plan.label();
+            boolean inWindow = months.contains(sowDate.getMonthValue());
+            String copy = "按" + label + "常规茬口（" + monthRange(months) + "），你填的 "
+                    + sowDate.getMonthValue() + " 月" + (inWindow ? "在其内。" : "不在窗口内，仍会按你填的日期生成。")
+                    + (plan.source() != null && !plan.source().isBlank() ? "〔依据：" + plan.source() + "〕" : "");
+            return Json.obj(
+                    "region", Json.str(label),
+                    "months", Json.arr(months.stream().map(String::valueOf).toList()),
+                    "inWindow", String.valueOf(inWindow),
+                    "precision", Json.str("researched"),
+                    "copy", Json.str(copy));
+        }
+        if (p == null) return "null";
         String region = "华北";
         List<Integer> months = p.sowMonths();
         if (lon <= 105 && lat >= 26 && lat <= 34.5 && p.hasSouthwest()) {
@@ -480,6 +538,10 @@ public class TimelineHandler implements HttpHandler {
         }
         if (!"长江以南".equals(region) && p.hasSouthMonths()) {
             copy = copy + " 南方（长江以南）窗口为 " + monthRange(p.sowMonthsSouth()) + "。";
+        }
+        if (protectedMode) {
+            // 没有专用茬口就别假装有：窗口仍是露地口径，用于提示，不当作棚内推荐
+            copy = copy + "（保护地栽培：该作物暂无大棚/温室专用茬口数据，此窗口按露地推算，仅供参考）";
         }
         return Json.obj(
                 "region", Json.str(region),

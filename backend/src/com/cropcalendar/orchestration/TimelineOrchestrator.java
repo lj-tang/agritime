@@ -74,11 +74,17 @@ public class TimelineOrchestrator {
                            String weatherIcon, String suitability, List<String> weatherFactors) {
     }
 
+    /**
+     * @param mode 栽培方式（open / greenhouse / facility）；决定用哪套规程，
+     *             以及是否受露地霜期约束。露地以外的作物没有专用规程时
+     *             必须如实标注，不能把露地参数冒充棚内参数。
+     */
     public record TimelineResult(String cropId, String sowDate, String generatedAt,
                                  String dataTime, String weatherStatus, String weatherNote,
                                  String weatherSummary,
                                  TermHint termHint, List<NodeView> nodes,
-                                 List<MarketHint> marketHints) {
+                                 List<MarketHint> marketHints,
+                                 String mode, String modeLabel, String modeSource, String modeNote) {
     }
 
     /** 内部用：天气 + 这份数据是什么时候的 */
@@ -88,13 +94,17 @@ public class TimelineOrchestrator {
     // ============================================================
 
     public TimelineResult build(String cropId, String sowDate, double lat, double lon) {
-        return build(cropId, sowDate, lat, lon, 0);
+        return build(cropId, sowDate, lat, lon, 0, com.cropcalendar.service.crop.Cultivation.OPEN);
     }
 
     /**
      * @param areaMu 地块面积（亩），用于把亩均用量换算成总面积用量；&lt;=0 表示未填
      */
     public TimelineResult build(String cropId, String sowDate, double lat, double lon, double areaMu) {
+        return build(cropId, sowDate, lat, lon, areaMu, com.cropcalendar.service.crop.Cultivation.OPEN);
+    }
+
+    public TimelineResult build(String cropId, String sowDate, double lat, double lon, double areaMu, String mode) {
         LocalDate sow;
         try {
             sow = LocalDate.parse(sowDate, DATE);
@@ -102,12 +112,32 @@ public class TimelineOrchestrator {
             throw new IllegalArgumentException("sowDate 格式应为 yyyy-MM-dd，收到：" + sowDate);
         }
 
+        String safeMode = com.cropcalendar.service.crop.Cultivation.normalize(mode);
+        String modeLabel = com.cropcalendar.service.crop.Cultivation.label(safeMode);
+        ComputeStub.ModePlan plan = ComputeStub.modePlan(cropId, safeMode);
+        boolean modeOfficial = com.cropcalendar.service.crop.Cultivation.isProtected(safeMode)
+                && plan != null && plan.hasNodes();
+        String modeSource = !com.cropcalendar.service.crop.Cultivation.isProtected(safeMode)
+                ? "open-field" : (modeOfficial ? "official" : "fallback");
+        String modeNote;
+        if (!com.cropcalendar.service.crop.Cultivation.isProtected(safeMode)) {
+            modeNote = null;
+        } else if (modeOfficial) {
+            modeNote = plan.note() != null && !plan.note().isBlank()
+                    ? plan.note()
+                    : "按" + modeLabel + "专用规程排期，棚内温湿度与放风按棚型把握";
+        } else {
+            modeNote = "该作物暂无" + modeLabel + "专用规程，以下按露地规程排期；"
+                    + "棚内温度、湿度、放风与茬口需按棚型另行把握，不能照搬露地参数";
+        }
+
         // ---- 步骤 1 收集 / 步骤 2 匹配规程 / 步骤 3 生成节点 ----
         String cropNameForGuidance = CropRegistry.standardName(cropId);
-        List<RawNode> raw = ComputeStub.buildNodes(cropId, sowDate, lat);
+        List<RawNode> raw = ComputeStub.buildNodes(cropId, sowDate, lat, safeMode);
         if (raw.isEmpty()) {
             return new TimelineResult(cropId, sowDate, AppTime.now().format(TS),
-                    null, "ok", null, null, null, List.of(), List.of());
+                    null, "ok", null, null, null, List.of(), List.of(),
+                    safeMode, modeLabel, modeSource, modeNote);
         }
 
         // 覆盖整条时间线的日期区间（两端各多留几天给节点窗口用）
@@ -193,7 +223,8 @@ public class TimelineOrchestrator {
                 fetched.window().degraded() ? "degraded" : "ok",
                 fetched.window().degraded() ? fetched.window().degradedReason() : fetched.source(),
                 weatherSummary,
-                term, nodes, market);
+                term, nodes, market,
+                safeMode, modeLabel, modeSource, modeNote);
     }
 
 

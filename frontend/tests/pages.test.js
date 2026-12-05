@@ -1123,7 +1123,7 @@ test('T07 接入：ComputeStub 按属性扩展节点，编排层传纬度', () =
   const cp = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'service', 'crop', 'CropProperties.java'));
   assert.ok(cs.includes('CropProperties.expand'), '节点生成应调用属性扩展');
   assert.ok(cs.includes('buildNodes(String cropId, String sowDate, double lat)'), '应支持带纬度调用');
-  assert.ok(orch.includes('buildNodes(cropId, sowDate, lat)'), '编排层应传纬度');
+  assert.ok(orch.includes('buildNodes(cropId, sowDate, lat'), '编排层应传纬度（含栽培方式参数）');
   assert.ok(cp.includes('perennial'), '应处理多年生');
   assert.ok(cp.includes('第二季'), '一年多熟应生成第二季节点');
 });
@@ -1234,6 +1234,57 @@ test('数据质量：规程描述具体化（带播期/月数/生育期，不空
     });
   });
   assert.ok(checked >= 380, '应检查至少 380 个模板规程，实际 ' + checked);
+});
+
+test('栽培方式：大棚/温室是独立规程，不再是"选了也白选"', () => {
+  const p = JSON.parse(read(path.resolve(__dirname, '..', '..', 'backend', 'crop-protocols.json')));
+  const byStd = {};
+  p.crops.forEach((c) => { if (c.standardName) byStd[c.standardName] = c; });
+
+  const OPS = ['sowing', 'irrigation', 'fertilize', 'pesticide', 'harvest', 'other'];
+  // 水稻的棚型用途是育秧，只登记 greenhouse；其余五种大宗棚栽作物两套都要有
+  const NEED = { '番茄': 2, '黄瓜': 2, '辣椒': 2, '茄子': 2, '草莓': 2, '水稻': 1 };
+  Object.keys(NEED).forEach((name) => {
+    const c = byStd[name];
+    assert.ok(c && c.modes, name + ' 应登记大棚/温室规程');
+    const modes = NEED[name] === 2 ? ['greenhouse', 'facility'] : ['greenhouse'];
+    modes.forEach((m) => {
+      const cfg = c.modes[m];
+      assert.ok(cfg, name + ' 缺 ' + m + ' 规程');
+      assert.ok(Array.isArray(cfg.nodes) && cfg.nodes.length >= 4,
+        name + ' 的 ' + m + ' 规程节点太少：' + (cfg.nodes || []).length);
+      assert.ok(Array.isArray(cfg.sowMonths) && cfg.sowMonths.length > 0,
+        name + ' 的 ' + m + ' 规程应给出棚内茬口月份，否则推荐播期还是露地口径');
+      assert.ok(cfg.source && cfg.source.length > 10, name + ' 的 ' + m + ' 规程应写明依据');
+      let last = -1;
+      cfg.nodes.forEach((n) => {
+        assert.ok(OPS.includes(n.opType), name + ' ' + m + ' opType 非法：' + n.opType);
+        assert.ok(n.dayOffset > last, name + ' ' + m + ' dayOffset 应严格递增');
+        last = n.dayOffset;
+        assert.ok(n.title && n.desc, name + ' ' + m + ' 节点缺标题或描述');
+        assert.ok((n.desc || '').indexOf('〔依据：') >= 0, name + ' ' + m + ' 描述应带依据');
+      });
+    });
+    if (modes.length === 2) {
+      assert.notStrictEqual(c.modes.greenhouse.nodes[0].desc, c.modes.facility.nodes[0].desc,
+        name + ' 的大棚与温室规程不能是同一段话');
+    }
+  });
+
+  // 水稻大棚是育秧：继承露地本田管理，只改前段，不能把全套节点抄一遍
+  assert.strictEqual(byStd['水稻'].modes.greenhouse.base, 'open', '水稻大棚应为育秧继承露地节点');
+
+  // 链路：首页必须把地块类型带到三个接口，否则后端仍按露地算
+  const home = read(path.resolve(__dirname, '..', 'pages', 'index.html'));
+  assert.ok(home.includes("'/api/sow-window?crop='") && home.includes("'&plotType='"),
+    '播期窗口请求应带 plotType');
+  assert.ok(home.includes('params.set(\'plotType\', ptype)'),
+    '时间线 URL 应带 plotType');
+  assert.ok(home.includes('plotType: currentPlotType()'),
+    '播期校验应带 plotType');
+  const tl = read(path.resolve(__dirname, '..', 'pages', 'timeline.html'));
+  assert.ok(tl.includes("params.set('plotType', query.plotType)") && tl.includes('cultivation-hint'),
+    '日历页应透传并展示栽培方式');
 });
 
 test('T09 渔业：接口注册与水质口径声明', () => {
