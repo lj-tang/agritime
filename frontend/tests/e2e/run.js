@@ -297,6 +297,36 @@ async function launch() {
     await aquaCtx.close();
     console.log('  ✓ 水域生成：调用产业接口并渲染阶段日历');
 
+    // 旱地填水产名也应走养殖，不被 sow-check 的"作物库没有"拦住
+    const crossCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await installMocks(crossCtx, state);
+    await crossCtx.route('**/api/aqua/species', (route) => route.fulfill({
+      status: 200, contentType: 'application/json',
+      body: JSON.stringify({ code: 0, data: { species: [
+        { id: 'grass_carp', name: '草鱼', waterType: 'fresh', waterTypeLabel: '淡水鱼' }
+      ] } })
+    }));
+    let crossAquaCalled = false, sowCheckCalled = false;
+    await crossCtx.route('**/api/industry/timeline**', (route) => {
+      crossAquaCalled = true;
+      route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
+        code: '0', data: { species: '草鱼', stockDate: '2026-12-05', stockUnit: '夏花',
+          waterTempMin: 18, waterTempMax: 30,
+          nodes: [{ status: 'ok', title: '放苗', date: '2026-12-05', dayOffset: 0, detail: '下塘' }] }
+      }) });
+    });
+    await crossCtx.route('**/api/sow-check**', (route) => { sowCheckCalled = true; route.continue(); });
+    const crossPage = await crossCtx.newPage();
+    await crossPage.goto(base + '/index.html?guest=1', { waitUntil: 'domcontentloaded' });
+    await crossPage.locator('#crop').fill('草鱼');
+    await crossPage.locator('#location').fill('山东金乡');
+    await crossPage.locator('#generate-btn').click();
+    await crossPage.waitForTimeout(500);
+    assert.ok(crossAquaCalled, '旱地填草鱼应走养殖生成，不能被"作物库没有"拦住');
+    assert.ok(!sowCheckCalled, '水产名不应走作物播期检查');
+    await crossCtx.close();
+    console.log('  ✓ 品种决定路径：旱地填草鱼直接走养殖');
+
     // 8. 插点页定位：点地图标点不应抛 Api.json undefined（首页不加载 api.js）
     const mapCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await installMocks(mapCtx, state);

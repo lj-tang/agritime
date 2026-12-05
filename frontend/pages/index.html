@@ -1051,6 +1051,8 @@
       function warmCropProtocol(name) {
         var n = (name || '').trim();
         if (!n || warmedCrops[n]) return;
+        // 水产名不该按作物预热规程（草鱼没有作物规程，白发一次 /api/timeline）
+        if ((window.__AQUA_SPECIES || []).some(function (s) { return s.name === n; })) return;
         warmedCrops[n] = true;
         var d = sowingInput && sowingInput.value;
         if (!d) {
@@ -2099,15 +2101,15 @@
         // 建议下拉还开着会盖住下面的播期结果卡片
         suggestions.classList.remove('show');
         setSuggestExpanded(false);
-        // 水域地块走养殖：同一份输入，只把产出的日历换成按阶段的生产计划
         var typeEl = document.getElementById('plot-type-select');
-        var aquatic = !!(typeEl && /^(pond|freshwater|seawater)$/.test(typeEl.value));
-        if (aquatic) {
-          if (window.__aquaGenerate) window.__aquaGenerate();
-          return;
-        }
-        if (!validate()) { setDemoBusy(false); showToast('请先补全并检查表单', 'error'); return; }
+        var aquaticPlot = !!(typeEl && /^(pond|freshwater|seawater)$/.test(typeEl.value));
         var cropName = cropInput.value.trim();
+
+        // 品种决定生成什么，不是地块类型决定 —— 农业/渔业互通：
+        // 水域地块直接走养殖；旱地填了水产名（如草鱼）也走养殖，不再拿去 sow-check
+        // 被"作物库里没有"拦住。这样同一份输入不因地块类型不同而结果割裂。
+        var goPlant = function () {
+        if (!validate()) { setDemoBusy(false); showToast('请先补全并检查表单', 'error'); return; }
         var location = locationInput.value.trim();
         // 地点不兜底：留空但关联了地块，就用地块所在地；两者都没有就停下来让用户补
         if (!location) {
@@ -2173,6 +2175,28 @@
           }
           proceed();
         });
+        };  // /goPlant
+
+        // 路由：水域地块 → 养殖；旱地但填了水产名 → 也养殖；其余 → 作物播期检查
+        var isAquaName = function (list) {
+          return (list || []).some(function (s) { return s.name === cropName; });
+        };
+        var goAqua = function () {
+          if (window.__aquaGenerate) window.__aquaGenerate();
+        };
+        if (aquaticPlot) { goAqua(); return; }
+        if (!cropName) { goPlant(); return; }
+        if (isAquaName(window.__AQUA_SPECIES)) { goAqua(); return; }
+        if (typeof window.__loadAquaSpecies === 'function' && !window.__AQUA_SPECIES) {
+          // 水产列表还没加载（用户直接打字没点候选）：加载后重判，别误拦水产
+          showGenLoading('正在识别品种…');
+          window.__loadAquaSpecies(function (list) {
+            hideGenLoading();
+            if (isAquaName(list)) goAqua(); else goPlant();
+          });
+          return;
+        }
+        goPlant();
       }
 
       form.addEventListener('submit', function (e) {
@@ -2509,6 +2533,10 @@
           });
         }
       })();
+
+      // 暴露水产列表加载给其他 IIFE：handleSubmit 要按"品种是否水产"决定生成路径，
+      // 不再由地块类型单独决定（农业/渔业互通的核心）。
+      window.__loadAquaSpecies = loadAquaSpecies;
 
       // ---- 定位只用来画地图和取天气，不往「所在地」里预填文字 ----
       function applyLocatedPlace(d) {
