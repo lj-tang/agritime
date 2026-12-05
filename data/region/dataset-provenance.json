@@ -500,5 +500,57 @@
     "status": "registered",
     "dataSourceType": "reference",
     "note": "S01 登记 DS25；消费者 S06,F04；回退：DS20/DS21 页面快照；不高频抓取"
+  },
+  {
+    "sourceName": "农业农村部·农事指导",
+    "publisher": "中华人民共和国农业农村部",
+    "sourceUrl": "https://www.moa.gov.cn/gk/nszd_1/",
+    "version": "2026",
+    "license": "政府公开信息；仅作技术参考，不替代当地农技部门意见",
+    "citation": "",
+    "acquiredDate": "2026-12-05",
+    "relatedTable": "dataset-catalog",
+    "status": "registered",
+    "dataSourceType": "reference",
+    "note": "S01 登记 DS26；消费者 P01；DS27 全国农技推广网同源转载"
+  },
+  {
+    "sourceName": "全国农技推广网·生产指导/科学施肥",
+    "publisher": "全国农业技术推广服务中心(农业农村部直属)",
+    "sourceUrl": "https://natesc.agri.cn/",
+    "version": "2026",
+    "license": "政府公开技术指导意见；注意 www.natesc.org.cn 证书不匹配，须用 natesc.agri.cn",
+    "citation": "",
+    "acquiredDate": "2026-12-05",
+    "relatedTable": "dataset-catalog",
+    "status": "registered",
+    "dataSourceType": "reference",
+    "note": "S01 登记 DS27；消费者 P01；DS26 moa.gov.cn 农事指导同源转载"
+  },
+  {
+    "sourceName": "NY/T 栽培技术规程(农业行业标准)",
+    "publisher": "农业农村部/全国标准信息公共服务平台",
+    "sourceUrl": "http://std.samr.gov.cn",
+    "version": "2026",
+    "license": "标准元数据免费查询；全文部分免费，须遵守平台条款",
+    "citation": "",
+    "acquiredDate": "2026-12-05",
+    "relatedTable": "dataset-catalog",
+    "status": "registered",
+    "dataSourceType": "reference",
+    "note": "S01 登记 DS28；消费者 P01；https://hbba.sacinfo.org.cn / http://www.aqsc.org 全文查阅"
+  },
+  {
+    "sourceName": "中国农药信息网·农药登记数据",
+    "publisher": "农业农村部农药检定所(ICAMA)",
+    "sourceUrl": "https://www.icama.cn/BasicdataSystem/pesticideRegistration/queryselect.do",
+    "version": "2026",
+    "license": "政府登记数据；用药只认登记作物×防治对象×剂量，超范围用药违规",
+    "citation": "",
+    "acquiredDate": "2026-12-05",
+    "relatedTable": "dataset-catalog",
+    "status": "registered",
+    "dataSourceType": "reference",
+    "note": "S01 登记 DS29；消费者 P01；无；用药数据不可编造，取不到就留空并标注"
   }
 ]

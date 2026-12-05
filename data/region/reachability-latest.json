@@ -6,12 +6,13 @@
   "checkedAt": "2026-11-25T16:21:57+08:00",
   "method": "curl -L -o /dev/null -s -w %{http_code} --max-time 12",
   "environment": "华为云 ECS /agritime",
-  "total": 25,
+  "total": 29,
   "summary": {
-    "可用": 19,
-    "受限": 3,
+    "可用": 21,
     "不可达": 3,
-    "服务端错误": 0
+    "受限": 3,
+    "可用（须用此域名；www.natesc.org.cn 证书不匹配不可达）": 1,
+    "可用（跳转；全文另见 hbba.sacinfo.org.cn / aqsc.org，均实测200）": 1
   },
   "items": [
     {
@@ -323,6 +324,54 @@
         "F04"
       ],
       "fallback": "DS20/DS21 页面快照；不高频抓取"
+    },
+    {
+      "id": "DS26",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/",
+      "http": "200",
+      "verdict": "可用",
+      "name": "农业农村部·农事指导",
+      "license": "政府公开信息；仅作技术参考",
+      "consumers": [
+        "P01"
+      ],
+      "fallback": "DS27 同源转载"
+    },
+    {
+      "id": "DS27",
+      "url": "https://natesc.agri.cn/",
+      "http": "200",
+      "verdict": "可用（须用此域名；www.natesc.org.cn 证书不匹配不可达）",
+      "name": "全国农技推广网·生产指导/科学施肥",
+      "license": "政府公开技术指导意见",
+      "consumers": [
+        "P01"
+      ],
+      "fallback": "DS26 moa.gov.cn 同源转载"
+    },
+    {
+      "id": "DS28",
+      "url": "http://std.samr.gov.cn",
+      "http": "301",
+      "verdict": "可用（跳转；全文另见 hbba.sacinfo.org.cn / aqsc.org，均实测200）",
+      "name": "NY/T 栽培技术规程",
+      "license": "元数据免费；全文部分免费",
+      "consumers": [
+        "P01"
+      ],
+      "fallback": "hbba.sacinfo.org.cn / aqsc.org"
+    },
+    {
+      "id": "DS29",
+      "url": "https://www.icama.cn/BasicdataSystem/pesticideRegistration/queryselect.do",
+      "http": "200",
+      "verdict": "可用",
+      "name": "中国农药信息网·农药登记数据",
+      "license": "政府登记数据；超范围用药违规",
+      "consumers": [
+        "P01"
+      ],
+      "fallback": "不可编造；取不到留空并标注"
     }
   ]
 }

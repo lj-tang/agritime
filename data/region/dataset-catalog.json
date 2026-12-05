@@ -365,6 +365,62 @@
         "F04"
       ],
       "fallback": "DS20/DS21 页面快照；不高频抓取"
+    },
+    {
+      "id": "DS26",
+      "name": "农业农村部·农事指导",
+      "publisher": "中华人民共和国农业农村部",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/",
+      "license": "政府公开信息；仅作技术参考，不替代当地农技部门意见",
+      "resolution": "篇/周更",
+      "fields": "作物/生育期/基本苗/播种量/施肥量/用药时期/病害名/温度阈值",
+      "acquisition": "HTML 列表→正文正则抽取；低频快照(每周≤1次)",
+      "consumers": [
+        "P01"
+      ],
+      "fallback": "DS27 全国农技推广网同源转载"
+    },
+    {
+      "id": "DS27",
+      "name": "全国农技推广网·生产指导/科学施肥",
+      "publisher": "全国农业技术推广服务中心(农业农村部直属)",
+      "url": "https://natesc.agri.cn/",
+      "license": "政府公开技术指导意见；注意 www.natesc.org.cn 证书不匹配，须用 natesc.agri.cn",
+      "resolution": "篇/不定期",
+      "fields": "播期/密度/播量/配方肥N-P2O5-K2O/公斤每亩/追肥时期/病虫害防控",
+      "acquisition": "HTML 正文；低频快照",
+      "consumers": [
+        "P01"
+      ],
+      "fallback": "DS26 moa.gov.cn 农事指导同源转载"
+    },
+    {
+      "id": "DS28",
+      "name": "NY/T 栽培技术规程(农业行业标准)",
+      "publisher": "农业农村部/全国标准信息公共服务平台",
+      "url": "http://std.samr.gov.cn",
+      "license": "标准元数据免费查询；全文部分免费，须遵守平台条款",
+      "resolution": "标准号级",
+      "fields": "标准号/名称/发布实施日期/起草单位/栽培技术要求",
+      "acquisition": "元数据 API/页面 + PDF 全文(有文本层才抽)",
+      "consumers": [
+        "P01"
+      ],
+      "fallback": "https://hbba.sacinfo.org.cn / http://www.aqsc.org 全文查阅"
+    },
+    {
+      "id": "DS29",
+      "name": "中国农药信息网·农药登记数据",
+      "publisher": "农业农村部农药检定所(ICAMA)",
+      "url": "https://www.icama.cn/BasicdataSystem/pesticideRegistration/queryselect.do",
+      "license": "政府登记数据；用药只认登记作物×防治对象×剂量，超范围用药违规",
+      "resolution": "登记证号级",
+      "fields": "登记证号/作物/防治对象/制剂用药量/施用方法/有效成分/毒性",
+      "acquisition": "表单查询页低频快照；只取登记范围内数据",
+      "consumers": [
+        "P01"
+      ],
+      "fallback": "无；用药数据不可编造，取不到就留空并标注"
     }
   ]
 }

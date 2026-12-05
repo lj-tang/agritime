@@ -23,3 +23,7 @@ DS22|https://www.fao.org/faostat/en/
 DS23|https://www.fishbase.se/
 DS24|https://overpass-api.de/api/interpreter
 DS25|http://www.xinfadi.com.cn/priceDetail.html
+DS26|https://www.moa.gov.cn/gk/nszd_1/
+DS27|https://natesc.agri.cn/
+DS28|http://std.samr.gov.cn
+DS29|https://www.icama.cn/BasicdataSystem/pesticideRegistration/queryselect.do
