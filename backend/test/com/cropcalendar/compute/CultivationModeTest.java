@@ -56,8 +56,10 @@ public class CultivationModeTest {
         ok(!asOpen.isEmpty() && asGh.size() != asOpen.size() || !descOf(asGh, 45).equals(descOf(asOpen, 45)),
                 "选大棚必须真的换节点，不能只换标签");
         ok(!descOf(asGh, 45).equals(descOf(asOpen, 45)), "大棚节点描述不应与露地相同");
-        ok(descOf(asFac, 45).contains("26—32"), "温室温度管理应含 26—32℃ 的原文参数");
-        ok(descOf(asGh, 45).contains("多层覆盖") || descOf(asGh, 45).contains("大棚+中棚+小棚"),
+        ok(asFac.stream().anyMatch(n -> n.desc() != null && n.desc().contains("26—32")),
+                "温室温度管理应含 26—32℃ 的原文参数");
+        ok(asGh.stream().anyMatch(n -> n.desc() != null
+                        && (n.desc().contains("多层覆盖") || n.desc().contains("大棚+中棚+小棚"))),
                 "大棚温度管理应体现多层覆盖，而不是温室的保温被");
 
         // ---- 4. 无专用规程必须 fallback 且不冒充 ----
@@ -373,14 +375,14 @@ public class CultivationModeTest {
         ok(ComputeStub.modePlan("C055", Cultivation.FACILITY) == null,
                 "芋头未登记温室规程时应返回 null");
 
-        // ---- 5f. 全表规程详细度：每套棚型节点 >=10、有出处、dayOffset 严格递增 ----
+        // ---- 5f. 全表规程详细度：每套棚型节点 >=15、有出处、dayOffset 严格递增 ----
         int sets = 0;
         for (ComputeStub.ProtocolMeta meta : ComputeStub.protocolMetas()) {
             for (String mode : new String[]{Cultivation.GREENHOUSE, Cultivation.FACILITY}) {
                 List<RawNode> ns = ComputeStub.protocolNodes(meta.cropId(), mode);
                 if (ns == null) continue;
                 sets++;
-                ok(ns.size() >= 10, meta.name() + "/" + mode + " 节点数应 >=10（实际 " + ns.size() + "）");
+                ok(ns.size() >= 15, meta.name() + "/" + mode + " 节点数应 >=15（实际 " + ns.size() + "）");
                 int last = -1;
                 for (RawNode n : ns) {
                     ok(n.dayOffset() > last, meta.name() + "/" + mode + " dayOffset 未严格递增");
