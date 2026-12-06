@@ -1248,15 +1248,17 @@ test('栽培方式：大棚/温室是独立规程，不再是"选了也白选"',
     '西瓜': 2, '甜瓜': 2, '芹菜': 2, '西葫芦': 2,
     '豇豆': 2, '菠菜': 1, '韭菜': 1, '生菜': 1,
     '苦瓜': 2, '丝瓜': 2, '莴笋': 1, '菜豆': 2,
+    '冬瓜': 2, '南瓜': 2, '花椰菜': 1, '甘蓝': 1, '紫甘蓝': 'facility',
   };
   Object.keys(NEED).forEach((name) => {
     const c = byStd[name];
     assert.ok(c && c.modes, name + ' 应登记大棚/温室规程');
-    const modes = NEED[name] === 2 ? ['greenhouse', 'facility'] : ['greenhouse'];
+    const modes = NEED[name] === 2 ? ['greenhouse', 'facility']
+      : (NEED[name] === 'facility' ? ['facility'] : ['greenhouse']);
     modes.forEach((m) => {
       const cfg = c.modes[m];
       assert.ok(cfg, name + ' 缺 ' + m + ' 规程');
-      assert.ok(Array.isArray(cfg.nodes) && cfg.nodes.length >= 4,
+      assert.ok(Array.isArray(cfg.nodes) && cfg.nodes.length >= 10,
         name + ' 的 ' + m + ' 规程节点太少：' + (cfg.nodes || []).length);
       assert.ok(Array.isArray(cfg.sowMonths) && cfg.sowMonths.length > 0,
         name + ' 的 ' + m + ' 规程应给出棚内茬口月份，否则推荐播期还是露地口径');
