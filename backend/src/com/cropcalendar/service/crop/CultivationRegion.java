@@ -27,6 +27,27 @@ public final class CultivationRegion {
         return AgroZone.isOverseas(lat, lon) ? "境外" : AgroZone.regionOf(lat, lon);
     }
 
+    /**
+     * 大区之下的亚区：只用于管理提示与风险说明，不伪造更细的茬口月份。
+     * 农业气候差异用纬度/经度 + 无霜期天数交叉判断，避免把"省界"当成气候界线。
+     */
+    public static String subZoneOf(double lat, double lon, String zone) {
+        int frost = AgroZone.frostFreeDays(lat);
+        return switch (zone == null ? "华北" : zone) {
+            case "东北" -> lat >= 46 ? "三江平原（无霜期约" + frost + "天）"
+                    : (lat >= 42 ? "松嫩平原（无霜期约" + frost + "天）" : "辽南（无霜期约" + frost + "天）");
+            case "华北" -> lat < 36 ? "黄淮（无霜期约" + frost + "天）" : "京津冀（无霜期约" + frost + "天）";
+            case "西北" -> lon < 90 ? "新疆（无霜期约" + frost + "天）"
+                    : (lat >= 40 ? "河套/河西（无霜期约" + frost + "天）" : "西北东部（无霜期约" + frost + "天）");
+            case "长江流域" -> lat >= 31 ? "江淮（无霜期约" + frost + "天）"
+                    : (lat >= 28 ? "江汉（无霜期约" + frost + "天）" : "江南（无霜期约" + frost + "天）");
+            case "华南" -> lon >= 112 ? "珠三角（无霜期约" + frost + "天）" : "粤西桂南（无霜期约" + frost + "天）";
+            case "西南" -> lat < 30 ? "四川盆地（无霜期约" + frost + "天）" : "云贵高原（无霜期约" + frost + "天）";
+            case "青藏高原" -> lat < 30 ? "藏南（无霜期约" + frost + "天）" : "青海高原（无霜期约" + frost + "天）";
+            default -> "境外·按气候带估算";
+        };
+    }
+
     public static String group(String zone) {
         if (zone == null) return "NORTH";
         return switch (zone) {

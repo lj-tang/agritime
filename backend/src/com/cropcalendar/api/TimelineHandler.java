@@ -80,6 +80,10 @@ public class TimelineHandler implements HttpHandler {
         double lon;
         double areaMu;
         String plotType = null;
+        // 地块因子：用户实测的 pH/墒情与推断土壤类型，用于给规程追加补充农事
+        Double plotPh = null;
+        Double plotMoisturePct = null;
+        String plotSoilType = null;
 
         if ("POST".equalsIgnoreCase(ex.getRequestMethod())) {
             String body;
@@ -105,6 +109,9 @@ public class TimelineHandler implements HttpHandler {
             sowDate = str(map.get("sowingDate"));
             areaMu = num(map.get("areaMu"), 0);
             plotType = str(map.get("plotType"));
+            if (map.get("ph") instanceof Number phNum) plotPh = phNum.doubleValue();
+            if (map.get("soilMoisture") instanceof Number mNum) plotMoisturePct = mNum.doubleValue() * 100;
+            plotSoilType = str(map.get("soilType"));
             // 兼容前端传整块地块对象：plot.type
             if (plotType == null && map.get("plot") instanceof Map<?, ?> plotObj) {
                 plotType = str(plotObj.get("type"));
@@ -125,6 +132,11 @@ public class TimelineHandler implements HttpHandler {
             lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
             areaMu = HttpSupport.parseDouble(q.get("areaMu"), 0);
             plotType = HttpSupport.trimToNull(q.get("plotType"));
+            plotPh = HttpSupport.parseDouble(q.get("ph"), Double.NaN);
+            if (plotPh != null && !Double.isFinite(plotPh)) plotPh = null;
+            Double sm = HttpSupport.parseDouble(q.get("soilMoisture"), Double.NaN);
+            if (sm != null && Double.isFinite(sm)) plotMoisturePct = sm <= 1 ? sm * 100 : sm;
+            plotSoilType = HttpSupport.trimToNull(q.get("soilType"));
             if (plotType == null) plotType = HttpSupport.trimToNull(q.get("mode"));
         } else {
             HttpSupport.methodNotAllowed(ex, "只支持 GET 或 POST");
@@ -222,7 +234,8 @@ public class TimelineHandler implements HttpHandler {
             // 栽培方式必须进 key：大棚与露地是两套节点集，混用缓存会串规程。
             String cacheKey = buildCropId + "|" + sowDate + "|"
                     + Math.round(lat * 100) / 100.0 + "|" + Math.round(lon * 100) / 100.0
-                    + "|" + areaMu + "|" + mode + "|" + AppTime.today();
+                    + "|" + areaMu + "|" + mode + "|" + plotPh + "|" + plotMoisturePct
+                    + "|" + plotSoilType + "|" + AppTime.today();
             long nowMs = System.currentTimeMillis();
             long ttlMs = Math.max(1, AppConfig.cacheTtlSeconds()) * 1000L;
             synchronized (CACHE) {
@@ -281,7 +294,39 @@ public class TimelineHandler implements HttpHandler {
                 return;
             }
 
-            String body = toContractJson(r, standardName, cropId, props, areaMu, sowLocal, lat, lon, mode, modePlan);
+            // 地块因子：把 pH/墒情/土壤质地/常年降水转成补充节点，
+            // 不改写作物规程本身 —— 规程答"正常怎么种"，补充节点答"你这地块还要多做什么"。
+            String subZone = com.cropcalendar.service.crop.CultivationRegion.subZoneOf(lat, lon, zone);
+            List<com.cropcalendar.service.crop.PlotFactorAdvisor.Factor> plotFactors =
+                    com.cropcalendar.service.crop.PlotFactorAdvisor.advise(
+                            new com.cropcalendar.service.crop.PlotFactorAdvisor.Input(
+                                    standardName, zone, subZone,
+                                    com.cropcalendar.service.crop.Cultivation.isProtected(mode),
+                                    plotPh, plotMoisturePct, plotSoilType, sowLocal, lat, lon));
+            List<com.cropcalendar.orchestration.TimelineOrchestrator.NodeView> merged =
+                    new ArrayList<>(r.nodes());
+            for (com.cropcalendar.service.crop.PlotFactorAdvisor.ExtraNode e
+                    : com.cropcalendar.service.crop.PlotFactorAdvisor.toNodes(plotFactors, sowLocal)) {
+                merged.add(new com.cropcalendar.orchestration.TimelineOrchestrator.NodeView(
+                        e.dayOffset(), e.date(), e.opType(), e.title(), e.desc(),
+                        "plan", "", e.desc(), "", true, "season", "", "", "", List.of()));
+            }
+            TimelineResult enriched = new TimelineResult(
+                    r.cropId(), r.sowDate(), r.generatedAt(), r.dataTime(), r.weatherStatus(),
+                    r.weatherNote(), r.weatherSummary(), r.termHint(), merged, r.marketHints(),
+                    r.mode(), r.modeLabel(), r.modeSource(), r.modeNote());
+            List<String> factorJson = new ArrayList<>();
+            for (com.cropcalendar.service.crop.PlotFactorAdvisor.Factor f : plotFactors) {
+                factorJson.add(Json.obj(
+                        "key", Json.str(f.key()),
+                        "title", Json.str(f.title()),
+                        "detail", Json.str(f.detail()),
+                        "source", Json.str(f.source()),
+                        "basis", Json.str(f.basis()),
+                        "dayOffset", Json.num((double) f.dayOffset())));
+            }
+            String body = toContractJson(enriched, standardName, cropId, props, areaMu,
+                    sowLocal, lat, lon, mode, modePlan, Json.arr(factorJson));
             // 注入缓存标记（toContractJson 以 } 结尾），命中时把 false 翻成 true
             body = body.substring(0, body.length() - 1) + ",\"cached\":false}";
             synchronized (CACHE) {
@@ -301,13 +346,14 @@ public class TimelineHandler implements HttpHandler {
      * 转换成前端契约 v3 格式。
      */
     private static String toContractJson(TimelineResult r) {
-        return toContractJson(r, null, null, null, 0, null, 0, 0, r.mode(), null);
+        return toContractJson(r, null, null, null, 0, null, 0, 0, r.mode(), null, "[]");
     }
 
     private static String toContractJson(TimelineResult r, String cropName, String requestedCrop,
                                          CropProperties.Props props, double areaMu,
                                          LocalDate sowDate, double lat, double lon,
-                                         String mode, ComputeStub.ModePlan modePlan) {
+                                         String mode, ComputeStub.ModePlan modePlan,
+                                         String plotFactorsJson) {
         LocalDate todayDate = AppTime.today();
         String today = todayDate.toString();
         String dataSource = mapDataSource(r.weatherStatus());
@@ -367,7 +413,8 @@ public class TimelineHandler implements HttpHandler {
                     // W03 劳动投入：人数/时长/工具
                     "labor", laborJson,
                     "reasons", reasons,
-                    "guidance", n.guidance() != null ? n.guidance() : "null",
+                    "guidance", n.guidance() == null || n.guidance().isBlank()
+                            ? "null" : Json.str(n.guidance()),
                     "forecastNote", String.valueOf(forecastNote),
                     "climateNormal", String.valueOf(n.climateNormal()),
                     "precision", Json.str(n.precision() == null ? "forecast" : n.precision()),
@@ -480,6 +527,9 @@ public class TimelineHandler implements HttpHandler {
                         "note", r.modeNote() != null ? Json.str(r.modeNote()) : "null",
                         "sowMonths", Json.arr(modePlan == null ? List.of()
                                 : modePlan.sowMonths().stream().map(String::valueOf).toList())),
+                "subZone", Json.str(com.cropcalendar.service.crop.CultivationRegion.subZoneOf(lat, lon,
+                        com.cropcalendar.service.crop.CultivationRegion.zoneOf(lat, lon))),
+                "plotFactors", plotFactorsJson == null ? Json.arr(List.of()) : plotFactorsJson,
                 // C1：非阻塞播期提示——作物适生区/播期窗口与用户地块的对照，不改变生成结果
                 "sowWindow", sowWindowJson(props, sowDate, lat, lon, mode, modePlan),
                 "nodes", Json.arr(nodesJson),

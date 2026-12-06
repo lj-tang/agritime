@@ -1853,6 +1853,13 @@
         // T17：面积一路带到日历，指导才能按总面积换算
         var area = opts.areaMu != null ? opts.areaMu : window.__timelineAreaMu;
         if (area) params.set('areaMu', String(area));
+        // 地块实测因子：有就传、没有就不传，后端只按已采集到的因子追加规程节点
+        var plot = pid && window.MyPlotsStore ? window.MyPlotsStore.getById(pid) : null;
+        var measured = pid && window.SensorsStore ? window.SensorsStore.measuredParams(pid) : null;
+        if (measured && measured.ph != null) params.set('ph', String(measured.ph));
+        if (measured && measured.soilMoisture != null) params.set('soilMoisture', String(measured.soilMoisture));
+        var soilType = plot && (plot.soilType || (plot.soil && plot.soil.soilType));
+        if (soilType) params.set('soilType', String(soilType));
         return params.toString();
       }
 

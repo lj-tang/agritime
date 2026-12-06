@@ -42,6 +42,7 @@
     <p class="crop-props-hint" id="crop-props-hint" hidden></p>
     <!-- 栽培方式：大棚/温室/露地三套规程不能混着看，必须在页面上说清 -->
     <p class="cultivation-hint" id="cultivation-hint" hidden></p>
+    <p class="cultivation-hint" id="plot-factor-hint" hidden></p>
 
     <section class="timeline-header" id="conclusion-card" hidden>
 
@@ -156,6 +157,9 @@
           cropName: cropName,
           // 栽培方式一路带到接口：大棚与露地是两套规程
           plotType: p.get('plotType') || p.get('mode') || '',
+          ph: p.has('ph') ? Number(p.get('ph')) : null,
+          soilMoisture: p.has('soilMoisture') ? Number(p.get('soilMoisture')) : null,
+          soilType: p.get('soilType') || '',
           sowDate: sowDate,
           lat: lat,
           lon: lon,
@@ -176,6 +180,9 @@
         params.set('lon', String(query.lon));
         if (query.areaMu > 0) params.set('areaMu', String(query.areaMu));
         if (query.plotType) params.set('plotType', query.plotType);
+        if (query.ph != null && isFinite(query.ph)) params.set('ph', String(query.ph));
+        if (query.soilMoisture != null && isFinite(query.soilMoisture)) params.set('soilMoisture', String(query.soilMoisture));
+        if (query.soilType) params.set('soilType', query.soilType);
         return CONFIG.API_PATH + '?' + params.toString();
       }
 
@@ -1094,6 +1101,22 @@
             cvEl2.textContent = '已选' + (query.plotType === 'facility' ? '温室' : '大棚')
               + '地块，但服务端未返回栽培方式参数，请以棚内实测温度为准';
             cvEl2.className = 'cultivation-hint is-fallback';
+          }
+        }
+
+        // 地块因子：pH、墒情、土壤质地、常年降水触发的补充农事，
+        // 与原规程分开显示，避免把地块提醒误当成作物权威参数
+        var pfEl = document.getElementById('plot-factor-hint');
+        if (pfEl) {
+          var fs = Array.isArray(data.plotFactors) ? data.plotFactors : [];
+          if (fs.length) {
+            pfEl.hidden = false;
+            pfEl.className = 'cultivation-hint is-protected';
+            pfEl.textContent = (data.subZone ? data.subZone + ' · ' : '')
+              + '地块因子补充 ' + fs.length + ' 项：' + fs.map(function (f) { return f.title; }).join('、')
+              + '（依据：' + fs.map(function (f) { return f.basis; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join('；') + '）';
+          } else {
+            pfEl.hidden = true;
           }
         }
 
