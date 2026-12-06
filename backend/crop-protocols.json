@@ -2304,7 +2304,140 @@
       "level": "national-official"
      }
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+     "sowMonths": [
+      3
+     ],
+     "note": "高架大棚春季提早上市，2月中旬催芽、3月初播种；地表地膜覆盖并加棚膜",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种",
+       "desc": "棚内地温达到7—8℃时播种，一般2月中旬开始催芽、3月初播种；先播种后覆膜〔依据：惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+        "url": "https://www.cnhnb.com/xt/article-113802.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "fertilize",
+       "title": "整地施基肥",
+       "desc": "选择地势平坦、土层深厚、疏松肥沃地块，深翻28—30厘米；盖地膜前一次性施入腐熟有机肥3000—4000公斤/亩、二铵20公斤、草木灰150—200公斤、尿素15—20公斤〔依据：惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+        "url": "https://www.cnhnb.com/xt/article-113802.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "other",
+       "title": "品种选择",
+       "desc": "选生育期55—120天的中早熟品种，如中薯5号、大白花、克新4号、陇薯3号、大西洋等〔依据：惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+        "url": "https://www.cnhnb.com/xt/article-113802.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "种薯处理",
+       "desc": "播前25天晾晒种薯1—3天，剔除损伤霉烂鼠咬薯；置15—18℃（不超过20℃）催芽至80%芽眼萌动；每千克种薯切40—50块、每块不小于50克；早熟品种整薯用5—10毫克/升赤霉素浸10分钟，切块用0.3—0.5毫克/升浸30分钟〔依据：惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+        "url": "https://www.cnhnb.com/xt/article-113802.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 12,
+       "opType": "other",
+       "title": "扣棚",
+       "desc": "整地完成后播前5—7天扣棚提高地温，大棚跨度6—8米，可因地制宜选用经济实用材料〔依据：惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+        "url": "https://www.cnhnb.com/xt/article-113802.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "sowing",
+       "title": "播种密度",
+       "desc": "一垄双行大行70厘米、小行30厘米、株距25—30厘米，亩4447—5336穴；大垄双行垄距80厘米、双行距25厘米、株距23—25厘米，亩3335—3625穴；等行距50—60厘米、株距30厘米，亩3706—4447穴〔依据：惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+        "url": "https://www.cnhnb.com/xt/article-113802.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "other",
+       "title": "出苗放苗",
+       "desc": "播后约25天出苗，及时破膜放苗防止膜下烫死；查苗补苗，从一穴多茎植株带土挖苗移栽，栽后浇水〔依据：惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+        "url": "https://www.cnhnb.com/xt/article-113802.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "other",
+       "title": "通风揭膜",
+       "desc": "棚温稳定15℃以上时开风口通风；25℃以上拉开两侧底部通风口；超过30℃揭去棚膜；揭膜前4—5天昼夜开大风口炼苗〔依据：惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+        "url": "https://www.cnhnb.com/xt/article-113802.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "fertilize",
+       "title": "现蕾期追肥",
+       "desc": "现蕾期和块茎膨大期及时追肥浇水；底肥不足时每亩追尿素15公斤、硫酸钾20公斤；可叶面喷磷钾肥和微量元素，旺长时用0.1%矮壮素叶面喷施控旺〔依据：惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+        "url": "https://www.cnhnb.com/xt/article-113802.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 65,
+       "opType": "pesticide",
+       "title": "病虫害防治",
+       "desc": "晚疫病用25%瑞毒霉800倍液或64%杀毒矾600倍液喷雾；环腐病采用无病种薯、小整薯播种、容器消毒和抗病品种综合防治；病毒病重在防蚜和选用抗病品种〔依据：惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+        "url": "https://www.cnhnb.com/xt/article-113802.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 85,
+       "opType": "harvest",
+       "title": "收获",
+       "desc": "马铃薯停止生长、茎叶干枯后即可收获；大棚多层覆盖主要促进春季提早上市〔依据：惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚马铃薯栽培技术》(2022-05-11)",
+        "url": "https://www.cnhnb.com/xt/article-113802.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "radish",
@@ -3607,7 +3740,130 @@
      "desc": "适时收获"
     }
    ],
-   "authoritySource": "《2018年甘薯生产技术指导意见》(全国农技推广服务中心)；https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180427_6141159.htm"
+   "authoritySource": "《2018年甘薯生产技术指导意见》(全国农技推广服务中心)；https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180427_6141159.htm",
+   "modes": {
+    "facility": {
+     "label": "大棚",
+     "source": "惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)",
+     "sowMonths": [
+      2,
+      3
+     ],
+     "note": "温室/大棚育苗，2月中旬至3月上旬排薯；本规程覆盖育苗阶段，不冒充大田栽插规程",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "other",
+       "title": "苗床准备",
+       "desc": "选地势较高、避风向阳、3—5年内未种过红薯的温室做苗床；育苗前耕翻、耙平、整细，做成长7米、宽1.2米阳畦〔依据：惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)〕",
+       "authority": {
+        "source": "惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)",
+        "url": "https://www.cnhnb.com/xt/article-100493.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "品种与种薯",
+       "desc": "根据用途选优质、高产、抗病虫害、适应性强、商品性好的品种；红薯易受病毒危害造成退化，应选健康种薯〔依据：惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)〕",
+       "authority": {
+        "source": "惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)",
+        "url": "https://www.cnhnb.com/xt/article-100493.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 2,
+       "opType": "sowing",
+       "title": "排薯",
+       "desc": "育苗时间2月中旬至3月上旬；排薯做到大小分开、头尾相对、阳面朝上、阴面朝下、上平下不平；排后浇透水，覆细土厚2—3厘米〔依据：惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)〕",
+       "authority": {
+        "source": "惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)",
+        "url": "https://www.cnhnb.com/xt/article-100493.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "温湿度管理",
+       "desc": "出芽前高温催芽、增温保温；芽出土后适当降温，中午薄膜两端通风、傍晚封闭；温度稳定20℃时日揭夜盖，床土湿度保持75%左右，见干见湿〔依据：惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)〕",
+       "authority": {
+        "source": "惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)",
+        "url": "https://www.cnhnb.com/xt/article-100493.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "other",
+       "title": "培育壮苗",
+       "desc": "床温保持25—30℃；除寒流低温雨雪天外尽量白天揭帘充分见光，晴天中午膜内不超过40℃防烧苗；随苗量增加和温度升高加大浇水量〔依据：惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)〕",
+       "authority": {
+        "source": "惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)",
+        "url": "https://www.cnhnb.com/xt/article-100493.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "other",
+       "title": "炼苗",
+       "desc": "薯苗出齐后选晴天逐步通风降温；苗高10厘米后昼夜通风，低温炼苗以适应大田栽插条件〔依据：惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)〕",
+       "authority": {
+        "source": "惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)",
+        "url": "https://www.cnhnb.com/xt/article-100493.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "harvest",
+       "title": "采苗",
+       "desc": "薯苗够标准后及时采苗；用剪剪大留小，高剪苗离床面3厘米、保留1—3个叶节，按苗床密度调整剪苗强度〔依据：惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)〕",
+       "authority": {
+        "source": "惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)",
+        "url": "https://www.cnhnb.com/xt/article-100493.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 40,
+       "opType": "fertilize",
+       "title": "剪苗后施肥",
+       "desc": "每次剪苗后施肥浇水；400平方米温室用尿素5斤加磷酸二氢钾400克，每5—7天定期喷施叶面肥〔依据：惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)〕",
+       "authority": {
+        "source": "惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)",
+        "url": "https://www.cnhnb.com/xt/article-100493.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "pesticide",
+       "title": "薯苗处理",
+       "desc": "分别用50%多菌灵500倍液或70%甲基托布津500—700倍液，外加50%辛硫磷300倍液和稀泥浆浸苗基部半小时，放阴凉处〔依据：惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)〕",
+       "authority": {
+        "source": "惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)",
+        "url": "https://www.cnhnb.com/xt/article-100493.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 60,
+       "opType": "other",
+       "title": "移栽前准备",
+       "desc": "采苗炼苗后按大田栽插计划分批出圃；本规程只登记大棚育苗阶段，大田密度与栽插期按当地露地规程执行〔依据：惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)〕",
+       "authority": {
+        "source": "惠农网农技学堂《红薯的大棚育苗技术及要点》(2021-08-27)",
+        "url": "https://www.cnhnb.com/xt/article-100493.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C014",
@@ -7740,7 +7996,151 @@
      "title": "成熟期采收",
      "desc": "分批采收"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+     "sowMonths": [
+      3
+     ],
+     "note": "南部3月上中旬、北部3月中下旬温室营养钵育苗；4月上中旬定植",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "育苗播种",
+       "desc": "温室内营养钵育苗；南部3月上中旬、北部3月中下旬播种；每667平方米移栽田需种4—5公斤，每平方米苗床播种100克；苗床含水量80%以上、土温12℃以上，白天20—25℃、夜间15—16℃；每钵点播3—4粒发芽种子，覆土1.5厘米后扣小拱棚〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "营养土配制",
+       "desc": "营养土用60%园田土、30%腐熟有机肥、10%腐熟大粪肥，加入根瘤菌肥和长效微生物复合肥混匀；营养钵直径8或10厘米、高12厘米〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 2,
+       "opType": "other",
+       "title": "种子处理与催芽",
+       "desc": "选粒大饱满无病斑干种子，用1%福尔马林浸泡20分钟杀灭炭疽病菌，清水冲洗晾干；播前2—3天常温水浸3—4小时，30℃催芽24小时至胚根破皮〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "苗期温湿度",
+       "desc": "播后至出苗白天20—25℃、夜间15—16℃；子叶展平后撤膜降温至白天15—20℃；真叶展开至定植前10天白天20—25℃促花芽分化；定植前10天炼苗白天15—20℃、夜间12—15℃；出苗后补水2—3次〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "other",
+       "title": "壮苗标准",
+       "desc": "锻炼好的壮苗株丛矮壮、根系发达、2—3片真叶，苗龄30—35天〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "fertilize",
+       "title": "整地施基肥与扣棚",
+       "desc": "选地势平坦向阳地块，每公顷施有机肥45—60吨作基肥后耕翻做畦；定植前20—25天扣棚，棚膜用量每667平方米120公斤〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "other",
+       "title": "定植",
+       "desc": "4月上中旬定植，棚内土温稳定10℃以上、夜间不低于8℃；矮生菜豆穴行距30×60厘米、亩保苗8000—10000株；蔓生菜豆畦宽1.2米双行、株距20—25厘米、亩保苗6000—8000株；开沟灌水后覆干土〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 45,
+       "opType": "other",
+       "title": "中耕与搭架",
+       "desc": "缓苗后中耕培土，定植至开花前每周中耕一次并适当培土；蔓生种茎抽出30厘米时搭人字架或立架〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "other",
+       "title": "温湿度与通风",
+       "desc": "定植后白天20—25℃、夜间15—20℃；开花期白天20℃左右、夜间15℃以上；湿度保持75%；定植后一周内不通风促缓苗，温度超过30℃中午短时通风，终霜后昼夜放底风〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 65,
+       "opType": "fertilize",
+       "title": "结荚期肥水",
+       "desc": "矮生种现蕾、蔓生种抽蔓后开始追肥灌水；结合灌水追磷酸二铵每公顷225—300公斤，7—10天灌水一次；蔓生种10—15天灌一次、追肥2—3次每次150—225公斤；可用0.01%—0.03%钼酸铵浸种或喷施促早熟〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 75,
+       "opType": "pesticide",
+       "title": "病虫害防治",
+       "desc": "开花结荚期锈病用2000—3000倍粉锈宁，灰霉病/红斑病/炭疽病用600倍75%百菌清；蚜虫用1000—1500倍40%乐果，菜青虫等用菊杀乳油或速灭杀丁〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 90,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "矮生种定植后25—35天、蔓生种35—45天开始采收；3—5天采收一次，盛荚期1—2天一次；采收过晚影响品质和后续结荚，暂不上市可在3℃保鲜〔依据：平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)〕",
+       "authority": {
+        "source": "平凉市人民政府《豆角早春塑料大棚栽培技术》(2021-02-19)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_f60c910fe31c4d94a9145c8d02a9ce6c.html",
+        "level": "municipal-official"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C042",
@@ -13681,7 +14081,130 @@
      "title": "成熟期采收",
      "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "惠农网农技学堂《大葱栽培技术》(2021-09-10)；晋中党建网《大葱定植与施肥技术》",
+     "sowMonths": [
+      3,
+      4
+     ],
+     "note": "早熟3月10—25日播种、中晚熟3月底至4月10日播种；5月下旬至6月上中旬定植",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种育苗",
+       "desc": "早熟品种3月10—25日播种，中晚熟品种3月底至4月10日播种；每100克种子需苗床35—40平方米，可移栽大田666.67平方米；撒播后覆细干土0.5厘米，盖地膜并搭小拱棚；18℃左右发芽最快，播后5—6天出苗〔依据：惠农网农技学堂《大葱栽培技术》(2021-09-10)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大葱栽培技术》(2021-09-10)",
+        "url": "https://www.cnhnb.com/xt/article-48586.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "苗床准备",
+       "desc": "苗地选前茬非葱蒜类高坑地，忌荒草地；前茬收获后深翻晒白2次并闲置20天；整地前施有机生物肥6000公斤/公顷、过磷酸钙750公斤/公顷、复合肥225—300公斤/公顷，用3%辛硫磷150公斤/公顷防地下害虫〔依据：惠农网农技学堂《大葱栽培技术》(2021-09-10)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大葱栽培技术》(2021-09-10)",
+        "url": "https://www.cnhnb.com/xt/article-48586.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "苗期管理",
+       "desc": "60%出苗后及时揭去地膜，揭膜过晚幼苗细弱；苗期浇1—2次小水防徒长；全苗期追肥3—4次，速效有机肥与复合肥交替使用，化肥浓度不超过0.5%；露根及时覆干细土〔依据：惠农网农技学堂《大葱栽培技术》(2021-09-10)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大葱栽培技术》(2021-09-10)",
+        "url": "https://www.cnhnb.com/xt/article-48586.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "other",
+       "title": "间苗与壮苗",
+       "desc": "播后30天间苗、拔草、浇水1—2次，苗距10厘米左右；1叶1心至2叶1心随水追尿素5—10公斤/亩；用苗菌灵防治1—2次；定植前控氮蹲苗促根〔依据：惠农网农技学堂《大葱栽培技术》(2021-09-10)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大葱栽培技术》(2021-09-10)",
+        "url": "https://www.cnhnb.com/xt/article-48586.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "other",
+       "title": "整地开沟",
+       "desc": "前作收获后深翻25—30厘米晒白，施优质腐熟有机肥30吨/公顷；开沟深30厘米、宽20厘米，沟距1米，沟底施基肥混匀；沟背高出沟底30厘米以上，栽植沟南北向，每20—30米开腰沟排水〔依据：惠农网农技学堂《大葱栽培技术》(2021-09-10)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大葱栽培技术》(2021-09-10)",
+        "url": "https://www.cnhnb.com/xt/article-48586.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 60,
+       "opType": "other",
+       "title": "定植",
+       "desc": "5月下旬至6月上中旬定植；大小苗分级，株距2.5—2.8厘米、行距1米，约34.5万株/公顷；栽深以不埋葱心为宜，打洞垂直插苗后轻提使根须下展，压实并浇足定根水〔依据：惠农网农技学堂《大葱栽培技术》(2021-09-10)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大葱栽培技术》(2021-09-10)",
+        "url": "https://www.cnhnb.com/xt/article-48586.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 75,
+       "opType": "fertilize",
+       "title": "基肥与追肥",
+       "desc": "中等肥力地块施氮350—450公斤/公顷、磷90—120公斤/公顷、钾300—450公斤/公顷；40%氮钾肥和全部磷肥作基肥全层撒施，余下60%氮钾肥结合培土于9月中旬和10月中下旬分2次追施〔依据：惠农网农技学堂《大葱栽培技术》(2021-09-10)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大葱栽培技术》(2021-09-10)",
+        "url": "https://www.cnhnb.com/xt/article-48586.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 90,
+       "opType": "other",
+       "title": "培土",
+       "desc": "大葱葱白旺盛生长期结合追肥分次培土，每次培土不埋心叶，促进假茎伸长；生育后期注意保持土壤湿润〔依据：惠农网农技学堂《大葱栽培技术》(2021-09-10)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大葱栽培技术》(2021-09-10)",
+        "url": "https://www.cnhnb.com/xt/article-48586.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 110,
+       "opType": "pesticide",
+       "title": "病虫害防治",
+       "desc": "紫斑病、霜霉病、软腐病可用64%杀毒矾、农用链霉素等；蚜虫、蓟马、潜叶蝇用一遍净、好年冬、蝇邦特等；斜纹夜蛾1—2龄幼虫时用透叶杀；严格掌握安全间隔期〔依据：惠农网农技学堂《大葱栽培技术》(2021-09-10)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大葱栽培技术》(2021-09-10)",
+        "url": "https://www.cnhnb.com/xt/article-48586.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 140,
+       "opType": "harvest",
+       "title": "收获",
+       "desc": "原则上封冻前收刨（小雪前后），也可视市场提前上市或越冬后芽葱上市；收刨后抖去泥土、适当晾晒，捆扎后根朝下直放于冷凉干燥处〔依据：惠农网农技学堂《大葱栽培技术》(2021-09-10)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大葱栽培技术》(2021-09-10)",
+        "url": "https://www.cnhnb.com/xt/article-48586.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C102",
@@ -14645,7 +15168,146 @@
      "title": "成熟期采收",
      "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "facility": {
+     "label": "温室",
+     "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+     "sowMonths": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "note": "保护地栽培9月至次年3月播种，供应11月至次年5月；来源为保护地口径，不细分大棚/温室参数",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种育苗",
+       "desc": "9月至次年3月可选中花、中迟芥等中晚熟品种进行保护地栽培；可直播或育苗移栽，每亩用种75—100克；育苗地选排灌方便沙壤土或壤土，最好前茬非十字花科，撒播并保持湿润〔依据：惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+        "url": "https://www.cnhnb.com/xt/article-55226.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "温度条件",
+       "desc": "种子发芽和幼苗生长适温25—30℃，叶丛生长和菜薹形成适温15—25℃；30℃以上对菜薹发育不利，15℃以下生长缓慢〔依据：惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+        "url": "https://www.cnhnb.com/xt/article-55226.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 2,
+       "opType": "other",
+       "title": "水分与土壤",
+       "desc": "喜湿润土壤，土壤最大持水量80%—90%为宜；以壤土和沙壤土为好，氮磷钾吸收比例约5.2:1:5.4，着重有机肥并适当追肥〔依据：惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+        "url": "https://www.cnhnb.com/xt/article-55226.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "other",
+       "title": "间苗与壮苗",
+       "desc": "2片真叶后间苗，避免过密徒长；苗期施速效肥2—3次，苗龄25—35天可达5片真叶；选茎粗壮、叶面积大的嫩壮苗〔依据：惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+        "url": "https://www.cnhnb.com/xt/article-55226.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "fertilize",
+       "title": "整地施肥",
+       "desc": "每亩施腐熟猪粪或堆肥3000—4000公斤、过磷酸钙25公斤，翻入土壤混匀；一般做平畦，夏季做小高畦〔依据：惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+        "url": "https://www.cnhnb.com/xt/article-55226.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "other",
+       "title": "定植",
+       "desc": "保护地栽培宜上午定植；栽苗前一天下午给苗床浇透水；早熟种行株距25×20厘米，中熟种30×22厘米，晚熟种30×30厘米；栽深以苗坨土面与畦面平或稍低1厘米为宜，栽后浇水〔依据：惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+        "url": "https://www.cnhnb.com/xt/article-55226.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 45,
+       "opType": "fertilize",
+       "title": "追肥",
+       "desc": "缓苗后3—4天追少量氮肥或鸡粪稀；现蕾抽薹时追施速效肥或人粪尿；主薹采收后重施追肥2—3次促进侧薹〔依据：惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+        "url": "https://www.cnhnb.com/xt/article-55226.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 60,
+       "opType": "irrigation",
+       "title": "水分管理",
+       "desc": "及时浇缓苗水，叶簇生长期适当控水，菜薹形成期和采收期增加浇水次数，保持土壤湿润〔依据：惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+        "url": "https://www.cnhnb.com/xt/article-55226.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 70,
+       "opType": "other",
+       "title": "中耕培土",
+       "desc": "前期株行间易生杂草，及时中耕除草；随植株生长结合中耕培土，每亩可施有机肥1000—2000公斤〔依据：惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+        "url": "https://www.cnhnb.com/xt/article-55226.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 85,
+       "opType": "pesticide",
+       "title": "病虫害防治",
+       "desc": "黑腐病选用抗病品种、避免十字花科连作、及时拔除病苗，初发病斑喷百菌清等杀菌剂；温室低温高湿时叶片、茎和花梗易发生霜霉病，注意通风降湿〔依据：惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+        "url": "https://www.cnhnb.com/xt/article-55226.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 95,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "花薹生长到与叶片顶端齐平或接近（齐口花）为适采期，采收高度15—25厘米；宜清晨采收并整理包装，保持商品性〔依据：惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芥蓝高产栽培管理技术》(2021-09-04)",
+        "url": "https://www.cnhnb.com/xt/article-55226.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C115",

@@ -316,6 +316,42 @@ public class CultivationModeTest {
                 .equals(descOf(ComputeStub.protocolNodes("C043", Cultivation.FACILITY), 0)),
                 "豌豆遮阳网棚与薄膜温室茬口不能是同一段话");
 
+        // ---- 5g5. 第十批：豆角/大葱/马铃薯/红薯育苗/芥蓝保护地 ----
+        ok(ComputeStub.protocolNodes("C041", Cultivation.GREENHOUSE).size() >= 10,
+                "豆角应有不少于 10 节点的大棚专用规程");
+        ok(ComputeStub.modePlan("C041", Cultivation.FACILITY) == null,
+                "豆角未登记温室规程时应返回 null");
+        ok(ComputeStub.modePlan("C041", Cultivation.GREENHOUSE).sowMonths().contains(3),
+                "豆角大棚早春茬应含 3 月育苗");
+
+        ok(ComputeStub.protocolNodes("C101", Cultivation.GREENHOUSE).size() >= 10,
+                "大葱应有不少于 10 节点的大棚育苗规程");
+        ok(ComputeStub.modePlan("C101", Cultivation.FACILITY) == null,
+                "大葱未登记温室规程时应返回 null");
+        ok(ComputeStub.modePlan("C101", Cultivation.GREENHOUSE).sowMonths().contains(3),
+                "大葱大棚育苗应含 3 月");
+
+        ok(ComputeStub.protocolNodes("potato", Cultivation.GREENHOUSE).size() >= 10,
+                "马铃薯应有不少于 10 节点的大棚专用规程");
+        ok(ComputeStub.modePlan("potato", Cultivation.FACILITY) == null,
+                "马铃薯未登记温室规程时应返回 null");
+        ok(ComputeStub.modePlan("potato", Cultivation.GREENHOUSE).sowMonths().contains(3),
+                "马铃薯大棚早春茬应含 3 月播种");
+
+        ok(ComputeStub.protocolNodes("C012", Cultivation.FACILITY).size() >= 10,
+                "红薯应有不少于 10 节点的温室育苗规程");
+        ok(ComputeStub.modePlan("C012", Cultivation.GREENHOUSE) == null,
+                "红薯未登记大棚规程时应返回 null");
+        ok(ComputeStub.modePlan("C012", Cultivation.FACILITY).sowMonths().contains(2),
+                "红薯温室育苗应含 2 月");
+
+        ok(ComputeStub.protocolNodes("C114", Cultivation.FACILITY).size() >= 10,
+                "芥蓝应有不少于 10 节点的保护地规程");
+        ok(ComputeStub.modePlan("C114", Cultivation.GREENHOUSE) == null,
+                "芥蓝未登记大棚规程时应返回 null");
+        ok(ComputeStub.modePlan("C114", Cultivation.FACILITY).sowMonths().contains(9),
+                "芥蓝保护地秋茬应含 9 月");
+
         // ---- 5f. 全表规程详细度：每套棚型节点 >=10、有出处、dayOffset 严格递增 ----
         int sets = 0;
         for (ComputeStub.ProtocolMeta meta : ComputeStub.protocolMetas()) {
@@ -333,7 +369,7 @@ public class CultivationModeTest {
                         meta.name() + "/" + mode + " 每个节点都应带依据");
             }
         }
-        ok(sets >= 57, "至少应有 57 套棚型节点集（实际 " + sets + "）");
+        ok(sets >= 62, "至少应有 62 套棚型节点集（实际 " + sets + "）");
 
         // ---- 6. 水稻大棚育秧：继承露地本田管理，只改育秧阶段 ----
         List<RawNode> riceGh = ComputeStub.buildNodes("rice", "2026-04-10", 45.0, Cultivation.GREENHOUSE);
