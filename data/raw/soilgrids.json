@@ -1,0 +1,938 @@
+{
+ "version": "1.0",
+ "generatedAt": "2026-12-06T16:36:15+08:00",
+ "source": "ISRIC SoilGrids v2 REST",
+ "sourceUrl": "https://www.isric.org/explore/soilgrids",
+ "license": "CC BY 4.0",
+ "note": "0—30 cm 三深度均值；单位与原始层一致，不可直接混用。",
+ "points": [
+  {
+   "name": "北京",
+   "latitude": 39.9042,
+   "longitude": 116.4074,
+   "sourceUrl": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=116.4074&lat=39.9042&value=mean&property=bdod&property=clay&property=sand&property=silt&property=soc&property=phh2o&depth=0-5cm&depth=5-15cm&depth=15-30cm",
+   "layers": [
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "15-30cm",
+     "mean": null
+    }
+   ]
+  },
+  {
+   "name": "哈尔滨",
+   "latitude": 45.8038,
+   "longitude": 126.5349,
+   "sourceUrl": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=126.5349&lat=45.8038&value=mean&property=bdod&property=clay&property=sand&property=silt&property=soc&property=phh2o&depth=0-5cm&depth=5-15cm&depth=15-30cm",
+   "layers": [
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "15-30cm",
+     "mean": null
+    }
+   ]
+  },
+  {
+   "name": "上海",
+   "latitude": 31.2304,
+   "longitude": 121.4737,
+   "sourceUrl": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=121.4737&lat=31.2304&value=mean&property=bdod&property=clay&property=sand&property=silt&property=soc&property=phh2o&depth=0-5cm&depth=5-15cm&depth=15-30cm",
+   "layers": [
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "15-30cm",
+     "mean": null
+    }
+   ]
+  },
+  {
+   "name": "武汉",
+   "latitude": 30.5928,
+   "longitude": 114.3055,
+   "sourceUrl": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=114.3055&lat=30.5928&value=mean&property=bdod&property=clay&property=sand&property=silt&property=soc&property=phh2o&depth=0-5cm&depth=5-15cm&depth=15-30cm",
+   "layers": [
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "15-30cm",
+     "mean": null
+    }
+   ]
+  },
+  {
+   "name": "广州",
+   "latitude": 23.1291,
+   "longitude": 113.2644,
+   "sourceUrl": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=113.2644&lat=23.1291&value=mean&property=bdod&property=clay&property=sand&property=silt&property=soc&property=phh2o&depth=0-5cm&depth=5-15cm&depth=15-30cm",
+   "layers": [
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "15-30cm",
+     "mean": null
+    }
+   ]
+  },
+  {
+   "name": "成都",
+   "latitude": 30.5728,
+   "longitude": 104.0668,
+   "sourceUrl": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=104.0668&lat=30.5728&value=mean&property=bdod&property=clay&property=sand&property=silt&property=soc&property=phh2o&depth=0-5cm&depth=5-15cm&depth=15-30cm",
+   "layers": [
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "15-30cm",
+     "mean": null
+    }
+   ]
+  },
+  {
+   "name": "乌鲁木齐",
+   "latitude": 43.8256,
+   "longitude": 87.6168,
+   "sourceUrl": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=87.6168&lat=43.8256&value=mean&property=bdod&property=clay&property=sand&property=silt&property=soc&property=phh2o&depth=0-5cm&depth=5-15cm&depth=15-30cm",
+   "layers": [
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "15-30cm",
+     "mean": null
+    }
+   ]
+  },
+  {
+   "name": "兰州",
+   "latitude": 36.0611,
+   "longitude": 103.8343,
+   "sourceUrl": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=103.8343&lat=36.0611&value=mean&property=bdod&property=clay&property=sand&property=silt&property=soc&property=phh2o&depth=0-5cm&depth=5-15cm&depth=15-30cm",
+   "layers": [
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "bdod",
+     "unit": "cg/cm³",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "clay",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "phh2o",
+     "unit": "pH*10",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "sand",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "silt",
+     "unit": "g/kg",
+     "depth": "15-30cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "0-5cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "5-15cm",
+     "mean": null
+    },
+    {
+     "property": "soc",
+     "unit": "dg/kg",
+     "depth": "15-30cm",
+     "mean": null
+    }
+   ]
+  }
+ ]
+}

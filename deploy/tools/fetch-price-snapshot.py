@@ -3,16 +3,14 @@
 
 只从公开页面接口取当日数据，每日不超过一次；不做高频抓取。
 输出字段严格带 market / variety / priceDate / source / sourceUrl / capturedAt。
+使用标准库 urllib，避免额外依赖。
 """
 import json
 import sys
 import time
+import urllib.parse
+import urllib.request
 from datetime import datetime
-
-try:
-    import requests
-except ImportError:
-    sys.exit("需要 requests")
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/agritime"
 OUT = f"{ROOT}/data/price/snapshots.json"
@@ -21,7 +19,7 @@ PAGE = "http://www.xinfadi.com.cn/priceDetail.html"
 HEADERS = {
     "Content-Type": "application/x-www-form-urlencoded",
     "Referer": PAGE,
-    "User-Agent": "Mozilla/5.0 (compatible; agritime-price-snapshot/1.0)",
+    "User-Agent": "agritime-price-snapshot/1.0",
 }
 KEYWORDS = [
     "草鱼", "鲤鱼", "鲫鱼", "鲢鱼", "大白菜", "土豆", "猪肉", "鸡蛋",
@@ -31,14 +29,13 @@ KEYWORDS = [
 
 rows = []
 raw_count = 0
-for page in range(1, 5):  # 最多 4 页 × 100 条；总量 400 条，足够覆盖相关品种
+for page in range(1, 5):
     try:
-        r = requests.post(API, headers=HEADERS,
-                          data={"current": page, "limit": 100,
-                                "prodCatid": "", "prodPcatid": ""},
-                          timeout=20)
-        r.raise_for_status()
-        body = r.json()
+        data = urllib.parse.urlencode({"current": page, "limit": 100,
+                                       "prodCatid": "", "prodPcatid": ""}).encode("utf-8")
+        req = urllib.request.Request(API, data=data, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=20) as r:
+            body = json.loads(r.read().decode("utf-8", errors="replace"))
     except Exception as e:
         print("抓取失败，保留已取数据：", e, file=sys.stderr)
         break
@@ -48,9 +45,8 @@ for page in range(1, 5):  # 最多 4 页 × 100 条；总量 400 条，足够覆
         name = str(x.get("prodName") or "").strip()
         if not name:
             continue
-        avg = x.get("avgPrice")
         try:
-            avg = float(avg)
+            avg = float(x.get("avgPrice"))
         except (TypeError, ValueError):
             continue
         unit = str(x.get("unitInfo") or "").strip()
@@ -73,9 +69,8 @@ for page in range(1, 5):  # 最多 4 页 × 100 条；总量 400 条，足够覆
         })
     if len(items) < 100:
         break
-    time.sleep(0.8)  # 礼貌间隔
+    time.sleep(0.8)
 
-# 优先项目相关品种；不足则用当天前若干条，避免空快照
 picked = [r for r in rows if any(k in r["variety"] for k in KEYWORDS)]
 seen = set()
 uniq = []

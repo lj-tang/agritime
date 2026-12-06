@@ -1,0 +1,43 @@
+{
+ "generatedAt": "2026-12-06T16:57:54+08:00",
+ "root": "E:/Projects/CodeArts/agritime",
+ "sources": [
+  {
+   "name": "MOA 政府信息公开技术意见",
+   "license": "政府公开数据",
+   "url": "https://www.moa.gov.cn/gk/nszd_1/",
+   "fetched": 709,
+   "failed": 0,
+   "output": "data/raw/moa-docs.json",
+   "note": "URL .. 规范化后重试，全部成功"
+  },
+  {
+   "name": "Open-Meteo 历史气象",
+   "license": "CC BY 4.0",
+   "url": "https://open-meteo.com/",
+   "rows": 2928,
+   "output": "data/raw/precipitation.json"
+  },
+  {
+   "name": "ISRIC SoilGrids v2",
+   "license": "CC BY 4.0",
+   "url": "https://www.isric.org/explore/soilgrids",
+   "layers": 144,
+   "output": "data/raw/soilgrids.json"
+  },
+  {
+   "name": "OWID 渔业/水产生产（FAO FishStat）",
+   "license": "CC BY 4.0",
+   "url": "https://ourworldindata.org/fish-and-overfishing",
+   "rows": 130,
+   "output": "data/raw/fishery-production.json"
+  },
+  {
+   "name": "北京新发地批发市场价格",
+   "license": "页面数据，仅参考",
+   "url": "http://www.xinfadi.com.cn/priceDetail.html",
+   "rows": 38,
+   "output": "data/price/snapshots.json"
+  }
+ ]
+}

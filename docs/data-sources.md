@@ -123,3 +123,23 @@
 | 某商业农业数据接口（未授权转载） | 未知第三方 | 许可不明确，无法确认允许再利用，按合规红线拒绝引入 |
 
 该拒绝记录在 `data/region/dataset-provenance.json` 中以 `status: "rejected"` 登记，对应数据未写入任何数据表。
+
+---
+
+## 四、2026-12-06 公开数据补充采集
+
+| 类别 | 来源 | 输出 | 许可 |
+|---|---|---|---|
+| 农事规程/技术意见 | 农业农村部政府信息公开栏目 | `data/raw/moa-docs.json`（709 篇） | 政府公开数据 |
+| 气象 | Open-Meteo Archive API | `data/raw/precipitation.json`（8 点 × 365 天） | CC BY 4.0 |
+| 土壤 | ISRIC SoilGrids v2 | `data/raw/soilgrids.json`（8 点 × 3 深度 × 6 属性） | CC BY 4.0 |
+| 渔业 | OWID / FAO FishStat | `data/raw/fishery-production.json`（中国+全球 65 年） | CC BY 4.0 |
+| 价格 | 北京新发地公开价格页 | `data/price/snapshots.json`（低频快照） | 页面数据，仅参考 |
+
+采集器与完整说明见：
+
+- `deploy/tools/crawl-public-data.py`
+- `deploy/tools/fetch-price-snapshot.py`
+- `docs/公开数据采集说明-2026-12-06.md`
+
+新增来源已登记到 `data/region/dataset-provenance.json`；采集清单在 `data/raw/collection-manifest.json`。
