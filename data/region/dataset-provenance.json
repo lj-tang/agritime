@@ -596,5 +596,49 @@
   "relatedTable": "raw-fishery-production",
   "status": "registered",
   "dataSourceType": "cache"
+ },
+ {
+  "sourceName": "高温期间水产养殖生产管理技术要点",
+  "publisher": "农业农村部渔业渔政管理局",
+  "sourceUrl": "https://ny.nanning.gov.cn/ggbmfw/syjs/nyjs/t6395691.html",
+  "version": "2025",
+  "license": "政府公开数据",
+  "acquiredDate": "2026-12-06",
+  "relatedTable": "aquaculture-species",
+  "status": "registered",
+  "dataSourceType": "cache"
+ },
+ {
+  "sourceName": "南美白对虾养殖技术要点",
+  "publisher": "农业农村部",
+  "sourceUrl": "http://yyj.moa.gov.cn/kjzl/201904/t20190419_6209741.htm",
+  "version": "2005",
+  "license": "政府公开数据",
+  "acquiredDate": "2026-12-06",
+  "relatedTable": "aquaculture-species",
+  "status": "registered",
+  "dataSourceType": "cache"
+ },
+ {
+  "sourceName": "四大家鱼混养技术问答",
+  "publisher": "江西省农业农村厅",
+  "sourceUrl": "https://nync.jiangxi.gov.cn/jxsnynct/snbk/content/content_1909863054068076544.html",
+  "version": "2025",
+  "license": "政府公开数据",
+  "acquiredDate": "2026-12-06",
+  "relatedTable": "aquaculture-species",
+  "status": "registered",
+  "dataSourceType": "cache"
+ },
+ {
+  "sourceName": "大黄鱼健康养殖技术",
+  "publisher": "霞浦县人民政府",
+  "sourceUrl": "https://www.xiapu.gov.cn/xpyyaizhcxzq/yyscaifzq/yzjszn/202510/t20251023_2406092.htm",
+  "version": "2025",
+  "license": "政府公开数据",
+  "acquiredDate": "2026-12-06",
+  "relatedTable": "aquaculture-species",
+  "status": "registered",
+  "dataSourceType": "cache"
  }
 ]

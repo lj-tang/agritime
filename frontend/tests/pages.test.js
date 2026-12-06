@@ -1232,20 +1232,26 @@ test('T04 节点提醒：可设置、可删除、有倒计时', () => {
 });
 
 // ---------------- T09 渔业试点 ----------------
-test('T09 渔业：3 个品类且阶段覆盖放苗/投喂/换水/捕捞', () => {
+test('T09 渔业：50 品种均有 12+ 节点规程且逐节点带来源', () => {
   const lib = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'industries', 'aquaculture', 'species.json')));
   assert.ok(Array.isArray(lib.species));
-  assert.ok(lib.species.length >= 3, '至少 3 个品类，实际 ' + lib.species.length);
+  assert.ok(lib.species.length >= 50, '至少 50 个品种，实际 ' + lib.species.length);
   const ops = new Set();
   lib.species.forEach((s) => {
-    assert.ok(s.name && s.stages.length >= 4, s.name + ' 阶段过少');
+    assert.ok(s.name && s.stages.length >= 10, s.name + ' 阶段过少');
     assert.ok(typeof s.waterTempMin === 'number' && typeof s.waterTempMax === 'number', s.name + ' 缺水温区间');
     s.stages.forEach((st) => {
       ops.add(st.opType);
-      ['dayOffset', 'opType', 'title', 'detail'].forEach((k) => assert.ok(st[k] !== undefined, s.name + ' 阶段缺 ' + k));
+      ['dayOffset', 'opType', 'title', 'detail', 'source'].forEach((k) => assert.ok(st[k] !== undefined, s.name + ' 阶段缺 ' + k));
+      assert.ok(st.authority && st.authority.source, s.name + ' 阶段缺 authority');
     });
   });
   ['stock', 'feed', 'water', 'harvest'].forEach((k) => assert.ok(ops.has(k), '缺少 ' + k + ' 阶段'));
+  const byId = {};
+  lib.species.forEach((s) => { byId[s.id] = s; });
+  assert.ok(byId.white_shrimp.stages.some((st) => st.detail.includes('5—6万尾/亩')), '南美白对虾应保留权威放苗密度');
+  assert.ok(byId.turbot.stages.some((st) => st.detail.includes('15—18℃')), '大菱鲆应保留权威适温');
+  assert.ok(byId.grass_carp.stages.some((st) => st.detail.includes('70%—80%')), '四大家鱼应保留混养比例');
   // 阶段必须按 dayOffset 递增：47 个品种曾把"起捕"写成第30天却排在第90天后面，
   // 后端按数组顺序生成日历，导致时间倒流。
   lib.species.forEach((s) => {
