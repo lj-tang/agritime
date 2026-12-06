@@ -201,11 +201,11 @@ test('数据一致性：400 作物显示名统一，旧产地/茬口示例保留
   assert.ok(garlic.nameAliases.includes('山东金乡大蒜'), '金乡产地示例应保留在别名里');
 });
 
-test('品种画像：59 作物有亚种/类型与诚实置信度，不拆规程', () => {
+test('品种画像：62 作物有亚种/类型与诚实置信度，不拆规程', () => {
   const p = JSON.parse(read(path.resolve(__dirname, '..', '..', 'backend', 'crop-protocols.json')));
   const v = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'variety-profiles.json')));
   const profiles = v.profiles || {};
-  assert.equal(Object.keys(profiles).length, 59, '应为已补强的 59 作物建立品种画像');
+  assert.equal(Object.keys(profiles).length, 62, '应为已补强的 62 作物建立品种画像');
   Object.keys(profiles).forEach((id) => {
     const x = profiles[id];
     assert.ok(x.name && x.level && Array.isArray(x.types), id + ' 品种画像结构不完整');
@@ -216,6 +216,8 @@ test('品种画像：59 作物有亚种/类型与诚实置信度，不拆规程'
   assert.ok(profiles.rice.types.includes('籼稻') && profiles.rice.types.includes('粳稻'), '水稻应区分籼/粳');
   assert.equal(profiles.C207.confidence, 'unknown', '苦参查不到品种级资料应标 unknown');
   assert.ok(profiles.C275.types.includes('紫花苜蓿'), '苜蓿应区分紫花/黄花等类型');
+  assert.ok(profiles.C016.cultivars.includes('云烟87'), '烟草应保留权威通知中的品种分档');
+  assert.ok(profiles.C056.types.includes('铁棍山药'), '山药应列出权威指导中的特色类型');
   const byId = {};
   p.crops.forEach((c) => { byId[c.cropId] = c; });
   Object.keys(profiles).forEach((id) => {
