@@ -1230,8 +1230,8 @@
       }
 
       function localAllCrops() {
-        // CROP_LIST_ALL 是标准品种表；CROPS 里是带产地前缀的示范条目（"山东金乡大蒜"），
-        // 只适合做定位示例，不适合当品种名让用户挑
+        // CROP_LIST_ALL 与 /api/crops 都是标准品种表；产地/茬口示例（如旧名"山东金乡大蒜"）
+        // 已统一到 nameAliases，不再作为候选品种名展示
         if (window.CropMap && window.CropMap.CROP_LIST_ALL) {
           return window.CropMap.CROP_LIST_ALL.map(function (c) { return c.name; });
         }

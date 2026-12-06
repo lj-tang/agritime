@@ -110,8 +110,8 @@ public final class CropRegistry {
                         for (Object o : crops) {
                             if (!(o instanceof Map<?, ?> c)) continue;
                             String id = str(c.get("cropId"));
-                            // standardName 是 V5 新增字段；老数据只有 name（如「山东金乡大蒜」），
-                            // 用 name 兜底但去掉产地前缀，避免把"山东金乡大蒜"当成标准名。
+                            // name 已统一为 standardName；老数据兜底时仍去掉产地前缀，
+                            // 避免把「山东金乡大蒜」这类历史示例名当成标准名。
                             String std = str(c.get("standardName"));
                             if (std == null) std = stripOrigin(str(c.get("name")));
                             if (id != null && std != null) {

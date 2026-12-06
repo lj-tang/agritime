@@ -186,6 +186,21 @@ test('速度：常见作物进本地规程库（免大模型），且带来源�
   assert.ok(llm.includes('temperature') && llm.includes('0.3'), '温度应降到 0.3，输出更稳定');
 });
 
+test('数据一致性：400 作物显示名统一，旧产地/茬口示例保留为别名', () => {
+  const p = JSON.parse(read(path.resolve(__dirname, '..', '..', 'backend', 'crop-protocols.json')));
+  assert.equal(p.crops.length, 400, '规程库应恰好 400 作物');
+  p.crops.forEach((c) => {
+    assert.ok(c.name && c.standardName, c.cropId + ' 缺显示名或标准名');
+    assert.equal(c.name, c.standardName, c.cropId + ' 显示名应等于标准名');
+    assert.ok(!/[（(]/.test(c.name), c.cropId + ' 显示名不应残留产地/茬口括号示例：' + c.name);
+  });
+  const withAliases = p.crops.filter((c) => Array.isArray(c.nameAliases) && c.nameAliases.length);
+  assert.ok(withAliases.length >= 11, '旧示例名应保留为 nameAliases');
+  const garlic = p.crops.find((c) => c.cropId === 'dry_garlic');
+  assert.equal(garlic.name, '大蒜', '大蒜显示名应统一为标准名');
+  assert.ok(garlic.nameAliases.includes('山东金乡大蒜'), '金乡产地示例应保留在别名里');
+});
+
 test('农艺判断：精确播期 + 霜期/越冬拦截，不排出冬天里的夏天作物', () => {
   const props = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'properties.json')));
   const want = {

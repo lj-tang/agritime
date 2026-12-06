@@ -1,10 +1,12 @@
 {
  "version": "0.5.0",
  "comment": "作物栽培规程表（契约①的数据载体）。opType 只能是 sowing/irrigation/fertilize/pesticide/harvest/other，dayOffset 相对播种日递增（0 = 播种当天），reviewStatus=pending_review 的内容须经农技复核后才算事实（铁律 8）。 ｜ V0.5.0：data/init.sql 的 crop_procedure 种子数据（400 作物 × 8 节点）全量导入，与原有 13 个人工规程合并；并用 data/crop-base/crop-schedule.json 的产区示范规程替换非手工作物的节点（产区名记入 regions，emergence/other 归入 other）；原表无播种节点，导入时统一补 dayOffset=0 的 sowing 节点；原表 job_type 与 job_name 曾大面积错位（705 行），opType 以 job_name 语义为准。生成脚本：deploy/tools/gen-protocols-from-initsql.py。",
+ "nameNormalizedAt": "2026-12-06T17:40:50+08:00",
+ "nameNormalization": "name = standardName = properties.displayName；旧名保留在 nameAliases",
  "crops": [
   {
    "cropId": "dry_garlic",
-   "name": "山东金乡大蒜",
+   "name": "大蒜",
    "source": "惠农网《大蒜几月份上市》与金乡大蒜生育期研究（9 月下旬~10 月中旬秋播，翌年 5 月下旬~6 月中旬收获，全生育期 220~260 天；返青 3 月上旬、蒜薹 4 月、鳞茎膨大 5 月）",
    "reviewStatus": "pending_review",
    "nodes": [
@@ -63,11 +65,15 @@
      "desc": "5 月下旬~6 月中旬，假茎变软、下部叶枯黄即可收，避开雨天"
     }
    ],
-   "standardName": "大蒜"
+   "standardName": "大蒜",
+   "nameAliases": [
+    "山东金乡大蒜"
+   ],
+   "nameNote": "原名「山东金乡大蒜」含产地或茬口示例，已统一显示为标准作物名「大蒜」；原名保留在 nameAliases 与 alias.json，cropId 不变。"
   },
   {
    "cropId": "wheat_winter",
-   "name": "冬小麦",
+   "name": "小麦",
    "source": "全国农业专业学位研究生教育指导委员会《小麦的生长周期及各阶段形态》（华北冬麦 10 月上中旬播种，返青 2 月下旬~3 月上旬，拔节 4 月上中旬，抽穗 4 月下旬~5 月上旬，灌浆 5 月中旬，成熟 6 月中下旬，全生育期 220~270 天）",
    "reviewStatus": "pending_review",
    "nodes": [
@@ -336,11 +342,15 @@
      }
     }
    ],
-   "standardName": "小麦"
+   "standardName": "小麦",
+   "nameAliases": [
+    "冬小麦"
+   ],
+   "nameNote": "原名「冬小麦」含产地或茬口示例，已统一显示为标准作物名「小麦」；原名保留在 nameAliases 与 alias.json，cropId 不变。"
   },
   {
    "cropId": "corn_summer",
-   "name": "夏玉米",
+   "name": "玉米",
    "source": "公开栽培资料综合（夏玉米 100~120 天；出苗、拔节、大喇叭口、抽雄、灌浆、成熟六个关键期）",
    "reviewStatus": "pending_review",
    "nodes": [
@@ -609,7 +619,11 @@
      }
     }
    ],
-   "standardName": "玉米"
+   "standardName": "玉米",
+   "nameAliases": [
+    "夏玉米"
+   ],
+   "nameNote": "原名「夏玉米」含产地或茬口示例，已统一显示为标准作物名「玉米」；原名保留在 nameAliases 与 alias.json，cropId 不变。"
   },
   {
    "cropId": "rice",
@@ -1337,7 +1351,7 @@
   },
   {
    "cropId": "tomato",
-   "name": "番茄（露地）",
+   "name": "番茄",
    "standardName": "番茄",
    "source": "厦门市地方标准《番茄露地栽培技术规范》DB3502/T 004（1月中下旬播种、2月中下旬定植；定植后浇定根水与缓苗水；第一穗果膨大追高氮高钾复合肥15kg/亩；第二穗果采收追高钾复合肥20kg/亩；果实转色分批采收）",
    "reviewStatus": "pending_review",
@@ -1901,11 +1915,15 @@
       }
      ]
     }
-   }
+   },
+   "nameAliases": [
+    "番茄（露地）"
+   ],
+   "nameNote": "原名「番茄（露地）」含产地或茬口示例，已统一显示为标准作物名「番茄」；原名保留在 nameAliases 与 alias.json，cropId 不变。"
   },
   {
    "cropId": "cucumber",
-   "name": "黄瓜（露地）",
+   "name": "黄瓜",
    "standardName": "黄瓜",
    "source": "镇赉县/巴彦淖尔《黄瓜夏季栽培管理技术要点》与岳阳市农业农村局《瓜类蔬菜栽培》（5~7月直播；全生育期追肥3~4次；夏季播后45~60天、春季65~75天始收；结瓜后每10~15天追肥一次）",
    "reviewStatus": "pending_review",
@@ -2415,11 +2433,15 @@
       }
      ]
     }
-   }
+   },
+   "nameAliases": [
+    "黄瓜（露地）"
+   ],
+   "nameNote": "原名「黄瓜（露地）」含产地或茬口示例，已统一显示为标准作物名「黄瓜」；原名保留在 nameAliases 与 alias.json，cropId 不变。"
   },
   {
    "cropId": "chili_pepper",
-   "name": "辣椒（露地）",
+   "name": "辣椒",
    "standardName": "辣椒",
    "source": "中椒网《辣椒及其露地的种植栽培技术》与甘肃《无公害茄子辣椒栽培技术》（苗龄30~50天定植；定植后7天追提苗肥5~10kg/亩，15天后再追7~8kg；盛花期每15~20天追10kg；开花到果实成熟25~40天）",
    "reviewStatus": "pending_review",
@@ -2917,11 +2939,15 @@
       }
      ]
     }
-   }
+   },
+   "nameAliases": [
+    "辣椒（露地）"
+   ],
+   "nameNote": "原名「辣椒（露地）」含产地或茬口示例，已统一显示为标准作物名「辣椒」；原名保留在 nameAliases 与 alias.json，cropId 不变。"
   },
   {
    "cropId": "eggplant",
-   "name": "茄子（露地）",
+   "name": "茄子",
    "standardName": "茄子",
    "source": "甘肃《无公害茄子辣椒栽培技术》（苗龄40~45天定植；移栽后7天追肥3~5kg/亩，15天后追7~8kg；盛花期每15~20天追10kg；开花后20~30天采收，果皮光亮时为佳）",
    "reviewStatus": "pending_review",
@@ -3353,11 +3379,15 @@
       }
      ]
     }
-   }
+   },
+   "nameAliases": [
+    "茄子（露地）"
+   ],
+   "nameNote": "原名「茄子（露地）」含产地或茬口示例，已统一显示为标准作物名「茄子」；原名保留在 nameAliases 与 alias.json，cropId 不变。"
   },
   {
    "cropId": "chinese_cabbage",
-   "name": "大白菜（秋播）",
+   "name": "大白菜",
    "standardName": "大白菜",
    "source": "科普中国《青蒜、马铃薯、青玉米、大白菜套种》与安徽农网、晋中太谷大白菜轻简化栽培（8月上中旬育苗、苗龄约20天定植；播后25天追稀粪水+尿素；莲座期与结球期追肥；包心结实后分期采收）",
    "reviewStatus": "pending_review",
@@ -3824,11 +3854,15 @@
       }
      ]
     }
-   }
+   },
+   "nameAliases": [
+    "大白菜（秋播）"
+   ],
+   "nameNote": "原名「大白菜（秋播）」含产地或茬口示例，已统一显示为标准作物名「大白菜」；原名保留在 nameAliases 与 alias.json，cropId 不变。"
   },
   {
    "cropId": "potato",
-   "name": "马铃薯（春播）",
+   "name": "马铃薯",
    "standardName": "马铃薯",
    "source": "晋中太谷马铃薯栽培技术、安徽农网拱棚马铃薯与科普中国（种薯切块催芽后播种；追肥结合浇水5~8次；初花期追膨大肥；收获前15天停水，80%植株枯黄后杀秧一周收获）",
    "reviewStatus": "pending_review",
@@ -4274,11 +4308,15 @@
       }
      ]
     }
-   }
+   },
+   "nameAliases": [
+    "马铃薯（春播）"
+   ],
+   "nameNote": "原名「马铃薯（春播）」含产地或茬口示例，已统一显示为标准作物名「马铃薯」；原名保留在 nameAliases 与 alias.json，cropId 不变。"
   },
   {
    "cropId": "radish",
-   "name": "萝卜（露地）",
+   "name": "萝卜",
    "standardName": "萝卜",
    "source": "公开栽培资料综合（生长期60~80天，根径2~3cm时采收；苗期追薄氮肥，肉质根膨大期增施钾肥并均匀供水）",
    "reviewStatus": "pending_review",
@@ -4761,11 +4799,15 @@
       }
      ]
     }
-   }
+   },
+   "nameAliases": [
+    "萝卜（露地）"
+   ],
+   "nameNote": "原名「萝卜（露地）」含产地或茬口示例，已统一显示为标准作物名「萝卜」；原名保留在 nameAliases 与 alias.json，cropId 不变。"
   },
   {
    "cropId": "watermelon",
-   "name": "西瓜（露地）",
+   "name": "西瓜",
    "standardName": "西瓜",
    "source": "上海奉贤《露地西瓜如何高产》与广西农科院西甜瓜栽培要点（团棵期5叶追三元复合肥10~15kg；落花后7天追尿素15~20kg+钾肥10~15kg；幼瓜碗口大追尿素10kg+钾肥10kg；开花后28~35天成熟，播后80~95天采收）",
    "reviewStatus": "pending_review",
@@ -5188,7 +5230,11 @@
       }
      ]
     }
-   }
+   },
+   "nameAliases": [
+    "西瓜（露地）"
+   ],
+   "nameNote": "原名「西瓜（露地）」含产地或茬口示例，已统一显示为标准作物名「西瓜」；原名保留在 nameAliases 与 alias.json，cropId 不变。"
   },
   {
    "cropId": "C005",
