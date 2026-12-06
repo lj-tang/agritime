@@ -282,6 +282,40 @@ public class CultivationModeTest {
         ok(ComputeStub.modePlan("C028", Cultivation.FACILITY).sowMonths().contains(11),
                 "蒜苗温室秋冬茬应含 11 月");
 
+        // ---- 5g4. 第九批：苋菜/茼蒿/生姜/豌豆（豌豆双模式） ----
+        ok(ComputeStub.protocolNodes("C049", Cultivation.GREENHOUSE).size() >= 10,
+                "苋菜应有不少于 10 节点的大棚专用规程");
+        ok(ComputeStub.modePlan("C049", Cultivation.FACILITY) == null,
+                "苋菜未登记温室规程时应返回 null");
+        ok(ComputeStub.modePlan("C049", Cultivation.GREENHOUSE).sowMonths().contains(2),
+                "苋菜大棚早春茬应含 2 月");
+
+        ok(ComputeStub.protocolNodes("C050", Cultivation.FACILITY).size() >= 10,
+                "茼蒿应有不少于 10 节点的温室专用规程");
+        ok(ComputeStub.modePlan("C050", Cultivation.GREENHOUSE) == null,
+                "茼蒿未登记大棚规程时应返回 null");
+        ok(ComputeStub.modePlan("C050", Cultivation.FACILITY).sowMonths().contains(12),
+                "茼蒿温室茬应含 12 月");
+
+        ok(ComputeStub.protocolNodes("C057", Cultivation.GREENHOUSE).size() >= 10,
+                "生姜应有不少于 10 节点的大棚专用规程");
+        ok(ComputeStub.modePlan("C057", Cultivation.FACILITY) == null,
+                "生姜未登记温室规程时应返回 null");
+        ok(ComputeStub.modePlan("C057", Cultivation.GREENHOUSE).sowMonths().contains(5),
+                "生姜大棚秋延迟应含 5 月播种");
+
+        ok(ComputeStub.protocolNodes("C043", Cultivation.GREENHOUSE).size() >= 10,
+                "豌豆应有不少于 10 节点的大棚/遮阳网棚规程");
+        ok(ComputeStub.protocolNodes("C043", Cultivation.FACILITY).size() >= 10,
+                "豌豆应有不少于 10 节点的薄膜温室规程");
+        ok(ComputeStub.modePlan("C043", Cultivation.GREENHOUSE).sowMonths().contains(8),
+                "豌豆遮阳网棚秋播应含 8 月");
+        ok(ComputeStub.modePlan("C043", Cultivation.FACILITY).sowMonths().contains(10),
+                "豌豆薄膜温室冬播应含 10 月");
+        ok(!descOf(ComputeStub.protocolNodes("C043", Cultivation.GREENHOUSE), 0)
+                .equals(descOf(ComputeStub.protocolNodes("C043", Cultivation.FACILITY), 0)),
+                "豌豆遮阳网棚与薄膜温室茬口不能是同一段话");
+
         // ---- 5f. 全表规程详细度：每套棚型节点 >=10、有出处、dayOffset 严格递增 ----
         int sets = 0;
         for (ComputeStub.ProtocolMeta meta : ComputeStub.protocolMetas()) {
@@ -299,7 +333,7 @@ public class CultivationModeTest {
                         meta.name() + "/" + mode + " 每个节点都应带依据");
             }
         }
-        ok(sets >= 52, "至少应有 52 套棚型节点集（实际 " + sets + "）");
+        ok(sets >= 57, "至少应有 57 套棚型节点集（实际 " + sets + "）");
 
         // ---- 6. 水稻大棚育秧：继承露地本田管理，只改育秧阶段 ----
         List<RawNode> riceGh = ComputeStub.buildNodes("rice", "2026-04-10", 45.0, Cultivation.GREENHOUSE);

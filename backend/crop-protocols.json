@@ -8116,7 +8116,254 @@
      "desc": "播后约90天（全生育期约110天）按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
-   "authoritySource": "《2019年豌豆生产技术指导意见》(全国农技推广服务中心)；https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177386.htm"
+   "authoritySource": "《2019年豌豆生产技术指导意见》(全国农技推广服务中心)；https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177386.htm",
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+     "sowMonths": [
+      5,
+      8
+     ],
+     "note": "遮阳网棚秋播8月上旬—8月底、10月1日前收获；夏播5月中旬—6月中旬、7月上旬收获",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种",
+       "desc": "遮阳网棚秋播8月上旬至8月底，10月1日前收获；夏播5月中旬至6月中旬，7月上旬收获〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "播种密度",
+       "desc": "播种方式以条播最优；点播行距35厘米、株距10厘米，每穴2—3粒；撒播亩用种15—20千克〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 2,
+       "opType": "fertilize",
+       "title": "整地施肥",
+       "desc": "整地时每亩施厩肥约1000千克；播种时将45%三元复合肥20千克或钙镁磷肥25千克撒入播种沟〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 3,
+       "opType": "other",
+       "title": "作墒播种",
+       "desc": "墒沟宽30厘米、墒面宽1.5米，播幅宽0.15米、空幅宽0.25米；播后覆细土，每亩播种粒数3.7万—4.3万粒〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "pesticide",
+       "title": "化学除草",
+       "desc": "播后苗前每亩用50%乙草胺100毫升或20%敌草胺200毫升，兑水50千克全田喷雾，喷后禁止人畜进入保护药土层〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 12,
+       "opType": "fertilize",
+       "title": "出苗肥",
+       "desc": "出苗率达70%时每亩施硫酸铵5千克或尿素10千克，可浇水施肥或趁雨前撒施〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "fertilize",
+       "title": "开花结荚肥",
+       "desc": "开花结荚初期每亩施硫酸铵10千克或尿素15千克，冲水浇施〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 45,
+       "opType": "fertilize",
+       "title": "灌浆鼓粒肥",
+       "desc": "灌浆鼓粒期根外追肥，每亩用磷酸二氢钾100克溶解在40千克水中喷施，增加粒重〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "pesticide",
+       "title": "病虫害防治",
+       "desc": "用10%吡虫啉20克与敌杀死6毫升混合防治潜叶蝇、蚜虫、菜青虫，可加75%百菌清75—100克一并防病〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 70,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "豆粒饱满且豆壳颜色略变淡时分批采摘剥粒上市；采摘时左手握豆蔓，防止损伤豆株〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    },
+    "facility": {
+     "label": "温室",
+     "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+     "sowMonths": [
+      10,
+      11,
+      12,
+      1,
+      2
+     ],
+     "note": "薄膜温室大棚冬季栽培10月至翌年2月播种，元旦前后收获；与遮阳网棚夏秋茬分开登记",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "冬播",
+       "desc": "薄膜温室大棚栽培播期从10月开始直至翌年2月，元旦前后收获〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "播种密度",
+       "desc": "播种以条播最优；点播行距35厘米、株距10厘米，每穴2—3粒；撒播亩用种15—20千克〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 2,
+       "opType": "fertilize",
+       "title": "整地施肥",
+       "desc": "整地时每亩施厩肥约1000千克；播种时将45%三元复合肥20千克或钙镁磷肥25千克撒入播种沟〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 4,
+       "opType": "other",
+       "title": "温湿度管理",
+       "desc": "冬季薄膜温室注意保温与通风平衡，出苗前保持土壤湿润，出苗后根据天气适当通风降湿〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 6,
+       "opType": "pesticide",
+       "title": "化学除草",
+       "desc": "播后苗前每亩用50%乙草胺100毫升或20%敌草胺200毫升兑水50千克喷雾，保护药土层〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 14,
+       "opType": "fertilize",
+       "title": "出苗肥",
+       "desc": "出苗率达70%时每亩施硫酸铵5千克或尿素10千克，浇水施肥或趁雨前撒施〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "fertilize",
+       "title": "开花结荚肥",
+       "desc": "开花结荚初期每亩施硫酸铵10千克或尿素15千克冲水浇施〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "fertilize",
+       "title": "灌浆鼓粒肥",
+       "desc": "灌浆鼓粒期每亩用磷酸二氢钾100克兑水40千克喷施，增加粒重〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 60,
+       "opType": "pesticide",
+       "title": "病虫害防治",
+       "desc": "10%吡虫啉20克与敌杀死6毫升混合防治潜叶蝇、蚜虫、菜青虫，可加75%百菌清75—100克防病〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 75,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "豆粒饱满且豆壳颜色略变淡时分批采摘剥粒上市；元旦前后为薄膜温室主要收获期〔依据：惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《豌豆种植时间和方法》(2023-09-08)",
+        "url": "https://www.cnhnb.com/xt/article-122054.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C044",
@@ -8721,7 +8968,131 @@
      "title": "成熟期采收",
      "desc": "分批采收"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)",
+     "sowMonths": [
+      2,
+      10,
+      11
+     ],
+     "note": "早春大棚立春前后播种；秋冬栽培10月上旬扣棚、最迟11月上旬播种；6月底7月上旬播种可解决伏淡",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种",
+       "desc": "大棚早春栽培于立春前后播种；因种子太小，播种时拌适量草木灰利于均匀；每667平方米用种量250克左右，早春播种宜加大；播后用洒壶洒温水，盖草木灰或老糠灰，再盖地膜和小拱棚，出苗后揭地膜盖小拱棚〔依据：岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)〕",
+       "authority": {
+        "source": "岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)",
+        "url": "https://nyj.yueyang.gov.cn/7935/content_440520.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "品种选择",
+       "desc": "可选用红圆叶苋、红柳叶苋、绿圆叶苋、花叶圆叶苋等品种〔依据：岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)〕",
+       "authority": {
+        "source": "岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)",
+        "url": "https://nyj.yueyang.gov.cn/7935/content_440520.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 2,
+       "opType": "fertilize",
+       "title": "整地施肥",
+       "desc": "以有机肥为主改善土壤结构；每667平方米施有机肥4—5吨、尿素10千克，均匀撒于土面，翻土作畦；为便于小拱棚覆盖，畦面宽1.2米为宜，整平拍平后播种〔依据：岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)〕",
+       "authority": {
+        "source": "岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)",
+        "url": "https://nyj.yueyang.gov.cn/7935/content_440520.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "温度与光照",
+       "desc": "前期大棚内温度控制在30℃以下，以闭棚为主；阴雨天早晚电灯补光1—2小时，防止先期抽薹开花〔依据：岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)〕",
+       "authority": {
+        "source": "岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)",
+        "url": "https://nyj.yueyang.gov.cn/7935/content_440520.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "other",
+       "title": "除草",
+       "desc": "苋菜生长期也是杂草旺期，应及早除草，避免杂草竞争影响产量〔依据：岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)〕",
+       "authority": {
+        "source": "岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)",
+        "url": "https://nyj.yueyang.gov.cn/7935/content_440520.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 20,
+       "opType": "pesticide",
+       "title": "防猝倒病",
+       "desc": "揭地膜后每隔7—10天喷一次500倍75%百菌清药液，预防猝倒病〔依据：岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)〕",
+       "authority": {
+        "source": "岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)",
+        "url": "https://nyj.yueyang.gov.cn/7935/content_440520.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "fertilize",
+       "title": "三叶期追肥",
+       "desc": "苋菜长至三叶时追施1%尿素，可用喷壶喷洒，促进快速生长〔依据：岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)〕",
+       "authority": {
+        "source": "岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)",
+        "url": "https://nyj.yueyang.gov.cn/7935/content_440520.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 45,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "可根据行情及时采收上市；一般越早价格越高，分批挑大株采收〔依据：岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)〕",
+       "authority": {
+        "source": "岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)",
+        "url": "https://nyj.yueyang.gov.cn/7935/content_440520.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 60,
+       "opType": "other",
+       "title": "套种安排",
+       "desc": "大棚早春苋菜开始采收前后，可将瓜类、茄果类蔬菜定植于棚内，充分发挥大棚利用率〔依据：岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)〕",
+       "authority": {
+        "source": "岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)",
+        "url": "https://nyj.yueyang.gov.cn/7935/content_440520.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 75,
+       "opType": "other",
+       "title": "秋冬栽培扣棚",
+       "desc": "秋冬栽培苋菜应在10月上旬扣棚防霜冻，之后随气温变化采取多层覆盖；最迟播种期11月上旬，其余技术同春提早栽培〔依据：岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)〕",
+       "authority": {
+        "source": "岳阳市人民政府《叶菜类蔬菜栽培》(2015-03-05)",
+        "url": "https://nyj.yueyang.gov.cn/7935/content_440520.html",
+        "level": "municipal-official"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C050",
@@ -8784,7 +9155,129 @@
      "title": "成熟期采收",
      "desc": "分批采收"
     }
-   ]
+   ],
+   "modes": {
+    "facility": {
+     "label": "温室",
+     "source": "惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)",
+     "sowMonths": [
+      12
+     ],
+     "note": "温室12月中旬播种，春节前上市；北方多选小叶茼蒿，抗寒适合温室",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种",
+       "desc": "温室栽培茼蒿一般12月中旬播种，春节前可上市一波；可催芽播种或直播，撒播、条播皆可〔依据：惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)〕",
+       "authority": {
+        "source": "惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)",
+        "url": "https://m.cnhnb.com/xt/article-57487.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "品种选择",
+       "desc": "北方多选小叶茼蒿，抗寒性较好，适合温室种植〔依据：惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)〕",
+       "authority": {
+        "source": "惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)",
+        "url": "https://m.cnhnb.com/xt/article-57487.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 2,
+       "opType": "fertilize",
+       "title": "施肥整地",
+       "desc": "播种前施入充分腐熟的人畜粪肥等农家肥并适当加入微量元素，与化肥均匀施入后深翻，使土肥融合；耕作深度约25厘米〔依据：惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)〕",
+       "authority": {
+        "source": "惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)",
+        "url": "https://m.cnhnb.com/xt/article-57487.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "播后温度",
+       "desc": "播种后室内温度前期控制在20—25℃，夜间10℃左右〔依据：惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)〕",
+       "authority": {
+        "source": "惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)",
+        "url": "https://m.cnhnb.com/xt/article-57487.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "other",
+       "title": "出苗后温度与间苗",
+       "desc": "出苗后白天适当降温，夜间不低于5℃；苗长到一定高度后记得间苗，保持合理密度〔依据：惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)〕",
+       "authority": {
+        "source": "惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)",
+        "url": "https://m.cnhnb.com/xt/article-57487.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 20,
+       "opType": "irrigation",
+       "title": "水分管理",
+       "desc": "茼蒿苗高3厘米左右即可灌水，整个生育期浇2—3次水〔依据：惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)〕",
+       "authority": {
+        "source": "惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)",
+        "url": "https://m.cnhnb.com/xt/article-57487.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "fertilize",
+       "title": "第一次追肥",
+       "desc": "苗高9—12厘米时进行第一次追肥，结合浇水促进快速生长〔依据：惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)〕",
+       "authority": {
+        "source": "惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)",
+        "url": "https://m.cnhnb.com/xt/article-57487.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 40,
+       "opType": "pesticide",
+       "title": "病虫害防治",
+       "desc": "温室高温高湿易发病虫，可每隔5—7天喷药一次，连续2—3次，避免频繁喷药损伤植株〔依据：惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)〕",
+       "authority": {
+        "source": "惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)",
+        "url": "https://m.cnhnb.com/xt/article-57487.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "harvest",
+       "title": "一次性采收",
+       "desc": "一次性采收在播后40—50天、苗高20厘米左右贴地面割收〔依据：惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)〕",
+       "authority": {
+        "source": "惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)",
+        "url": "https://m.cnhnb.com/xt/article-57487.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 70,
+       "opType": "harvest",
+       "title": "分期采收",
+       "desc": "分期采收可疏间采收，采后保留1—2个侧枝；每次采收后追肥浇水促进侧枝萌发，隔20—30天再割收一次；最好在春节前需求高峰期采收完毕〔依据：惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)〕",
+       "authority": {
+        "source": "惠农网农技学堂《温室茼蒿的高产种植管理技术》(2021-09-02)",
+        "url": "https://m.cnhnb.com/xt/article-57487.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C052",
@@ -9428,7 +9921,140 @@
      "title": "成熟期采收",
      "desc": "播后约140天（全生育期约170天）按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+     "sowMonths": [
+      5
+     ],
+     "note": "前茬蔬菜收获后抢茬播种，一般5月15日前后完成；大棚秋延迟栽培",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "抢茬播种",
+       "desc": "利用大棚进行生姜秋延迟种植，应在前茬蔬菜收获后抢茬播种，一般5月15日前后完成播种〔依据：惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+        "url": "https://m.cnhnb.com/xt/article-122124.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "fertilize",
+       "title": "整地施基肥",
+       "desc": "定植前30天搭棚扣膜并深翻一次；基肥每公顷施有机肥75000千克、过磷酸钙750千克、硫酸钾复合肥1050千克，或饼肥1500千克〔依据：惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+        "url": "https://m.cnhnb.com/xt/article-122124.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "other",
+       "title": "选种催芽",
+       "desc": "选姜块肥大、色泽鲜亮、质地坚硬、无干缩腐烂病虫害的健壮姜块作姜种；晾晒3天后置于20—25℃条件2—3天加速姜芽萌发〔依据：惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+        "url": "https://m.cnhnb.com/xt/article-122124.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "sowing",
+       "title": "掰姜块",
+       "desc": "播种前将催好芽的姜种掰成75克左右姜块，每块只保留一个长0.5—1.0厘米、粗0.7—1.0厘米、顶部钝圆、基部有根状突起的壮芽，其余姜芽去掉〔依据：惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+        "url": "https://m.cnhnb.com/xt/article-122124.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 10,
+       "opType": "sowing",
+       "title": "开沟播种",
+       "desc": "按50厘米行距顺棚向开沟，沟内浇足底水，渗完后按16—17厘米株距播种；姜块平放沟底、姜芽方向一致，覆土约4厘米〔依据：惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+        "url": "https://m.cnhnb.com/xt/article-122124.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 12,
+       "opType": "pesticide",
+       "title": "防姜瘟病",
+       "desc": "姜种摆好后用300—500倍高锰酸钾水溶液顺沟喷洒一遍，预防姜瘟病〔依据：惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+        "url": "https://m.cnhnb.com/xt/article-122124.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "irrigation",
+       "title": "出苗前后水分",
+       "desc": "出苗前不得浇水；出苗后浇一次透水，之后始终保持地面湿润〔依据：惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+        "url": "https://m.cnhnb.com/xt/article-122124.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "fertilize",
+       "title": "提苗肥",
+       "desc": "姜苗大部分开始出土后第一次追肥，每亩用硫酸铵或复合肥5千克，兑清水或清粪水600升浇施〔依据：惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+        "url": "https://m.cnhnb.com/xt/article-122124.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "fertilize",
+       "title": "壮苗肥",
+       "desc": "姜苗达到3个以上分枝后第二次追肥，每亩用沼肥或腐熟农家肥800千克兑水，加腐熟细碎饼肥50千克、硫酸铵或复合肥15千克施入〔依据：惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+        "url": "https://m.cnhnb.com/xt/article-122124.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 65,
+       "opType": "fertilize",
+       "title": "壮姜肥",
+       "desc": "姜苗长至5—6个分枝时第三次追肥，每亩施复合肥20千克、硫酸钾5千克，兑清粪水1000升，促使姜块迅速膨大〔依据：惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+        "url": "https://m.cnhnb.com/xt/article-122124.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 80,
+       "opType": "other",
+       "title": "中耕培土",
+       "desc": "大棚生姜需中耕培土3次：3个分枝后浅培土，壮根肥后第二次培土覆盖地上茎与地下茎连接处，5月底第三次培土垒大厢；三次累计约33厘米〔依据：惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚生姜秋延迟栽培技术》(2023-09-12)",
+        "url": "https://m.cnhnb.com/xt/article-122124.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C058",
