@@ -231,6 +231,57 @@ public class CultivationModeTest {
         ok(ComputeStub.modePlan("C122", Cultivation.GREENHOUSE).sowMonths().contains(12),
                 "娃娃菜大棚多层覆盖育苗应含 12 月");
 
+        // ---- 5g2. 第七批：西兰花/菜心/秋葵/洋葱，均只登记大棚，温室不得编造 ----
+        String[][] batch7 = {{"C030", "西兰花", "9"}, {"C115", "菜心", "2"},
+                {"C119", "秋葵", "3"}, {"C046", "洋葱", "8"}};
+        for (String[] row : batch7) {
+            String id = row[0];
+            List<RawNode> open = ComputeStub.protocolNodes(id, Cultivation.OPEN);
+            List<RawNode> gh = ComputeStub.protocolNodes(id, Cultivation.GREENHOUSE);
+            ok(open != null && open.size() >= 6, row[1] + " 露地规程应存在");
+            ok(gh != null && gh.size() >= 10, row[1] + " 应有不少于 10 节点的大棚专用规程");
+            ok(!descOf(gh, 0).equals(descOf(open, 0)), row[1] + " 大棚播种节点不应照抄露地");
+            ok(ComputeStub.modePlan(id, Cultivation.FACILITY) == null,
+                    row[1] + " 未登记温室规程时应返回 null，不能编一套");
+            ComputeStub.ModePlan p = ComputeStub.modePlan(id, Cultivation.GREENHOUSE);
+            ok(p != null && p.sowMonths().contains(Integer.parseInt(row[2])),
+                    row[1] + " 大棚茬口应含 " + row[2] + " 月");
+        }
+
+        // ---- 5g3. 第八批：小白菜/空心菜/萝卜/蒜苗；萝卜双模式，蒜苗只有温室 ----
+        ok(ComputeStub.protocolNodes("C022", Cultivation.GREENHOUSE).size() >= 10,
+                "小白菜应有不少于 10 节点的大棚专用规程");
+        ok(ComputeStub.modePlan("C022", Cultivation.FACILITY) == null,
+                "小白菜未登记温室规程时应返回 null");
+        ok(ComputeStub.modePlan("C022", Cultivation.GREENHOUSE).sowMonths().contains(8),
+                "小白菜大棚秋冬茬应含 8 月");
+
+        ok(ComputeStub.protocolNodes("C026", Cultivation.GREENHOUSE).size() >= 10,
+                "空心菜应有不少于 10 节点的大棚专用规程");
+        ok(ComputeStub.modePlan("C026", Cultivation.FACILITY) == null,
+                "空心菜未登记温室规程时应返回 null");
+        ok(ComputeStub.modePlan("C026", Cultivation.GREENHOUSE).sowMonths().contains(10),
+                "空心菜大棚反季节应含 10 月");
+
+        ok(ComputeStub.protocolNodes("radish", Cultivation.GREENHOUSE).size() >= 10,
+                "萝卜应有不少于 10 节点的大棚专用规程");
+        ok(ComputeStub.protocolNodes("radish", Cultivation.FACILITY).size() >= 10,
+                "萝卜应有不少于 10 节点的温室专用规程");
+        ok(ComputeStub.modePlan("radish", Cultivation.GREENHOUSE).sowMonths().contains(2),
+                "萝卜大棚春萝卜应含 2 月");
+        ok(ComputeStub.modePlan("radish", Cultivation.FACILITY).sowMonths().contains(1),
+                "萝卜温室早春茬应含 1 月");
+        ok(!descOf(ComputeStub.protocolNodes("radish", Cultivation.GREENHOUSE), 0)
+                .equals(descOf(ComputeStub.protocolNodes("radish", Cultivation.FACILITY), 0)),
+                "萝卜大棚与温室茬口不能是同一段话");
+
+        ok(ComputeStub.protocolNodes("C028", Cultivation.FACILITY).size() >= 10,
+                "蒜苗应有不少于 10 节点的温室专用规程");
+        ok(ComputeStub.modePlan("C028", Cultivation.GREENHOUSE) == null,
+                "蒜苗未登记大棚规程时应返回 null");
+        ok(ComputeStub.modePlan("C028", Cultivation.FACILITY).sowMonths().contains(11),
+                "蒜苗温室秋冬茬应含 11 月");
+
         // ---- 5f. 全表规程详细度：每套棚型节点 >=10、有出处、dayOffset 严格递增 ----
         int sets = 0;
         for (ComputeStub.ProtocolMeta meta : ComputeStub.protocolMetas()) {
@@ -248,7 +299,7 @@ public class CultivationModeTest {
                         meta.name() + "/" + mode + " 每个节点都应带依据");
             }
         }
-        ok(sets >= 43, "至少应有 43 套棚型节点集（实际 " + sets + "）");
+        ok(sets >= 52, "至少应有 52 套棚型节点集（实际 " + sets + "）");
 
         // ---- 6. 水稻大棚育秧：继承露地本田管理，只改育秧阶段 ----
         List<RawNode> riceGh = ComputeStub.buildNodes("rice", "2026-04-10", 45.0, Cultivation.GREENHOUSE);

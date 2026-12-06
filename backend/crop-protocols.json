@@ -2361,7 +2361,250 @@
      "title": "采收盛期",
      "desc": "及时采收防糠心，采前控水"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)",
+     "sowMonths": [
+      2
+     ],
+     "note": "春萝卜大棚2月初播种、4月中下旬上市；小拱棚2月下旬至3月初播种、4月下旬至5月初上市",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种",
+       "desc": "大棚栽培一般2月初播种，4月中下旬上市；瞄准4—5月供应淡季，选用白玉春、早春大（小）根、四月生、小政等耐低温阴雨寡照、不易抽薹品种〔依据：安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=3623",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "fertilize",
+       "title": "整地施肥",
+       "desc": "选土层深厚、排灌良好、肥沃疏松沙质壤土，前作非十字花科；1月完成两耕两耙，第二次结合施肥，每亩施腐熟人粪尿2000公斤、三元复合肥50公斤，整细整平；畦面宽80厘米、高25厘米〔依据：安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=3623",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 3,
+       "opType": "sowing",
+       "title": "点播",
+       "desc": "按行距40厘米、穴距23厘米，每畦播2行，每穴播2—3粒；大棚整地施肥后扣棚，小拱棚播后搭拱覆盖地膜〔依据：安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=3623",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 6,
+       "opType": "other",
+       "title": "出苗前温度",
+       "desc": "播种后至出苗前白天20—25℃、夜间10—13℃为宜，可用地膜覆盖增温〔依据：安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=3623",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 12,
+       "opType": "other",
+       "title": "出苗后温度与揭膜",
+       "desc": "出苗后揭去地膜，温度保持8—10℃以上，低温时间过长易抽薹；苗期棚内保持15℃左右，棚温超过25℃时大棚打开裙膜通风〔依据：安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=3623",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 18,
+       "opType": "other",
+       "title": "间苗定苗",
+       "desc": "幼苗出土后及时间苗，以不拥挤为度；2—3叶期间苗定苗，每穴留壮苗1株〔依据：安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=3623",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "fertilize",
+       "title": "两次追肥",
+       "desc": "出苗后追施一次稀薄人畜粪水，定苗后追施第二次人粪尿〔依据：安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=3623",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 40,
+       "opType": "irrigation",
+       "title": "水分管理",
+       "desc": "土壤保持湿润，一般畦面不见白；遇高温通风降温，发现苗叶萎蔫及时通风浇水〔依据：安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=3623",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 60,
+       "opType": "pesticide",
+       "title": "病虫害防治",
+       "desc": "蚜虫用10%蚜虱净（一遍净、大功臣、吡虫啉等）防治；黄曲跳甲、菜青虫、斜纹夜蛾幼虫用25%敌系死防治；黑腐病用农用链霉素喷雾，也可用75%敌克松800—1000倍液泼浇〔依据：安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=3623",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 75,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "春播萝卜应在抽薹前收获避免糠心；越冬春萝卜薹高15—20厘米仍可正常收获；如需推迟上市，可在薹高1—2厘米时摘除主薹并陆续摘除侧薹〔依据：安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《反季节萝卜栽培技术》(2017-07-03)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=3623",
+        "level": "provincial-agency"
+       }
+      }
+     ]
+    },
+    "facility": {
+     "label": "温室",
+     "source": "铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)",
+     "sowMonths": [
+      1,
+      2
+     ],
+     "note": "日光温室1月下旬至2月上旬播种，3月底至4月初采收；塑料大棚栽培播期适当推迟",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种",
+       "desc": "温室白萝卜播期1月下旬至2月上旬；选籽粒饱满种子，在畦面双行播种，每穴2—3粒，覆土1厘米；品种选抗寒、晚抽薹大型品种如长春大根、白玉大根、春白王〔依据：铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)〕",
+       "authority": {
+        "source": "铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)",
+        "url": "https://www.tongchuan.gov.cn/resources/site/94/html/snyncjfw/nyjs/202201/640527.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "fertilize",
+       "title": "整地施肥做畦",
+       "desc": "选土层深厚、排水良好、肥沃砂壤土；亩施腐熟有机肥4000—5000公斤、磷酸二铵40公斤，深耕30—40厘米，整细耙平后按80厘米宽、30厘米深做高畦〔依据：铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)〕",
+       "authority": {
+        "source": "铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)",
+        "url": "https://www.tongchuan.gov.cn/resources/site/94/html/snyncjfw/nyjs/202201/640527.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "other",
+       "title": "点播规格",
+       "desc": "在做好的畦面上双行点播，按行距4厘米、株距25厘米（原文口径）点播，每穴2—3粒，覆土1厘米〔依据：铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)〕",
+       "authority": {
+        "source": "铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)",
+        "url": "https://www.tongchuan.gov.cn/resources/site/94/html/snyncjfw/nyjs/202201/640527.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 12,
+       "opType": "other",
+       "title": "间苗定苗",
+       "desc": "出土后子叶展平即进入旺盛生长；第一次间苗在子叶展开时，3片真叶长出后定苗，保证苗齐苗壮〔依据：铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)〕",
+       "authority": {
+        "source": "铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)",
+        "url": "https://www.tongchuan.gov.cn/resources/site/94/html/snyncjfw/nyjs/202201/640527.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "irrigation",
+       "title": "破肚前浇水",
+       "desc": "定苗后破肚前浇一次小水，促进根系发育〔依据：铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)〕",
+       "authority": {
+        "source": "铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)",
+        "url": "https://www.tongchuan.gov.cn/resources/site/94/html/snyncjfw/nyjs/202201/640527.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 40,
+       "opType": "fertilize",
+       "title": "莲座期追肥",
+       "desc": "进入莲座期后叶片迅速生长、肉质根逐渐膨大，立即浇水施肥，每亩冲施硫铵20—25公斤〔依据：铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)〕",
+       "authority": {
+        "source": "铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)",
+        "url": "https://www.tongchuan.gov.cn/resources/site/94/html/snyncjfw/nyjs/202201/640527.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "fertilize",
+       "title": "露肩期追肥",
+       "desc": "露肩后结合浇水每亩冲施三元复合肥30—35公斤；根部迅速膨大期保持供水均匀，土壤湿度70%—80%，小水勤浇防徒长〔依据：铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)〕",
+       "authority": {
+        "source": "铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)",
+        "url": "https://www.tongchuan.gov.cn/resources/site/94/html/snyncjfw/nyjs/202201/640527.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 70,
+       "opType": "other",
+       "title": "放风与中耕",
+       "desc": "浇水后及时放风降低棚内湿度防病；中耕松土先深后浅、全生育期3—4次；生长初期培土拥根防弯曲，中后期摘除老黄叶通风透光〔依据：铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)〕",
+       "authority": {
+        "source": "铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)",
+        "url": "https://www.tongchuan.gov.cn/resources/site/94/html/snyncjfw/nyjs/202201/640527.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 85,
+       "opType": "pesticide",
+       "title": "病虫害防治",
+       "desc": "蚜虫每亩用约300克蚜烟剂熏蒸；黑腐病用温汤浸种或百菌清100倍液浸种2小时〔依据：铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)〕",
+       "authority": {
+        "source": "铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)",
+        "url": "https://www.tongchuan.gov.cn/resources/site/94/html/snyncjfw/nyjs/202201/640527.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 100,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "3月底至4月初根充分肥大后采收上市；萝卜叶留10—15厘米剪齐，增加商品性〔依据：铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)〕",
+       "authority": {
+        "source": "铜川市农业农村局《早春温室白萝卜的高产栽培技术》(2022-01-21)",
+        "url": "https://www.tongchuan.gov.cn/resources/site/94/html/snyncjfw/nyjs/202201/640527.html",
+        "level": "municipal-official"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "watermelon",
@@ -3993,7 +4236,133 @@
      "title": "成熟期采收",
      "desc": "分批采收"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)；河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+     "sowMonths": [
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "note": "秋冬小白菜8—12月陆续播种或育苗；大棚可延迟到11月播种；早春多层覆盖基肥参照河北省叶菜规程",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种育苗",
+       "desc": "秋冬小白菜8—12月均可陆续播种或育苗；育苗地选保水保肥力强、排水良好田块，起高畦育苗；秋冬季亩用种0.75—1公斤，晚春和夏季增至1.5—2.5公斤；播后覆土约1厘米〔依据：安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=2177",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "苗床保湿与覆盖",
+       "desc": "播后保持湿润以利出苗；夏季秋初高温季节覆盖一层稻草防高温干燥，出苗时除去〔依据：安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=2177",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "间苗除草",
+       "desc": "幼苗出土后及时间苗、拔除杂草；播种量不宜过大，密度过大会引起幼苗徒长，高温季节还会烂秧〔依据：安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=2177",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 20,
+       "opType": "other",
+       "title": "炼苗与定植准备",
+       "desc": "高温季节苗龄不宜超过25天；整地施足底肥，选阴天下午定植；早春多层覆盖前每亩撒施腐熟有机肥1500—2000公斤、平衡复合肥20—30公斤、微生物菌剂2.0—2.5公斤〔依据：安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)；河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=2177",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "other",
+       "title": "定植",
+       "desc": "小白菜适宜密植，高温季节密植可降低土温、减少病毒病；一般每亩7000—15000株，冷凉季节适当稀植，生长期长的品种宜稀〔依据：安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=2177",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "fertilize",
+       "title": "缓苗后追肥",
+       "desc": "出苗齐后和定植缓苗后，每2天追施一次腐熟稀粪水；结合降雨情况及时浇水和排涝〔依据：安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=2177",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "fertilize",
+       "title": "旺长期重肥",
+       "desc": "随着植株生长追1—2次重肥；收获前10天减少或停止施肥；春小白菜宜选“冷尾暖头”施肥促进生长并抑制抽薹〔依据：安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=2177",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 65,
+       "opType": "irrigation",
+       "title": "高温期水分",
+       "desc": "高温干燥季节宜早晚各浇一次水降温；水分过多或积水会造成沤根，需注意排水〔依据：安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=2177",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 80,
+       "opType": "pesticide",
+       "title": "蚜虫与病毒病防控",
+       "desc": "夏秋小白菜重点抓蚜虫和病毒病防治；发现蚜虫可用扑虱灵或大功臣兑水喷雾，病毒病以防蚜和保持湿润降温为主〔依据：安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=2177",
+        "level": "provincial-agency"
+       }
+      },
+      {
+       "dayOffset": 90,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "小白菜4—5片真叶即可分期或一次收获；亩产1000—1500公斤；采收前10天减少或停止施肥〔依据：安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)〕",
+       "authority": {
+        "source": "安徽省现代农业发展中心《小白菜栽培技术》(2013-11-09)",
+        "url": "http://www.ahxdny.org/news_info.asp?nid=2177",
+        "level": "provincial-agency"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C023",
@@ -4735,7 +5104,133 @@
      "title": "成熟期采收",
      "desc": "分次采收"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)；惠农网农技学堂《大棚空心菜种植时间及技术方法》(2021-08-30)",
+     "sowMonths": [
+      10,
+      11,
+      12,
+      1,
+      2
+     ],
+     "note": "大棚基本可周年生产；秋冬播10月后开始、12月上市至次年3月；平凉用种量15—20公斤/亩与惠农网约2公斤/亩差异大，按品种发芽率校准",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "other",
+       "title": "品种选择",
+       "desc": "适宜品种有大鸡黄、大骨青、剑叶、丝蕹、大鸡青；塑料大棚常用大鸡黄、大骨青或剑叶〔依据：平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)；惠农网农技学堂《大棚空心菜种植时间及技术方法》(2021-08-30)〕",
+       "authority": {
+        "source": "平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_a83afeef7aa84e9695b52f04a1d6158b.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "fertilize",
+       "title": "整地施基肥",
+       "desc": "每亩施腐熟有机肥1500—2000公斤、草木灰100公斤，与土壤混匀；起高20厘米、宽130—150厘米畦（包沟）〔依据：平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)〕",
+       "authority": {
+        "source": "平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_a83afeef7aa84e9695b52f04a1d6158b.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 2,
+       "opType": "other",
+       "title": "浸种催芽",
+       "desc": "种皮厚而硬，宜催芽后播种；约浸种20小时后用湿纱布包好置催芽箱，待部分种子露白即可播种〔依据：平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)；惠农网农技学堂《大棚空心菜种植时间及技术方法》(2021-08-30)〕",
+       "authority": {
+        "source": "平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_a83afeef7aa84e9695b52f04a1d6158b.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "sowing",
+       "title": "播种",
+       "desc": "可撒播或条播，平凉口径每亩用种15—20公斤；撒播覆细土1厘米左右，条播每隔15厘米开2—3厘米浅沟，播后覆细土并盖遮阳网淋水，出苗后揭网〔依据：平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)〕",
+       "authority": {
+        "source": "平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_a83afeef7aa84e9695b52f04a1d6158b.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "周年生产安排",
+       "desc": "大棚栽培基本上可以周年生产、周年供应；可按市场需求分批安排播种和采收，不必局限单一茬口〔依据：平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)〕",
+       "authority": {
+        "source": "平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_a83afeef7aa84e9695b52f04a1d6158b.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 12,
+       "opType": "other",
+       "title": "棚温管理",
+       "desc": "大棚内注意密封保温，尽量保证棚内温度10℃左右，低于此温会抑制生长〔依据：惠农网农技学堂《大棚空心菜种植时间及技术方法》(2021-08-30)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚空心菜种植时间及技术方法》(2021-08-30)",
+        "url": "https://www.cnhnb.com/xt/article-60270.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "fertilize",
+       "title": "多次采收追肥",
+       "desc": "空心菜生长周期短、需多次采收；每次收割后追肥并保持水分供应〔依据：惠农网农技学堂《大棚空心菜种植时间及技术方法》(2021-08-30)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚空心菜种植时间及技术方法》(2021-08-30)",
+        "url": "https://www.cnhnb.com/xt/article-60270.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "other",
+       "title": "病害预防",
+       "desc": "苗期主要有猝倒病和茎腐病，多因低温高湿引起；通过降低棚内湿度减轻病害〔依据：惠农网农技学堂《大棚空心菜种植时间及技术方法》(2021-08-30)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚空心菜种植时间及技术方法》(2021-08-30)",
+        "url": "https://www.cnhnb.com/xt/article-60270.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 40,
+       "opType": "harvest",
+       "title": "首次采收",
+       "desc": "一般播种后35—45天、植株长到35厘米高时及时采收〔依据：平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)〕",
+       "authority": {
+        "source": "平凉市人民政府《反季节大棚空心菜种植技术》(2021-10-17)",
+        "url": "https://www.pingliang.gov.cn/xwdt/syjs/art/2022/art_a83afeef7aa84e9695b52f04a1d6158b.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "other",
+       "title": "后续采收",
+       "desc": "每次采收后追肥浇水，保持植株继续萌发新芽，实现多次采收供应〔依据：惠农网农技学堂《大棚空心菜种植时间及技术方法》(2021-08-30)〕",
+       "authority": {
+        "source": "惠农网农技学堂《大棚空心菜种植时间及技术方法》(2021-08-30)",
+        "url": "https://www.cnhnb.com/xt/article-60270.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C027",
@@ -4984,7 +5479,152 @@
      "title": "成熟期采收",
      "desc": "播后约60天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "facility": {
+     "label": "温室",
+     "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+     "sowMonths": [
+      11,
+      12
+     ],
+     "note": "温室秋冬栽培，一般11月下旬栽蒜，元旦前割头刀、春节前割二刀",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "other",
+       "title": "环境选择",
+       "desc": "温室建在3公里内无污染源、环境良好处；大气、灌溉水、土壤符合无公害农产品生产质量标准〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 3,
+       "opType": "other",
+       "title": "品种选择",
+       "desc": "种蒜选蒜头大、分瓣多品种，可选山东白皮蒜、黑龙江阿城紫皮蒜，产量高、品质好、较抗病〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "fertilize",
+       "title": "整地施肥",
+       "desc": "栽蒜前每平方米施腐熟有机肥10—15公斤，厚度15厘米左右，耙平床土；做宽150—200厘米畦，留走道15—20厘米〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "栽培时间",
+       "desc": "温室蒜苗秋冬均可栽培，一般11月下旬开始栽蒜，元旦前割一刀，春节前割第二刀；可分期栽蒜供应元旦和春节市场〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 12,
+       "opType": "other",
+       "title": "选蒜分级",
+       "desc": "选蒜瓣干燥、茎盘正常、无冻伤发软变黄、直径4—5厘米、大小均匀洁白紧实的蒜头；大小分级，先栽小蒜头、耐储大蒜头后栽〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "other",
+       "title": "泡蒜剜蒜",
+       "desc": "蒜头清水浸泡12—14小时至蒜皮柔软，捞出控水7小时后剜蒜；用扁平锥或钉头长钉挖掉根盘、抽掉蒜薹梗，可促早出苗〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 20,
+       "opType": "sowing",
+       "title": "排蒜",
+       "desc": "床土压平晒土后下午排蒜，蒜头挨个紧密排列、顶部平整，空隙用蒜瓣填充；每平方米用种蒜15—17.5公斤〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "other",
+       "title": "覆沙",
+       "desc": "床土干燥则栽后浇透水，湿润则晒1天后浇水；覆盖黄沙土3—5厘米，使蒜苗嫩绿白长〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "irrigation",
+       "title": "三次浇水",
+       "desc": "一般浇3水：栽后大水、蒜苗出齐长到10厘米时中水、收割前3—4天浇水；每次水量依次减少，防烂根；叶尖卷曲发黄时局部补水〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "other",
+       "title": "培土与温度",
+       "desc": "浇水后分次培土2—3次、厚3—7厘米，用日晒过筛细沙土增加蒜白长度；晴天保持25—27℃、阴天14—15℃，收割前降到10—20℃〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 70,
+       "opType": "harvest",
+       "title": "收割头刀",
+       "desc": "适宜温度下管理20—30天、苗高30—35厘米可割头刀；在离蒜头顶0.5厘米处下刀；每公斤种蒜两刀可产蒜苗1—1.2公斤〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 95,
+       "opType": "other",
+       "title": "二刀管理",
+       "desc": "头刀收割1—2天待出新芽后再浇水，防伤口腐烂；再经20多天、苗高30厘米时割第二刀〔依据：漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)〕",
+       "authority": {
+        "source": "漯河市农业农村局《温室无公害蒜苗栽培技术》(2024-11-26)",
+        "url": "https://ra.luohe.gov.cn/nykj/content_979151",
+        "level": "municipal-official"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C029",
@@ -5255,7 +5895,142 @@
      "title": "成熟期采收",
      "desc": "适期采收"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)；中国农业农村信息网《西兰花的栽培管理技术》(2025-05-12)",
+     "sowMonths": [
+      9,
+      10,
+      11
+     ],
+     "note": "秋冬设施育苗/大棚栽培；来源只给“秋、冬季栽培”季节口径，月份为项目排期折算，不冒充当地逐日规程",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "设施大棚育苗播种",
+       "desc": "西兰花只能在秋、冬季栽培，育苗应在通风、排水良好、遮阴防雨的设施大棚内进行；播后苗床及时覆盖地膜保墒，膜上加盖遮阳网降温，大棚上覆盖顶膜并在顶膜上再盖遮阳网，棚内温度控制在25℃左右〔依据：绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)〕",
+       "authority": {
+        "source": "绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)",
+        "url": "http://www.mynky.cn/Html/FuWuSanNong/NongJiBaiKe/202111/7Fq1Uh4Mr1Vz11562163.html",
+        "level": "municipal-research"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "苗床与地块选择",
+       "desc": "选择排灌条件好、前茬不是十字花科（大白菜、包菜、花菜、萝卜）的田块作为育苗地和移栽地，减少土传病害和连作障碍〔依据：绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)〕",
+       "authority": {
+        "source": "绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)",
+        "url": "http://www.mynky.cn/Html/FuWuSanNong/NongJiBaiKe/202111/7Fq1Uh4Mr1Vz11562163.html",
+        "level": "municipal-research"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "other",
+       "title": "出苗期遮阴保墒",
+       "desc": "出苗前保持苗床湿润，遮阳网与地膜配合降温保墒；秋冬季强光高温时段继续覆盖遮阳网，避免苗床暴晒和暴雨冲刷〔依据：绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)〕",
+       "authority": {
+        "source": "绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)",
+        "url": "http://www.mynky.cn/Html/FuWuSanNong/NongJiBaiKe/202111/7Fq1Uh4Mr1Vz11562163.html",
+        "level": "municipal-research"
+       }
+      },
+      {
+       "dayOffset": 20,
+       "opType": "other",
+       "title": "炼苗待定植",
+       "desc": "设施育苗至苗龄适宜后逐步通风炼苗，定植前控水促根；定植前按畦面规格准备盖膜，做到保水、保肥、保温并抑制杂草〔依据：绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)；中国农业农村信息网《西兰花的栽培管理技术》(2025-05-12)〕",
+       "authority": {
+        "source": "绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)",
+        "url": "http://www.mynky.cn/Html/FuWuSanNong/NongJiBaiKe/202111/7Fq1Uh4Mr1Vz11562163.html",
+        "level": "municipal-research"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "fertilize",
+       "title": "整地施基肥与盖膜",
+       "desc": "定植前每亩施腐熟农家肥1500公斤、复合肥50公斤，与土壤混匀；或按绵阳农科院口径亩施腐熟有机肥100—200担、高浓度复合肥50公斤、硼肥0.8公斤；耕翻做畦后盖膜，用土块压好膜边〔依据：中国农业农村信息网《西兰花的栽培管理技术》(2025-05-12)；绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)〕",
+       "authority": {
+        "source": "中国农业农村信息网《西兰花的栽培管理技术》(2025-05-12)",
+        "url": "http://www.taobei.gov.cn/ztzl/qnyj/syjs/202505/t20250512_1013384.html",
+        "level": "national-media"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "other",
+       "title": "定植",
+       "desc": "采用高垄双行，垄面宽1米、株距40厘米左右，亩栽2700—3000株；在塘上方把地膜打孔栽苗，用土把苗根颈部与地膜结合部盖严，浇足定根水〔依据：绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)；中国农业农村信息网《西兰花的栽培管理技术》(2025-05-12)〕",
+       "authority": {
+        "source": "绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)",
+        "url": "http://www.mynky.cn/Html/FuWuSanNong/NongJiBaiKe/202111/7Fq1Uh4Mr1Vz11562163.html",
+        "level": "municipal-research"
+       }
+      },
+      {
+       "dayOffset": 42,
+       "opType": "fertilize",
+       "title": "提苗肥",
+       "desc": "定植后7—10天追一次提苗肥，每亩施尿素5公斤加稀薄腐熟人粪尿100公斤，促缓苗和营养生长〔依据：绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)〕",
+       "authority": {
+        "source": "绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)",
+        "url": "http://www.mynky.cn/Html/FuWuSanNong/NongJiBaiKe/202111/7Fq1Uh4Mr1Vz11562163.html",
+        "level": "municipal-research"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "fertilize",
+       "title": "发棵肥",
+       "desc": "植株长到10—12片叶时施发棵肥，每亩施尿素15公斤加高浓度复合肥10公斤，促进莲座叶生长〔依据：绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)〕",
+       "authority": {
+        "source": "绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)",
+        "url": "http://www.mynky.cn/Html/FuWuSanNong/NongJiBaiKe/202111/7Fq1Uh4Mr1Vz11562163.html",
+        "level": "municipal-research"
+       }
+      },
+      {
+       "dayOffset": 75,
+       "opType": "fertilize",
+       "title": "膨大肥",
+       "desc": "现蕾期花蕾有乒乓球大小时追施膨大肥，每亩施尿素5公斤，促进花球肥大〔依据：绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)〕",
+       "authority": {
+        "source": "绵阳市农业科学研究院《西蓝花高产技术要点》(2021-11-30)",
+        "url": "http://www.mynky.cn/Html/FuWuSanNong/NongJiBaiKe/202111/7Fq1Uh4Mr1Vz11562163.html",
+        "level": "municipal-research"
+       }
+      },
+      {
+       "dayOffset": 85,
+       "opType": "irrigation",
+       "title": "水分管理",
+       "desc": "西兰花喜肥水，生长过程保持土壤湿润；浇水一般在追肥之后进行，通过水分供给促进花球膨大〔依据：中国农业农村信息网《西兰花的栽培管理技术》(2025-05-12)〕",
+       "authority": {
+        "source": "中国农业农村信息网《西兰花的栽培管理技术》(2025-05-12)",
+        "url": "http://www.taobei.gov.cn/ztzl/qnyj/syjs/202505/t20250512_1013384.html",
+        "level": "national-media"
+       }
+      },
+      {
+       "dayOffset": 95,
+       "opType": "pesticide",
+       "title": "病虫害防控",
+       "desc": "常发病虫有霜霉病、软腐病、小菜蛾、菜青虫、菜蚜；前期霜霉病可用白菌清、敌克松、扑海英防治，后期发病可喷洒硫酸链霉素；虫害用除尽、啶虫脒、吊丝虫净交替喷洒〔依据：中国农业农村信息网《西兰花的栽培管理技术》(2025-05-12)〕",
+       "authority": {
+        "source": "中国农业农村信息网《西兰花的栽培管理技术》(2025-05-12)",
+        "url": "http://www.taobei.gov.cn/ztzl/qnyj/syjs/202505/t20250512_1013384.html",
+        "level": "national-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C035",
@@ -7541,7 +8316,141 @@
      "title": "成熟期采收",
      "desc": "播后约115天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)；惠农网农技学堂《洋葱温室育苗移栽技术》(2017-03-23)",
+     "sowMonths": [
+      8,
+      9
+     ],
+     "note": "按苗床育苗移栽排期：8月下旬播种、10月上中旬定植；大棚/温室育苗口径另给温度与壮苗标准",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "苗床准备与播种",
+       "desc": "选地势较高、排灌方便、肥沃地块做苗床，翻犁2—3遍；每亩用沼渣2000公斤或腐熟细碎优质厩肥2000—3000公斤铺撒理墒，浇透水后8月下旬播种〔依据：中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)〕",
+       "authority": {
+        "source": "中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)",
+        "url": "https://www.ngx.net.cn/ztzl/sx_2026/jszd/202606/t20260608_246679.html",
+        "level": "national-extension"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "浸种催芽",
+       "desc": "凉水浸种12小时，捞出晾干至不粘结；或浸种后置于18—25℃催芽，每天清洗一次至露芽播种〔依据：中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)〕",
+       "authority": {
+        "source": "中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)",
+        "url": "https://www.ngx.net.cn/ztzl/sx_2026/jszd/202606/t20260608_246679.html",
+        "level": "national-extension"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "sowing",
+       "title": "播种量",
+       "desc": "可条播或撒播，一般每平方米播种子6—7克；苗床育苗面积与大田面积比约1:10—12，每亩苗床播种量2.5—3公斤〔依据：中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)；惠农网农技学堂《洋葱温室育苗移栽技术》(2017-03-23)〕",
+       "authority": {
+        "source": "中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)",
+        "url": "https://www.ngx.net.cn/ztzl/sx_2026/jszd/202606/t20260608_246679.html",
+        "level": "national-extension"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "苗期温度管理",
+       "desc": "出苗期10—15天，大棚内白天保持20—30℃、夜间15℃以上；苗出齐后降温防徒长，白天不超过20℃、夜间不低于5℃；幼苗3—4厘米高起逐步通风，定植前7—10天加强通风锻炼〔依据：惠农网农技学堂《洋葱温室育苗移栽技术》(2017-03-23)〕",
+       "authority": {
+        "source": "惠农网农技学堂《洋葱温室育苗移栽技术》(2017-03-23)",
+        "url": "https://www.cnhnb.com/xt/article-6168.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "other",
+       "title": "间苗除草",
+       "desc": "幼苗长出2片真叶时间苗，撒播保持苗距3—4厘米、条播苗距3厘米左右，结合间苗及时除草；整个苗期每隔15天除草1次〔依据：中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)；惠农网农技学堂《洋葱温室育苗移栽技术》(2017-03-23)〕",
+       "authority": {
+        "source": "中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)",
+        "url": "https://www.ngx.net.cn/ztzl/sx_2026/jszd/202606/t20260608_246679.html",
+        "level": "national-extension"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "other",
+       "title": "越冬前控水",
+       "desc": "育苗期及越冬前控制水分，防止幼苗疯长遭受冻害；遇连续阴雨检查沟渠排积水，持续干旱则喷水抗旱促出苗〔依据：中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)〕",
+       "authority": {
+        "source": "中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)",
+        "url": "https://www.ngx.net.cn/ztzl/sx_2026/jszd/202606/t20260608_246679.html",
+        "level": "national-extension"
+       }
+      },
+      {
+       "dayOffset": 45,
+       "opType": "fertilize",
+       "title": "越冬肥",
+       "desc": "越冬后结合浇越冬水，每亩施人粪尿1000—1300千克；春季返青时结合浇返青水再施一次返青肥〔依据：中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)〕",
+       "authority": {
+        "source": "中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)",
+        "url": "https://www.ngx.net.cn/ztzl/sx_2026/jszd/202606/t20260608_246679.html",
+        "level": "national-extension"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "other",
+       "title": "中耕松土",
+       "desc": "苗期中耕3—4次，结合每次浇水后进行；茎叶生长期中耕2—3次，封垄后停止，中耕深度3厘米左右，促根系发育和鳞茎膨大〔依据：中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)〕",
+       "authority": {
+        "source": "中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)",
+        "url": "https://www.ngx.net.cn/ztzl/sx_2026/jszd/202606/t20260608_246679.html",
+        "level": "national-extension"
+       }
+      },
+      {
+       "dayOffset": 60,
+       "opType": "other",
+       "title": "定植",
+       "desc": "10月上、中旬选根系发达、大小均匀壮苗，按19×19厘米株行距破膜定植；肥田每亩1.2万—1.3万株，栽植深度2—3厘米〔依据：中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)〕",
+       "authority": {
+        "source": "中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)",
+        "url": "https://www.ngx.net.cn/ztzl/sx_2026/jszd/202606/t20260608_246679.html",
+        "level": "national-extension"
+       }
+      },
+      {
+       "dayOffset": 70,
+       "opType": "irrigation",
+       "title": "缓苗与湿度",
+       "desc": "定植后至缓苗前一般不追肥；苗床土壤湿度保持60%—80%，低于60%补水；出苗后保持土壤湿润，定植前停止浇水〔依据：惠农网农技学堂《洋葱温室育苗移栽技术》(2017-03-23)〕",
+       "authority": {
+        "source": "惠农网农技学堂《洋葱温室育苗移栽技术》(2017-03-23)",
+        "url": "https://www.cnhnb.com/xt/article-6168.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 95,
+       "opType": "pesticide",
+       "title": "病害预防",
+       "desc": "易发生炭疽病、软腐病、灰霉病；炭疽病可用75%达科宁可湿性粉剂600倍液喷施，每7—10天1次，并加强日常管理提前预防〔依据：中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)〕",
+       "authority": {
+        "source": "中国农业科技推广网《洋葱苗的栽种和管理》(2026-06-08)",
+        "url": "https://www.ngx.net.cn/ztzl/sx_2026/jszd/202606/t20260608_246679.html",
+        "level": "national-extension"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C048",
@@ -13173,7 +14082,141 @@
      "title": "成熟期采收",
      "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "北京农业信息网《菜心的无公害栽培技术》(2008-05-22)；邯郸市人民政府《菜心种植技术》(2014-12-15)",
+     "sowMonths": [
+      1,
+      2
+     ],
+     "note": "按冬春大棚育苗移栽排期：越冬棚3月中旬前后定植、4月初可收获；苗龄约30天",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "大棚播种育苗",
+       "desc": "冬春生产气温、地温低，采用4—5片老叶大苗定植，苗龄约30天；大棚育苗每平方米播量3.5—4克，宽幅条播、每畦四行，覆土1厘米后喷透水〔依据：北京农业信息网《菜心的无公害栽培技术》(2008-05-22)〕",
+       "authority": {
+        "source": "北京农业信息网《菜心的无公害栽培技术》(2008-05-22)",
+        "url": "https://www.agri.ac.cn/news/2008522/54619.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "播种床准备",
+       "desc": "用作播种床的畦子施入腐熟马粪改善床土理化性质；播前整地，畦面平整细碎、沟底平，播后细喷壶喷透水〔依据：北京农业信息网《菜心的无公害栽培技术》(2008-05-22)〕",
+       "authority": {
+        "source": "北京农业信息网《菜心的无公害栽培技术》(2008-05-22)",
+        "url": "https://www.agri.ac.cn/news/2008522/54619.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "other",
+       "title": "出苗保湿与防徒长",
+       "desc": "播种后至出苗前保持表土湿润，防止板结和芽干；幼苗出土后老叶出现前少浇或不浇水，防止子叶下胚轴徒长形成弱苗〔依据：北京农业信息网《菜心的无公害栽培技术》(2008-05-22)〕",
+       "authority": {
+        "source": "北京农业信息网《菜心的无公害栽培技术》(2008-05-22)",
+        "url": "https://www.agri.ac.cn/news/2008522/54619.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 10,
+       "opType": "other",
+       "title": "间苗与苗期防虫",
+       "desc": "子叶展开后第一次间苗，间成单株不留簇生苗，结合除草再适当间苗；出苗前和出苗后喷洒800倍敌百虫防治黄条跳甲〔依据：北京农业信息网《菜心的无公害栽培技术》(2008-05-22)〕",
+       "authority": {
+        "source": "北京农业信息网《菜心的无公害栽培技术》(2008-05-22)",
+        "url": "https://www.agri.ac.cn/news/2008522/54619.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "other",
+       "title": "定植条件判断",
+       "desc": "大棚白天气温15℃以上、夜间最低气温稳定0℃以上（最好3—5℃以上）、最低地温4—5℃以上即可定植；越冬棚3月中旬前后定植、4月初收获〔依据：北京农业信息网《菜心的无公害栽培技术》(2008-05-22)〕",
+       "authority": {
+        "source": "北京农业信息网《菜心的无公害栽培技术》(2008-05-22)",
+        "url": "https://www.agri.ac.cn/news/2008522/54619.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 28,
+       "opType": "fertilize",
+       "title": "定植前基肥",
+       "desc": "定植前每亩施有机肥或腐熟马粪2000—2500千克，交替施用改善土壤理化性质、促进根系发育；整地细碎平整后开沟栽苗〔依据：北京农业信息网《菜心的无公害栽培技术》(2008-05-22)〕",
+       "authority": {
+        "source": "北京农业信息网《菜心的无公害栽培技术》(2008-05-22)",
+        "url": "https://www.agri.ac.cn/news/2008522/54619.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "other",
+       "title": "定植",
+       "desc": "一般1.2米菜畦可栽8—9行或7—8行；选优去劣、大小苗分栽，浇透水；夏季定植气温高应遮荫防晒，缓苗以前不浇大水或漫灌〔依据：北京农业信息网《菜心的无公害栽培技术》(2008-05-22)〕",
+       "authority": {
+        "source": "北京农业信息网《菜心的无公害栽培技术》(2008-05-22)",
+        "url": "https://www.agri.ac.cn/news/2008522/54619.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 40,
+       "opType": "fertilize",
+       "title": "幼苗期追肥",
+       "desc": "幼苗生长量小应少浇少追；可用0.2%二铵水作根际追肥，或每亩施硝铵15—20千克、尿素10千克；1叶期也可亩施稀粪水200—300千克或尿素3—4千克〔依据：北京农业信息网《菜心的无公害栽培技术》(2008-05-22)；邯郸市人民政府《菜心种植技术》(2014-12-15)〕",
+       "authority": {
+        "source": "北京农业信息网《菜心的无公害栽培技术》(2008-05-22)",
+        "url": "https://www.agri.ac.cn/news/2008522/54619.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "fertilize",
+       "title": "菜薹形成期追肥",
+       "desc": "现蕾后及时追施肥水促进菜薹生长；3叶期结合间苗亩追稀粪水400—500千克或尿素4—5千克，之后每5—7天亩用复合肥10—15千克结合浇水追施〔依据：北京农业信息网《菜心的无公害栽培技术》(2008-05-22)；邯郸市人民政府《菜心种植技术》(2014-12-15)〕",
+       "authority": {
+        "source": "北京农业信息网《菜心的无公害栽培技术》(2008-05-22)",
+        "url": "https://www.agri.ac.cn/news/2008522/54619.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 70,
+       "opType": "pesticide",
+       "title": "病虫害防控",
+       "desc": "霜霉病用75%百菌清可湿性粉剂600倍液，或64%杀毒矾、58%甲霜灵锰锌800倍液；蚜虫用黄板诱杀、吡虫啉或啶虫脒1000—1500倍液；菜青虫可用阿维菌素等防治〔依据：邯郸市人民政府《菜心种植技术》(2014-12-15)〕",
+       "authority": {
+        "source": "邯郸市人民政府《菜心种植技术》(2014-12-15)",
+        "url": "https://www.hd.gov.cn/ztzl/sn/201803/t20180328_769654.html",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 85,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "菜薹长至与最高叶片尖端等高、花蕾初开即“齐口花”时为采收适期；低温时可迟收2—3天增加产量，夏季高温应及时采收；只收主薹时在茎基部留2—3片好叶促侧薹〔依据：北京农业信息网《菜心的无公害栽培技术》(2008-05-22)；邯郸市人民政府《菜心种植技术》(2014-12-15)〕",
+       "authority": {
+        "source": "北京农业信息网《菜心的无公害栽培技术》(2008-05-22)",
+        "url": "https://www.agri.ac.cn/news/2008522/54619.html",
+        "level": "national-research"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C116",
@@ -13425,7 +14468,141 @@
      "title": "成熟期采收",
      "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)；天水市人民政府《黄秋葵栽培技术介绍》(2024-07-29)；上海市农业农村委员会《黄秋葵栽培技术》(2018-07-05)",
+     "sowMonths": [
+      3,
+      4
+     ],
+     "note": "长江流域早播采用大棚/小拱棚/地膜覆盖；3—4月播种、5—9月收获，开花后5—7天采收嫩荚",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "浸种催芽与播种",
+       "desc": "早播采用大棚、小拱棚或地膜覆盖；3—4月播种。播前用55℃温汤浸种15分钟，冷却后浸泡24—48小时，待一半种子露白时播种〔依据：安徽农网《黄秋葵高效栽培技术》(2014-09-30)〕",
+       "authority": {
+        "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)",
+        "url": "http://www.ahnw.cn/nykj/Content/584e6346-fda2-4986-bc56-4c35616bc095",
+        "level": "provincial-media"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "fertilize",
+       "title": "整地施基肥",
+       "desc": "深翻后每亩施腐熟有机肥1500—2000公斤、复合肥30—40公斤、茶籽饼20—25公斤；开沟作畦，畦宽1.2米、高25—30厘米、沟宽30厘米；上海口径为栽培畦宽150厘米、沟宽20厘米、每畦三行、株距40—50厘米〔依据：安徽农网《黄秋葵高效栽培技术》(2014-09-30)；上海市农业农村委员会《黄秋葵栽培技术》(2018-07-05)〕",
+       "authority": {
+        "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)",
+        "url": "http://www.ahnw.cn/nykj/Content/584e6346-fda2-4986-bc56-4c35616bc095",
+        "level": "provincial-media"
+       }
+      },
+      {
+       "dayOffset": 2,
+       "opType": "sowing",
+       "title": "直播/穴盘播种",
+       "desc": "直播每穴2—3粒，亩用种量400—500克，播后覆土2厘米并保持湿润；也可穴盘育苗，效果更佳〔依据：安徽农网《黄秋葵高效栽培技术》(2014-09-30)〕",
+       "authority": {
+        "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)",
+        "url": "http://www.ahnw.cn/nykj/Content/584e6346-fda2-4986-bc56-4c35616bc095",
+        "level": "provincial-media"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "间苗定苗",
+       "desc": "幼苗2片真叶时及时间苗，4—5片真叶时定苗，每穴保留一株壮苗；天水市口径为行距80厘米、株距50厘米、每亩2000穴左右〔依据：安徽农网《黄秋葵高效栽培技术》(2014-09-30)；天水市人民政府《黄秋葵栽培技术介绍》(2024-07-29)〕",
+       "authority": {
+        "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)",
+        "url": "http://www.ahnw.cn/nykj/Content/584e6346-fda2-4986-bc56-4c35616bc095",
+        "level": "provincial-media"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "fertilize",
+       "title": "定植后提苗",
+       "desc": "定植后每周施1次5‰复合肥液促壮苗；出苗和定苗后遇旱各浇一次水，开花坐果期保持土壤湿润〔依据：安徽农网《黄秋葵高效栽培技术》(2014-09-30)〕",
+       "authority": {
+        "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)",
+        "url": "http://www.ahnw.cn/nykj/Content/584e6346-fda2-4986-bc56-4c35616bc095",
+        "level": "provincial-media"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "fertilize",
+       "title": "开花期追肥与培土",
+       "desc": "播种后50天左右、株高约50厘米进入开花期，结合中耕培土每亩追施复合肥10公斤〔依据：安徽农网《黄秋葵高效栽培技术》(2014-09-30)〕",
+       "authority": {
+        "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)",
+        "url": "http://www.ahnw.cn/nykj/Content/584e6346-fda2-4986-bc56-4c35616bc095",
+        "level": "provincial-media"
+       }
+      },
+      {
+       "dayOffset": 45,
+       "opType": "irrigation",
+       "title": "水分管理",
+       "desc": "水分管理以保持土壤湿润为准，一般7—10天浇1次水；夏季高温保持水分供应，雨天及时清沟排水防止积水烂根〔依据：安徽农网《黄秋葵高效栽培技术》(2014-09-30)〕",
+       "authority": {
+        "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)",
+        "url": "http://www.ahnw.cn/nykj/Content/584e6346-fda2-4986-bc56-4c35616bc095",
+        "level": "provincial-media"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "other",
+       "title": "植株调整与防倒伏",
+       "desc": "以主蔓结果为主，侧枝、老叶及时摘除减少养分消耗；生长期每亩绑长1米、直径2厘米的竹竿加固，防止风吹倒伏或折断〔依据：安徽农网《黄秋葵高效栽培技术》(2014-09-30)〕",
+       "authority": {
+        "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)",
+        "url": "http://www.ahnw.cn/nykj/Content/584e6346-fda2-4986-bc56-4c35616bc095",
+        "level": "provincial-media"
+       }
+      },
+      {
+       "dayOffset": 60,
+       "opType": "fertilize",
+       "title": "盛果期追肥",
+       "desc": "进入盛果期每10天左右施肥1次，每亩追施复合肥10公斤；生长后期叶面喷施0.3%磷酸二氢钾溶液防早衰；天水口径为定苗、结果、盛果期分三次各追尿素15公斤或人粪尿500—600公斤〔依据：安徽农网《黄秋葵高效栽培技术》(2014-09-30)；天水市人民政府《黄秋葵栽培技术介绍》(2024-07-29)〕",
+       "authority": {
+        "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)",
+        "url": "http://www.ahnw.cn/nykj/Content/584e6346-fda2-4986-bc56-4c35616bc095",
+        "level": "provincial-media"
+       }
+      },
+      {
+       "dayOffset": 75,
+       "opType": "pesticide",
+       "title": "病虫害防控",
+       "desc": "后期易感染病毒病，可在消灭蚜虫基础上喷香菇多糖1000倍液；斜纹夜蛾用氯虫苯甲酰胺1000倍液，蚜虫用10%蚜虱净2000倍液；秋季注意蚜虫、夜蛾防治〔依据：安徽农网《黄秋葵高效栽培技术》(2014-09-30)；上海市农业农村委员会《黄秋葵栽培技术》(2018-07-05)〕",
+       "authority": {
+        "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)",
+        "url": "http://www.ahnw.cn/nykj/Content/584e6346-fda2-4986-bc56-4c35616bc095",
+        "level": "provincial-media"
+       }
+      },
+      {
+       "dayOffset": 85,
+       "opType": "harvest",
+       "title": "嫩荚采收",
+       "desc": "开花后5—7天、果实长到8—10厘米时即可采收，早晨或傍晚用剪刀在果柄处剪下；采收过晚果荚老化、纤维多；上海口径要求未采收荚果下方保留2张叶片〔依据：安徽农网《黄秋葵高效栽培技术》(2014-09-30)；上海市农业农村委员会《黄秋葵栽培技术》(2018-07-05)〕",
+       "authority": {
+        "source": "安徽农网《黄秋葵高效栽培技术》(2014-09-30)",
+        "url": "http://www.ahnw.cn/nykj/Content/584e6346-fda2-4986-bc56-4c35616bc095",
+        "level": "provincial-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C120",
