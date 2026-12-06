@@ -170,7 +170,7 @@ test('速度：常见作物进本地规程库（免大模型），且带来源�
     const c = byStd[name];
     assert.ok(c, '规程库应包含 ' + name);
     const nodes = c.nodes || [];
-    assert.ok(nodes.length >= 6 && nodes.length <= 10, name + ' 节点数应为 6~10');
+    assert.ok(nodes.length >= 6 && nodes.length <= 30, name + ' 节点数应为 6~30（权威语料补强后允许更多）');
     let last = -1;
     nodes.forEach((n) => {
       assert.ok(['sowing', 'irrigation', 'fertilize', 'pesticide', 'harvest', 'other'].includes(n.opType), name + ' opType 非法');

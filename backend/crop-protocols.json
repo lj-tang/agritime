@@ -83,6 +83,17 @@
      }
     },
     {
+     "dayOffset": 4,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "据测定，春季早锄地比晚锄地的麦田耕层土壤含水量高4.1%，比不锄地的高5.3%；3-5厘米地温比不中耕的提高1.5℃左右。〔依据：2012年冬小麦春季田间管理技术意见〕",
+     "authority": {
+      "source": "2012年冬小麦春季田间管理技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201202/t20120206_2475478.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 8,
      "title": "出苗水",
@@ -90,6 +101,17 @@
      "authority": {
       "source": "农业农村部《2026年小麦秋冬种技术意见》(2026-09-15)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260915_6487701.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 26,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "（4）返青前每亩总茎数大于80万、叶色浓绿、有旺长趋势的麦田，应在返青期采取中耕镇压，推迟氮肥施用时间和减少氮肥用量，控制群体旺长，预防倒伏和贪青晚熟。〔依据：2014年华北平原冬小麦科学施肥技术指导意见〕",
+     "authority": {
+      "source": "2014年华北平原冬小麦科学施肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846608.htm",
       "level": "national-official"
      }
     },
@@ -105,6 +127,17 @@
      }
     },
     {
+     "dayOffset": 92,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "播期较晚的丘陵旱地小麦，叶龄较小，普遍在4叶1心，通过肥水管理不仅可以增加分蘖，使其在拔节时群体数量充足，而且还能促进穗分化，争取形成大穗，增加穗粒数。〔依据：2012年冬小麦春季田间管理技术意见〕",
+     "authority": {
+      "source": "2012年冬小麦春季田间管理技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201202/t20120206_2475478.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 140,
      "title": "返青肥",
@@ -112,6 +145,17 @@
      "authority": {
       "source": "农业农村部《2026年冬小麦春季管理技术意见》(2026-01-30)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202601/t20260130_6481182.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 157,
+     "opType": "fertilize",
+     "title": "合理密植",
+     "desc": "对于目前只有一个叶片的晚播独秆小麦，只要基本苗足（每亩25万左右），应控制苗肥施氮量，重施拔节肥即可。〔依据：2011年冬小麦抗旱促春管技术方案〕",
+     "authority": {
+      "source": "2011年冬小麦抗旱促春管技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998772.htm",
       "level": "national-official"
      }
     },
@@ -127,6 +171,17 @@
      }
     },
     {
+     "dayOffset": 185,
+     "opType": "fertilize",
+     "title": "合理密植",
+     "desc": "对于目前还是一个叶片的晚播独秆小麦，只要基本苗足（每亩25万左右），应控制苗肥施氮量，重施拔节肥即可。〔依据：2012年冬小麦春季田间管理技术意见〕",
+     "authority": {
+      "source": "2012年冬小麦春季田间管理技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201202/t20120206_2475478.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 195,
      "title": "抽穗扬花期防病",
@@ -134,6 +189,17 @@
      "authority": {
       "source": "农业农村部《2026年冬小麦春季管理技术意见》(2026-01-30)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202601/t20260130_6481182.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 205,
+     "opType": "irrigation",
+     "title": "合理密植",
+     "desc": "（3）严格控制播期、播量，旱地小麦高产要高度重视调控冬前水分利用。〔依据：2014年华北平原冬小麦科学施肥技术指导意见〕",
+     "authority": {
+      "source": "2014年华北平原冬小麦科学施肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846608.htm",
       "level": "national-official"
      }
     },
@@ -149,6 +215,17 @@
      }
     },
     {
+     "dayOffset": 230,
+     "opType": "irrigation",
+     "title": "合理密植",
+     "desc": "（5）播量大、播期早、冬前苗势过旺，会大量、无效消耗土壤水分和养分，到春季小麦进入快速生长期时，养分和水分已经无法满足小麦需求。〔依据：2014年华北平原冬小麦科学施肥技术指导意见〕",
+     "authority": {
+      "source": "2014年华北平原冬小麦科学施肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846608.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "harvest",
      "dayOffset": 245,
      "title": "成熟收获",
@@ -156,6 +233,17 @@
      "authority": {
       "source": "农业农村部农业生态与资源保护总站《2026年“三夏”黄淮海地区小麦秸秆还田离田技术指导意见》(2026-05-29)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202605/t20260529_6484528.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 255,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "2月末至3月中下旬，对发病田块进行喷药防治，控制病害，以防出现大流行。〔依据：2011年冬小麦抗旱促春管技术方案〕",
+     "authority": {
+      "source": "2011年冬小麦抗旱促春管技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998772.htm",
       "level": "national-official"
      }
     }
@@ -180,6 +268,17 @@
      }
     },
     {
+     "dayOffset": 3,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "一般地块亩保苗4500株左右，耐密品种和高产田可适当提高密度。〔依据：2023年夏玉米单产提升技术意见〕",
+     "authority": {
+      "source": "2023年夏玉米单产提升技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230612_6429974.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 7,
      "title": "出苗水",
@@ -187,6 +286,17 @@
      "authority": {
       "source": "全国农技推广服务中心《玉米大豆水肥一体化单产提升技术方案》(2026-06-11)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202606/t20260611_6484896.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 16,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "一般紧凑型玉米品种留苗密度4500-5000株/亩，紧凑大穗型品种留苗密度4000-4500株/亩。〔依据：黄淮海夏玉米生产技术指导方案〕",
+     "authority": {
+      "source": "黄淮海夏玉米生产技术指导方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201106/t20110610_2027988.htm",
       "level": "national-official"
      }
     },
@@ -202,6 +312,17 @@
      }
     },
     {
+     "dayOffset": 32,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "等行距或大小行播种，行、株距合理，播深一致（播深5cm），确保播种质量。〔依据：黄淮海夏玉米生产技术指导方案〕",
+     "authority": {
+      "source": "黄淮海夏玉米生产技术指导方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201106/t20110610_2027988.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "拔节期追肥",
@@ -209,6 +330,17 @@
      "authority": {
       "source": "全国农技推广服务中心《玉米大豆水肥一体化单产提升技术方案》(2026-06-11)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202606/t20260611_6484896.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 47,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "黄淮海中南部争取在 6 月 15 日前、北部在 6 月 20 日前完成播种。〔依据：黄淮海夏玉米生产技术指导意见〕",
+     "authority": {
+      "source": "黄淮海夏玉米生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201906/t20190606_6316285.htm",
       "level": "national-official"
      }
     },
@@ -224,6 +356,17 @@
      }
     },
     {
+     "dayOffset": 60,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "其中， 1/3 氮肥和全部钾肥、微肥在播种时进行侧深施，其余 2/3 氮肥于小喇叭口期前后机械开沟侧深施（深 10 厘米左右），提高肥效；花粒期可根据植株长势和需求适量补施氮肥。〔依据：黄淮海夏玉米生产技术指导意见〕",
+     "authority": {
+      "source": "黄淮海夏玉米生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201906/t20190606_6316285.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 65,
      "title": "抽雄期灌溉",
@@ -231,6 +374,17 @@
      "authority": {
       "source": "全国农技推广服务中心《玉米大豆水肥一体化单产提升技术方案》(2026-06-11)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202606/t20260611_6484896.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 72,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "拔节化控，并根据玉米营养需求情况灌水追肥4—6次，实现水肥精准调控，大幅增加玉米单产。〔依据：2023年夏玉米单产提升技术意见〕",
+     "authority": {
+      "source": "2023年夏玉米单产提升技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230612_6429974.htm",
       "level": "national-official"
      }
     },
@@ -246,6 +400,17 @@
      }
     },
     {
+     "dayOffset": 95,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "在适播期仍然无法进行机械播种的地块，小规模的可鼓励农民采取人工点播方式抢时播种；规模较大的，坚持播期服从墒情和播种质量，在6月20日前选用玉米免耕播种机播种。〔依据：2023年夏玉米单产提升技术意见〕",
+     "authority": {
+      "source": "2023年夏玉米单产提升技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230612_6429974.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "harvest",
      "dayOffset": 110,
      "title": "成熟采收",
@@ -253,6 +418,17 @@
      "authority": {
       "source": "农业农村部《黄淮海夏玉米生产技术意见》(2022-06-01)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220601_6401266.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 120,
+     "opType": "harvest",
+     "title": "适时收获",
+     "desc": "专用青贮玉米最适收获期为乳熟末期至蜡熟初期，以籽粒乳线位置作为判别标准，乳线处于 1/2 至 2/3 时收获，收获后及时进行青贮加工。〔依据：黄淮海夏玉米生产技术指导意见〕",
+     "authority": {
+      "source": "黄淮海夏玉米生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201906/t20190606_6316285.htm",
       "level": "national-official"
      }
     }
@@ -277,6 +453,17 @@
      }
     },
     {
+     "dayOffset": 12,
+     "opType": "irrigation",
+     "title": "整地起垄",
+     "desc": "（二）深耕灌水灭蛹控螟技术 利用螟虫化蛹期抗逆性弱的特点，在春季越冬代螟虫化蛹期统一翻耕冬闲田、绿肥田，灌深水浸没稻桩7～10天，双季稻连作田早稻收割后及时翻耕灌水淹没稻桩，灭蛹效果可达70%以上，可有效降低虫源基数。〔依据：2012年水稻重大病虫害防控方案〕",
+     "authority": {
+      "source": "2012年水稻重大病虫害防控方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201203/t20120315_2509976.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 25,
      "title": "插秧/移栽水",
@@ -284,6 +471,17 @@
      "authority": {
       "source": "全国农技推广服务中心《2024年水稻重大病虫害防控技术方案》(2024-03-08)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240308_6450966.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 28,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "2．其他病虫害 纹枯病：分蘖末期至孕穗期病丛率达到20%时和破口抽穗初期结合保穗施药防治，药剂可选用井冈霉素A、井冈·蜡芽菌、多抗霉素、氟环唑、咪铜·氟环唑、噻呋酰胺等品种。〔依据：2021年水稻重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2021年水稻重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363426.htm",
       "level": "national-official"
      }
     },
@@ -299,6 +497,17 @@
      }
     },
     {
+     "dayOffset": 37,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "4．提倡不同作用机理药剂合理轮用与混配，避免一季多次单一使用同一药剂。〔依据：2021年水稻重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2021年水稻重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363426.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 43,
      "title": "分蘖期追肥",
@@ -306,6 +515,17 @@
      "authority": {
       "source": "全国农技推广服务中心《2022年水稻科学施肥指导意见》(2022-03-29)",
       "url": "https://www.moa.gov.cn/gk/xw/zxfb/202203/t20220329_6394524.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 49,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "一、防控目标 重大病虫防治处置率达到90%以上，绿色防控技术应用面积达到35%以上，专业化防治面积达到20%以上，总体防治效果达到85%以上，病虫危害损失率控制在5%以内，稻田农药使用量减少10%以上。〔依据：2012年水稻重大病虫害防控方案〕",
+     "authority": {
+      "source": "2012年水稻重大病虫害防控方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201203/t20120315_2509976.htm",
       "level": "national-official"
      }
     },
@@ -321,6 +541,17 @@
      }
     },
     {
+     "dayOffset": 60,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "三化螟：在水稻破口抽穗初期施药，重点防治每亩卵块数达到40块的稻田，方法同二化螟。〔依据：2021年水稻重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2021年水稻重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363426.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 65,
      "title": "拔节期追肥",
@@ -328,6 +559,17 @@
      "authority": {
       "source": "全国农技推广服务中心《2022年水稻科学施肥指导意见》(2022-03-29)；《2024年水稻重大病虫害防控技术方案》",
       "url": "https://www.moa.gov.cn/gk/xw/zxfb/202203/t20220329_6394524.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 72,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "二是秧苗移栽前3天内施用内吸性药剂，带药移栽，预防螟虫、稻叶瘟、稻蓟马、稻飞虱及其传播的病毒病。〔依据：2024年水稻重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2024年水稻重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240308_6450966.htm",
       "level": "national-official"
      }
     },
@@ -343,6 +585,17 @@
      }
     },
     {
+     "dayOffset": 87,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "南方水稻黑条矮缩病等病毒病流行区采用20—40目防虫网或15—20克/平方米无纺布全程覆盖秧田育秧，阻隔介体昆虫，预防病毒病。〔依据：2021年水稻重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2021年水稻重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363426.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 95,
      "title": "灌浆期管理",
@@ -350,6 +603,17 @@
      "authority": {
       "source": "农业农村部《南方双季晚稻中后期田间管理技术意见》(2026-09-22)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260922_6488027.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 112,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "四是在南方水稻黑条矮缩病、黑条矮缩病等病毒病流行区以及二化螟重发区，采用20—40目防虫网或15—20克/平方米无纺布全程覆盖秧田育秧，或采用工厂化集中育秧。〔依据：2024年水稻重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2024年水稻重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240308_6450966.htm",
       "level": "national-official"
      }
     },
@@ -563,6 +827,17 @@
      }
     },
     {
+     "dayOffset": 3,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "3 — 6 行大豆带与 2 行小株距密植玉米带相间复合种植，大豆带宽 70 — 175 厘米 （带内行距 30 — 35 厘米 ），玉米带宽 40 厘米 ，玉米带与大豆带间距 70 厘米 ，玉米株距 10 — 12 厘米 、大豆株距 8 — 10 厘米 ，确保玉米亩播 4500 — 5000 粒、大豆亩播 10000 — 12000 粒。〔依据：2022年黄淮海地区大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2022年黄淮海地区大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220602_6401376.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 7,
      "title": "出苗水",
@@ -570,6 +845,17 @@
      "authority": {
       "source": "全国农技推广服务中心《玉米大豆水肥一体化单产提升技术方案》(2026-06-11)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202606/t20260611_6484896.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 13,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "五、合理密植 通过扩行缩株的方式保障带状复合种植玉米密度与净作相当，大豆密度达到净作的 70% 以上，该区域玉米亩有效穗 3500 穗以上、亩播粒数 4000 粒左右，大豆亩有效株 7000 株以上、亩播粒数 10000 粒左右。〔依据：2023年西南地区大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2023年西南地区大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202304/t20230421_6425888.htm",
       "level": "national-official"
      }
     },
@@ -585,6 +871,17 @@
      }
     },
     {
+     "dayOffset": 32,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "为提高带状复合种植的规范化、标准化、高效化水平，确保一播全苗，实现“玉米基本不减产，增收一季大豆”的目标，国家大豆玉米带状复合种植专家指导组会同全国农技中心，针对黄淮海地区麦茬播种的实际，研究提出 2022 年黄淮海地区大豆玉米带状复合种植技术意见。〔依据：2022年黄淮海地区大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2022年黄淮海地区大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220602_6401376.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 45,
      "title": "花期追肥",
@@ -592,6 +889,17 @@
      "authority": {
       "source": "农业农村部《2023年黄淮海夏大豆生产技术意见》(2023-06-07)；全国农技推广服务中心《玉米大豆水肥一体化单产提升技术方案》",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230607_6429576.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 50,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "二、适配模式 春玉米—夏大豆带状套作地区， 适宜于四川、重庆三熟套作地区，可选择大豆玉米行比为 3:2 或 2:2 模式，宜机播地区以 3 行大豆为主，人工播种及山区可选择 2 行大豆。〔依据：2023年西南地区大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2023年西南地区大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202304/t20230421_6425888.htm",
       "level": "national-official"
      }
     },
@@ -607,6 +915,17 @@
      }
     },
     {
+     "dayOffset": 65,
+     "opType": "fertilize",
+     "title": "合理密植",
+     "desc": "六、机械播种 带状套作： 可选用 2BYFSF — 2 （ 3 ）型施肥播种机，通过更换排种器、调整单体个数和行距实现玉米、大豆一机两用；套作玉米于 3 月下旬至 4 月上旬，大豆于 6 月上中旬播种，视土壤墒情及时播种，避免因暴雨前播种导致土壤板结不能出苗。〔依据：2023年西南地区大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2023年西南地区大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202304/t20230421_6425888.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 75,
      "title": "鼓粒期灌溉",
@@ -618,6 +937,17 @@
      }
     },
     {
+     "dayOffset": 90,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "七、科学施肥 玉米按当地常年玉米产量和每产 100 公斤籽粒需氮 2.5 — 3 公斤氮计算施氮量，可一次性施用高氮缓控释肥（含氮 >25% ）作种肥，也可种肥 + 穗肥两次施用，带状套作播种时每亩施 40 — 50 公斤玉米专用复合肥，大喇叭口期结合机播大豆，距离玉米带 20 — 25 厘米处每亩追施玉米专用复合肥 40 — 50 公斤；带状间作玉米播种时每亩施用高氮缓控释肥 50 — 60 公斤（折合纯氮 14 — 16 公斤 / 亩）。〔依据：2023年西南地区大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2023年西南地区大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202304/t20230421_6425888.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "harvest",
      "dayOffset": 105,
      "title": "成熟采收",
@@ -625,6 +955,28 @@
      "authority": {
       "source": "农业农村部《2023年黄淮海夏大豆生产技术意见》(2023-06-07)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230607_6429576.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 115,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "播后芽前，喷施 96% 精异丙甲草胺乳油（金都尔）或 33% 二甲戊灵乳油，如阔叶草较多可混加 20% 草胺磷水剂或 80% 唑嘧磺草胺水分散粒剂。〔依据：2022年黄淮海地区大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2022年黄淮海地区大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220602_6401376.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 125,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "全国农技中心 2022年2月15日 大豆玉米带状复合种植除草剂 使用指导意见 大豆玉米带状复合种植技术对除草剂品种选择、施用时间、施药方式等提出了更高要求。〔依据：全国农技中心印发大豆玉米带状复合种植病虫草害防治技术指导意见〕",
+     "authority": {
+      "source": "全国农技中心印发大豆玉米带状复合种植病虫草害防治技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202202/t20220215_6388698.htm",
       "level": "national-official"
      }
     }
@@ -2811,12 +3163,34 @@
      }
     },
     {
+     "dayOffset": 7,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "根据品种、土壤肥沃程度和种植目的确定密度，一般早熟品种每亩 4000 — 4500 株、晚熟品种 3000 — 3500 株、中晚熟品种 3500 — 4000 株为宜，肥沃土壤种植密度适当小一些，贫瘠土壤适当增加种植密度。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 15,
      "title": "出苗水",
      "desc": "出苗后视墒情补水；膜下滴灌全生育期补水4—6次（华北西北干旱区4—5次、东北2—3次），齐苗后浇一次水〔依据：农业农村部薯类专家指导组《2019年全国马铃薯生产技术指导意见》(2019-05-31)〕",
      "authority": {
       "source": "农业农村部薯类专家指导组《2019年全国马铃薯生产技术指导意见》(2019-05-31)",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 22,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "淀粉加工品种植密度适当大一些，以每亩 4000 — 4500 株为宜；薯片加工品种控制薯块直径 5 — 9 厘米为宜，一般密度每亩 4500 株；薯条加工品种要求大薯率高，一般密度每亩 3500 — 3700 株为宜。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
       "level": "national-official"
      }
@@ -2833,12 +3207,34 @@
      }
     },
     {
+     "dayOffset": 37,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "采用单垄双行“品”字形错株播种，播种深度 5 — 8 厘米，株距 22 — 25 厘米，每亩播种 4500 — 5500 穴左右，亩用种约 125 — 150 公斤。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 45,
      "title": "现蕾期膨大肥",
      "desc": "现蕾前第二次中耕培土，培土厚6厘米以上；落蕾后分两次各冲施高钾全水溶肥10公斤/亩，结合防病每次加磷酸二氢钾100克防叶片早衰〔依据：农业农村部薯类专家指导组《2019年全国马铃薯生产技术指导意见》(2019-05-31)〕",
      "authority": {
       "source": "农业农村部薯类专家指导组《2019年全国马铃薯生产技术指导意见》(2019-05-31)",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 50,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "北方一作区播种期为 4 月下旬到 5 月中下旬，以旱作为主，除黑龙江和吉林以外，都属于干旱或半干旱地区，干旱是制约该区马铃薯产量提高的主要因素。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
       "level": "national-official"
      }
@@ -2855,12 +3251,34 @@
      }
     },
     {
+     "dayOffset": 62,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "4 、及时追肥 团棵期叶面喷施海藻肥或腐殖酸肥促进发棵，马铃薯落蕾后分两次各冲施 10 公斤高钾全水溶肥。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 70,
      "title": "膨大期浇水",
      "desc": "块茎膨大最适土温17—20℃，达25℃生长受阻；落蕾后小水勤浇，雨水多时及时排水防烂薯〔依据：农业农村部薯类专家指导组《2019年全国马铃薯生产技术指导意见》(2019-05-31)〕",
      "authority": {
       "source": "农业农村部薯类专家指导组《2019年全国马铃薯生产技术指导意见》(2019-05-31)",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 77,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "中耕施肥：大春马铃薯，在苗期根据苗情、结合中耕培土亩追施尿素 5 — 15 千克。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
       "level": "national-official"
      }
@@ -2877,12 +3295,34 @@
      }
     },
     {
+     "dayOffset": 90,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "2 、中耕培土与水肥管理 可机械化灌溉作业的地块，一般在萌芽期中耕培土时铺设滴管，生长期视降雨情况滴灌补水 4 — 6 次，灌水量视当地降雨情况而定。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "harvest",
      "dayOffset": 95,
      "title": "收获",
      "desc": "初霜后植株受冻枯黄时收获；机械收获需提前一周机械杀秧促进薯皮老化，收前10天停止浇水；避免机械损伤、暴晒和受冻，剔除病烂薯〔依据：农业农村部薯类专家指导组《2019年全国马铃薯生产技术指导意见》(2019-05-31)〕",
      "authority": {
       "source": "农业农村部薯类专家指导组《2019年全国马铃薯生产技术指导意见》(2019-05-31)",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 105,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "2 、肥水管理 水分管理：大春马铃薯种植区为雨养农业，要注意清沟排渍防控涝灾。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
       "level": "national-official"
      }
@@ -3922,6 +4362,17 @@
      }
     },
     {
+     "dayOffset": 21,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "密度较低棉田（低于2000株/亩），提倡保留叶枝，通过叶枝结铃提高产量，中等密度棉田可简化整枝，于第一果枝生发后去掉第一果枝以下的全部叶枝和叶子，密度达到5000株/亩以上棉田无需整枝。〔依据：2015年棉花生产中期管理技术指导意见〕",
+     "authority": {
+      "source": "2015年棉花生产中期管理技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201506/t20150629_4721606.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 35,
      "title": "定苗",
@@ -3945,10 +4396,32 @@
      "desc": "蕾期适时滴水"
     },
     {
+     "dayOffset": 60,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "打顶坚持“枝到不等时”原则，每亩密度4000株，单株果枝14～15个即可打顶，打顶时间不宜迟于7月底。〔依据：2015年棉花生产中期管理技术指导意见〕",
+     "authority": {
+      "source": "2015年棉花生产中期管理技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201506/t20150629_4721606.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 65,
      "title": "防棉铃虫",
      "desc": "防治棉铃虫，避雨避风"
+    },
+    {
+     "dayOffset": 72,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "6月上中旬开始陆续移栽的麦茬棉田，在基施复合肥基础上，7月中旬追施尿素7～10千克/亩。〔依据：2015年棉花生产中期管理技术指导意见〕",
+     "authority": {
+      "source": "2015年棉花生产中期管理技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201506/t20150629_4721606.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -3957,10 +4430,32 @@
      "desc": "花铃期重施追肥"
     },
     {
+     "dayOffset": 85,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "9月上旬前，用尿素和磷酸二氢钾水溶液进行叶面喷施，硼、锌缺乏的棉田，应喷施硼、锌含量高的微量元素水溶肥料，每7—10 天喷1次，连喷3—4次。〔依据：2023年棉花中后期生产技术指导意见〕",
+     "authority": {
+      "source": "2023年棉花中后期生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202308/t20230803_6433525.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 90,
      "title": "花铃灌溉",
      "desc": "花铃期保证水分"
+    },
+    {
+     "dayOffset": 95,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "8月下旬至9月初，适时停水停肥，滴水一次，亩滴灌25立方米左右，以水养根、以根护叶、以叶保铃，延长叶片功能期。〔依据：2023年棉花中后期生产技术指导意见〕",
+     "authority": {
+      "source": "2023年棉花中后期生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202308/t20230803_6433525.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "other",
@@ -3969,16 +4464,49 @@
      "desc": "适时打顶，控制株型"
     },
     {
+     "dayOffset": 105,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "严格控制采摘籽棉的水分、杂质、残膜，含杂率、回潮率均不高于12%，采净率不低于93%。〔依据：2023年棉花中后期生产技术指导意见〕",
+     "authority": {
+      "source": "2023年棉花中后期生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202308/t20230803_6433525.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 110,
      "title": "防红蜘蛛",
      "desc": "防治红蜘蛛，避雨避风"
     },
     {
+     "dayOffset": 125,
+     "opType": "pesticide",
+     "title": "合理密植",
+     "desc": "（ 3 ）当伏蚜、棉叶螨、棉盲蝽、斜纹夜蛾等虫口密度达到防治指标时，即单株上中下 3 叶蚜量平均 200 － 300 头，全株均匀喷雾；棉叶螨点片发生时挑治，连片发生时全田防治；棉盲蝽百株虫量 10 头；斜纹夜蛾百株 2 个卵块。〔依据：2019年棉花重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2019年棉花重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190425_6212820.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "harvest",
      "dayOffset": 140,
      "title": "采收",
      "desc": "吐絮期分批采收"
+    },
+    {
+     "dayOffset": 145,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "一、防控目标 重大病虫防治处置率达到 95% 以上，绿色防控技术应用面积和专业化防治面积分别达到 20% 以上和 25% 以上，总体防治效果达到 85% 以上，病虫危害损失率控制在 8% 以内，化学农药使用量明显下降。〔依据：2019年棉花重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2019年棉花重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190425_6212820.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "other",
@@ -4012,6 +4540,17 @@
      "desc": "苗床管理，间苗定苗"
     },
     {
+     "dayOffset": 20,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "选择适宜菜用油菜品种，在抽薹后摘取15厘米左右菜薹做蔬菜，不但口感好，而且营养丰富，可增加种植效益。〔依据：2016/2017年度冬油菜生产技术指导意见〕",
+     "authority": {
+      "source": "2016/2017年度冬油菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201609/t20160922_5282095.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 30,
      "title": "移栽",
@@ -4024,10 +4563,32 @@
      "desc": "移栽后追提苗肥"
     },
     {
+     "dayOffset": 52,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "两熟移栽油菜， 最佳育苗期、移栽期分别在9月中旬和10月中旬前后，苗床与本田比1:6为宜，一般苗床每亩播种量500-600克，移栽时可采用“一穴双株”，确保大田每亩种植密度6000-8000株。〔依据：2014/2015年度冬油菜生产技术指导意见〕",
+     "authority": {
+      "source": "2014/2015年度冬油菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201409/t20140923_4063209.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "越冬水",
      "desc": "冬前浇越冬水，防冻保苗"
+    },
+    {
+     "dayOffset": 75,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "推广水稻秸秆还田的地区，要注意秸秆还田均匀，直播油菜播种量应比不还田的增加 15% — 20% ，以保证基本苗数。〔依据：2018—2019年度冬油菜生产技术指导意见〕",
+     "authority": {
+      "source": "2018—2019年度冬油菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201809/t20180920_6157689.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -4041,10 +4602,32 @@
      }
     },
     {
+     "dayOffset": 105,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "一般每亩基施油菜专用复合肥 30 — 50 公斤 、硼砂 0.25 — 0.5 公斤 ，条件允许的地方可增施一定量的有机肥。〔依据：2018—2019年度冬油菜生产技术指导意见〕",
+     "authority": {
+      "source": "2018—2019年度冬油菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201809/t20180920_6157689.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 120,
      "title": "防蚜虫",
      "desc": "防治蚜虫，避雨避风"
+    },
+    {
+     "dayOffset": 135,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "为提高施肥效率，推荐施用油菜专用缓释配方肥，一般每亩基施50公斤，移栽油菜入冬前再亩追施5公斤左右蕾薹肥，直播油菜可在3叶1心期亩追施尿素5公斤，入冬前再视苗情可适当少追。〔依据：2016/2017年度冬油菜生产技术指导意见〕",
+     "authority": {
+      "source": "2016/2017年度冬油菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201609/t20160922_5282095.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -4053,10 +4636,32 @@
      "desc": "抽薹期追施薹肥"
     },
     {
+     "dayOffset": 157,
+     "opType": "irrigation",
+     "title": "合理密植",
+     "desc": "播期推迟和墒情较差的地块要增加播量20%左右。〔依据：2014/2015年度冬油菜生产技术指导意见〕",
+     "authority": {
+      "source": "2014/2015年度冬油菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201409/t20140923_4063209.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 165,
      "title": "薹期灌溉",
      "desc": "薹期适时补水"
+    },
+    {
+     "dayOffset": 172,
+     "opType": "irrigation",
+     "title": "合理密植",
+     "desc": "移栽和套栽油菜 ，苗床每亩播种量500－600克，稀播匀播培育大壮苗，移栽时可以采用“一穴双株”，确保大田每亩种植密度6000－8000株，墒情不足时应浇移栽活棵水，田间湿度大的田块可采取窄厢深沟免耕移栽。〔依据：2016/2017年度冬油菜生产技术指导意见〕",
+     "authority": {
+      "source": "2016/2017年度冬油菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201609/t20160922_5282095.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "pesticide",
@@ -4066,6 +4671,17 @@
      "authority": {
       "source": "《2026年冬油菜春季管理技术意见》(农业农村部油菜专家指导组)",
       "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202601/t20260130_6481181.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 190,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "初花期是防治菌核病和花而不实的最佳时期，一般每亩一次性混配40%菌核净可湿性粉剂或咪鲜胺100克＋磷酸二氢钾100克＋速效硼50克，机动喷雾器（兑水15公斤）或手动喷雾器（兑水30公斤）进行作业。〔依据：2014/2015年度冬油菜生产技术指导意见〕",
+     "authority": {
+      "source": "2014/2015年度冬油菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201409/t20140923_4063209.htm",
       "level": "national-official"
      }
     },
@@ -4112,6 +4728,17 @@
      "desc": "查苗补种，破土引苗"
     },
     {
+     "dayOffset": 16,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "一般春播大粒型品种双粒亩播 0. 8 — 1 万穴，小粒型品种双粒亩播 0. 9 — 1.1 万穴，单粒亩播 1.4 — 1.7 万穴，肥水条件较好的地块宜稀播，旱薄地块宜密植。〔依据：2019年春播花生生产技术指导意见〕",
+     "authority": {
+      "source": "2019年春播花生生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220193.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 25,
      "title": "清棵",
@@ -4124,10 +4751,32 @@
      "desc": "苗期追肥，促苗健壮"
     },
     {
+     "dayOffset": 40,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "东北产区 选用生育期120－130天的中早熟大果型品种，其中高纬度、无霜期短、积温低的地区选用生育期120天以内的早熟小果型品种。〔依据：2017年花生生产技术指导意见〕",
+     "authority": {
+      "source": "2017年花生生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201703/t20170331_5546446.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 45,
      "title": "花针灌溉",
      "desc": "花针期补水，防旱"
+    },
+    {
+     "dayOffset": 50,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "南方产区春播珍珠豆型花生稳定在 12 ℃ 以上，于“冷尾暖头”抢晴播种。〔依据：2018年春播花生生产技术指导意见〕",
+     "authority": {
+      "source": "2018年春播花生生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180408_6139692.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "other",
@@ -4136,10 +4785,32 @@
      "desc": "培土迎针，利于下针"
     },
     {
+     "dayOffset": 62,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "南方产区春播花生要求5厘米地温稳定在12℃以上，于冷尾暖头抢晴播种。〔依据：2017年花生生产技术指导意见〕",
+     "authority": {
+      "source": "2017年花生生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201703/t20170331_5546446.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 70,
      "title": "防叶斑病",
      "desc": "防治叶斑病，避雨避风"
+    },
+    {
+     "dayOffset": 75,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "为预防酸性土壤花生空壳，每亩可增施石灰、钙镁磷肥等含钙肥料 50 — 100 公斤，石灰在开花下针期撒施在花生结荚区，钙镁磷肥宜先条施在播种沟内再播种；连作土壤可增施石灰氮、生物菌肥；肥力较低的砾质砂土、粗砂壤土和生茬地，增施花生根瘤菌肥，增强根瘤固氮能力；高产田增施深施生物钾肥，促进土壤钾有效释放。〔依据：2019年春播花生生产技术指导意见〕",
+     "authority": {
+      "source": "2019年春播花生生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220193.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -4148,16 +4819,49 @@
      "desc": "结荚期补肥，防早衰"
     },
     {
+     "dayOffset": 85,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "花生施肥以底肥为主，追肥为辅，一般每亩一次性施三元复合肥 3 5 — 50 公斤。〔依据：2019年春播花生生产技术指导意见〕",
+     "authority": {
+      "source": "2019年春播花生生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220193.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 90,
      "title": "结荚灌溉",
      "desc": "结荚期保水，促荚果饱满"
     },
     {
+     "dayOffset": 100,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "露地花生播种覆土 1 — 3 天后，用适宜的芽前除草剂喷施地面，封闭除草；地膜花生在播种后、覆膜前，用适宜除草剂喷施地面。〔依据：2019年春播花生生产技术指导意见〕",
+     "authority": {
+      "source": "2019年春播花生生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220193.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "harvest",
      "dayOffset": 110,
      "title": "收获",
      "desc": "荚果成熟后及时收获"
+    },
+    {
+     "dayOffset": 117,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "麦套花生麦收后3－5天内进行中耕灭茬除草，中耕后每亩用50%乙草胺乳油120毫升加水40－45公斤喷施地面。〔依据：2017年花生生产技术指导意见〕",
+     "authority": {
+      "source": "2017年花生生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201703/t20170331_5546446.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "other",
@@ -4224,10 +4928,32 @@
      }
     },
     {
+     "dayOffset": 30,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "2 — 3 对真叶间苗， 4 — 5 对真叶定苗，出苗 15 — 20 天后可中耕培土，实现壮苗早发。〔依据：2019年芝麻生产技术指导意见〕",
+     "authority": {
+      "source": "2019年芝麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220185.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 35,
      "title": "分枝期",
      "desc": "播后约35天进行分枝期管理，结合当地气候与植株长势调整"
+    },
+    {
+     "dayOffset": 40,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "2 对真叶前后间苗、 4 — 5 对真叶定苗，出苗 15 — 20 天后可中耕培土，实现壮苗早发。〔依据：2020年芝麻生产技术指导意见〕",
+     "authority": {
+      "source": "2020年芝麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341603.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "irrigation",
@@ -4236,10 +4962,32 @@
      "desc": "播后约45天依墒情灌溉，保持土壤湿润不积水，高温避正午，雨季排涝"
     },
     {
+     "dayOffset": 50,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "不同产区因地制宜选择种植模式，一般采用等行距 40 厘米 或宽窄行 60 ︰ 20 厘米 播种，每亩播种量 0.3 — 0.4 千克 、密度 1.2 万— 1.5 万株，播种不宜过深，一般 2 — 3 厘米 为宜。〔依据：2018年芝麻生产技术指导意见〕",
+     "authority": {
+      "source": "2018年芝麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180508_6141547.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 55,
      "title": "初花期",
      "desc": "播后约55天进行初花期管理，结合当地气候与植株长势调整"
+    },
+    {
+     "dayOffset": 60,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "不同产区因地选择种植模式，一般播种采用等行距 40 厘米或宽窄行 60 厘米︰ 20 厘米，亩播种量 0.3 — 0.5 公斤，密度 1.2 — 1.5 万株。〔依据：2019年芝麻生产技术指导意见〕",
+     "authority": {
+      "source": "2019年芝麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220185.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "pesticide",
@@ -4248,10 +4996,32 @@
      "desc": "播后约65天按当地病虫测报选药防治，轮换药剂、严守安全间隔期"
     },
     {
+     "dayOffset": 70,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "亩产 100 — 150 公斤芝麻，一般每亩底肥施用复合肥（ N 、 P 、 K 含量均为 15% 以上） 25 — 30 公斤，初花期追施尿素 5 — 10 公斤。〔依据：2019年芝麻生产技术指导意见〕",
+     "authority": {
+      "source": "2019年芝麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220185.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 75,
      "title": "盛花期",
      "desc": "播后约75天进行盛花期管理，结合当地气候与植株长势调整"
+    },
+    {
+     "dayOffset": 80,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "亩产 100 — 150 千克 ，一般亩施底肥复合肥（氮、磷、钾含量均为 15% 以上） 25 — 30 千克 ，盛花期每亩追施尿素 8 — 10 千克 。〔依据：2018年芝麻生产技术指导意见〕",
+     "authority": {
+      "source": "2018年芝麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180508_6141547.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -4260,10 +5030,32 @@
      "desc": "播后约85天结合长势追肥，前期控氮促根、中后期氮磷钾配合"
     },
     {
+     "dayOffset": 90,
+     "opType": "irrigation",
+     "title": "合理密植",
+     "desc": "华南一年三熟制产区以夏播和秋播为主，可采用免耕机械直播，适播期 6 月中下旬；秋播芝麻在墒情差时可采用“抢墒双层播种”，适播期 7 月上中旬，亩播种量 0.4 — 0.5 千克，密度 2.0 — 2.5 万株 / 亩。〔依据：2020年芝麻生产技术指导意见〕",
+     "authority": {
+      "source": "2020年芝麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341603.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 95,
      "title": "蒴果成熟",
      "desc": "播后约95天进行蒴果成熟管理，结合当地气候与植株长势调整"
+    },
+    {
+     "dayOffset": 102,
+     "opType": "irrigation",
+     "title": "合理密植",
+     "desc": "华南一年三熟制产区，以夏播和秋播为主，可采用免耕机械直播，夏芝麻适播期为 5 月中旬至 6 月上旬，秋芝麻适播期为 7 月上中旬，墒情差时宜采用“抢墒双层播种”，应适时早播，亩播种量 0.4 — 0.5 公斤，密度 2.0 — 2.5 万株。〔依据：2019年芝麻生产技术指导意见〕",
+     "authority": {
+      "source": "2019年芝麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220185.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "harvest",
@@ -4296,10 +5088,32 @@
      }
     },
     {
+     "dayOffset": 7,
+     "opType": "other",
+     "title": "轮作倒茬",
+     "desc": "在列当发生区域，要注意选用抗列当品种，尤其是种植食用向日葵、列当发生严重的地块，要做到 5 — 8 年以上的轮作才有效。〔依据：2019年向日葵生产技术指导意见〕",
+     "authority": {
+      "source": "2019年向日葵生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220187.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 15,
      "title": "苗期除草",
      "desc": "播后约15天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
+    },
+    {
+     "dayOffset": 25,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "新疆阿勒泰地区向日葵列当发生严重，应选择抗列当、有效积温需求量在 2400 ℃以上的品种。〔依据：2019年向日葵生产技术指导意见〕",
+     "authority": {
+      "source": "2019年向日葵生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220187.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -4308,10 +5122,32 @@
      "desc": "促进花盘发育"
     },
     {
+     "dayOffset": 42,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "在内蒙古巴彦淖尔市、鄂尔多斯市，播种期选择在5月25日—6月5日；在宁夏石嘴山市等银北地区，播种期选择在5月10日以前，均可有效躲避或减轻向日葵螟的危害。〔依据：全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案〕",
+     "authority": {
+      "source": "全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220418_6396660.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 50,
      "title": "现蕾期打药",
      "desc": "防治螟虫"
+    },
+    {
+     "dayOffset": 55,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "（六）推荐使用高架植保机施药，施药用水量20～30L/667m2，规模化种植向日葵在播种时留出作业道，便于施药机械进入。〔依据：全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案〕",
+     "authority": {
+      "source": "全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220418_6396660.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "irrigation",
@@ -4320,10 +5156,32 @@
      "desc": "保障开花需水"
     },
     {
+     "dayOffset": 67,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "也可分 2 次追施，现蕾前结合灌水亩追施尿素 5 公斤，开花至灌浆期结合灌水亩追施尿素 5 公斤，增产效果会更好。〔依据：2019年向日葵生产技术指导意见〕",
+     "authority": {
+      "source": "2019年向日葵生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220187.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 75,
      "title": "灌浆期追肥",
      "desc": "叶面肥促灌浆"
+    },
+    {
+     "dayOffset": 80,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "可在试验示范的基础选用15%毒死蜱颗粒剂18—24kg/hm2，3%辛硫磷颗粒剂90—120kg/hm2条施、穴施，或在施肥时与底肥一同施入田间。〔依据：全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案〕",
+     "authority": {
+      "source": "全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220418_6396660.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "irrigation",
@@ -4332,10 +5190,32 @@
      "desc": "促进籽粒饱满"
     },
     {
+     "dayOffset": 92,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "实践表明，在向日葵始花期，花盘正面喷施75%肟菌·戊唑醇水分散粒剂20—30g/667m2，具有较好效果，可在试验示范的基础上扩大应用范围。〔依据：全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案〕",
+     "authority": {
+      "source": "全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220418_6396660.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 100,
      "title": "成熟前控水",
      "desc": "控水促熟"
+    },
+    {
+     "dayOffset": 105,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "据部分地区试验结果，1亿孢子/克木霉水分散粒剂或3亿孢子/克哈茨木霉可湿性粉剂1500—2250g/hm2对抑制菌核萌发也有较好的效果。〔依据：全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案〕",
+     "authority": {
+      "source": "全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220418_6396660.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "harvest",
@@ -4365,10 +5245,32 @@
      }
     },
     {
+     "dayOffset": 7,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "三是 机械化生产水平高的地区选择株高较矮（1.6米以下）、顶土力强、耐密植、柄伸适中、籽粒不易脱落的品种。〔依据：2017年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2017年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547983.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 15,
      "title": "苗期除草",
      "desc": "播后约15天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
+    },
+    {
+     "dayOffset": 22,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "合理密植，粒用高粱亩基本苗一般5000－7000株。〔依据：2017年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2017年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547983.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -4382,10 +5284,32 @@
      }
     },
     {
+     "dayOffset": 37,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "粒用高粱亩基本苗 6000 — 11000 株，亩播量 1.0 — 1.5 公斤 。〔依据：2018年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2018年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141452.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 45,
      "title": "拔节期打药",
      "desc": "防治蚜虫"
+    },
+    {
+     "dayOffset": 50,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "粒用高粱亩基本苗7000-10000株，亩播量1.0-1.5公斤。〔依据：2016年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2016年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109142.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -4394,10 +5318,32 @@
      "desc": "穗肥促大穗"
     },
     {
+     "dayOffset": 62,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "农家肥作底肥，磷肥、钾肥及全部氮肥的30%结合播种一次性施入，全部氮肥的60%做拔节肥，10%做粒肥。〔依据：2017年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2017年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547983.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 70,
      "title": "抽穗期灌溉",
      "desc": "保障抽穗水分"
+    },
+    {
+     "dayOffset": 77,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "农家肥作底肥，磷肥、钾肥及全部氮肥的60%在移栽成活后一次性施入，40%做拔节肥。〔依据：2017年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2017年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547983.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "pesticide",
@@ -4406,10 +5352,32 @@
      "desc": "防治螟虫"
     },
     {
+     "dayOffset": 92,
+     "opType": "irrigation",
+     "title": "整地起垄",
+     "desc": "冬季作物油菜、马铃薯、蔬菜等收获后及时整地，作厢3－4米，开好厢沟和边沟，以利排水。〔依据：2017年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2017年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547983.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 100,
      "title": "成熟前排水",
      "desc": "排水促熟"
+    },
+    {
+     "dayOffset": 107,
+     "opType": "irrigation",
+     "title": "整地起垄",
+     "desc": "冬季作物油菜、马铃薯、蔬菜等收获后，及时整地、作厢 3 — 4 米 ，开好厢沟和边沟，以利排水。〔依据：2018年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2018年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141452.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "harvest",
@@ -4445,10 +5413,32 @@
      "desc": "查苗补种，破除板结"
     },
     {
+     "dayOffset": 13,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "东北春谷区亩基本苗 3 万 — 4 万株。〔依据：2018年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2018年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142920.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 20,
      "title": "间苗",
      "desc": "及时间苗，去弱留壮"
+    },
+    {
+     "dayOffset": 25,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "华北夏谷区亩基本苗 3 万 — 5 万株。〔依据：2018年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2018年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142920.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -4462,10 +5452,32 @@
      }
     },
     {
+     "dayOffset": 35,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "常规播种时一般亩播量 0.5 — 0.75 公斤，出苗后结合中耕人工间苗保证适宜留苗密度；精量播种时可选用精量播种机播种，一般亩播量 0.25 — 0.40 公斤，播后不用间苗。〔依据：2019年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2019年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179329.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 40,
      "title": "中耕",
      "desc": "中耕除草，蹲苗壮根"
+    },
+    {
+     "dayOffset": 45,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "旱薄地采用精量播种，亩播量0.2－0.35公斤，播后无需间苗；若无法精量播种，一般可按照0.5－1.0公斤播量，播后采用人工间苗或化学间苗，达到适宜群体。〔依据：2017年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2017年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551094.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "pesticide",
@@ -4474,10 +5486,32 @@
      "desc": "防治粟灰螟，避雨避风"
     },
     {
+     "dayOffset": 55,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "地膜覆盖地块应施足底肥，亩施基肥 40 — 50 公斤缓释配方肥或 50 — 60 公斤氮磷钾复合肥，有条件地区增施 3 方农家肥或 300 — 500 公斤生物有机肥。〔依据：2019年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2019年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179329.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 60,
      "title": "穗肥",
      "desc": "孕穗期追施穗肥"
+    },
+    {
+     "dayOffset": 65,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "地膜覆盖地块很难追肥，应施足底肥，最好亩底施40－50公斤缓释配方肥或氮磷钾复合肥50－60公斤，有条件地区增施3方农家肥或300－500公斤生物有机肥。〔依据：2017年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2017年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551094.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "irrigation",
@@ -4486,10 +5520,32 @@
      "desc": "抽穗期补水，防卡脖旱"
     },
     {
+     "dayOffset": 77,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "谷子耐旱怕涝，遇到大雨要及时排水；降雨较少时，有水浇条件的可在孕穗期、开花灌浆期浇水 1 — 2 次。〔依据：2019年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2019年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179329.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 85,
      "title": "防锈病",
      "desc": "防治锈病，避雨避风"
+    },
+    {
+     "dayOffset": 92,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "降雨较少时，有水浇条件的可在孕穗期、开花灌浆期浇水1－2次。〔依据：2017年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2017年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551094.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "harvest",
@@ -4534,10 +5590,32 @@
      }
     },
     {
+     "dayOffset": 7,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "合理确定栽插密度，北方薯区以春薯为主，一般亩栽插密度2700—3200株；南方薯区北部以夏薯为主，南部一年四季均可种植，亩栽插密度3000株左右。〔依据：2018年甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2018年甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180427_6141159.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 15,
      "title": "缓苗期追肥",
      "desc": "促苗早发"
+    },
+    {
+     "dayOffset": 17,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "对于鲜食用薯，北方薯区和长江中下游薯区可适当早栽、密植、早收，亩密度4000株左右；南方薯区北部以夏薯为主，南部一年四季均可种植，也可适当密植、早收，亩栽插密度3500—4000株。〔依据：2018年甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2018年甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180427_6141159.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "irrigation",
@@ -4546,10 +5624,32 @@
      "desc": "促缓苗扎根"
     },
     {
+     "dayOffset": 25,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "本区为夏薯区，一般每年3月上旬开始播种、种薯育苗，5月中旬开始移栽到田间，不少地方采用甘薯和玉米间套作，10月中下旬开始收挖。〔依据：2016年甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2016年甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109664.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "分枝期除草",
      "desc": "中耕除草"
+    },
+    {
+     "dayOffset": 40,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "薯块育苗，要保持苗床相对湿度80%，最低温度15—18℃；60%左右薯块出芽时，床温保持18℃以上，超过35℃及时通风降温；薯苗高度15—20厘米时剪苗栽插。〔依据：2018年甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2018年甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180427_6141159.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -4563,10 +5663,32 @@
      }
     },
     {
+     "dayOffset": 57,
+     "opType": "fertilize",
+     "title": "合理密植",
+     "desc": "以有机肥作基肥，选用茎蔓粗壮、老嫩适度、节间较短、叶片肥厚、无气生根、无病虫害、带心叶的顶端壮苗进行扦插，一般亩扦插密度8000—12000株。〔依据：2018年甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2018年甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180427_6141159.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 65,
      "title": "薯块膨大期灌溉",
      "desc": "保障膨大需水"
+    },
+    {
+     "dayOffset": 77,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "以有机肥作基肥，选用茎蔓粗壮、老嫩适度、节间较短、叶片肥厚、无气生根、无病虫害、带心叶的顶端壮苗进行扦插，一般8000-12000株/亩。〔依据：2017年菜用甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2017年菜用甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201705/t20170509_5600743.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "irrigation",
@@ -4575,10 +5697,32 @@
      "desc": "控水防裂"
     },
     {
+     "dayOffset": 97,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "对于黑斑病，要从健康种苗抓起，采用高剪苗技术，苗床苗高30厘米以上时，剪取25—30厘米的壮苗，栽插前可用适宜药剂处理。〔依据：2018年甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2018年甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180427_6141159.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 105,
      "title": "成熟前控水",
      "desc": "控水促淀粉积累"
+    },
+    {
+     "dayOffset": 112,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "成活后科学管理，苗长15厘米以上进行打顶；保持高温高湿，生长最适温度18-38℃，保持土壤湿度80%-90%，每天早晚喷水1-2次；注重病虫害防控，加强生物防治，尽量避免使用化学农药，有条件的地方可采用防虫网结合吸虫机防虫。〔依据：2017年菜用甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2017年菜用甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201705/t20170509_5600743.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "harvest",
@@ -4787,6 +5931,17 @@
      "desc": "检查萌芽，及时破膜"
     },
     {
+     "dayOffset": 27,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "2.注意对宿根蔗的管理，要留宿根的蔗田，在霜冻未终结前不开垄松蔸，以免冻害宿根蔗芽；如遇重霜还要用蔗叶或土覆盖；霜后及时检查，对受害严重影响到宿根发株的，应及时补兜或翻新。〔依据：2016年甘蔗秋冬季生产技术指导意见〕",
+     "authority": {
+      "source": "2016年甘蔗秋冬季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201609/t20160922_5281761.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 40,
      "title": "补苗",
@@ -4799,16 +5954,49 @@
      "desc": "分蘖期追施氮肥"
     },
     {
+     "dayOffset": 70,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "因此，易发生霜冻的蔗区入冬前应做好防霜防冻工作：1.霜冻前大面积熏烟，使蔗田遍布烟幕，可阻止地面温度散热过快，并能使地面层气温提高1～2℃。〔依据：2015年甘蔗秋冬季生产技术指导意见〕",
+     "authority": {
+      "source": "2015年甘蔗秋冬季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201509/t20150930_4854610.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 80,
      "title": "分蘖灌溉",
      "desc": "分蘖期适时灌溉"
     },
     {
+     "dayOffset": 95,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "蔗区如遇持续降雨，易造成土壤肥力流失，应结合甘蔗长势及时追肥 1 次，每亩可施甘蔗配方复合肥 20 公斤，或尿素 10 公斤、磷肥 20 公斤、钾肥 5 公斤，促进甘蔗糖分积累和产量形成。〔依据：2024年甘蔗中后期生产技术指导意见〕",
+     "authority": {
+      "source": "2024年甘蔗中后期生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202409/t20240904_6461888.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 110,
      "title": "防螟虫",
      "desc": "防治蔗螟，避雨避风"
+    },
+    {
+     "dayOffset": 125,
+     "opType": "fertilize",
+     "title": "整地起垄",
+     "desc": "甘蔗秋植提倡采用高产高糖、 宿根性强的甘蔗品种及其 脱毒种苗，下种前进行土地深耕，施足基肥，下种量每亩 5000 — 6000 芽为宜。〔依据：2024年甘蔗中后期生产技术指导意见〕",
+     "authority": {
+      "source": "2024年甘蔗中后期生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202409/t20240904_6461888.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -4822,10 +6010,32 @@
      }
     },
     {
+     "dayOffset": 155,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "2.霜前灌溉蔗田，可增加土温和蔗田气温；3.注意对宿根蔗的管理，要留宿根的蔗田，在霜冻未终结前不开垄松蔸，以免冻害宿根蔗芽；如遇重霜还要用蔗叶或土覆盖；霜后及时检查，对受害严重影响到宿根发株的，应及时补兜或翻新。〔依据：2015年甘蔗秋冬季生产技术指导意见〕",
+     "authority": {
+      "source": "2015年甘蔗秋冬季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201509/t20150930_4854610.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 170,
      "title": "伸长期灌溉",
      "desc": "伸长期保证水分供给"
+    },
+    {
+     "dayOffset": 185,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "甘蔗生产后期蔗田的土壤含水量应保持在田间最大持水量的60～70％，做好田间水分管理对保证甘蔗稳产增收至关重要。〔依据：2016年甘蔗秋冬季生产技术指导意见〕",
+     "authority": {
+      "source": "2016年甘蔗秋冬季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201609/t20160922_5281761.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "other",
@@ -4839,10 +6049,32 @@
      }
     },
     {
+     "dayOffset": 220,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "也可采用分散防治,选用20%氯虫苯甲酰胺悬浮剂，按说明书要求配置喷施防治螟虫；选用50%抗蚜威，5克兑水10～15千克喷施防治蚜虫。〔依据：2016年甘蔗秋冬季生产技术指导意见〕",
+     "authority": {
+      "source": "2016年甘蔗秋冬季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201609/t20160922_5281761.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 240,
      "title": "壮尾肥",
      "desc": "后期追施壮尾肥"
+    },
+    {
+     "dayOffset": 265,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "此外，也可采用分散防治：选用20%氯虫苯甲酰胺悬浮剂，按说明书要求配置喷施防治螟虫；选用50%抗蚜威，5克对水10～15千克喷施防治蚜虫。〔依据：2015年甘蔗秋冬季生产技术指导意见〕",
+     "authority": {
+      "source": "2015年甘蔗秋冬季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201509/t20150930_4854610.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "harvest",
@@ -4899,10 +6131,32 @@
      "desc": "播后约30天结合长势追肥，前期控氮促根、中后期氮磷钾配合"
     },
     {
+     "dayOffset": 35,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "耐密型品种，每亩适宜密度5000株以上；品种耐密性稍差，每亩适宜密度4000～4500株。〔依据：甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2013nszd/201303/t20130320_3355033.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 40,
      "title": "灌溉",
      "desc": "播后约40天依墒情灌溉，保持土壤湿润不积水，高温避正午，雨季排涝"
+    },
+    {
+     "dayOffset": 47,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "耐密型品种，每亩适宜密度5000株以上；耐密性稍差品种，每亩适宜密度4000-4500株。〔依据：当前甜菜生产技术指导意见〕",
+     "authority": {
+      "source": "当前甜菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201205/t20120515_2624972.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "other",
@@ -4911,10 +6165,32 @@
      "desc": "播后约55天进行叶丛繁茂管理，结合当地气候与植株长势调整"
     },
     {
+     "dayOffset": 62,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "一般在5厘米土层的地温稳定通过5℃，外界气温稳定通过10℃时，即可播种。〔依据：甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2013nszd/201303/t20130320_3355033.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 70,
      "title": "二次追肥",
      "desc": "播后约70天结合长势追肥，前期控氮促根、中后期氮磷钾配合"
+    },
+    {
+     "dayOffset": 77,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "播种深度应以控制在2～3厘米为宜，多粒种采用机械半精量播种，单粒种采用机械精量播种。〔依据：甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2013nszd/201303/t20130320_3355033.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "pesticide",
@@ -4928,10 +6204,32 @@
      }
     },
     {
+     "dayOffset": 92,
+     "opType": "irrigation",
+     "title": "整地起垄",
+     "desc": "早春要及时整地，镇压耙耱保墒，4月上中旬抢墒播种，播种深度不宜过深，播后土虚的地块应进行镇压，以利种子接土、接墒，出全苗，防止发生掉苗、死苗现象。〔依据：甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2013nszd/201303/t20130320_3355033.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 100,
      "title": "块根膨大灌溉",
      "desc": "播后约100天依墒情灌溉，保持土壤湿润不积水，高温避正午，雨季排涝"
+    },
+    {
+     "dayOffset": 110,
+     "opType": "irrigation",
+     "title": "整地起垄",
+     "desc": "（一）地膜覆盖直播 / 膜下沟灌 / 膜下滴灌甜菜 早春及时进行地块切耙，使土地平松、细碎，耕深30厘米。〔依据：甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2013nszd/201303/t20130320_3355033.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "other",
@@ -4940,10 +6238,32 @@
      "desc": "播后约120天进行糖分积累管理，结合当地气候与植株长势调整"
     },
     {
+     "dayOffset": 130,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "少量发生时采用点、片防治，即发现1株喷1圈，发现1点喷1片，防止虫害蔓延。〔依据：2015年甜菜秋季生产技术指导意见〕",
+     "authority": {
+      "source": "2015年甜菜秋季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201509/t20150909_4821327.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 140,
      "title": "后期追肥",
      "desc": "播后约140天结合长势追肥，前期控氮促根、中后期氮磷钾配合"
+    },
+    {
+     "dayOffset": 150,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "苗后除草剂机车作业喷液量每公顷100升以下，车速每小时6-8公里，人工背负式喷雾器喷液量100-150升，风速每秒4米以下。〔依据：当前甜菜生产技术指导意见〕",
+     "authority": {
+      "source": "当前甜菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201205/t20120515_2624972.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "harvest",
@@ -5061,16 +6381,49 @@
      "desc": "播后约30天进行插穗生根管理，结合当地气候与植株长势调整"
     },
     {
+     "dayOffset": 45,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "及时中耕施肥，耕作深度10—15厘米，每亩追施茶树专用肥18-8-12（N-P2O5-K2O）30—50公斤，有机肥200—300公斤，促进树冠面恢复。〔依据：2025年夏秋季茶园生产管理及防灾减灾技术指导意见〕",
+     "authority": {
+      "source": "2025年夏秋季茶园生产管理及防灾减灾技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202507/t20250728_6476062.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 60,
      "title": "幼苗移栽",
      "desc": "播后约60天进行幼苗移栽管理，结合当地气候与植株长势调整"
     },
     {
+     "dayOffset": 75,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "受灾茶园抓紧抢晴浅耕除草、培肥，一般亩施300公斤有机肥和20—30公斤茶树专用复合肥（可分两次施），沟施覆土，沟深15—20厘米。〔依据：2025年夏秋季茶园生产管理及防灾减灾技术指导意见〕",
+     "authority": {
+      "source": "2025年夏秋季茶园生产管理及防灾减灾技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202507/t20250728_6476062.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 90,
      "title": "春前基肥",
      "desc": "播后约90天结合长势追肥，前期控氮促根、中后期氮磷钾配合"
+    },
+    {
+     "dayOffset": 105,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "在茶树行间铺草覆盖，降温保墒，覆盖厚度5—10厘米。〔依据：2025年夏秋季茶园生产管理及防灾减灾技术指导意见〕",
+     "authority": {
+      "source": "2025年夏秋季茶园生产管理及防灾减灾技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202507/t20250728_6476062.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "other",
@@ -5091,10 +6444,32 @@
      "desc": "播后约150天结合长势追肥，前期控氮促根、中后期氮磷钾配合"
     },
     {
+     "dayOffset": 165,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "夏秋旱季，当茶园耕层土壤相对含水率降到 70% 左右，或者日平均气温达 28℃ 以上且有 7 — 10 天不下雨时，采用喷灌或沟灌等方式，及时灌溉补水。〔依据：2024年夏季茶园防灾减灾技术指导意见〕",
+     "authority": {
+      "source": "2024年夏季茶园防灾减灾技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202407/t20240703_6458349.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 180,
      "title": "夏茶防虫",
      "desc": "播后约180天按当地病虫测报选药防治，轮换药剂、严守安全间隔期"
+    },
+    {
+     "dayOffset": 195,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "受灾茶园要进行中耕除草、开沟施肥，沟深宜在 15 厘米左右，施肥后应及时覆土。〔依据：2024年夏季茶园防灾减灾技术指导意见〕",
+     "authority": {
+      "source": "2024年夏季茶园防灾减灾技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202407/t20240703_6458349.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "harvest",
@@ -5103,16 +6478,49 @@
      "desc": "播后约210天按成熟特征分批采收，避开雨天与正午高温"
     },
     {
+     "dayOffset": 225,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "在每轮茶季结束后，下一轮新梢萌发前，每隔7—10天喷施1次，可每亩选用0.5%—1%浓度尿素45公斤、氨基酸类叶面肥50毫克（以茶树叶面氨基酸有效成分总浓度计）或2%浓度腐殖酸叶面肥15公斤，于多云天气上午10点前、下午4点以后或者阴天喷施，避免雨前喷施。〔依据：2025年夏秋季茶园生产管理及防灾减灾技术指导意见〕",
+     "authority": {
+      "source": "2025年夏秋季茶园生产管理及防灾减灾技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202507/t20250728_6476062.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 240,
      "title": "秋前追肥",
      "desc": "播后约240天结合长势追肥，前期控氮促根、中后期氮磷钾配合"
     },
     {
+     "dayOffset": 255,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "坚持有机无机配合、氮磷钾镁与微量元素协同施用原则，以有机肥替代部分化肥（饼肥类替代比例20%—50%，商品有机肥替代比例20%左右）并深施，不同来源或性质有机肥年际间轮换施用。〔依据：2026年秋冬季茶园生产管理技术指导意见〕",
+     "authority": {
+      "source": "2026年秋冬季茶园生产管理技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260924_6488132.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "harvest",
      "dayOffset": 270,
      "title": "秋茶采摘",
      "desc": "播后约270天按成熟特征分批采收，避开雨天与正午高温"
+    },
+    {
+     "dayOffset": 300,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "基肥可施用18-8-12-2（N-P₂O₅-K₂O-MgO）或相近配方茶树专用肥30—50公斤/亩，饼肥75—100公斤/亩或商品有机肥200—300公斤/亩。〔依据：2026年秋冬季茶园生产管理技术指导意见〕",
+     "authority": {
+      "source": "2026年秋冬季茶园生产管理技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260924_6488132.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -16417,10 +17825,32 @@
      }
     },
     {
+     "dayOffset": 5,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "（五）强化田管 苗高10厘米左右时进行第一次中耕，现蕾期进行第二次中耕。〔依据：2017年荞麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年荞麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556140.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 10,
      "title": "苗期除草",
      "desc": "播后约10天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
+    },
+    {
+     "dayOffset": 15,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "选用抗旱、抗寒、耐瘠薄，生育期80－90天的高产优良品种，如优质制米品种有温萨（美国甜荞、日本大粒）和北早生等白花品种。〔依据：2017年荞麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年荞麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556140.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -16434,10 +17864,32 @@
      }
     },
     {
+     "dayOffset": 25,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "条播的行距 33 厘米左右，播深 4—5 厘米，苦荞播量 2.5—3 公斤 / 亩，甜荞播量 3—4 公斤 / 亩，每亩折合留苗 8 万 —9 万株。〔依据：南方地区洪涝灾后改种荞麦生产技术意见〕",
+     "authority": {
+      "source": "南方地区洪涝灾后改种荞麦生产技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202008/t20200817_6350425.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 30,
      "title": "生长期灌溉",
      "desc": "播后约30天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+    },
+    {
+     "dayOffset": 35,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "甜荞播种量因地区而异，一般亩播种量2.0－3.0公斤、亩保苗6－8万株。〔依据：2017年荞麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年荞麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556140.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "pesticide",
@@ -16446,10 +17898,32 @@
      "desc": "防治蚜虫"
     },
     {
+     "dayOffset": 45,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "中耕除草、追肥，在第 4 片真叶出现后中耕，铲除杂草，间苗，去掉弱苗、多余苗；若初花期植株高度不足 0.3 米，可追施氮肥。〔依据：南方地区洪涝灾后改种荞麦生产技术意见〕",
+     "authority": {
+      "source": "南方地区洪涝灾后改种荞麦生产技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202008/t20200817_6350425.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "fertilize",
      "dayOffset": 50,
      "title": "灌浆期追肥",
      "desc": "叶面肥促灌浆"
+    },
+    {
+     "dayOffset": 52,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "施肥以有机肥为主，亩施500－750公斤，增施磷肥，适量氮肥。〔依据：2017年荞麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年荞麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556140.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "irrigation",
@@ -16458,10 +17932,32 @@
      "desc": "保障灌浆"
     },
     {
+     "dayOffset": 60,
+     "opType": "irrigation",
+     "title": "合理密植",
+     "desc": "采用条播，行距30厘米，播深4－6厘米，播后镇压保墒，亩保苗5－6万株。〔依据：2017年荞麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年荞麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556140.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 65,
      "title": "成熟前控水",
      "desc": "控水促熟"
+    },
+    {
+     "dayOffset": 70,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "当水分低于 13% 时，可保存于冷凉干燥的容器中。〔依据：南方地区洪涝灾后改种荞麦生产技术意见〕",
+     "authority": {
+      "source": "南方地区洪涝灾后改种荞麦生产技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202008/t20200817_6350425.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "harvest",
@@ -16497,10 +17993,32 @@
      "desc": "播后约8天进行出苗管理，结合当地气候与植株长势调整"
     },
     {
+     "dayOffset": 13,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "优质燕麦种植地块，要在秋天全部深耕一次，深度要达到 25 — 30 厘米 ，耕后及时耙耱。〔依据：2018年燕麦生产技术指导意见〕",
+     "authority": {
+      "source": "2018年燕麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141456.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 18,
      "title": "分蘖期",
      "desc": "播后约18天进行分蘖期管理，结合当地气候与植株长势调整"
+    },
+    {
+     "dayOffset": 24,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "2 、播种量及比例 燕麦单播量(225～255kg/hm 2 )的60%,一年生豆科牧草单播量(箭筈豌豆75～120kg/hm 2 ，毛苕子60～90kg/hm 2 ，豌豆270～300kg/hm 2 )的40%。〔依据：燕麦与一年生豆科牧草混播技术〕",
+     "authority": {
+      "source": "燕麦与一年生豆科牧草混播技术",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998771.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -16514,10 +18032,32 @@
      }
     },
     {
+     "dayOffset": 35,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "每亩播种量 10 — 12 公斤 ，行距 20 — 25 厘米 、穴距 10 — 15 厘米 ，间作、套种视实际种植情况调整。〔依据：2018年燕麦生产技术指导意见〕",
+     "authority": {
+      "source": "2018年燕麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141456.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 40,
      "title": "拔节灌溉",
      "desc": "播后约40天依墒情灌溉，保持土壤湿润不积水，高温避正午，雨季排涝"
+    },
+    {
+     "dayOffset": 45,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "3 、田间管理 播前施基肥(农家肥30～45m 3 /hm 2 )或种肥（N18% P 2 O 5 46%）75～97.5kg/hm 2 。〔依据：燕麦与一年生豆科牧草混播技术〕",
+     "authority": {
+      "source": "燕麦与一年生豆科牧草混播技术",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998771.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "other",
@@ -16526,16 +18066,49 @@
      "desc": "播后约50天进行拔节期管理，结合当地气候与植株长势调整"
     },
     {
+     "dayOffset": 55,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "增施有机肥是确保燕麦苗壮、秆粗、叶绿、穗大、粒多、粒饱满的主要措施，一般每亩施用农家肥 1500 — 2000 公斤 。〔依据：2018年燕麦生产技术指导意见〕",
+     "authority": {
+      "source": "2018年燕麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141456.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 60,
      "title": "防虫",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、严守安全间隔期"
     },
     {
+     "dayOffset": 65,
+     "opType": "irrigation",
+     "title": "整地起垄",
+     "desc": "春季耕作要根据具体情况灵活掌握，土壤干旱时要适当深耕 15 — 20 厘米 ，并耙耱镇压土壤紧实，达到保墒效果；土壤墒情较好时要适当浅耕 10 — 15 厘米 ；雨水多、地温低时不能耙耱镇压，而要采取耕翻散墒措施，以提高地温。〔依据：2018年燕麦生产技术指导意见〕",
+     "authority": {
+      "source": "2018年燕麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141456.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "other",
      "dayOffset": 70,
      "title": "抽穗期",
      "desc": "播后约70天进行抽穗期管理，结合当地气候与植株长势调整"
+    },
+    {
+     "dayOffset": 75,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "在有灌溉条件的川水地区燕麦拔节及孕穗期浇水1～2次。〔依据：燕麦与一年生豆科牧草混播技术〕",
+     "authority": {
+      "source": "燕麦与一年生豆科牧草混播技术",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998771.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -16554,6 +18127,17 @@
      "dayOffset": 90,
      "title": "灌浆灌溉",
      "desc": "播后约90天依墒情灌溉，保持土壤湿润不积水，高温避正午，雨季排涝"
+    },
+    {
+     "dayOffset": 95,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "燕麦分蘖期可人工除草一次，禾豆混播饲草不可用2,4D—丁乳酯除杂。〔依据：燕麦与一年生豆科牧草混播技术〕",
+     "authority": {
+      "source": "燕麦与一年生豆科牧草混播技术",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998771.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "harvest",
@@ -16586,10 +18170,32 @@
      }
     },
     {
+     "dayOffset": 7,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "机械条播，行距 15 — 20 厘米，播后镇压。〔依据：2018年大麦（皮大麦）生产技术指导意见〕",
+     "authority": {
+      "source": "2018年大麦（皮大麦）生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141446.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 15,
      "title": "苗期除草",
      "desc": "播后约15天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
+    },
+    {
+     "dayOffset": 22,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "海拔2000米以上山坡地种植，宜选用耐干旱、耐低温的早熟品种甘啤5号。〔依据：2017年大麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年大麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547976.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -16598,10 +18204,32 @@
      "desc": "促分蘖"
     },
     {
+     "dayOffset": 37,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "条播机播种，行距15－20厘米，播后镇压。〔依据：2017年大麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年大麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547976.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 45,
      "title": "越冬前灌溉",
      "desc": "浇越冬水"
+    },
+    {
+     "dayOffset": 72,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "具体播期因区域而不同，黑龙江为4月1－25日，内蒙古一般在3月20日－4月20日，但东北部海拉尔从5月5日开始，可以延至6月10日。〔依据：2017年大麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年大麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547976.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "fertilize",
@@ -16615,10 +18243,32 @@
      }
     },
     {
+     "dayOffset": 107,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "一般施肥量掌握在总施肥量 1/10 左右，单株生长弱、群体发育小的田块适当多施。〔依据：2018年大麦（皮大麦）生产技术指导意见〕",
+     "authority": {
+      "source": "2018年大麦（皮大麦）生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141446.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "pesticide",
      "dayOffset": 115,
      "title": "拔节期打药",
      "desc": "防治蚜虫"
+    },
+    {
+     "dayOffset": 122,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "一般施肥量掌握在总施肥量1/10左右，单株生长弱、群体发育小要适当多施。〔依据：2017年大麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年大麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547976.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "pesticide",
@@ -16627,10 +18277,32 @@
      "desc": "防治赤霉病"
     },
     {
+     "dayOffset": 135,
+     "opType": "irrigation",
+     "title": "合理密植",
+     "desc": "灌溉条件好、中等以上肥力、亩产 400 — 500 公斤的田地，亩基本苗 30 万— 40 万，发芽率 95% 、千粒重 45 克，每亩一般播量 15 — 19 公斤。〔依据：2018年大麦（皮大麦）生产技术指导意见〕",
+     "authority": {
+      "source": "2018年大麦（皮大麦）生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141446.htm",
+      "level": "national-official"
+     }
+    },
+    {
      "opType": "irrigation",
      "dayOffset": 140,
      "title": "灌浆期灌溉",
      "desc": "保障灌浆"
+    },
+    {
+     "dayOffset": 147,
+     "opType": "irrigation",
+     "title": "合理密植",
+     "desc": "灌溉条件好、中等以上肥力、亩产400－500公斤的田块，亩基本苗30－40万，发芽率95%、千粒重45克，一般亩播量15－19公斤。〔依据：2017年大麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年大麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547976.htm",
+      "level": "national-official"
+     }
     },
     {
      "opType": "harvest",
