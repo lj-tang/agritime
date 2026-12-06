@@ -170,7 +170,7 @@ test('速度：常见作物进本地规程库（免大模型），且带来源�
     const c = byStd[name];
     assert.ok(c, '规程库应包含 ' + name);
     const nodes = c.nodes || [];
-    assert.ok(nodes.length >= 6 && nodes.length <= 30, name + ' 节点数应为 6~30（权威语料补强后允许更多）');
+    assert.ok(nodes.length >= 6 && nodes.length <= 60, name + ' 节点数应为 6~60（权威语料多轮补强后允许更多）');
     let last = -1;
     nodes.forEach((n) => {
       assert.ok(['sowing', 'irrigation', 'fertilize', 'pesticide', 'harvest', 'other'].includes(n.opType), name + ' opType 非法');
@@ -201,11 +201,11 @@ test('数据一致性：400 作物显示名统一，旧产地/茬口示例保留
   assert.ok(garlic.nameAliases.includes('山东金乡大蒜'), '金乡产地示例应保留在别名里');
 });
 
-test('品种画像：58 作物有亚种/类型与诚实置信度，不拆规程', () => {
+test('品种画像：59 作物有亚种/类型与诚实置信度，不拆规程', () => {
   const p = JSON.parse(read(path.resolve(__dirname, '..', '..', 'backend', 'crop-protocols.json')));
   const v = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'variety-profiles.json')));
   const profiles = v.profiles || {};
-  assert.equal(Object.keys(profiles).length, 58, '应为已补强的 58 作物建立品种画像');
+  assert.equal(Object.keys(profiles).length, 59, '应为已补强的 59 作物建立品种画像');
   Object.keys(profiles).forEach((id) => {
     const x = profiles[id];
     assert.ok(x.name && x.level && Array.isArray(x.types), id + ' 品种画像结构不完整');
@@ -215,6 +215,7 @@ test('品种画像：58 作物有亚种/类型与诚实置信度，不拆规程'
   assert.equal(profiles.rice.level, 'subspecies', '水稻应标到亚种级');
   assert.ok(profiles.rice.types.includes('籼稻') && profiles.rice.types.includes('粳稻'), '水稻应区分籼/粳');
   assert.equal(profiles.C207.confidence, 'unknown', '苦参查不到品种级资料应标 unknown');
+  assert.ok(profiles.C275.types.includes('紫花苜蓿'), '苜蓿应区分紫花/黄花等类型');
   const byId = {};
   p.crops.forEach((c) => { byId[c.cropId] = c; });
   Object.keys(profiles).forEach((id) => {

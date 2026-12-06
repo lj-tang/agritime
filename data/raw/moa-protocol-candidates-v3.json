@@ -1,0 +1,6230 @@
+{
+ "version": "3.0",
+ "generatedAt": "2026-12-06T18:02:24+08:00",
+ "source": "https://www.moa.gov.cn/gk/nszd_1/",
+ "license": "政府公开数据",
+ "note": "标题命中作物时放开句子关键词；非标题文档仍要求句子命中作物别名。",
+ "crops": [
+  {
+   "cropId": "wheat_winter",
+   "name": "小麦",
+   "added": 6,
+   "sources": [
+    {
+     "title": "小麦冬前田管保安全越冬技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202611/t20261112_6489416.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "黄淮海小麦抗旱保秋播技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202610/t20261010_6488492.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "小麦秋冬种技术明白纸",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202610/t20261010_6488474.htm",
+     "titleHit": true,
+     "count": 68
+    },
+    {
+     "title": "黄淮海夏玉米冬小麦“双晚”技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260909_6487415.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2026年小麦秋冬种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260915_6487701.htm",
+     "titleHit": true,
+     "count": 16
+    },
+    {
+     "title": "2026年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260918_6487807.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2026年“三夏”黄淮海地区小麦秸秆还田离田技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202605/t20260529_6484528.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "小麦中后期防灾害保稳长技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202604/t20260403_6482993.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2026年冬小麦春季管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202601/t20260130_6481182.htm",
+     "titleHit": true,
+     "count": 24
+    },
+    {
+     "title": "2026年冬小麦增施肥促壮苗技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202602/t20260214_6481621.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "小麦水肥一体化单产提升技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202604/t20260410_6483135.htm",
+     "titleHit": true,
+     "count": 16
+    },
+    {
+     "title": "2023年春播玉米生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202304/t20230421_6425861.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2023年大豆玉米带状复合种植除草剂使用技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202303/t20230328_6424065.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "棉花春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202303/t20230321_6423591.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "全国冬小麦春季田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202301/t20230118_6419037.htm",
+     "titleHit": true,
+     "count": 20
+    },
+    {
+     "title": "当前小麦防冻抗旱促稳长技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202301/t20230129_6419372.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "小麦控旺防冻保安全越冬技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202211/t20221125_6416097.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "&nbsp;2022—2023年度小麦主要病虫害全程防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202210/t20221013_6413268.htm",
+     "titleHit": true,
+     "count": 28
+    },
+    {
+     "title": "2022年全国小麦秋冬种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202209/t20220916_6409435.htm",
+     "titleHit": true,
+     "count": 11
+    },
+    {
+     "title": "2022年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202209/t20220916_6409394.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2022年玉米适期晚收小麦适期晚播技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202209/t20220909_6409044.htm",
+     "titleHit": true,
+     "count": 17
+    },
+    {
+     "title": "全国农技中心制定发布小麦条锈病跨区域 全周期绿色防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202207/t20220722_6405325.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "黄淮海夏玉米生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220601_6401266.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "养殖场青贮饲料生产技术导则",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202205/t20220524_6400326.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "小麦防倒伏防早衰夺丰收技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220429_6398123.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2022年“三夏”黄淮海地区小麦秸秆 科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220601_6401269.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2022年小麦科学防范“倒春寒”技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202203/t20220309_6391021.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2022年“土里捂”小麦春管促生长技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202202/t20220214_6388629.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "全国农技中心关于印发小麦“两病”等重大病虫害防控技术要点的通知",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202202/t20220210_6388383.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "全国农技中心关于印发2022年油料等经济作物重大病虫害防控技术方案的通知",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202203/t20220301_6389889.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "全国农技中心印发2022年粮食作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202202/t20220224_6389543.htm",
+     "titleHit": false,
+     "count": 9
+    },
+    {
+     "title": "2022年保夏粮小麦丰收春季管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202201/t20220113_6386849.htm",
+     "titleHit": true,
+     "count": 36
+    },
+    {
+     "title": "2021—2022年度小麦主要病虫害全程防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202110/t20211013_6379265.htm",
+     "titleHit": true,
+     "count": 33
+    },
+    {
+     "title": "2021年小麦秋冬季病虫害防治指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202110/t20211011_6379074.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "小麦晚播应变栽培技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202110/t20211009_6378960.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "小麦抗湿应变播种管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202110/t20211006_6378831.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2021—2022年度全国小麦秋冬种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202109/t20210922_6377089.htm",
+     "titleHit": true,
+     "count": 26
+    },
+    {
+     "title": "2021年秋冬季主要农作物科学施肥技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202109/t20210916_6376525.htm",
+     "titleHit": false,
+     "count": 5
+    },
+    {
+     "title": "2021年“三夏”黄淮海地区小麦秸秆还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202106/t20210609_6369312.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2021年黄淮海夏大豆生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202106/t20210602_6368936.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2021年夏花生生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202105/t20210531_6368748.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2021年棉花重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363439.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2021年马铃薯重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363444.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2021年春后小麦重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363429.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2021年全国冬小麦春季管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202101/t20210129_6360752.htm",
+     "titleHit": true,
+     "count": 12
+    },
+    {
+     "title": "2021年春季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202103/t20210304_6362820.htm",
+     "titleHit": false,
+     "count": 8
+    },
+    {
+     "title": "2020—2021年度全国小麦秋冬种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202009/t20200921_6352456.htm",
+     "titleHit": true,
+     "count": 21
+    },
+    {
+     "title": "2021年冬小麦春季科学灌溉技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202103/t20210309_6363276.htm",
+     "titleHit": true,
+     "count": 26
+    },
+    {
+     "title": "2020年黄淮海夏玉米生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202006/t20200605_6345989.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "玉米大豆带状复合种植技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202005/t20200507_6343208.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2020年芝麻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341603.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2020年全国小麦赤霉病防控指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202003/t20200331_6340312.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2020年胡麻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341601.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2020年春季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202002/t20200226_6337754.htm",
+     "titleHit": false,
+     "count": 9
+    },
+    {
+     "title": "近期小麦“倒春寒”灾害防范技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202002/t20200213_6337053.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2020年全国冬小麦春季管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202001/t20200122_6336462.htm",
+     "titleHit": true,
+     "count": 13
+    },
+    {
+     "title": "2019—2020年度小麦秋冬种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190923_6328771.htm",
+     "titleHit": true,
+     "count": 13
+    },
+    {
+     "title": "冬小麦防冻害保安全越冬技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202512/t20251209_6479567.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2025年全国小麦冬前管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202511/t20251118_6478976.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "用好十招应对晚播——小麦抗湿晚播技术明白纸",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202510/t20251021_6478329.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "黄淮海小麦应对连阴雨抗湿晚播技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202510/t20251006_6477947.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2025年黄淮海小麦播种期病虫草害防控技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202510/t20251015_6478137.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2025年黄淮海夏玉米冬小麦“双晚”技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202509/t20250919_6477490.htm",
+     "titleHit": true,
+     "count": 11
+    },
+    {
+     "title": "2025年小麦秋冬种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202509/t20250918_6477445.htm",
+     "titleHit": true,
+     "count": 29
+    },
+    {
+     "title": "2019年黏虫防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6248540.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2019年芝麻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220185.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2019年棉花重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190425_6212820.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2019年马铃薯重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190425_6212821.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2019年绿豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179330.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "小麦全生育期赤霉病防控指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201809/t20180929_6159644.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2018—2019年度小麦秋冬种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201809/t20180920_6157688.htm",
+     "titleHit": true,
+     "count": 67
+    },
+    {
+     "title": "全国冬小麦春季田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201902/t20190213_6171371.htm",
+     "titleHit": true,
+     "count": 19
+    },
+    {
+     "title": "2018年绿豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142924.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2018年芝麻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180508_6141547.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2018年棉花前期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180425_6140987.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2018年东北地区小麦春播技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180417_6140387.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2018年全国冬小麦春季田管技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201802/t20180224_6137405.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "小麦秋播病虫害防控技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201709/t20170925_5824248.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2019年秋冬季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190912_6327828.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "2017年黄淮海地区夏播玉米生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201706/t20170613_5672363.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2017年黄淮海地区夏大豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201706/t20170608_5665309.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2017年豌豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170407_5552903.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2017年绿豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551108.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2017年花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201703/t20170331_5546446.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2017年小麦赤霉病防控指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201703/t20170321_5532577.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2019年小麦重大病虫害全程综合防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190315_6176655.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "西南地区小麦冬春管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201701/t20170124_5465008.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2017年全国冬小麦春季田管技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201702/t20170208_5470371.htm",
+     "titleHit": true,
+     "count": 13
+    },
+    {
+     "title": "2016/2017年度小麦秋冬种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201609/t20160922_5282096.htm",
+     "titleHit": true,
+     "count": 28
+    },
+    {
+     "title": "南方地区大豆灾后恢复生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201607/t20160715_5208053.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2016年棉花重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201605/t20160509_5121347.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2016年东北地区大豆春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160418_5097854.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2017—2018年度小麦秋冬种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201709/t20170927_5828817.htm",
+     "titleHit": true,
+     "count": 60
+    },
+    {
+     "title": "2016年甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160408_5086924.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "北方冬小麦抗旱技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160413_5093321.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2016年小麦赤霉病防控技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201604/t20160412_5091783.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "江淮冬麦区应对寒潮降温技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201601/t20160122_4994736.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "农业部发布2016年春季主要农作物科学施肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201603/t20160317_5058189.htm",
+     "titleHit": false,
+     "count": 5
+    },
+    {
+     "title": "2015年小麦冬前田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201511/t20151116_4901601.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "西南冬麦区小麦春季管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201602/t20160205_5009571.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2015/2016年度小麦秋冬种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201509/t20150925_4843440.htm",
+     "titleHit": true,
+     "count": 61
+    },
+    {
+     "title": "2015年黄淮海地区夏播大豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201506/t20150608_4664548.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2015年全国冬小麦春管技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201501/t20150122_4345746.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2014/2015年度小麦秋冬种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201409/t20140922_4061516.htm",
+     "titleHit": true,
+     "count": 49
+    },
+    {
+     "title": "黄淮海夏玉米播种及苗期管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201406/t20140613_3938923.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2014年黄淮海地区夏大豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201405/t20140530_3923209.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "西南地区玉米田管技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201405/t20140529_3921444.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2014年华北平原冬小麦科学施肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846608.htm",
+     "titleHit": true,
+     "count": 24
+    },
+    {
+     "title": "长江中下游地区冬小麦应对持续降雨天气技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140421_3878187.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "小麦水肥一体化单产提升技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202504/t20250407_6472869.htm",
+     "titleHit": true,
+     "count": 21
+    },
+    {
+     "title": "2025年春小麦科学灌溉技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202504/t20250407_6472845.htm",
+     "titleHit": true,
+     "count": 21
+    },
+    {
+     "title": "2014年冬小麦中后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140409_3844028.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2014年小麦重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140325_3828326.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2014年玉米重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140325_3828250.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2014年粘虫防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140325_3828240.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2014年甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140304_3803040.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2014年玉米田二点委夜蛾防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140325_3828229.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2014年冬小麦春季田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201401/t20140129_3752125.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2013年冬小麦春季田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2013nszd/201302/t20130219_3220315.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "冬小麦冬前管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201210/t20121018_2965444.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "玉米生产机械化技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201204/t20120427_2612659.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "小麦穗期病虫害防治技术要点",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201205/t20120503_2616691.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2012年小麦重大病虫害防控方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201203/t20120315_2509980.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2012年玉米田二点委夜蛾防控方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201203/t20120315_2509826.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2012年冬小麦春季田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201202/t20120206_2475478.htm",
+     "titleHit": true,
+     "count": 16
+    },
+    {
+     "title": "黄淮海夏玉米生产技术指导方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201106/t20110610_2027988.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2011年小麦病虫害防控技术要点",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998774.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "科学认识植物生长调节剂",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201105/t20110525_2000040.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "农业部提出今年小麦油菜春季管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2010nszd/201105/t20110525_1998779.htm",
+     "titleHit": true,
+     "count": 28
+    },
+    {
+     "title": "2011年冬小麦抗旱促春管技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998772.htm",
+     "titleHit": true,
+     "count": 15
+    },
+    {
+     "title": "小麦控旺抗旱防冻保安全越冬技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202501/t20250124_6469526.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2025年全国冬小麦春季管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202502/t20250213_6469950.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2025年油料经济作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470755.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2025年粮食作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470753.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "2024年全国小麦冬前管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202411/t20241127_6467104.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2024年全国小麦秋冬种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202409/t20240924_6463166.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "蔬菜冬季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202411/t20241113_6466168.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年黄淮海夏玉米冬小麦“双晚”技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202409/t20240914_6462574.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "小麦“三病一虫”防控技术要点",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240328_6452619.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2024年棉花春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452369.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年豇豆病虫害绿色防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240322_6452135.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年小麦春季重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240308_6450964.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2024年全国冬小麦春季田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202402/t20240201_6446900.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "冬小麦应对雨雪冰冻天气防冻害技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202402/t20240206_6448451.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "小麦条锈病跨区域全周期绿色防控技术体系",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202310/t20231024_6438999.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "小麦防旺长防冻害保安全越冬技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202310/t20231030_6439297.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "全国农技中心印发2023—2024年度小麦茎基腐病防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202310/t20231012_6438130.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "应对当前华西秋雨小麦抗湿播种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202310/t20231009_6437819.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2023年秋冬季冬小麦、冬油菜、马铃薯科学施肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202309/t20230928_6437567.htm",
+     "titleHit": true,
+     "count": 20
+    },
+    {
+     "title": "2023年全国小麦秋冬种指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202309/t20230922_6436990.htm",
+     "titleHit": true,
+     "count": 26
+    },
+    {
+     "title": "2023年黄淮海夏玉米冬小麦“双晚”技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202309/t20230915_6436565.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "2023—2024年度小麦主要病虫害全程防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202310/t20231013_6438199.htm",
+     "titleHit": true,
+     "count": 19
+    },
+    {
+     "title": "2023年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202309/t20230915_6436554.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2023年小麦秋冬季病虫害防控技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202310/t20231009_6437885.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2023年黄淮海大豆玉米带状复合种植技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230607_6429572.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2023年“三夏”黄淮海地区小麦秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230606_6429512.htm",
+     "titleHit": true,
+     "count": 7
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 56,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "淮北地区：半冬性品种 10 月 20 日前后； 沿淮地区：比淮北推迟 5 — 7 天； 江淮地区：半冬性 10 月 20 — 30 日，春性品种 10 月 25 日 — 11 月 10 日。〔依据：小麦秋冬种技术明白纸〕",
+     "authority": {
+      "source": "小麦秋冬种技术明白纸",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202610/t20261010_6488474.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 57,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "西南麦区 可选种绵杂麦168、绵麦37、绵麦39、绵麦41、绵麦43、绵麦45、川麦42、川农18、西科麦2号、鄂麦18号、云麦2号、黔麦15、周麦17、皖麦53等抗病品种； 黄淮南部麦区 可选种周麦17、豫麦34、豫麦49、豫麦69、新麦19、西农979、小偃6号等抗锈慢锈品种； 西北麦区 可选种西农889、西农558、西农529、阎麦9710、西农668、陕垦6号、天选54、天选57、天选58、中梁32、中梁34、中梁35、宁春4号、宁春15号、宁春16、伊农18、伊农61、新麦2等抗（耐）锈品种。〔依据：小麦秋播病虫害防控技术指导意见〕",
+     "authority": {
+      "source": "小麦秋播病虫害防控技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201709/t20170925_5824248.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 81,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "北方冬麦区 适 宜 晚 播期10月5日—12日 、 不迟于10月15日， 黄淮海北片 为 10月7—15日 、 不迟于10月20日 ，黄淮海南片 地区 为 10月15—25日 、 不迟于10月 30 日 。〔依据：2022年玉米适期晚收小麦适期晚播技术意见〕",
+     "authority": {
+      "source": "2022年玉米适期晚收小麦适期晚播技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202209/t20220909_6409044.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 103,
+     "opType": "sowing",
+     "title": "轮作倒茬",
+     "desc": "渭北旱塬适宜播期 9 月 28 日— 10 月 8 日；关中西部灌区 10 月 10 日— 15 日，关中中东部灌区 10 月 15 日— 25 日，最晚不超过 10 月 30 日；陕南平坝稻麦轮作区 10 月 20 日— 30 日，不迟于 11 月 5 日。〔依据：小麦秋冬种技术明白纸〕",
+     "authority": {
+      "source": "小麦秋冬种技术明白纸",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202610/t20261010_6488474.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 129,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "根据生产经验，不同地力水平的适宜施肥量参考值为：产量水平在每亩200－300公斤的低产田，每亩施用纯氮（N）6－10公斤，磷（P2O5）3－5公斤，钾（K2O）2－4公斤；产量水平在每亩300－400公斤的中产田，亩施用纯氮（N）10－12公斤，磷（P2O5）4－6公斤，钾（K2O）4－6公斤；产量水平在每亩400－500公斤的高产田，亩施用纯氮（N）12－14公斤，磷（P2O5）6－7公斤，钾（K2O）5－6公斤；产量水平在每亩500－600公斤的超高产田，亩施用纯氮（N）14－16公斤，磷（P2O5）7－8公斤，钾（K2O）6－8公斤。〔依据：2016/2017年度小麦秋冬种技术指导意见〕",
+     "authority": {
+      "source": "2016/2017年度小麦秋冬种技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201609/t20160922_5282096.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 130,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "根据生产经验，不同地力水平的适宜施肥量参考值为：产量水平每亩 200 — 300 公斤的低产田，亩施用纯氮 6 — 10 公斤，五氧化二磷 3 — 5 公斤，氧化钾 2 — 4 公斤；产量水平每亩 300 — 400 公斤的中产田，亩施用纯氮 10 — 12 公斤，五氧化二磷 4 — 6 公斤，氧化钾 4 — 6 公斤；产量水平每亩 400 — 500 公斤的高产田，亩施用纯氮 10 — 14 公斤，五氧化二磷 6 — 7 公斤，氧化钾 5 — 6 公斤；产量水平每亩 500 — 600 公斤的超高产田，亩施用纯氮 14 — 16 公斤，五氧化二磷 7 — 8 公斤，氧化钾 6 — 8 公斤。〔依据：2021—2022年度全国小麦秋冬种技术意见〕",
+     "authority": {
+      "source": "2021—2022年度全国小麦秋冬种技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202109/t20210922_6377089.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "corn_summer",
+   "name": "玉米",
+   "added": 6,
+   "sources": [
+    {
+     "title": "玉米防台风降渍涝促生长技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202607/t20260714_6485795.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "水稻应对台风防灾减灾技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202607/t20260710_6485697.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "当前玉米应对高温热害技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202608/t20260805_6486483.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "玉米大豆水肥一体化单产提升技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202606/t20260611_6484896.htm",
+     "titleHit": true,
+     "count": 16
+    },
+    {
+     "title": "2026年春玉米生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202604/t20260416_6483274.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2023年西南地区大豆玉米带状复合种植技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202304/t20230421_6425888.htm",
+     "titleHit": true,
+     "count": 14
+    },
+    {
+     "title": "2023年春播玉米生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202304/t20230421_6425861.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2023年大豆玉米带状复合种植除草剂使用技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202303/t20230328_6424065.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202303/t20230324_6423894.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2023年春耕期间东北地区秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202303/t20230315_6423061.htm",
+     "titleHit": false,
+     "count": 4
+    },
+    {
+     "title": "2022年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202209/t20220916_6409394.htm",
+     "titleHit": false,
+     "count": 13
+    },
+    {
+     "title": "2022年玉米高温渍涝防灾减灾技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202208/t20220810_6406630.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2022年玉米抗渍涝促生长技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202207/t20220708_6404302.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2022年黄淮海地区大豆玉米带状复合种植技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220602_6401376.htm",
+     "titleHit": true,
+     "count": 11
+    },
+    {
+     "title": "黄淮海夏玉米生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220601_6401266.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "养殖场青贮饲料生产技术导则",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202205/t20220524_6400326.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "大豆玉米带状复合种植中后期生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202208/t20220808_6406470.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2022年北方玉米春播技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220418_6396673.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220418_6396660.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2022年西南地区玉米春播技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220415_6396517.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2022年西南地区大豆玉米带状复合种植技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202203/t20220324_6393738.htm",
+     "titleHit": true,
+     "count": 14
+    },
+    {
+     "title": "2022年春耕期间东北地区秸秆还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202203/t20220310_6391435.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2022年北方春玉米科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202203/t20220321_6393072.htm",
+     "titleHit": true,
+     "count": 81
+    },
+    {
+     "title": "农业农村部编发大豆玉米带状复合种植指南",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202201/t20220126_6387740.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "全国农技中心关于印发2022年油料等经济作物重大病虫害防控技术方案的通知",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202203/t20220301_6389889.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "全国农技中心印发大豆玉米带状复合种植病虫草害防治技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202202/t20220215_6388698.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "全国农技中心印发2022年粮食作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202202/t20220224_6389543.htm",
+     "titleHit": false,
+     "count": 5
+    },
+    {
+     "title": "东北地区防早霜夺秋粮丰收技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202108/t20210825_6374884.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "黄淮海洪涝灾害后玉米等主要农作物病虫害防治技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202107/t20210727_6372936.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "西北地区玉米抗旱减损技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202107/t20210726_6372730.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "黄淮海玉米抗洪涝促生长技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202107/t20210723_6372582.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2021年东北地区玉米苗期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202106/t20210604_6369088.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "黄淮海夏播玉米生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202106/t20210602_6368935.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2021年玉米抗灾夺丰收技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202106/t20210630_6370744.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2021年北方玉米春耕春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202104/t20210415_6365922.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2021年草地贪夜蛾防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363448.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2021年玉米重大病虫防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363438.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "东北地区玉米春旱秋防耕作整地技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202009/t20200930_6353742.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2021年春季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202103/t20210304_6362820.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "2020年黄淮海夏玉米生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202006/t20200605_6345989.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "玉米大豆带状复合种植技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202005/t20200507_6343208.htm",
+     "titleHit": true,
+     "count": 12
+    },
+    {
+     "title": "2020年甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202003/t20200326_6340045.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2020年北方春玉米生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202003/t20200312_6338751.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2020年春季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202002/t20200226_6337754.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "东北地区水稻玉米大豆抗内涝防低温技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201908/t20190819_6322747.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "黄淮海夏玉米生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201906/t20190606_6316285.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "台风“利奇马”对玉米生产影响及灾后恢复技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201908/t20190813_6322567.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "主要畜禽低蛋白低豆粕多元化饲料配制技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202510/t20251031_6478597.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2025年玉米“一喷多促”技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202508/t20250809_6476360.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2019年全国马铃薯生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2019年东北地区玉米春播生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220190.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2019年胡麻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220188.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2019年小豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179331.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2019年玉米重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190425_6212819.htm",
+     "titleHit": true,
+     "count": 12
+    },
+    {
+     "title": "2019年豌豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177386.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "2019年草地贪夜蛾防控技术方案（试行）",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190318_6176742.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2018年绿豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142924.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2018年豌豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141455.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "东北地区促进玉米生长发育技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201806/t20180619_6152622.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2018年大麦（皮大麦）生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141446.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2018年东北地区玉米春播生产技术指导意见农业农村部玉米专家指导组　全国农业技术推广服务中心",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180423_6140826.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2017年黄淮海地区夏播玉米生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201706/t20170613_5672363.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "2017年鲜食玉米生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170419_5575074.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2017年青贮玉米生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170419_5575066.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2017年东北地区玉米春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170407_5553399.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2017年豌豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170407_5552903.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2017年绿豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551108.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "黄淮海夏播玉米生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201806/t20180605_6151092.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "2016年绿豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109130.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2016年豌豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109124.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2016年甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160408_5086924.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "农业部发布2016年春季主要农作物科学施肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201603/t20160317_5058189.htm",
+     "titleHit": false,
+     "count": 8
+    },
+    {
+     "title": "2015/2016年度油菜秋冬种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201509/t20150925_4843429.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "黄淮海夏玉米后期田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201508/t20150821_4799382.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "东北受旱区玉米抗旱保丰收技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201408/t20140807_4003106.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "东北玉米促早熟防早霜技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201408/t20140804_3988514.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "黄淮海夏玉米播种及苗期管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201406/t20140613_3938923.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "西南地区玉米田管技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201405/t20140529_3921444.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "黄淮海夏玉米抗伏旱保秋粮技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201407/t20140730_3985172.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2014年春玉米科学施肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846594.htm",
+     "titleHit": true,
+     "count": 34
+    },
+    {
+     "title": "当前北方玉米防涝降渍促恢复技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202508/t20250801_6476237.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2025年黄淮玉米抗干旱防高温技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202507/t20250728_6476035.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2025年黄淮海夏玉米抗旱保全苗技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202506/t20250603_6474358.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "玉米水肥一体化单产提升技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202504/t20250410_6473061.htm",
+     "titleHit": true,
+     "count": 25
+    },
+    {
+     "title": "2025年玉米春播生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202503/t20250325_6472310.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2014年东北大豆春播生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140328_3832094.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "东北地区玉米春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201404/t20140403_3839732.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2014年玉米重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140325_3828250.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "西北地区春玉米播种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201404/t20140403_3839730.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2014年甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140304_3803040.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2014年玉米田二点委夜蛾防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140325_3828229.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "东北地区玉米抗春涝保春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201304/t20130417_3436833.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "西北地区春玉米抗旱保春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201304/t20130417_3436832.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2012年粘虫防治技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201208/t20120813_2823339.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "黄淮海夏玉米和蔬菜洪涝灾害应对技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201207/t20120725_2804533.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "东北地区玉米早促早管生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201205/t20120529_2642336.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2012年二点委夜蛾防控技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201206/t20120627_2771883.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "西南地区玉米抗灾增产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201205/t20120529_2642335.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "玉米生产机械化技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201204/t20120427_2612659.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2012年玉米重大病虫害防控方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201203/t20120315_2509867.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "北方春玉米抗旱播种夺高产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201204/t20120420_2607697.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2012年玉米田二点委夜蛾防控方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201203/t20120315_2509826.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "玉米生长后期应当及早补肥",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201108/t20110809_2105219.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "东北玉米中后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201106/t20110616_2031462.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "东北水稻玉米后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201107/t20110729_2073574.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "长江中下游地区水稻生产技术指导方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201106/t20110607_2009083.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "农业部玉米专家指导组提出：西南地区玉米苗期田间管理意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998786.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "农业部玉米专家指导组提出黑龙江抗低温地湿玉米播种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2010nszd/201105/t20110525_1998782.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2025年园艺作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470757.htm",
+     "titleHit": false,
+     "count": 4
+    },
+    {
+     "title": "2025年油料经济作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470755.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2025年粮食作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470753.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "玉米应对台风影响及灾后恢复生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202407/t20240726_6459739.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "当前水稻抗洪涝促恢复生长技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202407/t20240711_6458821.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "当前玉米防灾减损促丰收生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202407/t20240711_6458820.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "黄淮海抗旱晚播及改种补种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202406/t20240621_6457642.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "当前南方玉米防涝抗灾技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202406/t20240620_6457467.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "当前黄淮海抗旱保夏播技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202406/t20240607_6456880.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年玉米春耕春播技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202404/t20240408_6453147.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2024年豇豆病虫害绿色防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240322_6452135.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年芹菜病虫害绿色防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452308.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年春耕期间东北地区秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240321_6451982.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年玉米重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240308_6450963.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2023年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202309/t20230915_6436554.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "全国农技中心关于加强台风“杜苏芮”过境后重大病虫害监测预警工作的通知",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202307/t20230731_6433195.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "2023年玉米中后期防灾减灾促生长技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202307/t20230720_6432569.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "科学防灾减灾夺秋粮丰收预案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202307/t20230705_6431606.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2023年夏玉米单产提升技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230612_6429974.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2023年黄淮海大豆玉米带状复合种植技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230607_6429572.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "夏季蔬菜应对灾害性天气技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230609_6429881.htm",
+     "titleHit": false,
+     "count": 1
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 36,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "东北春玉米 ，一般地块亩保苗4200—4500株，地力高、肥水供给好的地块亩保苗密度可因地制宜增至4500株以上；具备水肥一体化条件的，可视生产管理水平等情况增加种植密度，每亩可提高到5000—5500株。〔依据：2026年春玉米生产技术意见〕",
+     "authority": {
+      "source": "2026年春玉米生产技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202604/t20260416_6483274.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 51,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "带状间作或套作要确保玉米株距12—14厘米、大豆株距9—11厘米，玉米亩基本苗3900—4300株、大豆亩基本苗8500—9500株。〔依据：2022年西南地区大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2022年西南地区大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202203/t20220324_6393738.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 76,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "带状套作： 玉米于3月下旬至4月上旬播种、大豆于6月上中旬播种，可选用玉米大豆密植播种机，通过更换播种盘、调整单体个数和带间距实现玉米、大豆同机播种；推荐2:3模式，即2行玉米、3行大豆，玉米带宽40厘米，大豆带宽60—70厘米，玉米带与大豆带间距60—70厘米。〔依据：2022年西南地区大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2022年西南地区大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202203/t20220324_6393738.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 114,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "播种时，距玉米行10—15厘米亩施高氮缓控释肥（如N—P2O5—K2O=28—8—6）55—65公斤（折合纯氮15—18公斤/亩）。〔依据：2023年黄淮海大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2023年黄淮海大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230607_6429572.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 115,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "施肥建议 ： （1）产量水平550-700公斤/亩，配方肥推荐用量24-31公斤/亩，大喇叭口期再追施尿素13-16公斤/亩； （2）产量水平700-800公斤/亩，配方肥推荐用量31-35公斤/亩，大喇叭口期追施尿素16-18公斤/亩； （3）产量水平800公斤/亩以上，配方肥推荐用量35-40公斤/亩，大喇叭口期追施尿素18-21公斤/亩； （4）产量水平550公斤/亩以下，配方肥推荐用量20-24公斤/亩，大喇叭口期追施尿素10-13公斤/亩。〔依据：2014年春玉米科学施肥技术指导意见〕",
+     "authority": {
+      "source": "2014年春玉米科学施肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846594.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 116,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "施肥建议 ： （1）产量水平500-600公斤/亩，配方肥推荐用量24-29公斤/亩，大喇叭口期追施尿素14-16公斤/亩； （2）产量水平600-700公斤/亩，配方肥推荐用量29-34公斤/亩，大喇叭口期追施尿素16-19公斤/亩； （3）产量水平700公斤/亩以上，配方肥推荐用量34-39公斤/亩，大喇叭口期追施尿素19-22公斤/亩； （4）产量水平500公斤/亩以上，配方肥推荐用量20-24公斤/亩，大喇叭口期追施尿素11-14公斤/亩。〔依据：2014年春玉米科学施肥技术指导意见〕",
+     "authority": {
+      "source": "2014年春玉米科学施肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846594.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "rice",
+   "name": "水稻",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2026年全国油菜冬前管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202611/t20261109_6489297.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2026年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260918_6487807.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2026年秋收农作物秸秆饲料化利用指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260918_6487818.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2026年全国冬油菜生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260908_6487368.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "水稻应对台风防灾减灾技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202607/t20260710_6485697.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "当前水稻应对高温热害技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202608/t20260805_6486484.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "南方水稻应对连阴雨技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202606/t20260618_6485100.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "南方水稻应对持续强降雨技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202605/t20260522_6484363.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2026年优质食味稻生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202604/t20260427_6483704.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2026年长江流域冬油菜秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202604/t20260423_6483537.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2023年春耕期间东北地区秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202303/t20230315_6423061.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2022年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202209/t20220916_6409394.htm",
+     "titleHit": false,
+     "count": 6
+    },
+    {
+     "title": "2022年全国油菜秋冬种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202209/t20220916_6409379.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "南方水稻高温热害防控技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202208/t20220809_6406535.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "东北水稻中后期抗灾夺丰收技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220627_6403478.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "西南水稻中后期抗灾夺丰收技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220627_6403474.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2022年东北水稻育插秧技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220414_6396398.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2022年水稻科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202203/t20220329_6394524.htm",
+     "titleHit": true,
+     "count": 27
+    },
+    {
+     "title": "全国农技中心印发2022年粮食作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202202/t20220224_6389543.htm",
+     "titleHit": false,
+     "count": 5
+    },
+    {
+     "title": "南方水稻防“寒露风”夺丰收技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202108/t20210827_6375018.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "当前长江流域水稻高温热害防控技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202108/t20210806_6373685.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2021年秋冬季主要农作物科学施肥技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202109/t20210916_6376525.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2021年水稻抗灾夺丰收技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202106/t20210630_6370743.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2021年东北水稻育插秧技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202104/t20210412_6365673.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2021年水稻重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363426.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "南方水稻防涝抗灾技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202007/t20200703_6347730.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2020年东北地区水稻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202003/t20200312_6338747.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2019—2020年度油菜秋冬种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190923_6328772.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "东北地区水稻中后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201907/t20190719_6321231.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "西南地区一季稻中后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201907/t20190719_6321226.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "台风“利奇马”对水稻生产影响及灾后恢复技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201908/t20190813_6322540.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2019年水稻重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190425_6212817.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2019年东北水稻大棚育秧技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190403_6177891.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "2019年蚕豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177382.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "长江流域水稻防御高温田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201807/t20180717_6154244.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2018年南方早稻生育后期防御高温技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201806/t20180628_6153312.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2018年蚕豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141451.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2018年东北水稻大棚育秧技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180408_6139694.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2017—2018年度冬油菜生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201709/t20170927_5828755.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2019年秋冬季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190912_6327828.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "双季晚稻生产全程机械化技术指导意见（试行）",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201707/t20170724_5757925.htm",
+     "titleHit": false,
+     "count": 5
+    },
+    {
+     "title": "2017年东北地区水稻中后期田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201707/t20170721_5757375.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "长江中下游水稻防灾减灾技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201706/t20170630_5731919.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2017年东北水稻大棚育秧技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170410_5554852.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2017年蚕豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201703/t20170331_5546458.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "早稻生产全程机械化技术指导意见（试行）",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201703/t20170323_5535890.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "东北水稻中后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201607/t20160726_5218391.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "南方一季稻中后期抗灾夺丰收田管技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201607/t20160714_5206812.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2016年东北水稻大棚育秧技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160405_5083016.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2014/2015年度冬油菜生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201409/t20140923_4063209.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "农业部专家组提出当前机收倒伏水稻技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201407/t20140723_3977646.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2014年水稻科学施肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846602.htm",
+     "titleHit": true,
+     "count": 19
+    },
+    {
+     "title": "2025年南方双季稻区早稻秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202507/t20250714_6475623.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "南方再生稻生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202504/t20250416_6473281.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "东北地区水稻后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201307/t20130724_3537052.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "西南水稻后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201208/t20120809_2819965.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "东北水稻中后期管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201208/t20120801_2813839.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "长江中下游水稻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201206/t20120626_2770008.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2012年水稻重大病虫害防控方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201203/t20120315_2509976.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "农业部水稻专家指导组提出：长江中下游早稻中后期田间管理意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998788.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "长江中下游中稻中后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201107/t20110728_2072636.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "长江中下游地区水稻生产技术指导方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201106/t20110607_2009083.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "农业部水稻专家指导组提出长江中下游早稻田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2010nszd/201105/t20110525_1998781.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "农业部水稻专家指导组提出：当前长江中下游地区双季晚稻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2010nszd/201105/t20110525_1998784.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2025年南方早稻生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202503/t20250305_6470974.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2025年粮食作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470753.htm",
+     "titleHit": false,
+     "count": 7
+    },
+    {
+     "title": "水稻应对台风影响及灾后恢复生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202407/t20240726_6459738.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "当前水稻抗洪涝促恢复生长技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202407/t20240711_6458821.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "当前南方水稻防涝抗灾技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202406/t20240620_6457471.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2024年东北水稻育插秧技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202404/t20240411_6453427.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "秋季主要粮油作物防病虫提单产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202406/t20240619_6457457.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年春耕期间东北地区秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240321_6451982.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2024年水稻重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240308_6450966.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2023年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202309/t20230915_6436554.htm",
+     "titleHit": false,
+     "count": 5
+    },
+    {
+     "title": "全国农技中心印发植保无人机施药防治水稻“两迁”害虫技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202307/t20230731_6433191.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2023年水稻中后期防灾减灾促生长技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202307/t20230720_6432568.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2023年南方双季稻区早稻秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202307/t20230707_6431761.htm",
+     "titleHit": false,
+     "count": 1
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 6,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "有秋翻基础的田块，旱旋耙地整平；无秋翻基础的田块，要旱翻耙、整平、筑埂，不留死角，同一块地内高低差不超过3厘米，有条件的地方可采用激光平地机，地表保证有10—12厘米的松土层；放水泡田3—5天后，选用水田拖拉机配带不同整平机具水整地，达到田面平整，上糊下松，软硬适中，同池内高低差不大于3厘米，地表保持2—3厘米泥浆、5—7厘米水层，持续5—7天。〔依据：2024年东北水稻育插秧技术意见〕",
+     "authority": {
+      "source": "2024年东北水稻育插秧技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202404/t20240411_6453427.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 7,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "此时要保持6-8厘米水层，若温度低于18℃，水层要加深到15-20厘米，预防障碍型冷害发生，低温过后应立即恢复3-5厘米浅水层。〔依据：东北水稻中后期田间管理技术意见〕",
+     "authority": {
+      "source": "东北水稻中后期田间管理技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201607/t20160726_5218391.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 17,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "从播种到第 1 叶露尖约 7 — 9 天，以培育种子根为主，控温不超过 32 ℃；出苗到 1 叶展开，控温 22 — 25 ℃、不超 28 ℃，做到早通风炼小苗； 2 叶露尖到 3 叶展开，防茎叶徒长，控温 20 — 22 ℃，要通风炼苗，棚内湿度大时雨天也要炼苗； 2.5 叶期控温不超 25 ℃，防苗老化； 3.1 — 3.5 叶，夜间温度＞ 10 ℃时要昼夜通风，逐步适应外界环境。〔依据：2019年东北水稻大棚育秧技术指导意见〕",
+     "authority": {
+      "source": "2019年东北水稻大棚育秧技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190403_6177891.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 18,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "精准调温， 从播种到第 1 叶露尖约 7 － 9 天，控温不超过 32℃ ，培育种子根；出苗到 1 叶展开，控温 22℃ － 25℃ ，不超 28℃ ，做到早通风炼苗； 2 叶露尖到 3 叶展开，防茎叶徒长，控温 20℃ － 22℃ ，要通风炼苗，棚内湿度大时雨天也要炼苗； 2.5 叶期控温不超 25℃ ，防早穗； 3.1 － 3.5 叶，夜间温度超过 10℃ 时要昼夜通风，逐步适应外界环境。〔依据：2020年东北地区水稻生产技术指导意见〕",
+     "authority": {
+      "source": "2020年东北地区水稻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202003/t20200312_6338747.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 19,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "施肥建议 ： （1）产量水平450-550公斤/亩，配方肥推荐用量18-23公斤/亩，分蘖肥和穗粒肥分别追施尿素5-7、3公斤/亩； （2）产量水平550-700公斤/亩，配方肥推荐用量23-29公斤/亩，分蘖肥和穗粒肥分别追施尿素7-8、3-4公斤/亩，穗粒肥追施氯化钾1-3公斤/亩； （3）产量水平700公斤/亩以上，配方肥推荐用量29-33公斤/亩，分蘖肥和穗粒肥分别追施尿素8-10、4-5公斤/亩，穗粒肥追施氯化钾1-3公斤/亩； （4）产量水平450公斤/亩以下，配方肥推荐用量14-18公斤/亩，分蘖肥和穗粒肥分别追施尿素4-5、2-3公斤/亩。〔依据：2014年水稻科学施肥技术指导意见〕",
+     "authority": {
+      "source": "2014年水稻科学施肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846602.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 20,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "施肥建议： （1）产量水平500-600公斤/亩，配方肥推荐用量24-28公斤/亩，分蘖肥和穗粒肥分别追施尿素8-9、4-5公斤/亩； （2）产量水平600-700公斤/亩，配方肥推荐用量28-33公斤/亩，分蘖肥和穗粒肥分别追施尿素9-11、5公斤/亩，穗粒肥追施氯化钾1-3公斤/亩； （3）产量水平700公斤/亩以上，配方肥推荐用量33-38公斤/亩，分蘖肥和穗粒肥分别追施尿素11-12、5-6公斤/亩，穗粒肥追施氯化钾1-3公斤/亩； （4）产量水平500公斤/亩以下，配方肥推荐用量19-24公斤/亩，分蘖肥和穗粒肥分别追施尿素6-8、3-4公斤/亩。〔依据：2014年水稻科学施肥技术指导意见〕",
+     "authority": {
+      "source": "2014年水稻科学施肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846602.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "soybean",
+   "name": "大豆",
+   "added": 6,
+   "sources": [
+    {
+     "title": "黄淮海大豆抗旱促生长技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202607/t20260722_6485988.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "当前大豆应对高温干旱技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202608/t20260806_6486493.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2023年东北四省区大豆春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202304/t20230423_6426118.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "大豆中后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202208/t20220808_6406469.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2022年黄淮海夏大豆生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220602_6401375.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "全国农技中心关于印发2022年油料等经济作物重大病虫害防控技术方案的通知",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202203/t20220301_6389889.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "大豆根瘤菌接种及配套施肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202201/t20220120_6387235.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "全国农技中心印发2022年粮食作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202202/t20220224_6389543.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "黄淮海大豆花生抗洪涝促生长技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202107/t20210723_6372583.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2021年大豆抗灾夺丰收技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202107/t20210702_6370917.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2021年秋冬季主要农作物科学施肥技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202109/t20210916_6376525.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2021年黄淮海夏大豆生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202106/t20210602_6368936.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2021年东北地区大豆春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202104/t20210413_6365796.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2021年春季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202103/t20210304_6362820.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2020年黄淮海夏大豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202006/t20200605_6345988.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2020年东北春播大豆技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202003/t20200330_6340243.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2019年黄淮海地区夏大豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315984.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2019年东北地区春播大豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220192.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "黄淮海夏大豆播种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201806/t20180605_6151132.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2019年秋冬季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190912_6327828.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2017年黄淮海地区夏大豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201706/t20170608_5665309.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2017年东北地区大豆春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5550906.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "南方地区大豆灾后恢复生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201607/t20160715_5208053.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2016年东北地区大豆春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160418_5097854.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "2015年黄淮海地区夏播大豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201506/t20150608_4664548.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "东北大豆促早熟防早霜技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201408/t20140806_4001292.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2014年黄淮海地区夏大豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201405/t20140530_3923209.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "当前黄淮大豆抗干旱防高温促田管技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202507/t20250728_6476069.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2014年东北大豆科学施肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846498.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "大豆水肥一体化单产提升技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202504/t20250410_6473060.htm",
+     "titleHit": true,
+     "count": 14
+    },
+    {
+     "title": "2014年东北大豆春播生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140328_3832094.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "东北地区大豆中后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201307/t20130730_3543155.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2013年黄淮海夏大豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201306/t20130603_3482198.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2012年东北大豆春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201204/t20120406_2597529.htm",
+     "titleHit": true,
+     "count": 11
+    },
+    {
+     "title": "黄淮海夏播大豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201106/t20110616_2030684.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2011年东北大豆春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998775.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "2010年东北四省区大豆春播技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2010nszd/201105/t20110525_1998780.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "2025年粮食作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470753.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年东北地区大豆春播技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202404/t20240415_6453546.htm",
+     "titleHit": true,
+     "count": 13
+    },
+    {
+     "title": "2024年春耕期间东北地区秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240321_6451982.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年大豆病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202403/t20240312_6451170.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2023年黄淮海夏大豆生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230607_6429576.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2023年大豆重迎茬应对技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202304/t20230425_6426203.htm",
+     "titleHit": true,
+     "count": 2
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 26,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "兑药时使用沉淀后的清水，以免堵塞喷头；喷液量苗前170升/公顷，苗后140-155升/公顷；作业时温度宜在28℃以下，空气相对湿度65%以上，风速3级以下。〔依据：2011年东北大豆春播技术指导意见〕",
+     "authority": {
+      "source": "2011年东北大豆春播技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998775.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 38,
+     "opType": "other",
+     "title": "轮作倒茬",
+     "desc": "根据地力、品种特性及前茬作物种植情况合理密植，一般行距35-50厘米，亩用种5-6公斤，密度在每亩1.5万-1.8万株，土壤瘠薄地块或晚播地块密度可增至2万株以上。〔依据：2013年黄淮海夏大豆生产技术指导意见〕",
+     "authority": {
+      "source": "2013年黄淮海夏大豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201306/t20130603_3482198.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 39,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "一般亩用种量4–6公斤，播种行距40厘米左右，每亩保苗1.5–1.8万株。〔依据：2017年黄淮海地区夏大豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年黄淮海地区夏大豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201706/t20170608_5665309.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 70,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "根据品种、地力确定播种量，行距 30 — 40 厘米，每亩保苗 1.5 — 1.8 万株；迟播应适当增加播量。〔依据：2020年黄淮海夏大豆生产技术指导意见〕",
+     "authority": {
+      "source": "2020年黄淮海夏大豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202006/t20200605_6345988.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 110,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "不同产量目标一般施肥量如下：产量水平250公斤/亩时，氮肥（N）2.7－4公斤/亩，磷肥（P2O5）2.3－5公斤/亩，钾肥（K2O）2.3－5公斤/亩；产量水平200公斤/亩时，氮肥（N）2.3－3.7公斤/亩，磷肥（P2O5）1.5－4.3公斤/亩，钾肥（K2O）1.5－4公斤/亩；产量水平150公斤/亩时，氮肥（N）3公斤/亩，磷肥（P2O5）3.7公斤/亩，钾肥（K2O）3.3公斤/亩。〔依据：2010年东北四省区大豆春播技术指导意见〕",
+     "authority": {
+      "source": "2010年东北四省区大豆春播技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2010nszd/201105/t20110525_1998780.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 120,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "产量目标250公斤的田块，亩施氮肥（N）2.7-4公斤、磷肥（P 2 O 5 ）2.3-5公斤、钾肥（K 2 O）2.3-5公斤；产量目标200公斤的田块，亩施氮肥（N）2.3-3.7公斤、磷肥（P 2 O 5 ）1.5-4.3公斤、钾肥（K 2 O）1.5-4公斤；产量目标150公斤的田块，亩施氮肥（N）3公斤、磷肥（P 2 O 5 ）3.7公斤、钾肥（K 2 O）3.3公斤。〔依据：2016年东北地区大豆春播技术指导意见〕",
+     "authority": {
+      "source": "2016年东北地区大豆春播技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160418_5097854.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "tomato",
+   "name": "番茄",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2026年夏季蔬菜生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202607/t20260710_6485702.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2021年秋冬季主要农作物科学施肥技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202109/t20210916_6376525.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2019年果菜茶有机肥替代化肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190916_6327968.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2014年蔬菜科学施肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846300.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2014年番茄黄化曲叶病毒病防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140325_3828234.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2012年番茄黄化曲叶病毒病防控方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201203/t20120315_2509831.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2011年夏季主要作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110527_2001108.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年番茄潜叶蛾绿色防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240326_6452464.htm",
+     "titleHit": true,
+     "count": 2
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 38,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "光照强度较高地区要防止番茄、辣椒等日灼病发生，可以在果实上部保留一定数量的叶片，也可采用“隔行遮阳”法，每隔一行搭设临时遮阳网（上午11时至下午3时）降低群体温度。〔依据：2026年夏季蔬菜生产技术指导意见〕",
+     "authority": {
+      "source": "2026年夏季蔬菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202607/t20260710_6485702.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 39,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "二是 定植前清洁田园 ：在移栽前7-10天，清理定植棚室内外的残枝落叶和杂草。〔依据：2012年番茄黄化曲叶病毒病防控方案〕",
+     "authority": {
+      "source": "2012年番茄黄化曲叶病毒病防控方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201203/t20120315_2509831.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 40,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "在移栽前7-10天，清理定植棚室内外的残枝落叶和杂草。〔依据：2014年番茄黄化曲叶病毒病防控技术方案〕",
+     "authority": {
+      "source": "2014年番茄黄化曲叶病毒病防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140325_3828234.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 41,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "施肥建议 1. 设施番茄 （ 1 ）基肥 基肥采用配方为 45% （ 18-18-9 或相近配方）的配方肥，每亩用量为 30 ― 40kg ，施用方式为穴施。〔依据：2019年果菜茶有机肥替代化肥技术指导意见〕",
+     "authority": {
+      "source": "2019年果菜茶有机肥替代化肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190916_6327968.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 42,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "（3）沟灌番茄，氮肥总用量的40%作基肥，30%作盛花期追肥，30%作果实膨大期追肥；磷肥和钾肥全部作基肥。〔依据：2011年夏季主要作物科学施肥指导意见〕",
+     "authority": {
+      "source": "2011年夏季主要作物科学施肥指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110527_2001108.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 103,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "5. 科学用药 应在田间监测成虫数量突然增加（较前一日增加 3 — 5 倍）的 5 — 8 天后，或初见幼虫潜道时喷药防治幼虫和卵。〔依据：2024年番茄潜叶蛾绿色防控技术方案〕",
+     "authority": {
+      "source": "2024年番茄潜叶蛾绿色防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240326_6452464.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "potato",
+   "name": "马铃薯",
+   "added": 6,
+   "sources": [
+    {
+     "title": "全国农技中心印发2022年粮食作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202202/t20220224_6389543.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2021年马铃薯重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363444.htm",
+     "titleHit": true,
+     "count": 14
+    },
+    {
+     "title": "2020年秋作马铃薯生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202009/t20200904_6351513.htm",
+     "titleHit": true,
+     "count": 14
+    },
+    {
+     "title": "2019年全国马铃薯生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+     "titleHit": true,
+     "count": 41
+    },
+    {
+     "title": "2019年马铃薯重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190425_6212821.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "春季马铃薯低温冻害防护和灾后减损生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180410_6139835.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2016年高粱生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109142.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2016年全国马铃薯生产指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160418_5097846.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "2014年马铃薯晚疫病防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140325_3828225.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "马铃薯机械化生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201207/t20120710_2783136.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2012年马铃薯晚疫病防控方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201203/t20120315_2509813.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2011年夏季主要作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110527_2001108.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2025年粮食作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470753.htm",
+     "titleHit": false,
+     "count": 1
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 33,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "目前，北方一季作区、中原二季作区垄作种植行距大多采用40、50、70、75、80或90cm等行距，建议逐步向60、70、80和90cm行距种植方式发展。〔依据：马铃薯机械化生产技术指导意见〕",
+     "authority": {
+      "source": "马铃薯机械化生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201207/t20120710_2783136.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 34,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "按 110 厘米包沟起垄，其中垄面宽 85 — 90 厘米，垄面高 20 — 25 厘米，垄间沟宽 20 — 25 厘米。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 58,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "也可采用宽垄双行种植方式，即垄宽80—90厘米，每垄播种两行，行距20—30厘米，株距25—30厘米，播后种薯高于垄沟底。〔依据：2020年秋作马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2020年秋作马铃薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202009/t20200904_6351513.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 59,
+     "opType": "sowing",
+     "title": "整地起垄",
+     "desc": "起垄播种前，再将另 50% 化肥、 3 — 5 公斤 / 亩硫酸镁和 0.5 — 1.0 公斤 / 亩硼砂于垄中开沟集中沟施，沟深 10 — 15 厘米。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 73,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "耕整土地前，先将腐熟有机肥（ 400 公斤 / 亩）和 50% 化肥（总化肥用量 120 — 150 公斤，至少纯氮 16 公斤，纯氮 : 五氧化二磷 : 氧化钾 =1:0.5:2 ）撒施全田。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 74,
+     "opType": "fertilize",
+     "title": "整地起垄",
+     "desc": "播前亩施农家肥 1500 — 2000 公斤、钙镁磷肥 15 — 30 公斤，浅耙作业前施入，高浓度复合肥（氮磷钾含量为 15-15-15 或以上，低浓度复合肥酌情增加） 40 — 80 公斤作底肥一次性施用。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C005",
+   "name": "棉花",
+   "added": 6,
+   "sources": [
+    {
+     "title": "棉花春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202303/t20230321_6423591.htm",
+     "titleHit": true,
+     "count": 24
+    },
+    {
+     "title": "2021年棉花重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363439.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2020年棉花前期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202003/t20200325_6339879.htm",
+     "titleHit": true,
+     "count": 27
+    },
+    {
+     "title": "2019年棉花生产后期管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190916_6327979.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "2025年棉花后期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202508/t20250829_6476869.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2019年棉花重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190425_6212820.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2018年棉花生产后期管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201809/t20180911_6157097.htm",
+     "titleHit": true,
+     "count": 11
+    },
+    {
+     "title": "2018年棉花前期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180425_6140987.htm",
+     "titleHit": true,
+     "count": 17
+    },
+    {
+     "title": "2017年棉花中后期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201709/t20170906_5808198.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2017年棉花前期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170424_5580935.htm",
+     "titleHit": true,
+     "count": 17
+    },
+    {
+     "title": "2016年棉花生产后期管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201608/t20160823_5250090.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2016年棉花生产中期管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201606/t20160612_5166541.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2016年棉花重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201605/t20160509_5121347.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2016年棉花前期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201603/t20160303_5038696.htm",
+     "titleHit": true,
+     "count": 31
+    },
+    {
+     "title": "2015年棉花生产中期管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201506/t20150629_4721606.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2015年棉花前期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201503/t20150326_4459099.htm",
+     "titleHit": true,
+     "count": 33
+    },
+    {
+     "title": "2014年棉花生产后期管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201409/t20140910_4050448.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2016年长江流域棉区灾后生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201608/t20160804_5228226.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2014年棉花生产中期管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201406/t20140626_3950703.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2014年棉花科学施肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846496.htm",
+     "titleHit": true,
+     "count": 15
+    },
+    {
+     "title": "2013年春季棉花生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201304/t20130408_3426546.htm",
+     "titleHit": true,
+     "count": 41
+    },
+    {
+     "title": "棉花花铃期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201207/t20120731_2810552.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2012年棉花春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201204/t20120406_2596261.htm",
+     "titleHit": true,
+     "count": 27
+    },
+    {
+     "title": "2024年棉花后期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202408/t20240827_6461377.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2024年棉花春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452369.htm",
+     "titleHit": true,
+     "count": 27
+    },
+    {
+     "title": "2023年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202309/t20230915_6436554.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2023年棉花中后期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202308/t20230803_6433525.htm",
+     "titleHit": true,
+     "count": 11
+    },
+    {
+     "title": "棉花应对高温天气生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202307/t20230718_6432354.htm",
+     "titleHit": true,
+     "count": 4
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 13,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "高产棉田常规春棉品种合理密度为3000～4000株/亩，等行距配置为75～80厘米；宽窄行配置为宽行90～110厘米，窄行45厘米；杂交种2500～3000株/亩，行距配置为85～90厘米。〔依据：2012年棉花春季生产技术指导意见〕",
+     "authority": {
+      "source": "2012年棉花春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201204/t20120406_2596261.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 14,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "迟发晚熟棉田，当多数棉铃达到铃期 70% ～ 80% （即 45 天以上），且连续 3 ～ 5 天日最高温度在 20℃ 以上（一般在 10 月中旬左右）时，应及时催熟处理，用 40% 乙烯利水剂 200 毫升 / 亩，对水 40 ～ 50 公斤 / 亩进行喷雾，使棉株上下部叶片均匀着药。〔依据：2019年棉花生产后期管理技术指导意见〕",
+     "authority": {
+      "source": "2019年棉花生产后期管理技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190916_6327979.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 15,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "为避免早春盐碱和低温危害，中早熟品种鲁棉研36和K836等可在5月1日～10日播种，留苗密度为5000株/亩；短季棉品种中棉所50和鲁棉研35可在5月10日～25日播种，留苗密度为6000株/亩。〔依据：2015年棉花前期生产技术指导意见〕",
+     "authority": {
+      "source": "2015年棉花前期生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201503/t20150326_4459099.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 16,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "为避免早春盐碱和低温危害，中早熟品种鲁棉研21和鲁棉研27等可推迟到5月1日～10日播种，留苗密度5000株/亩；短季棉品种中棉所50和鲁棉研35可推迟到5月10日～25日播种，选用留苗密度6000株/亩。〔依据：2013年春季棉花生产技术指导意见〕",
+     "authority": {
+      "source": "2013年春季棉花生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201304/t20130408_3426546.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 40,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "3. 施肥指导意见 （1）膜下滴灌棉田：皮棉亩产在120-150公斤皮棉的条件下，亩施用棉籽饼50-75公斤，氮肥（N）20-22公斤，磷肥（P 2 O 5 ）8-10公斤左右，钾肥（K 2 O）5-6公斤；皮棉亩产在150-180公斤的条件下，亩施用棉籽饼75-100公斤，氮肥（N）22-24公斤，磷肥（P 2 O 5 ）10-12公斤左右，钾肥（K 2 O）6-8公斤。〔依据：2014年棉花科学施肥技术指导意见〕",
+     "authority": {
+      "source": "2014年棉花科学施肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846496.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 50,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "（2）常规灌溉（淹灌或沟灌）棉田：皮棉亩产在90-110公斤条件下，亩施用棉籽饼50公斤或优质有机肥1-1.5吨，氮肥（N）18-20公斤，磷肥（P 2 O 5 ）7-8公斤左右，钾肥（K 2 O）2-3公斤；皮棉亩产在110-130公斤条件下，亩施用棉籽饼75-100公斤或优质有机肥1.5-2.0吨，氮肥（N）20-23公斤，磷肥（P 2 O 5 ）8-10公斤左右，钾肥（K 2 O）3-6公斤。〔依据：2014年棉花科学施肥技术指导意见〕",
+     "authority": {
+      "source": "2014年棉花科学施肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846496.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C006",
+   "name": "油菜",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2026年全国油菜冬前管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202611/t20261109_6489297.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2026年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260918_6487807.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2026年全国冬油菜生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260908_6487368.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "2026年长江流域冬油菜秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202604/t20260423_6483537.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "冬油菜抗渍涝促恢复技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202604/t20260402_6482904.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2026年北方春季蔬菜生产管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202603/t20260302_6481852.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2026年冬油菜春季管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202601/t20260130_6481181.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2023年冬油菜春季田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202302/t20230202_6419646.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "冬油菜促弱控旺保安全越冬技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202211/t20221128_6416135.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2022年油菜抗旱抗涝保播种保全苗技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202209/t20220930_6412365.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "2022年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202209/t20220916_6409394.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2022年全国油菜秋冬种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202209/t20220916_6409379.htm",
+     "titleHit": true,
+     "count": 28
+    },
+    {
+     "title": "全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220418_6396660.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "油菜抗渍涝冻害促恢复生长技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202203/t20220302_6390355.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2022年长江流域油菜春季田间管理意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202202/t20220214_6388651.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "全国农技中心关于印发2022年油料等经济作物重大病虫害防控技术方案的通知",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202203/t20220301_6389889.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "长江流域油菜越冬期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202112/t20211209_6384362.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2021—2022年度油菜秋冬种生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202109/t20210922_6377088.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2021年秋冬季主要农作物科学施肥技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202109/t20210916_6376525.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "2020/2021年度长江流域冬油菜春季田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202102/t20210201_6360897.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2020—2021年度油菜秋冬种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202009/t20200922_6352718.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2021年春季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202103/t20210304_6362820.htm",
+     "titleHit": false,
+     "count": 4
+    },
+    {
+     "title": "2020年春季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202002/t20200226_6337754.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2020年长江流域油菜春季田管技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202002/t20200206_6336633.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2019—2020年度油菜秋冬种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190923_6328772.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "园艺作物应对低温冻害技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202512/t20251230_6480244.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2025年油菜冬前田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202511/t20251127_6479267.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "江淮冬油菜抗湿应急飞播技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202511/t20251107_6478754.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2025年冬油菜抗渍涝保播种促壮苗技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202510/t20251020_6478282.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "2025年全国油菜秋冬种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202509/t20250901_6476914.htm",
+     "titleHit": true,
+     "count": 11
+    },
+    {
+     "title": "2019年高粱生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179328.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2019年油菜菌核病防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190315_6176656.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2019年油菜春季田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201902/t20190228_6172938.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2018—2019年度冬油菜生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201809/t20180920_6157689.htm",
+     "titleHit": true,
+     "count": 12
+    },
+    {
+     "title": "2018年冬油菜春季田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201802/t20180228_6137589.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2017—2018年度冬油菜生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201709/t20170927_5828755.htm",
+     "titleHit": true,
+     "count": 11
+    },
+    {
+     "title": "2019年秋冬季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190912_6327828.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2017年油菜春季田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201702/t20170228_5498311.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2016/2017年度冬油菜生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201609/t20160922_5282095.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "春季油菜田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201603/t20160330_5076974.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2015年油菜越冬期田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201511/t20151116_4901597.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "2015/2016年度油菜秋冬种技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201509/t20150925_4843429.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "油菜冬春田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201501/t20150109_4329183.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2014/2015年度冬油菜生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201409/t20140923_4063209.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2025年夏季蔬菜防灾减灾技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202507/t20250728_6476060.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "2014年油菜科学施肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846501.htm",
+     "titleHit": true,
+     "count": 15
+    },
+    {
+     "title": "长江流域油菜后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201404/t20140403_3839726.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2014年长江流域油菜春季田间管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201402/t20140210_3754659.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "长江流域冬油菜春季田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2013nszd/201302/t20130226_3227050.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2012/2013年度油菜冬前田间管理意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201210/t20121018_2965470.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "油菜机械化生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201207/t20120717_2788674.htm",
+     "titleHit": true,
+     "count": 17
+    },
+    {
+     "title": "油菜冬春田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201112/t20111220_2439499.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "油菜中后期田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201203/t20120308_2502533.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2010/2011年度冬油菜春季田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998773.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "2025年冬油菜春季田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202502/t20250214_6469998.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "冬季蔬菜防灾减灾技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202501/t20250103_6468864.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "水果应对台风暴雨生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202407/t20240724_6459575.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "长江中下游油菜中后期应对连阴雨技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202404/t20240410_6453356.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2024年冬油菜菌核病防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202403/t20240312_6451171.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2024年冬油菜春季田间管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202402/t20240201_6446904.htm",
+     "titleHit": true,
+     "count": 6
+    },
+    {
+     "title": "冬油菜防低温冻害保安全越冬技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202312/t20231219_6443024.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "油菜应对雨雪冰冻灾害促生长技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202402/t20240206_6448450.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "冬季蔬菜防范应对低温雨雪寡照天气技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202311/t20231116_6440654.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "应对当前华西秋雨油菜抗湿播种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202310/t20231008_6437793.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2023年全国油菜秋冬种技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202309/t20230919_6436751.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2023年秋收农作物秸秆科学还田指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202309/t20230915_6436554.htm",
+     "titleHit": false,
+     "count": 1
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 37,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "可在秸秆粉碎还田后立即使用65马力以上拖拉机配置相应幅宽的旋耕机或反旋灭茬旋耕机旋耕作业2次，旋耕深度≥15cm，秸秆旋埋作业后立即上水泡田1 — 2天，保持田面水深度1 — 2cm。〔依据：2026年长江流域冬油菜秸秆科学还田指导意见〕",
+     "authority": {
+      "source": "2026年长江流域冬油菜秸秆科学还田指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202604/t20260423_6483537.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 38,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "当土壤相对含水量降低到90%以下，采用开沟机和开沟旋耕机进行耕整作业，同时开好厢沟、腰沟、围沟，深度分别达20—25厘米、25—30厘米、25—30厘米，实现沟沟相连、排灌通畅。〔依据：江淮冬油菜抗湿应急飞播技术意见〕",
+     "authority": {
+      "source": "江淮冬油菜抗湿应急飞播技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202511/t20251107_6478754.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 67,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "机械直播每亩用种200—300克，亩保苗3—4万株；移栽油菜每亩密度0.5—0.6万株，迟播迟栽油菜需适当增加20%—30%播量。〔依据：2026年全国冬油菜生产技术意见〕",
+     "authority": {
+      "source": "2026年全国冬油菜生产技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202609/t20260908_6487368.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 68,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "育苗移栽每亩大田准备苗床0.1亩，翻耕移栽密度0.5 — 0.8万株/亩，免耕移栽密度0.6 — 0.8万株/亩 ； 机械直播 每亩 用种 3 00 克，无人机 飞播每亩用种400 —5 00 克，亩保苗 2 — 3万株。〔依据：2022年全国油菜秋冬种技术意见〕",
+     "authority": {
+      "source": "2022年全国油菜秋冬种技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202209/t20220916_6409379.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 82,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "每亩用25%咪鲜胺乳油50毫升或50%腐霉利可湿粉60-100克或40%菌核净可湿粉100-150克等与30克硼肥（20%左右有效硼含量）、60克磷酸二氢钾、500克尿素，对水25-30公斤均匀喷施。〔依据：2014年长江流域油菜春季田间管理技术指导意见〕",
+     "authority": {
+      "source": "2014年长江流域油菜春季田间管理技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201402/t20140210_3754659.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 83,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "移栽油菜每亩可施用纯氮（N）10-12公斤、磷（P2O5）3-4公斤、钾（K2O）3-5公斤、硼砂0.75公斤；其中60%氮肥、60%钾肥和全部硼肥作基肥施用，其他20%-30%氮肥作越冬苗肥，10%-20%氮肥和40%钾肥作薹肥。〔依据：2014/2015年度冬油菜生产技术指导意见〕",
+     "authority": {
+      "source": "2014/2015年度冬油菜生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201409/t20140923_4063209.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C007",
+   "name": "花生",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2023年花生春播生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202304/t20230423_6426116.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "全国农技中心制定2022年花生、向日葵等油料作物病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220418_6396660.htm",
+     "titleHit": true,
+     "count": 13
+    },
+    {
+     "title": "2021年夏花生生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202105/t20210531_6368748.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2021年春花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202104/t20210415_6365921.htm",
+     "titleHit": true,
+     "count": 13
+    },
+    {
+     "title": "2021年春季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202103/t20210304_6362820.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "2020年夏花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202006/t20200605_6345987.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2020年春播花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200407_6340906.htm",
+     "titleHit": true,
+     "count": 13
+    },
+    {
+     "title": "2019年夏花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315980.htm",
+     "titleHit": true,
+     "count": 11
+    },
+    {
+     "title": "2019年春播花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220193.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2018年夏花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201806/t20180605_6151093.htm",
+     "titleHit": true,
+     "count": 12
+    },
+    {
+     "title": "2018年春播花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180408_6139692.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2017年花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201703/t20170331_5546446.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2016年花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109135.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "2015年花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201503/t20150325_4457774.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2014年花生生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140328_3832113.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2025年油料经济作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470755.htm",
+     "titleHit": false,
+     "count": 1
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 11,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "麦后直播花生推广一垄双行的机械化起垄种植模式，垄距宽窄因土壤肥力状况和果型大小灵活掌握，麦后直播花生每亩 12000 穴左右，每穴 2 粒，单粒精播每亩 16000 — 18000 穴；麦垄套种花生每亩 10000 穴左右，每穴 2 粒。〔依据：2019年夏花生生产技术指导意见〕",
+     "authority": {
+      "source": "2019年夏花生生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315980.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 12,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "麦垄套种花生宜选用中早熟、中大果品种，生育期一般在 125 天以内，如豫花 15 号、豫花 9326 、开农 176 、开农 1715 、冀花 6 号、冀花 13 号、冀花 16 号、花育 31 号、花育 36 号等。〔依据：2019年夏花生生产技术指导意见〕",
+     "authority": {
+      "source": "2019年夏花生生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315980.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 20,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "黄淮海、长江流域产区亩播量在14000—16000粒，东北产区亩播量在12000—15000粒。〔依据：2023年花生春播生产技术指导意见〕",
+     "authority": {
+      "source": "2023年花生春播生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202304/t20230423_6426116.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 21,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "播种密度为每亩 12000 穴左右，每穴 2 粒，单粒精播每亩 16000 — 18000 穴。〔依据：2018年夏花生生产技术指导意见〕",
+     "authority": {
+      "source": "2018年夏花生生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201806/t20180605_6151093.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 66,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "在花生开花下针期结合中耕追施尿素5-7.5公斤/亩、硫酸钾5-10公斤/亩，或氮钾复合肥10公斤/亩。〔依据：2021年春季主要农作物科学施肥指导意见〕",
+     "authority": {
+      "source": "2021年春季主要农作物科学施肥指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202103/t20210304_6362820.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 114,
+     "opType": "fertilize",
+     "title": "整地起垄",
+     "desc": "春季花生覆膜种植，在旋耕整地前撒施有机肥或农家肥800-1000公斤/亩、石灰50公斤/亩、复合肥20-30公斤/亩作基肥。〔依据：2021年春季主要农作物科学施肥指导意见〕",
+     "authority": {
+      "source": "2021年春季主要农作物科学施肥指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202103/t20210304_6362820.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C008",
+   "name": "芝麻",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2020年芝麻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341603.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2020年胡麻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341601.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2019年胡麻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220188.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2019年芝麻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220185.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2018年芝麻生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180508_6141547.htm",
+     "titleHit": true,
+     "count": 3
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 3,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "土壤解冻 3-5 厘米 及时 耕整耙耱 ， 结合整地，施足底肥 。〔依据：2020年胡麻生产技术指导意见〕",
+     "authority": {
+      "source": "2020年胡麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341601.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 4,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "西北地区播种期一般 3 月下旬到 4 月上旬为宜，华北地区 4 月中下旬到 5 月上旬为宜。〔依据：2020年胡麻生产技术指导意见〕",
+     "authority": {
+      "source": "2020年胡麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341601.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 88,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "长江流域及南方产区，可采用“沟厢栽培”，播种期不迟于 7 月下旬。〔依据：2019年芝麻生产技术指导意见〕",
+     "authority": {
+      "source": "2019年芝麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220185.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 92,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "早熟较矮品种需肥较少，而中晚熟植株较高品种需肥较多；亩产 100 — 150 千克，一般每亩底肥施用复合肥 25 — 30 千克，初花期追施尿素 8 — 10 千克，对于苗期长势较差的田块可多施一次尿素 2 — 3 千克。〔依据：2020年芝麻生产技术指导意见〕",
+     "authority": {
+      "source": "2020年芝麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341603.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 93,
+     "opType": "fertilize",
+     "title": "整地起垄",
+     "desc": "基肥亩施农家肥 1000-3000 ㎏，最好结合秋翻地深施；化肥亩施尿素 10 ㎏，过磷酸钙 50 ㎏，播前整地时作基肥一次施入；种肥以亩施 5 ㎏磷酸二铵或氮磷钾多元复合肥为宜。〔依据：2020年胡麻生产技术指导意见〕",
+     "authority": {
+      "source": "2020年胡麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341601.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 97,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "苗期生长较慢，对养分和水分吸收少，应先促后控，促根蹲苗， 2 — 3 对真叶时间苗、 4 — 5 对真叶时定苗，出苗 15 — 20 天后可中耕培土，实现壮苗早发。〔依据：2018年芝麻生产技术指导意见〕",
+     "authority": {
+      "source": "2018年芝麻生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180508_6141547.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C009",
+   "name": "向日葵",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2020年向日葵生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341600.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2019年向日葵生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220187.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2025年油料经济作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470755.htm",
+     "titleHit": false,
+     "count": 4
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 11,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "根据测土配方合理施肥，一般亩施农家肥 2500 — 3000 公斤，如果用三元素复合肥，氮含量不宜超过 15% 。〔依据：2019年向日葵生产技术指导意见〕",
+     "authority": {
+      "source": "2019年向日葵生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220187.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 39,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "2025 年向日葵主要病虫害防控技术方案 据全国农技中心 预测， 2025 年全国向日葵 重大病虫害总体 中等 发生 。〔依据：2025年油料经济作物重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2025年油料经济作物重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470755.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 63,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "为做好 202 5 年向日葵 主要 病虫害防控工作，特制定此方案。〔依据：2025年油料经济作物重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2025年油料经济作物重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470755.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 64,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "在向日葵螟、棉铃虫成虫盛发期，在田间按棋盘式等距离放置性信息素诱捕器 25 — 30 枚 /hm 2 诱杀成虫。〔依据：2025年油料经济作物重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2025年油料经济作物重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470755.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 88,
+     "opType": "harvest",
+     "title": "适时收获",
+     "desc": "一般在开花后 40 — 45 天左右、花盘背部发黄、苞叶呈黄褐色、下部叶片干枯脱落时进行收获，收获期间花盘不能大量长时堆积，要及时摊开晾晒，以防发热霉烂。〔依据：2019年向日葵生产技术指导意见〕",
+     "authority": {
+      "source": "2019年向日葵生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190428_6220187.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 89,
+     "opType": "harvest",
+     "title": "适时收获",
+     "desc": "向日葵成熟时应及时收获，一般在开花后 40 — 45 天，花盘及茎秆上部叶片变黄、苞叶呈黄褐色，下部叶片干枯脱落时可进行收获，收割的花盘要及时摊开晾晒，以防霉烂，脱粒后须及时晾晒。〔依据：2020年向日葵生产技术指导意见〕",
+     "authority": {
+      "source": "2020年向日葵生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341600.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C010",
+   "name": "高粱",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2019年高粱生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179328.htm",
+     "titleHit": true,
+     "count": 18
+    },
+    {
+     "title": "2018年高粱生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141452.htm",
+     "titleHit": true,
+     "count": 14
+    },
+    {
+     "title": "2017年高粱生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547983.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2016年高粱生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109142.htm",
+     "titleHit": true,
+     "count": 10
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 73,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "一般耕深 25 厘米，等行距种植，行距 50 — 60 厘米；宽窄行种植，宽行行距 70 — 80 厘米，窄行行距 40 厘米。〔依据：2019年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2019年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179328.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 74,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "等行距种植，行距 50 — 60 厘米；宽窄行种植，宽行行距 70 — 80 厘米，窄行行距 40 厘米。〔依据：2019年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2019年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179328.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 88,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "一般10厘米耕层地温稳定在12℃左右，土壤含水量在15%-20%为最宜播期（大多为5月初）。〔依据：2016年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2016年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109142.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 89,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "粒用高粱每亩基本苗在 7000 — 12000 株，每亩播种量 1 — 1.5 公斤 。〔依据：2018年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2018年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141452.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 103,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "农家肥作底肥，全部的磷肥、钾肥，以及氮肥的 30 ％结合播种一次性施入，氮肥的 60% 做拔节肥、 10% 做粒肥。〔依据：2019年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2019年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179328.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 104,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "农家肥作底肥，磷肥、钾肥及氮肥的 30% 结合播种一次性施入，氮肥的 60% 作拔节肥、 10% 作粒肥。〔依据：2018年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2018年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141452.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C011",
+   "name": "谷子",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2019年谷子生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179329.htm",
+     "titleHit": true,
+     "count": 13
+    },
+    {
+     "title": "2018年谷子生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142920.htm",
+     "titleHit": true,
+     "count": 11
+    },
+    {
+     "title": "2017年谷子生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551094.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "2016年谷子生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201604/t20160414_5094182.htm",
+     "titleHit": true,
+     "count": 11
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 9,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "（四）合理密植 亩基本苗 4 — 5 万株。〔依据：2019年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2019年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179329.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 10,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "（四）合理密植 华北夏谷区亩基本苗3－5万株。〔依据：2017年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2017年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551094.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 16,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "旱薄地采用精量播种，每亩播量一般为0.2-0.35公斤，播后无需间苗；若无法精量播种，一般可按照0.5-1.0公斤播量，播后采用人工间苗或化学间苗，达到适宜群体。〔依据：2016年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2016年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201604/t20160414_5094182.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 17,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "（五）合理密植 亩基本苗一般 3 — 4 万株，精量播种一般亩播量 0.2 — 0.35 公斤，播后无需间苗；无法精量播种时，一般可按照 0.5 — 1.0 公斤播量，播后采用人工间苗或化学间苗，保证合理群体。〔依据：2019年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2019年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179329.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 73,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "地膜覆盖地块很难追肥，应施足底肥，最好亩底施 40 — 50 公斤缓释配方肥或氮磷钾复合肥 50 — 60 公斤，有条件地区增施 3 立方米农家肥或 300 — 500 公斤生物有机肥。〔依据：2018年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2018年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142920.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 74,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "地膜覆盖地块很难追肥，应施足底肥，最好亩底施40-50公斤缓释配方肥或氮磷钾复合肥50-60公斤，有条件地区增施3方农家肥或300-500公斤生物有机肥。〔依据：2016年谷子生产技术指导意见〕",
+     "authority": {
+      "source": "2016年谷子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zwdt/201604/t20160414_5094182.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C012",
+   "name": "红薯",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2018年甘薯生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180427_6141159.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2017年菜用甘薯生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201705/t20170509_5600743.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2017年鲜食和加工用甘薯生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201705/t20170509_5600742.htm",
+     "titleHit": true,
+     "count": 5
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 35,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "北方薯区鲜食用春薯可适当晚播、密植，亩密度3500-4000株；鲜食用夏薯可适当早栽，6月上中旬栽植，亩密度4000-4500株。〔依据：2017年鲜食和加工用甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2017年鲜食和加工用甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201705/t20170509_5600742.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 45,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "因地制宜机械起垄，平原地区推行大垄双行栽培，垄距一般100厘米左右，垄高25—30厘米；丘陵山地推行小垄单行种植，垄距70—80厘米，垄高25—30厘米。〔依据：2018年甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2018年甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180427_6141159.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 70,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "薯块育苗：保持苗床相对湿度约80%，最低温度15-18℃以上；60%左右薯块出芽时，床温保持18℃以上，超过35℃及时通风降温；薯苗高度15-20厘米时剪苗栽插。〔依据：2017年菜用甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2017年菜用甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201705/t20170509_5600743.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 71,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "每公斤土壤速效钾低于30毫克时、亩施氧化钾20公斤，30—100毫克时、亩施氧化钾10—20公斤，超过150毫克时可不施钾肥。〔依据：2018年甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2018年甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180427_6141159.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 72,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "速效钾含量低于30毫克/千克时，亩施纯钾20千克；速效钾含量在30-100毫克/千克时，亩施纯钾10-20千克；超过150毫克/千克，可不施钾肥。〔依据：2017年鲜食和加工用甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2017年鲜食和加工用甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201705/t20170509_5600742.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 116,
+     "opType": "harvest",
+     "title": "整地起垄",
+     "desc": "如70—90马力拖拉机配套的起垄机、中耕机、切蔓机、收获机等，每小时可作业5—6亩。〔依据：2018年甘薯生产技术指导意见〕",
+     "authority": {
+      "source": "2018年甘薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180427_6141159.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C014",
+   "name": "甘蔗",
+   "added": 6,
+   "sources": [
+    {
+     "title": "广西甘蔗台风过后恢复生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202607/t20260712_6485703.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "甘蔗春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202303/t20230324_6423895.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2020年糖料蔗春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202003/t20200325_6339877.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2019年甘蔗生产后期管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201911/t20191125_6332319.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2025年甘蔗中后期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202508/t20250829_6476870.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2018年甘蔗后期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201809/t20180930_6159699.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2018年糖料前期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201804/t20180425_6140983.htm",
+     "titleHit": false,
+     "count": 3
+    },
+    {
+     "title": "2017年甘蔗秋季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201709/t20170919_5820159.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2017年甘蔗春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5548402.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2016年甘蔗春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201603/t20160317_5055946.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2015年甘蔗春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201503/t20150323_4450808.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "2014年糖料作物秋冬季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201411/t20141106_4132409.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2014年甘蔗春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140304_3803033.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "甘蔗春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2013nszd/201303/t20130320_3355019.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "当前甘蔗生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201205/t20120515_2624944.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2024年甘蔗中后期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202409/t20240904_6461888.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "甘蔗应对台风暴雨生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202407/t20240724_6459576.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2024年甘蔗春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452370.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2023年甘蔗秋季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202308/t20230821_6434649.htm",
+     "titleHit": true,
+     "count": 2
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 50,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "提倡深耕细耙，精细整地，使蔗田土壤达到深、松、细、平， 推广机械种植技术，应用 “开沟 — 下种 — 覆土 — 覆膜 ”一体机，采用 夏植春采的 脱毒健康种苗双芽段种植，每亩下种量 2 000 — 3000 个双芽段。〔依据：2024年甘蔗春季生产技术指导意见〕",
+     "authority": {
+      "source": "2024年甘蔗春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452370.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 210,
+     "opType": "other",
+     "title": "种薯/种子处理",
+     "desc": "应选用宿根性强、丰产潜力大的甘蔗良种，采种后在太阳下晒种5—7天，晒至叶鞘略皱缩为宜。〔依据：2023年甘蔗秋季生产技术指导意见〕",
+     "authority": {
+      "source": "2023年甘蔗秋季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202308/t20230821_6434649.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 211,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "在蔗苗长到3～5张叶时，蔗行内有30厘米以上长度缺苗时要及时移密补疏，雨后移栽或植后浇定根水，剪去部分叶片。〔依据：甘蔗春季生产技术指导意见〕",
+     "authority": {
+      "source": "甘蔗春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2013nszd/201303/t20130320_3355019.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 229,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "5月中旬以前，在雨后结合小培土开沟施攻蘖肥，施肥量为30％的甘蔗专用复混肥100公斤／亩（或尿素25公斤+氯化钾20-25公斤），培土8-10厘米，保护和促进分蘖，苗数足的可适当增加厚度。〔依据：当前甘蔗生产技术指导意见〕",
+     "authority": {
+      "source": "当前甘蔗生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201205/t20120515_2624944.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 230,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "（二）结合培土，科学追肥 进入分蘖盛期（一般在4月中下旬）要施攻蘖肥，施肥宜在雨后结合小培土进行，将肥料均匀条施在离蔗苗基部5～10厘米处的沟内（预先犁好），每亩施用100公斤氮磷钾总养分含量为30%的甘蔗专用复混肥（或25公斤尿素＋15公斤氯化钾），培土厚度视苗数而定，苗数足的可适当增加培土厚度。〔依据：2015年甘蔗春季生产技术指导意见〕",
+     "authority": {
+      "source": "2015年甘蔗春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201503/t20150323_4450808.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 231,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "旱地开植沟要求深20～25厘米，沟底蔗床平整，宽约25厘米；排水不良、地下水位高的植沟稍浅；水田蔗区由于土层浅薄、地下水位较高，要求起畦种植；深沟板土种植植沟深30厘米左右，沟底宽25～30厘米直至板土，铲平不松土，一次成型。〔依据：2014年甘蔗春季生产技术指导意见〕",
+     "authority": {
+      "source": "2014年甘蔗春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140304_3803033.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C015",
+   "name": "甜菜",
+   "added": 6,
+   "sources": [
+    {
+     "title": "甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202303/t20230324_6423894.htm",
+     "titleHit": true,
+     "count": 9
+    },
+    {
+     "title": "全国农技中心关于印发2022年油料等经济作物重大病虫害防控技术方案的通知",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202203/t20220301_6389889.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2020年甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202003/t20200326_6340045.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "2025年甜菜后期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202508/t20250829_6476868.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2017年甜菜秋季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201709/t20170919_5820168.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2016年甜菜秋季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201609/t20160927_5292441.htm",
+     "titleHit": true,
+     "count": 3
+    },
+    {
+     "title": "2016年甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160408_5086924.htm",
+     "titleHit": true,
+     "count": 38
+    },
+    {
+     "title": "2015年甜菜秋季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201509/t20150909_4821327.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2014年甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140304_3803040.htm",
+     "titleHit": true,
+     "count": 24
+    },
+    {
+     "title": "甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2013nszd/201303/t20130320_3355033.htm",
+     "titleHit": true,
+     "count": 7
+    },
+    {
+     "title": "2025年园艺作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470757.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2024年甜菜后期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202408/t20240827_6461376.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "2024年甜菜春季生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452368.htm",
+     "titleHit": true,
+     "count": 10
+    },
+    {
+     "title": "2024年豇豆病虫害绿色防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240322_6452135.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "冬春豇豆病虫害绿色防控技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202311/t20231123_6441127.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2023年甜菜中后期生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202308/t20230803_6433526.htm",
+     "titleHit": true,
+     "count": 7
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 5,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "耐密型品种，每亩适宜密度5000株以上；耐密性稍差的每亩4000-4500株。〔依据：2014年甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "2014年甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140304_3803040.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 6,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "高密度栽培行距50厘米，多粒种株距20～22厘米，单粒种株距16～18厘米，机械精量穴播。〔依据：2016年甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "2016年甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160408_5086924.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 51,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "2.纸筒育苗移栽前，进行喷雾处理(送嫁药)，每4册苗床用40%乙酰甲胺磷50-80毫升或氟虫腈5%悬浮液20毫升或25%噻虫嗪6-12克，对水4-8公斤喷雾，严重地区可用4.5%高效氯氰菊酯10-20毫升与40%乙酰甲胺磷50毫升对水喷淋。〔依据：2014年甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "2014年甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140304_3803040.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 66,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "苗床土 300 千克加 2 千克苗床专用肥（总养分 ≥32% ， N—P 2 O 5 —K 2 O=7—21.5—3.5 ，有机质含量 20% ）混拌均匀，苗床应用土垫高 10 厘米以上，且平整、轧实，切忌采用 “ 地下或半地下床 ” 育苗。〔依据：2020年甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "2020年甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202003/t20200326_6340045.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 81,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "(三)防治金龟子幼虫、地老虎和金针虫等地下害虫 1.地下害虫重发地块，直播前结合施肥，每亩用10%毒死蜱颗粒剂1.5-2千克或3%辛硫磷颗粒剂1.5-3千克或5%丁硫克百威颗粒剂0.5-2千克或10%二嗪磷颗粒剂0.2-0.25千克与肥料混合均匀后施用。〔依据：2014年甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "2014年甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140304_3803040.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 96,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "（三）金龟子幼虫、地老虎和金针虫等 1.蛴螬等地下害虫严重地块，直播前可结合施肥，每亩用10%毒死蜱颗粒剂1.5～2公斤或3%辛硫磷颗粒剂1.5～3公斤或5%丁硫克百威颗粒剂0.5～2公斤或10%二嗪磷颗粒剂0.2～0.25公斤与肥料混合均匀施用。〔依据：2016年甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "2016年甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160408_5086924.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C017",
+   "name": "茶",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2021年秋冬季主要农作物科学施肥技术意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202109/t20210916_6376525.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2021年茶树主要病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363447.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "雨雪低温天气对茶叶生产的影响及应对措施",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202002/t20200214_6337094.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2019年果菜茶有机肥替代化肥技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190916_6327968.htm",
+     "titleHit": false,
+     "count": 8
+    },
+    {
+     "title": "2019年茶树主要病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190425_6212822.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2019年秋冬季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190912_6327828.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2025年夏秋季茶园生产管理及防灾减灾技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202507/t20250728_6476062.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2025年春茶生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2025n/202503/t20250314_6471767.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2024年夏秋季茶叶生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202407/t20240703_6458351.htm",
+     "titleHit": true,
+     "count": 8
+    },
+    {
+     "title": "果树茶叶应对持续雨雪天气及灾后管理技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202402/t20240206_6448449.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "茶叶生产应对低温寒潮天气指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202312/t20231219_6442985.htm",
+     "titleHit": true,
+     "count": 1
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 262,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "2 月 15 日开始，江南将出现明显降温，日最低温度 0 ℃线将逐渐南压到长江一带。〔依据：雨雪低温天气对茶叶生产的影响及应对措施〕",
+     "authority": {
+      "source": "雨雪低温天气对茶叶生产的影响及应对措施",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202002/t20200214_6337094.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 263,
+     "opType": "fertilize",
+     "title": "整地起垄",
+     "desc": "4. 红茶茶园 基肥： 10 月中下旬， 100 — 150 公斤 / 亩腐熟饼肥或 150 ― 200 公斤商品畜禽粪有机肥、 30 公斤 / 亩茶树专用肥（ 18-8-12 或相近配方），有机肥和专用肥拌匀后开沟 15 ― 20cm 或结合深耕施用。〔依据：2019年果菜茶有机肥替代化肥技术指导意见〕",
+     "authority": {
+      "source": "2019年果菜茶有机肥替代化肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190916_6327968.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 277,
+     "opType": "fertilize",
+     "title": "种薯/种子处理",
+     "desc": "受到冰雪危害的茶树应加强土壤养分管理， 应 早施春季催芽肥，成龄生产茶园每亩施用10 — 20公斤18-8-1 2 （ N-P 2 O 5 -K 2 O ）配方的 茶树专用复合肥，幼龄茶园每亩施用5 — 10公斤15-15-15 （ N-P 2 O 5 -K 2 O ）配方的 复合肥，并可配合施用叶面肥。〔依据：果树茶叶应对持续雨雪天气及灾后管理技术指导意见〕",
+     "authority": {
+      "source": "果树茶叶应对持续雨雪天气及灾后管理技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202402/t20240206_6448449.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 293,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "茶园已安装喷灌设施的，采用间歇喷水法进行喷水防霜，每 1 － 1.5 小时喷水一次，时间从晚上 19 时到次日凌晨 8 时。〔依据：雨雪低温天气对茶叶生产的影响及应对措施〕",
+     "authority": {
+      "source": "雨雪低温天气对茶叶生产的影响及应对措施",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202002/t20200214_6337094.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 307,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "在历年发病较重茶园中，可在发病初期连续喷施苯醚甲环唑或吡唑醚菌酯等药剂二次，间隔 7 天－ 10 天。〔依据：2019年茶树主要病虫害防控技术方案〕",
+     "authority": {
+      "source": "2019年茶树主要病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190425_6212822.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 323,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "绿盲蝽入园后，结合防控茶小绿叶蝉及时向茶树及周边杂草喷施 10% 联 苯菊酯，间隔 7 — 10 天，连喷 2 — 3 次。〔依据：2024年夏秋季茶叶生产技术指导意见〕",
+     "authority": {
+      "source": "2024年夏秋季茶叶生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202407/t20240703_6458351.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C024",
+   "name": "芹菜",
+   "added": 4,
+   "sources": [
+    {
+     "title": "2024年芹菜病虫害绿色防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452308.htm",
+     "titleHit": true,
+     "count": 4
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 25,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "保持高温闷棚20—30天，处理结束后揭膜，旋耕土壤晾晒7—10天，使用微生物菌剂处理后即可种植。〔依据：2024年芹菜病虫害绿色防控技术方案〕",
+     "authority": {
+      "source": "2024年芹菜病虫害绿色防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452308.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 50,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "夜间温度不低于10 ℃，相对湿度不高于80%。〔依据：2024年芹菜病虫害绿色防控技术方案〕",
+     "authority": {
+      "source": "2024年芹菜病虫害绿色防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452308.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 60,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "播种前，深翻土壤30厘米，晒垡5—7天，在沟渠和保护地边缘撒生石灰。〔依据：2024年芹菜病虫害绿色防控技术方案〕",
+     "authority": {
+      "source": "2024年芹菜病虫害绿色防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452308.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 70,
+     "opType": "irrigation",
+     "title": "整地起垄",
+     "desc": "然后用旋耕机深翻地25—40厘米，起垄后覆膜浇水同时封闭棚膜。〔依据：2024年芹菜病虫害绿色防控技术方案〕",
+     "authority": {
+      "source": "2024年芹菜病虫害绿色防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452308.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C027",
+   "name": "韭菜",
+   "added": 2,
+   "sources": [
+    {
+     "title": "2024年韭菜主要病虫害绿色防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452304.htm",
+     "titleHit": true,
+     "count": 2
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 15,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "在春秋季节，当地温15—25 ℃时，选择阴雨天气或早晚阳光较弱时施用昆虫病原线虫制剂，随水冲施，每亩使用量1亿条左右。〔依据：2024年韭菜主要病虫害绿色防控技术方案〕",
+     "authority": {
+      "source": "2024年韭菜主要病虫害绿色防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452304.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 25,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "待膜内土壤5厘米深处温度达到40 ℃，且持续超过3小时，立即揭开薄膜降温以避免对根伤害。〔依据：2024年韭菜主要病虫害绿色防控技术方案〕",
+     "authority": {
+      "source": "2024年韭菜主要病虫害绿色防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240325_6452304.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C042",
+   "name": "豇豆",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2024年豇豆病虫害绿色防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240322_6452135.htm",
+     "titleHit": true,
+     "count": 4
+    },
+    {
+     "title": "冬春豇豆病虫害绿色防控技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202311/t20231123_6441127.htm",
+     "titleHit": true,
+     "count": 2
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 5,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "结合整地，深翻土地不少于30cm后晾晒5—7天。〔依据：冬春豇豆病虫害绿色防控技术指导意见〕",
+     "authority": {
+      "source": "冬春豇豆病虫害绿色防控技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202311/t20231123_6441127.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 15,
+     "opType": "other",
+     "title": "贮藏运输",
+     "desc": "保持高温闷棚 20 — 30 天，处理结束后揭膜，翻耕土壤晾晒 7 — 10 天，使用微生物菌剂处理后即可种植。〔依据：2024年豇豆病虫害绿色防控技术方案〕",
+     "authority": {
+      "source": "2024年豇豆病虫害绿色防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240322_6452135.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 16,
+     "opType": "sowing",
+     "title": "贮藏运输",
+     "desc": "播种前，深翻土地 30 厘米以上，再晾晒 5 — 7 天。〔依据：2024年豇豆病虫害绿色防控技术方案〕",
+     "authority": {
+      "source": "2024年豇豆病虫害绿色防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240322_6452135.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 24,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "施足基肥，每亩25—30 kg复合肥、充分腐熟的有机肥500—1000 kg、生物菌肥5—10 kg混匀后施用，用于改良土壤，减少土传病害；适时追肥，采用膜下滴灌、水肥一体化设施，第一节花序坐果前控制水肥，第一节花序坐果后，晴天每5—7天每次随水交替追施含氨基酸、腐殖酸的大量元素水溶肥。〔依据：冬春豇豆病虫害绿色防控技术指导意见〕",
+     "authority": {
+      "source": "冬春豇豆病虫害绿色防控技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202311/t20231123_6441127.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 25,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "（ 2 ）施药的时间以花瓣张开且蓟马较为活跃的上午 10 点以前为宜，部分有避光、避高温要求的生物药剂宜在阴天或下午 4 点以后施药。〔依据：2024年豇豆病虫害绿色防控技术方案〕",
+     "authority": {
+      "source": "2024年豇豆病虫害绿色防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240322_6452135.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 26,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "（ 3 ）施用药剂防治蓟马时，注意要将植株的上下部、叶片的正反面、周边杂草及地面都要喷到。〔依据：2024年豇豆病虫害绿色防控技术方案〕",
+     "authority": {
+      "source": "2024年豇豆病虫害绿色防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/nszd_2/202403/t20240322_6452135.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C043",
+   "name": "豌豆",
+   "added": 6,
+   "sources": [
+    {
+     "title": "秋播小宗粮豆春季管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202203/t20220317_6392570.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "2019年豌豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177386.htm",
+     "titleHit": true,
+     "count": 25
+    },
+    {
+     "title": "2018年豌豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141455.htm",
+     "titleHit": true,
+     "count": 26
+    },
+    {
+     "title": "2017年豌豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170407_5552903.htm",
+     "titleHit": true,
+     "count": 20
+    },
+    {
+     "title": "2016年豌豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109124.htm",
+     "titleHit": true,
+     "count": 22
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 5,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "矮生类型品种行距30-30厘米、窝距15-20厘米，每窝播3-4粒，亩植3.0-3.5万株；半蔓生型品种行距35-40厘米、窝距20厘米，每窝播优质种子3-4粒，亩植2.0-3.0万株；蔓生型品种一般净作小行距30-40厘米，株距20厘米，大行距80-100厘米，每窝定苗2株，亩植1.2-1.5万株。〔依据：2016年豌豆生产技术指导意见〕",
+     "authority": {
+      "source": "2016年豌豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109124.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 15,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "科学选择良种，在地表温度稳定通过 5 ℃、土壤解冻深度 12 — 15 厘米时适时早播。〔依据：2019年豌豆生产技术指导意见〕",
+     "authority": {
+      "source": "2019年豌豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177386.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 40,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "蔓生型品种，如奇珍76，亩播量4－5公斤，一般净作小行距30－40厘米，株距20厘米，大行距80－100厘米，每窝定苗2株，亩植1.2－1.5万株。〔依据：2017年豌豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年豌豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170407_5552903.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 49,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "矮生极早熟、半蔓生品种一般采用条播，行距 30 — 40 厘米，株距 3 — 5 厘米；蔓生品种一般采用条播或点播，行距 40 — 50 厘米，每点播 3 — 4 粒，株距 5 — 6 厘米或点距 15 — 20 厘米，播种深度 6 — 8 厘米。〔依据：2019年豌豆生产技术指导意见〕",
+     "authority": {
+      "source": "2019年豌豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177386.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 50,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "每亩施有机肥或农家肥 500 — 1000 公斤、磷肥 15 — 25 公斤作底肥，花荚期可适当亩施尿素 10 — 15 公斤。〔依据：2019年豌豆生产技术指导意见〕",
+     "authority": {
+      "source": "2019年豌豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177386.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 51,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "每亩施有机肥或农家肥500－1000公斤和磷肥15－25公斤作底肥，花荚期可适当施用尿素10－15公斤。〔依据：2017年豌豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年豌豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170407_5552903.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C044",
+   "name": "蚕豆",
+   "added": 6,
+   "sources": [
+    {
+     "title": "秋播小宗粮豆春季管理技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202203/t20220317_6392570.htm",
+     "titleHit": false,
+     "count": 2
+    },
+    {
+     "title": "2019年蚕豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177382.htm",
+     "titleHit": true,
+     "count": 16
+    },
+    {
+     "title": "2018年蚕豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141451.htm",
+     "titleHit": true,
+     "count": 14
+    },
+    {
+     "title": "2017年蚕豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201703/t20170331_5546458.htm",
+     "titleHit": true,
+     "count": 17
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 52,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "江苏、浙江、上海、安徽等地区以大粒种（干籽粒百粒重 ＞ 120 克）为主，且主要进行鲜销生产，亩密度控制在 5000 株以下。〔依据：2018年蚕豆生产技术指导意见〕",
+     "authority": {
+      "source": "2018年蚕豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141451.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 53,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "起垄规格为40厘米宽小垄和70厘米宽大垄依次相间起垄，垄高10－15厘米，然后用120厘米宽的地膜覆盖垄面，两幅地膜相接在大垄之上，相接处压土合缝，并在覆好地膜的垄上和垄沟沿横向每隔约3米压土形成土带，以压实地膜，形成垄上垄沟全覆膜。〔依据：2017年蚕豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年蚕豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201703/t20170331_5546458.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 54,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "全膜双垄蚕豆应点播（播深 5 — 10 厘米 左右，点播后随即按压播种孔使种子与土壤紧密结合）在垄沟内，点播穴距根据沟间距和种植密度确定，一般每亩种植密度为 8000 — 10000 株，沟距 40 厘米 的点播穴距为 20 — 25 厘米 。〔依据：2018年蚕豆生产技术指导意见〕",
+     "authority": {
+      "source": "2018年蚕豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141451.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 87,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "按照宽窄行垄沟穴播种植，平均行距55厘米，人工点播一般穴距20厘米，沿大小垄间的沟内开穴点种，每穴下2－3粒，穴内留苗2－3株，可按照每穴2株、3株、2株、3株……依次相间的方式留苗。〔依据：2017年蚕豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年蚕豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201703/t20170331_5546458.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 88,
+     "opType": "fertilize",
+     "title": "整地起垄",
+     "desc": "反之则需对地块进行旋耕（避免翻犁），并在翻犁之前施用一定数量的农家肥（不低于1吨/亩）或复合肥（10︰10︰10）作为底肥，之后进行翻犁，保证旋耕深度不低于10厘米，旋耕后的地块可以按照厢面3－5米、沟宽0.3米进行理厢。〔依据：2017年蚕豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年蚕豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201703/t20170331_5546458.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 89,
+     "opType": "fertilize",
+     "title": "整地起垄",
+     "desc": "整地前每亩施有机肥（ 1000 — 1500 公斤）和磷、钾肥（过磷酸钙 30 公斤、硫酸钾 10 公斤）。〔依据：2019年蚕豆生产技术指导意见〕",
+     "authority": {
+      "source": "2019年蚕豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177382.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C067",
+   "name": "柑橘",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2021年春季主要农作物科学施肥指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202103/t20210304_6362820.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "台风暴雨后柑橘园恢复生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201908/t20190815_6322658.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "强降温雨雪天气柑橘生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201601/t20160122_4994734.htm",
+     "titleHit": true,
+     "count": 2
+    },
+    {
+     "title": "2025年园艺作物重大病虫害防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470757.htm",
+     "titleHit": false,
+     "count": 1
+    },
+    {
+     "title": "柑橘防范应对低温冻害技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202312/t20231223_6443372.htm",
+     "titleHit": true,
+     "count": 2
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 42,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "也可直接在树冠上覆盖薄膜，但天晴时覆盖薄膜的树冠内温度高于25℃时需揭开薄膜降温，傍晚时再盖上。〔依据：强降温雨雪天气柑橘生产技术指导意见〕",
+     "authority": {
+      "source": "强降温雨雪天气柑橘生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201601/t20160122_4994734.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 43,
+     "opType": "other",
+     "title": "田间管理",
+     "desc": "需要注意的是，冬季日照良好的地方，树冠直接覆盖薄膜的果园，寒潮天气过后，天晴时要在上午树冠温度上升到25℃以上时揭开薄膜，傍晚时重新盖上；采用拱棚覆膜的果园，晴天中午将薄膜两边卷起来，傍晚再放下来。〔依据：强降温雨雪天气柑橘生产技术指导意见〕",
+     "authority": {
+      "source": "强降温雨雪天气柑橘生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201601/t20160122_4994734.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 57,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "寒潮来临前，叶面喷施0.3%的尿素和0.2%的磷酸二氢钾，间隔7天左右连续喷施2次，也可喷施抑蒸保温剂，抑制叶片水分蒸腾。〔依据：柑橘防范应对低温冻害技术指导意见〕",
+     "authority": {
+      "source": "柑橘防范应对低温冻害技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202312/t20231223_6443372.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 58,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "缺镁的柑橘园，在幼果期每亩施用硫酸镁20-30公斤，在秋施肥时钙镁磷肥30公斤与有机肥配合施用。〔依据：2021年春季主要农作物科学施肥指导意见〕",
+     "authority": {
+      "source": "2021年春季主要农作物科学施肥指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202103/t20210304_6362820.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 72,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "冻前提倡灌水和主干（根颈）培土，在低温来临前7—10天果园灌透一次水，在灌水之后、冻害发生前将沟土或客土堆培在橘树主干基部，高度一般为40 cm左右。〔依据：柑橘防范应对低温冻害技术指导意见〕",
+     "authority": {
+      "source": "柑橘防范应对低温冻害技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202312/t20231223_6443372.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 73,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "防治柑橘木虱、花蕾蛆、蓟马、蚜虫、害螨等害虫，可采用矿物油（花前 15 天禁用）、球孢白僵菌、苦参碱、藜芦根茎提取物、烯啶虫胺、乙唑螨腈、啶虫脒等药剂及其复配制剂。〔依据：2025年园艺作物重大病虫害防控技术方案〕",
+     "authority": {
+      "source": "2025年园艺作物重大病虫害防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202502/t20250228_6470757.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C073",
+   "name": "猕猴桃",
+   "added": 2,
+   "sources": [
+    {
+     "title": "2021年猕猴桃细菌性溃疡病防控技术方案",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363453.htm",
+     "titleHit": true,
+     "count": 2
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 10,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "秋季施用腐熟家畜粪肥、生物有机肥、油渣等，生长季节行间种植毛苕子等绿肥植物，增加土壤有机质含量；同时叶面喷施微生物菌剂2—3次，地下根施微生物菌肥等60—100kg/亩，增强树体抗病力。〔依据：2021年猕猴桃细菌性溃疡病防控技术方案〕",
+     "authority": {
+      "source": "2021年猕猴桃细菌性溃疡病防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363453.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 90,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "二是采果后至落叶前对全园主干大枝涂刷或喷淋药剂各1次，可选用生物药剂或王铜、氢氧化铜、噻菌铜等铜制剂，药剂涂刷时的浓度比喷施推荐的浓度可适当提高，施药间隔期10—15天。〔依据：2021年猕猴桃细菌性溃疡病防控技术方案〕",
+     "authority": {
+      "source": "2021年猕猴桃细菌性溃疡病防控技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2021/202103/t20210311_6363453.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C091",
+   "name": "荞麦",
+   "added": 5,
+   "sources": [
+    {
+     "title": "南方地区洪涝灾后改种荞麦生产技术意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202008/t20200817_6350425.htm",
+     "titleHit": true,
+     "count": 1
+    },
+    {
+     "title": "2017年荞麦生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556140.htm",
+     "titleHit": true,
+     "count": 4
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 38,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "结合翻耕，每亩施农家肥500－750公斤，磷酸二铵10－15公斤，尿素7－10公斤。〔依据：2017年荞麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年荞麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556140.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 42,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "（三）配方施肥 亩施有机肥500－750公斤，亩施磷酸二铵5－7公斤或尿素5－7公斤做种肥。〔依据：2017年荞麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年荞麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556140.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 43,
+     "opType": "harvest",
+     "title": "适时收获",
+     "desc": "植株 80% 以上呈现本品种成熟种子固有颜色时，为适宜收获期。〔依据：南方地区洪涝灾后改种荞麦生产技术意见〕",
+     "authority": {
+      "source": "南方地区洪涝灾后改种荞麦生产技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202008/t20200817_6350425.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 47,
+     "opType": "harvest",
+     "title": "适时收获",
+     "desc": "采取两段收获时，先用割晒机进行收获，在田间放置7－10天后，选用自动捡拾脱粒机或固定脱粒机进行脱粒。〔依据：2017年荞麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年荞麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556140.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 48,
+     "opType": "harvest",
+     "title": "适时收获",
+     "desc": "（五）适时收获 全株籽粒70%呈现成熟籽粒颜色时，及时收获。〔依据：2017年荞麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年荞麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556140.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C092",
+   "name": "燕麦",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2018年燕麦生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141456.htm",
+     "titleHit": true,
+     "count": 5
+    },
+    {
+     "title": "燕麦与一年生豆科牧草混播技术",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998771.htm",
+     "titleHit": true,
+     "count": 3
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 82,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "加大播种量，每亩保苗 40 万株，播种期可延迟至 6 月 5 日 — 10 日。〔依据：2018年燕麦生产技术指导意见〕",
+     "authority": {
+      "source": "2018年燕麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141456.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 83,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "采用宽窄行、宽幅条播、间作、套种或零星点播种植，播种要均匀，深浅一致，播后覆土深度 3 — 5 厘米 。〔依据：2018年燕麦生产技术指导意见〕",
+     "authority": {
+      "source": "2018年燕麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141456.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 87,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "复种及复收区，头茬草刈割后应追施氮肥（N46%）75～150kg/hm2。〔依据：燕麦与一年生豆科牧草混播技术〕",
+     "authority": {
+      "source": "燕麦与一年生豆科牧草混播技术",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998771.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 88,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "拔节后抽穗前，还应每亩追施磷钾复合肥 5 — 10 公斤 ，分 1 — 2 次施用，保证后期生长需要。〔依据：2018年燕麦生产技术指导意见〕",
+     "authority": {
+      "source": "2018年燕麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141456.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 92,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "青饲选择在拔节至抽穗期刈割，青贮选择在开花初期至乳熟期刈割，干草选择在灌浆期至乳熟期刈割，刈割后就地晾晒 2 — 3 天，水分含量达到 20% — 23% 可以进行露天堆垛，或机械收获一次性完成刈割、压扁，晾晒水分含量降至 20% 以下时打捆。〔依据：2018年燕麦生产技术指导意见〕",
+     "authority": {
+      "source": "2018年燕麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141456.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 93,
+     "opType": "harvest",
+     "title": "适时收获",
+     "desc": "5 、调制与贮藏 晒制青干草 ： 将刈割的青草，就地铺摊暴晒1～2日，每隔3～4小时翻动一次，等枝叶含水量降到23%左右时即可打捆，就地田间排列存放，待完全干燥后运回贮藏。〔依据：燕麦与一年生豆科牧草混播技术〕",
+     "authority": {
+      "source": "燕麦与一年生豆科牧草混播技术",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998771.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C093",
+   "name": "大麦",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2019年大麦（皮大麦）生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177383.htm",
+     "titleHit": true,
+     "count": 18
+    },
+    {
+     "title": "2018年大麦（皮大麦）生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141446.htm",
+     "titleHit": true,
+     "count": 12
+    },
+    {
+     "title": "2017年大麦生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547976.htm",
+     "titleHit": true,
+     "count": 16
+    },
+    {
+     "title": "2016年春播啤酒大麦生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109191.htm",
+     "titleHit": true,
+     "count": 14
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 51,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "在海拔2000米以上山坡地，宜选用耐旱、早熟品种甘啤5号等。〔依据：2016年春播啤酒大麦生产技术指导意见〕",
+     "authority": {
+      "source": "2016年春播啤酒大麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109191.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 52,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "当籽粒含水量低于 12% 时，及时包装入库，并依照生产用途、品种分类存放，避免受潮和发生虫蛀霉变。〔依据：2019年大麦（皮大麦）生产技术指导意见〕",
+     "authority": {
+      "source": "2019年大麦（皮大麦）生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177383.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 66,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "具体播期因区域而不同，黑龙江一般为4月1日至25日，内蒙古3月20日至4月20日，东北部的海拉尔播种期从5月5日开始，可延至6月10日。〔依据：2016年春播啤酒大麦生产技术指导意见〕",
+     "authority": {
+      "source": "2016年春播啤酒大麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109191.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 78,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "黑龙江南部 4 月 1 — 25 日，内蒙古西部 3 月 20 日至 4 月 20 日，黑龙江西北和内蒙古东北部 5 月 5 日至 6 月 10 日均可播种。〔依据：2018年大麦（皮大麦）生产技术指导意见〕",
+     "authority": {
+      "source": "2018年大麦（皮大麦）生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141446.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 94,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "对冬前灌溉不足、土壤墒情较差的麦田（地表0－25厘米土壤含水量低于最大持水量75%）要及时浇灌返青拔节水，土质差、基肥少、播种迟、苗情差的地块，结合浇灌返青拔节水，按亩施纯N7.5公斤，酌情追施孕穗起身肥。〔依据：2017年大麦生产技术指导意见〕",
+     "authority": {
+      "source": "2017年大麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547976.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 95,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "底肥在播种时随种子施入，亩施9.0公斤纯氮、9.0公斤P2O5和1.5公斤K2O，生长期基本不再追肥。〔依据：2016年春播啤酒大麦生产技术指导意见〕",
+     "authority": {
+      "source": "2016年春播啤酒大麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109191.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C095",
+   "name": "绿豆",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2019年绿豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179330.htm",
+     "titleHit": true,
+     "count": 15
+    },
+    {
+     "title": "2018年绿豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142924.htm",
+     "titleHit": true,
+     "count": 16
+    },
+    {
+     "title": "2017年绿豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551108.htm",
+     "titleHit": true,
+     "count": 17
+    },
+    {
+     "title": "2016年绿豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109130.htm",
+     "titleHit": true,
+     "count": 16
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 3,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "夏播一般地力亩基本苗1.0－1.2万株，中等地力8000－10000株，春播旱地5000－6000株，旱薄地1.2－1.4万株。〔依据：2017年绿豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年绿豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551108.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 4,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "夏播一般地力亩基本苗1.0-1.2万株，中等地力8000-10000株，春播旱地4000-5000株。〔依据：2016年绿豆生产技术指导意见〕",
+     "authority": {
+      "source": "2016年绿豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109130.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 5,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "（四）合理密植 春播亩基本苗4000－5000株，夏播8000－10000株；播量一般1.5－2.0公斤。〔依据：2017年绿豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年绿豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551108.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 6,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "（四）合理密植 春播亩基本苗3000-4000株，夏播8000-10000株；播量一般1.5-2.0公斤。〔依据：2016年绿豆生产技术指导意见〕",
+     "authority": {
+      "source": "2016年绿豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109130.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 7,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "同时，亩施磷酸二铵 10 — 30 公斤 ，尿素 1.5 — 2 公斤 ，硫酸钾 3 — 5 公斤 作种肥。〔依据：2018年绿豆生产技术指导意见〕",
+     "authority": {
+      "source": "2018年绿豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142924.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 73,
+     "opType": "fertilize",
+     "title": "整地起垄",
+     "desc": "（三）整地施肥 选择土壤肥力较好，土层深厚的旱坡地，川台地为宜，秋季深翻耙耱，平整地面；春季结合播种将有机肥、种肥一次性施入；在施有机肥的基础上一般亩施纯N1.5公斤、P2O55.0公斤、K2O1.0公斤。〔依据：2017年绿豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年绿豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551108.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C099",
+   "name": "糜子",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2018年糜子生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142923.htm",
+     "titleHit": true,
+     "count": 14
+    },
+    {
+     "title": "2017年糜子生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556139.htm",
+     "titleHit": true,
+     "count": 10
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 5,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "依靠主茎成穗的地块，一般亩基本苗 6 万— 8 万株。〔依据：2018年糜子生产技术指导意见〕",
+     "authority": {
+      "source": "2018年糜子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142923.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 45,
+     "opType": "other",
+     "title": "种薯/种子处理",
+     "desc": "做好种子处理，种子风选干净后，在阳光下晾晒 2 — 3 天，经 15% 食盐水浸种，撇去浮在水面的不饱满籽粒，将饱满籽粒捞出，用清水冲洗阴干后待播。〔依据：2018年糜子生产技术指导意见〕",
+     "authority": {
+      "source": "2018年糜子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142923.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 55,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "根据不同区域对密度的要求，耧播亩播种量 0.6 — 1 公斤 ，精量机播亩播种量 0.25 — 0.4 公斤 ，播种深度 3 — 5 厘米 。〔依据：2018年糜子生产技术指导意见〕",
+     "authority": {
+      "source": "2018年糜子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142923.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 65,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "根据不同区域对密度的不同要求，亩播种量0.6－1公斤，精量播种机播种时0.3－0.5公斤为宜，播种深度3－5厘米。〔依据：2017年糜子生产技术指导意见〕",
+     "authority": {
+      "source": "2017年糜子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556139.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 75,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "一般亩施有机肥 500 — 1000 公斤 ，纯氮 10 公斤 ，纯磷 4 公斤 ，纯钾 4 公斤 。〔依据：2018年糜子生产技术指导意见〕",
+     "authority": {
+      "source": "2018年糜子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142923.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 85,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "一般亩施有机肥500－1000公斤，纯氮10公斤，纯磷4公斤，纯钾4公斤。〔依据：2017年糜子生产技术指导意见〕",
+     "authority": {
+      "source": "2017年糜子生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556139.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C100",
+   "name": "青稞",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2019年青稞生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177385.htm",
+     "titleHit": true,
+     "count": 12
+    },
+    {
+     "title": "2018年青稞生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141453.htm",
+     "titleHit": true,
+     "count": 15
+    },
+    {
+     "title": "2017年青稞生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556143.htm",
+     "titleHit": true,
+     "count": 12
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 7,
+     "opType": "other",
+     "title": "选用品种",
+     "desc": "藏南、藏东两大河谷产区可选用喜玛拉22（矮秆）、藏青27（中高秆）、藏青25（专用）、山青9号（偏早熟）等品种；青海海西南盆台地灌区选用柴青1号、昆仑14、昆仑15等矮秆品种，并酌情轮换种植藏青25、藏青27等中高秆品种；甘孜雅砻江河谷产区选用康青8号、康青9号等品种，天祝金强河谷产区选用昆仑14、北青8号、藏青25等品种。〔依据：2017年青稞生产技术指导意见〕",
+     "authority": {
+      "source": "2017年青稞生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556143.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 8,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "西藏“三江流域”和“一江两河中部流域”东部的山南雅鲁藏布江沿岸等海拔 3600 米以下产区和青海海南台地海拔 2500 — 3000 米产区，在 3 月下旬至 4 月上旬播种；西藏“一江两河中部流域”中部的拉萨河谷海拔 3550 — 3900 米产区、青海海西、甘孜河谷等，在 4 月中下旬到五月上旬播种；西藏年楚河谷与雅鲁藏布江沿岸等 3800 米以上产区，在 5 月上中旬播种。〔依据：2019年青稞生产技术指导意见〕",
+     "authority": {
+      "source": "2019年青稞生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177385.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 21,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "（六）适期播种，力争全苗 “三江流域”（昌都）和“一江两河中部流域”东部的山南雅鲁藏布江沿岸等海拔3600米以下产区和海西南盆地（海拔2500－2800米）在3月下旬至4月上旬播种，“一江两河中部流域”中部的拉萨河谷海拔3550－3900米产区在4月中下旬播种，年楚河谷与雅鲁藏布江沿岸等（即日喀则）3800米以上产区在5月上中旬播种。〔依据：2017年青稞生产技术指导意见〕",
+     "authority": {
+      "source": "2017年青稞生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556143.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 22,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "基肥在耕前深施，除亩施普通农家肥 1000 公斤以上或纯羊粪 600 — 800 公斤外，西藏河谷农区亩施“专供复混肥” 30 公斤或施磷酸二铵与尿素各 12 — 15 公斤，青海海南台地旱作及非饱灌区和海西盆地灌区亩施二铵 15 — 25 公斤 、尿素 5 — 10 公斤。〔依据：2019年青稞生产技术指导意见〕",
+     "authority": {
+      "source": "2019年青稞生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177385.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 23,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "基肥在耕前深施，除亩施普通农家肥1000公斤以上或纯羊粪600－800公斤外，西藏河谷农区亩施“专供复混肥”30公斤或施磷酸二铵与尿素各12－15公斤，海西南盆地亩施磷酸二铵20公斤、尿素10－15公斤。〔依据：2017年青稞生产技术指导意见〕",
+     "authority": {
+      "source": "2017年青稞生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556143.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 24,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "（二）把握墒情定播期 冬春有降雪积雪的周边省份草原旱地带，从北向南在3月底至4月中下旬“抢墒”播种，西藏中间地带旱地和挂坡田等“欠墒”产区根据当地天气预报“延迟”在初雨前两周左右（即4月底至5月底）播种，确保与降雨匹配。〔依据：2017年青稞生产技术指导意见〕",
+     "authority": {
+      "source": "2017年青稞生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170411_5556143.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C166",
+   "name": "荔枝",
+   "added": 2,
+   "sources": [
+    {
+     "title": "多雨季节谨防荔枝挂果期霜疫霉病和炭疽病流行",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201205/t20120525_2636220.htm",
+     "titleHit": true,
+     "count": 2
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 90,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "防治霜疫霉病的有效药剂为50%烯酰吗啉可湿性粉剂、250克/升吡唑醚菌酯乳油、25%双炔酰菌胺悬浮剂、18.7%烯酰·吡唑酯水分散粒剂、25%嘧菌酯悬浮剂、68%精甲霜·锰锌水分散粒剂、60%唑酯·代森联水分散粒剂和62%多·锰锌可湿性粉剂等。〔依据：多雨季节谨防荔枝挂果期霜疫霉病和炭疽病流行〕",
+     "authority": {
+      "source": "多雨季节谨防荔枝挂果期霜疫霉病和炭疽病流行",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201205/t20120525_2636220.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 110,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "具体防控措施如下： 挂果期喷药防治应根据天气及果园病害发生情况而定，一般喷药2～3次，间隔10～15天，且交替用药，防止产生抗药性。〔依据：多雨季节谨防荔枝挂果期霜疫霉病和炭疽病流行〕",
+     "authority": {
+      "source": "多雨季节谨防荔枝挂果期霜疫霉病和炭疽病流行",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201205/t20120525_2636220.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C275",
+   "name": "苜蓿",
+   "added": 4,
+   "sources": [
+    {
+     "title": "紫花苜蓿种子收获管理要点",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201107/t20110729_2072692.htm",
+     "titleHit": true,
+     "count": 4
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 26,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "对于植株密度过大（大于25株/平方米）的种子田，应进行行内疏枝。〔依据：紫花苜蓿种子收获管理要点〕",
+     "authority": {
+      "source": "紫花苜蓿种子收获管理要点",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201107/t20110729_2072692.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 27,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "行距60厘米时，每隔30厘米耕除行内30厘米长度范围内的植株。〔依据：紫花苜蓿种子收获管理要点〕",
+     "authority": {
+      "source": "紫花苜蓿种子收获管理要点",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201107/t20110729_2072692.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 28,
+     "opType": "other",
+     "title": "贮藏运输",
+     "desc": "晾晒的种子应摊成波浪式，厚度不超过5厘米，并适时翻动。〔依据：紫花苜蓿种子收获管理要点〕",
+     "authority": {
+      "source": "紫花苜蓿种子收获管理要点",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201107/t20110729_2072692.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 29,
+     "opType": "harvest",
+     "title": "适时收获",
+     "desc": "使用联合收割机收获时，可在收割前3～5天对植株喷洒干燥剂进行干燥处理。〔依据：紫花苜蓿种子收获管理要点〕",
+     "authority": {
+      "source": "紫花苜蓿种子收获管理要点",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201107/t20110729_2072692.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C301",
+   "name": "藜麦",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2019年藜麦生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177384.htm",
+     "titleHit": true,
+     "count": 10
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 6,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "一般播种行距为 30 厘米、 40 厘米或 50 厘米，株距 15 — 30 厘米为宜，播种深度为 2 — 3 厘米，播后适当镇压，使种子与土壤紧密结合。〔依据：2019年藜麦生产技术指导意见〕",
+     "authority": {
+      "source": "2019年藜麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177384.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 7,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "高海拔区春播适播期为 5 月中下旬至 6 月中旬，中低海拔区春播适播期为 4 月中旬至 5 月下旬，地温稳定在 10 ℃以上时播种较为适宜。〔依据：2019年藜麦生产技术指导意见〕",
+     "authority": {
+      "source": "2019年藜麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177384.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 8,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "播前施足底肥，建议每亩施有机肥 1.5 — 3 吨，尿素 5 — 10 公斤，磷酸二铵 10 — 20 公斤，硫酸钾 3 — 5 公斤。〔依据：2019年藜麦生产技术指导意见〕",
+     "authority": {
+      "source": "2019年藜麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177384.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 9,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "播期一般为 4 月上旬至 5 月中旬，不能晚于 5 月底，地温稳定在 10 ℃以上时，根据土壤墒情适时播种。〔依据：2019年藜麦生产技术指导意见〕",
+     "authority": {
+      "source": "2019年藜麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177384.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 80,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "良种质量标准为纯度≥ 99% 、净度≥ 98% 、发芽率≥ 85% 、水分≤ 13% 。〔依据：2019年藜麦生产技术指导意见〕",
+     "authority": {
+      "source": "2019年藜麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177384.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 90,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "苗期 5 — 6 叶时第 1 次除草松土，初花期时第 2 次除草松土，第 3 次中耕除草根据杂草生长情况而定。〔依据：2019年藜麦生产技术指导意见〕",
+     "authority": {
+      "source": "2019年藜麦生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201903/t20190328_6177384.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  },
+  {
+   "cropId": "C322",
+   "name": "菜豆",
+   "added": 6,
+   "sources": [
+    {
+     "title": "2018年芸豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142917.htm",
+     "titleHit": true,
+     "count": 16
+    },
+    {
+     "title": "2017年芸豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170407_5552912.htm",
+     "titleHit": true,
+     "count": 15
+    },
+    {
+     "title": "2016年芸豆生产技术指导意见",
+     "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109198.htm",
+     "titleHit": true,
+     "count": 14
+    }
+   ],
+   "nodes": [
+    {
+     "dayOffset": 7,
+     "opType": "other",
+     "title": "合理密植",
+     "desc": "双行大小垄种植，大垄行距100厘米，小垄行距60厘米，每一竹竿相距30厘米，种植两株，平均株距15厘米；等行种植，行距65-75厘米，株距15厘米。〔依据：2016年芸豆生产技术指导意见〕",
+     "authority": {
+      "source": "2016年芸豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109198.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 8,
+     "opType": "other",
+     "title": "整地起垄",
+     "desc": "秋整地要达到平细碎，起垄后无大土块，小垄宽 65 — 70 厘米 、高台大垄宽 105 — 110 厘米 ，高 20 — 25 厘米 。〔依据：2018年芸豆生产技术指导意见〕",
+     "authority": {
+      "source": "2018年芸豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142917.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 21,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "单行垄作种植，行距 100 厘米 ，塘距 60 厘米 ，每亩 1000 塘、每塘播种 3 株，保证亩有效株数 2400 — 2600 株。〔依据：2018年芸豆生产技术指导意见〕",
+     "authority": {
+      "source": "2018年芸豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180523_6142917.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 22,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "单行垄作种植，行距100厘米，塘距60厘米，每亩1000塘、每塘播种3株，保证亩有效株数2400－2600株。〔依据：2017年芸豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年芸豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170407_5552912.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 23,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "春季结合播种将有机肥、种肥一次性施入，在施有机肥的基础上，一般亩施纯N1.5公斤、P2O55.0公斤、K2O1.0公斤。〔依据：2017年芸豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年芸豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170407_5552912.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 24,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "（四）配方施肥 根据土壤肥力，进行测土施肥；一般肥力田块，每亩施1.5公斤纯氮、2.5公斤P 2 O 5 、1公斤K 2 O；除种肥外，其余分层深施，第一层施在种下3-5厘米，第二层施在种下5-8厘米。〔依据：2016年芸豆生产技术指导意见〕",
+     "authority": {
+      "source": "2016年芸豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109198.htm",
+      "level": "national-official"
+     }
+    }
+   ]
+  }
+ ]
+}
