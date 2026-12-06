@@ -207,6 +207,30 @@ public class CultivationModeTest {
         ok(ComputeStub.modePlan("C113", Cultivation.FACILITY).sowMonths().contains(1),
                 "紫甘蓝保护地育苗应含 1 月");
 
+        // ---- 5g. 第六批：大白菜/胡萝卜/娃娃菜 ----
+        String[][] batch6 = {{"chinese_cabbage", "大白菜", "2"}, {"C052", "胡萝卜", "2"},
+                {"C122", "娃娃菜", "1"}};
+        for (String[] row : batch6) {
+            String id = row[0];
+            List<RawNode> open = ComputeStub.protocolNodes(id, Cultivation.OPEN);
+            List<RawNode> gh = ComputeStub.protocolNodes(id, Cultivation.GREENHOUSE);
+            ok(open != null && open.size() >= 6, row[1] + " 露地规程应存在");
+            ok(gh != null && gh.size() >= 10, row[1] + " 应有不少于 10 节点的大棚专用规程");
+            ok(!descOf(gh, 0).equals(descOf(open, 0)), row[1] + " 大棚播种节点不应照抄露地");
+            if ("2".equals(row[2])) {
+                List<RawNode> fac = ComputeStub.protocolNodes(id, Cultivation.FACILITY);
+                ok(fac != null && fac.size() >= 10, row[1] + " 应有不少于 10 节点的温室专用规程");
+                ok(!descOf(gh, 0).equals(descOf(fac, 0)), row[1] + " 大棚与温室茬口不能是同一段话");
+            } else {
+                ok(ComputeStub.modePlan(id, Cultivation.FACILITY) == null,
+                        row[1] + " 未登记温室规程时应返回 null，不能编一套");
+            }
+        }
+        ok(ComputeStub.modePlan("C052", Cultivation.FACILITY).sowMonths().contains(1),
+                "胡萝卜日光温室早春茬应含 1 月播种");
+        ok(ComputeStub.modePlan("C122", Cultivation.GREENHOUSE).sowMonths().contains(12),
+                "娃娃菜大棚多层覆盖育苗应含 12 月");
+
         // ---- 5f. 全表规程详细度：每套棚型节点 >=10、有出处、dayOffset 严格递增 ----
         int sets = 0;
         for (ComputeStub.ProtocolMeta meta : ComputeStub.protocolMetas()) {
@@ -224,7 +248,7 @@ public class CultivationModeTest {
                         meta.name() + "/" + mode + " 每个节点都应带依据");
             }
         }
-        ok(sets >= 38, "至少应有 38 套棚型节点集（实际 " + sets + "）");
+        ok(sets >= 43, "至少应有 43 套棚型节点集（实际 " + sets + "）");
 
         // ---- 6. 水稻大棚育秧：继承露地本田管理，只改育秧阶段 ----
         List<RawNode> riceGh = ComputeStub.buildNodes("rice", "2026-04-10", 45.0, Cultivation.GREENHOUSE);

@@ -1941,7 +1941,273 @@
      "title": "开始采收",
      "desc": "叶球紧实后分期分批采收"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "山西省地方标准《设施春白菜高效栽培技术规程》；河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》；三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)",
+     "sowMonths": [
+      1,
+      2
+     ],
+     "note": "按塑料大棚冬春茬排期：1月下旬至2月中旬播种、2月下旬至3月中旬定植、5月上中旬始收",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种育苗",
+       "desc": "塑料大棚冬春茬1月下旬至2月中旬播种，选耐抽薹、冬性强、早熟抗病品种（阳春、春夏王、健春等）；育苗移栽每亩用种50克；穴盘50—72孔、全营养有机基质，或2—3年未种十字花科的田土与腐熟有机肥6:4配营养土，每立方米加50%多菌灵80—100克消毒〔依据：山西省地方标准《设施春白菜高效栽培技术规程》；三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "种子处理",
+       "desc": "干籽播种或用55℃温水浸种30分钟并不断搅拌，2小时后捞出晾干播种；播前穴盘浇透水，每穴1—2粒，覆基质0.5厘米左右并盖地膜；冬春茬需铺地热线或架小拱棚保温保湿〔依据：山西省地方标准《设施春白菜高效栽培技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 6,
+       "opType": "other",
+       "title": "苗期温度",
+       "desc": "育苗期间最低温度控制在13℃以上；白天保持20—25℃、夜间不低于12℃；出齐后适当通风，防止幼苗徒长和低温春化抽薹〔依据：山西省地方标准《设施春白菜高效栽培技术规程》；三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 20,
+       "opType": "other",
+       "title": "定植前炼苗与扣棚",
+       "desc": "定植前7—10天低温炼苗；定植前20—30天扣好大棚膜并做好二膜、三膜覆盖，提高地温；定植前15天结合整地每亩撒施腐熟有机肥1500—2000公斤、平衡复合肥20—30公斤、微生物菌剂2.0—2.5公斤；定植前一天用含氨基酸或腐殖酸水溶肥50毫升加精甲霜灵·咯菌腈20毫升、噻虫嗪10毫升兑水15—25公斤蘸盘4—5秒〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 28,
+       "opType": "other",
+       "title": "定植（2月下旬至3月中旬）",
+       "desc": "塑料大棚冬春茬2月下旬至3月中旬定植；日均温稳定10℃以上、5厘米地温2℃以上、苗龄20—25天或4—5片真叶时定植；大白菜株行距45×45厘米，每亩4000—7000株；带土移栽不伤根、不过深，浇透定植水后插竹片扣小拱棚〔依据：山西省地方标准《设施春白菜高效栽培技术规程》；河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》；三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "other",
+       "title": "缓苗期多层覆盖管理",
+       "desc": "缓苗期小拱棚不放风以保温；定植20天后小拱棚开始白天放风；定植30天后内三膜、内二膜逐步放顶风，并撤掉小拱棚把膜平铺成地膜；定植50天后白天棚温稳定25℃时大棚膜开始放风，逐步撤掉内三膜、内二膜〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 45,
+       "opType": "fertilize",
+       "title": "缓苗后追肥",
+       "desc": "缓苗后及时追肥，春大白菜肥水一促到底、不宜蹲苗；采用滴灌或微喷，每亩用水10—15立方米；小拱棚放风后浇第一水，随水追氮磷钾水溶复合肥10—15公斤（N:P:K=5:1:1）；也可每亩追人粪尿等速效肥800公斤〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》；三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 65,
+       "opType": "fertilize",
+       "title": "莲座期与结球期追肥",
+       "desc": "莲座初期重施包心肥，每亩追硫酸铵10—15公斤并配合浇水；结球初期随水追氮磷钾水溶肥10—15公斤，结球中期增施钾肥10—15公斤；莲座后期喷磷酸二氢钾及含钙、硼中微量元素叶面肥促进抱心、防干烧心〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》；三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 80,
+       "opType": "pesticide",
+       "title": "病虫害防控",
+       "desc": "主要病害霜霉病、主要虫害蚜虫和潜叶蝇；坚持预防为主、农业防治与物理防治为主，通风口设防虫网、挂黄板诱杀；霜霉病前期可喷普力克、乙磷铝、杀毒矾等，蚜虫可用氧化乐果等药剂，注意轮换用药并严格遵守安全间隔期〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》；三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 90,
+       "opType": "irrigation",
+       "title": "结球后期水分",
+       "desc": "浇水保持地面见干见湿，宜清晨或傍晚进行；结球中后期不再追肥，采收前10天停止浇水，防止叶球开裂腐烂、便于运输〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》；三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 100,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "塑料大棚冬春茬5月上中旬始收；定植后约50天、球叶结实时即可采收，八成心时上市品质好；最迟芒种前收完，避免高温多雨造成裂球、腐烂或抽薹〔依据：山西省地方标准《设施春白菜高效栽培技术规程》；三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      }
+     ]
+    },
+    "facility": {
+     "label": "温室",
+     "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+     "sowMonths": [
+      1,
+      2
+     ],
+     "note": "按日光温室冬春茬排期：1月中旬至2月上旬播种、2月中旬至3月上旬定植、4月中下旬始收",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "温室播种育苗",
+       "desc": "日光温室冬春茬1月中旬至2月上旬播种；选耐抽薹性强、商品性好、早熟抗病优质高产品种；育苗移栽每亩用种50克；冬春茬在日光温室中用50—72孔穴盘或直径8厘米营养钵育苗，需铺地热线或架小拱棚保温保湿〔依据：山西省地方标准《设施春白菜高效栽培技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "种子处理",
+       "desc": "干籽播种或用55℃温水浸种30分钟并不断搅拌，2小时后捞出晾干；播种前基质或营养土浇透水，每穴（钵）1—2粒，覆0.5厘米基质或营养土，床面覆盖地膜〔依据：山西省地方标准《设施春白菜高效栽培技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 6,
+       "opType": "other",
+       "title": "出苗期温度",
+       "desc": "育苗期间最低温度控制在13℃以上；播后保持温室白天20—25℃、夜间不低于12℃，出齐后逐步通风降温，防止高脚苗和先期抽薹〔依据：山西省地方标准《设施春白菜高效栽培技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 22,
+       "opType": "other",
+       "title": "分苗与炼苗",
+       "desc": "幼苗2—3片真叶时分苗，扩大营养面积；定植前7—10天逐步加大通风、控水低温炼苗，使幼苗适应定植环境，减少缓苗期〔依据：山西省地方标准《设施春白菜高效栽培技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 28,
+       "opType": "other",
+       "title": "整地施基肥",
+       "desc": "选前茬非十字花科、排灌方便的肥沃地块；定植前每亩施充分腐熟有机肥2000—2500公斤作基肥，深翻晒垡、平整地面，做高畦或平畦并覆盖地膜〔依据：三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)",
+        "url": "http://smsnyj.sm.gov.cn/nyfw/nyjs/zzy/202603/t20260316_2194622.htm",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 32,
+       "opType": "other",
+       "title": "定植（2月中旬至3月上旬）",
+       "desc": "日光温室冬春茬2月中旬至3月上旬定植；苗龄20—25天、4—5片真叶、日均温稳定10℃以上时带土移栽；每亩定植3000—3500株；定植不宜过深，注意不伤根，定植后立即浇水〔依据：山西省地方标准《设施春白菜高效栽培技术规程》；三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 42,
+       "opType": "other",
+       "title": "缓苗期温湿度",
+       "desc": "缓苗期保持白天20—25℃、夜间不低于13℃，适当遮阴减少蒸腾；经常清洁棚膜保证透光，浇水后及时通风排湿，防止棚内湿度过高引发霜霉病〔依据：山西省地方标准《设施春白菜高效栽培技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "fertilize",
+       "title": "莲座期追肥",
+       "desc": "春大白菜生长期短、需肥集中，缓苗后及时追肥，莲座初期重施包心肥；每亩追硫酸铵10—15公斤配合浇水，或追人粪尿等速效肥800公斤；结球中后期不再追肥〔依据：三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)",
+        "url": "http://smsnyj.sm.gov.cn/nyfw/nyjs/zzy/202603/t20260316_2194622.htm",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 72,
+       "opType": "irrigation",
+       "title": "结球期浇水",
+       "desc": "结球期保持土壤见干见湿，浇水选清晨或傍晚；采用膜下滴灌或小水勤浇，避免大水漫灌；收获前一周停止浇水，防止叶球开裂、便于贮运〔依据：三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)",
+        "url": "http://smsnyj.sm.gov.cn/nyfw/nyjs/zzy/202603/t20260316_2194622.htm",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 82,
+       "opType": "pesticide",
+       "title": "病虫害防控",
+       "desc": "早春白菜病虫害较轻，主要有蚜虫和霜霉病；蚜虫可用氧化乐果、万灵等药剂防治，霜霉病前期喷普力克、乙磷铝、杀毒矾；优先黄板诱杀与通风降湿，严格按安全间隔期用药〔依据：三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)",
+        "url": "http://smsnyj.sm.gov.cn/nyfw/nyjs/zzy/202603/t20260316_2194622.htm",
+        "level": "municipal-official"
+       }
+      },
+      {
+       "dayOffset": 95,
+       "opType": "harvest",
+       "title": "始收（4月中下旬）",
+       "desc": "日光温室冬春茬4月中下旬始收；球叶结实时及时采收，八成心即可上市，避免采收过晚遇高温多雨造成裂球、腐烂或抽薹〔依据：山西省地方标准《设施春白菜高效栽培技术规程》；三明市农业农村局《早春白菜高效栽培管理技术》(2026-03-16)〕",
+       "authority": {
+        "source": "山西省地方标准《设施春白菜高效栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250403353137677818.pdf",
+        "level": "provincial-official"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "potato",
@@ -7672,7 +7938,273 @@
      "title": "成熟期采收",
      "desc": "播后约100天（全生育期约110天）按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "中国农业科技信息网《五寸人参胡萝卜栽培要点》；山西省地方标准《胡萝卜机械化栽培技术规程》",
+     "sowMonths": [
+      2,
+      3
+     ],
+     "note": "按塑料拱棚春茬排期：2—3月播种、5—6月采收；出苗前不揭膜，出苗后间苗2—3次",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "春茬播种",
+       "desc": "一年两茬模式的第一茬2—3月播种，播后采用塑料拱棚覆盖；选排水良好、土质疏松的沙壤土，深耕20厘米以上，精整畦面、畦宽1.8—2米，每畦条播8行；每亩用种量300—350克〔依据：中国农业科技信息网《五寸人参胡萝卜栽培要点》〕",
+       "authority": {
+        "source": "中国农业科技信息网《五寸人参胡萝卜栽培要点》",
+        "url": "https://cast.caas.cn/kj/syjs/zzyjs/9ad1d39d454a4ac69629e4048bfcbe33.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "基肥与土壤准备",
+       "desc": "每亩施粪肥1000—2000公斤、复混肥40—50公斤、氯化钾10—15公斤作基肥；播前耕翻25—30厘米并充分碎土耙磨，土壤细匀无坷垃，防止肉质根分叉弯曲〔依据：中国农业科技信息网《五寸人参胡萝卜栽培要点》；山西省地方标准《胡萝卜机械化栽培技术规程》〕",
+       "authority": {
+        "source": "中国农业科技信息网《五寸人参胡萝卜栽培要点》",
+        "url": "https://cast.caas.cn/kj/syjs/zzyjs/9ad1d39d454a4ac69629e4048bfcbe33.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 3,
+       "opType": "other",
+       "title": "出苗前管理",
+       "desc": "播后10—15天出苗，出苗前不宜揭膜，保持棚内土壤湿润；春季地温稳定7—8℃时播种，覆地膜可提前10—15天，播深1—1.5厘米，覆土厚度不超过1厘米〔依据：中国农业科技信息网《五寸人参胡萝卜栽培要点》；山西省地方标准《胡萝卜机械化栽培技术规程》〕",
+       "authority": {
+        "source": "中国农业科技信息网《五寸人参胡萝卜栽培要点》",
+        "url": "https://cast.caas.cn/kj/syjs/zzyjs/9ad1d39d454a4ac69629e4048bfcbe33.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "other",
+       "title": "第一次间苗",
+       "desc": "幼苗1—2片真叶时间苗，苗距3厘米，间去弱苗、丛生苗并结合拔除杂草；幼苗顶土后及时撤去地膜防止烧苗〔依据：中国农业科技信息网《五寸人参胡萝卜栽培要点》；山西省地方标准《胡萝卜机械化栽培技术规程》〕",
+       "authority": {
+        "source": "中国农业科技信息网《五寸人参胡萝卜栽培要点》",
+        "url": "https://cast.caas.cn/kj/syjs/zzyjs/9ad1d39d454a4ac69629e4048bfcbe33.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "other",
+       "title": "第二次间苗",
+       "desc": "幼苗3—4片真叶时第二次间苗，苗距6厘米；出苗后至株高10厘米以下定期除草，保持田面清洁、减少养分竞争〔依据：中国农业科技信息网《五寸人参胡萝卜栽培要点》〕",
+       "authority": {
+        "source": "中国农业科技信息网《五寸人参胡萝卜栽培要点》",
+        "url": "https://cast.caas.cn/kj/syjs/zzyjs/9ad1d39d454a4ac69629e4048bfcbe33.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "other",
+       "title": "定苗",
+       "desc": "幼苗4—5片真叶时定苗，株距6—8厘米（设施条播口径）；结合定苗浅中耕，封垄前再中耕培土2—3次，将细土培至根头部防止肉质根外露变绿〔依据：中国农业科技信息网《五寸人参胡萝卜栽培要点》；山西省地方标准《胡萝卜机械化栽培技术规程》〕",
+       "authority": {
+        "source": "中国农业科技信息网《五寸人参胡萝卜栽培要点》",
+        "url": "https://cast.caas.cn/kj/syjs/zzyjs/9ad1d39d454a4ac69629e4048bfcbe33.html",
+        "level": "national-research"
+       }
+      },
+      {
+       "dayOffset": 45,
+       "opType": "other",
+       "title": "蹲苗与水分",
+       "desc": "叶部生长旺盛期适当控水、蹲苗10—15天，促进根系下扎；肉质根膨大期保持土壤湿润，采用滴灌小水勤浇，雨后及时排除田间积水防烂根〔依据：山西省地方标准《胡萝卜机械化栽培技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《胡萝卜机械化栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250402343349689815.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "fertilize",
+       "title": "第一次追肥",
+       "desc": "定苗后（株高约10厘米）第一次追肥，每亩施速溶性复合肥15公斤；春茬也可用尿素5—10公斤，追肥后中耕培土〔依据：山西省地方标准《胡萝卜机械化栽培技术规程》；中国农业科技信息网《五寸人参胡萝卜栽培要点》〕",
+       "authority": {
+        "source": "山西省地方标准《胡萝卜机械化栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250402343349689815.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 75,
+       "opType": "fertilize",
+       "title": "膨大期追肥",
+       "desc": "肉质根膨大期第二次追肥，每亩施尿素15—20公斤、硫酸钾10—15公斤；叶面可喷0.3%磷酸二氢钾，每周一次、连续2次〔依据：山西省地方标准《胡萝卜机械化栽培技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《胡萝卜机械化栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250402343349689815.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 90,
+       "opType": "pesticide",
+       "title": "病虫害防控",
+       "desc": "黑腐病用40%百菌清悬浮剂每亩200毫升或10%苯醚甲环唑67克，7—10天一次连喷3—4次；软腐病用50%琥胶肥酸铜500倍液，7—10天一次连喷2—3次；黄板诱杀蚜虫、烟粉虱〔依据：山西省地方标准《胡萝卜机械化栽培技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《胡萝卜机械化栽培技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250402343349689815.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 105,
+       "opType": "harvest",
+       "title": "第一茬采收",
+       "desc": "春茬5—6月采收；植株心叶变黄、外叶稍枯、肉质根尾部饱满时适时收获；收获前7天停止浇水，防止裂根〔依据：中国农业科技信息网《五寸人参胡萝卜栽培要点》；山西省地方标准《胡萝卜机械化栽培技术规程》〕",
+       "authority": {
+        "source": "中国农业科技信息网《五寸人参胡萝卜栽培要点》",
+        "url": "https://cast.caas.cn/kj/syjs/zzyjs/9ad1d39d454a4ac69629e4048bfcbe33.html",
+        "level": "national-research"
+       }
+      }
+     ]
+    },
+    "facility": {
+     "label": "温室",
+     "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+     "sowMonths": [
+      1,
+      2
+     ],
+     "note": "按日光温室早春茬排期：1—2月晴天上午播种，出苗前20—25℃，肉质根膨大期13—20℃",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种",
+       "desc": "1—2月选择晴天上午播种；选耐寒、耐抽薹、抗病丰产品种；点播每亩用种0.4—0.5公斤、条播0.8—1公斤，株距5—6厘米；播深1厘米，播后覆土镇压、浇透水，再覆盖地膜〔依据：山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250407323781639743.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "整地施肥与作垄",
+       "desc": "每亩施腐熟有机肥5000公斤、氮磷钾复合肥20—30公斤，深耕30—40厘米、细耙2次至土壤细匀不结块；作高垄，垄间距30—35厘米、垄高20厘米、垄宽20—25厘米，垄上铺两道滴灌带、双行种植〔依据：山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250407323781639743.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "other",
+       "title": "出苗期温度与揭膜",
+       "desc": "出苗前最适温度20—25℃；幼苗出土时及时去除地膜，防止徒长和烧苗；出苗前保持土壤湿润、勤划锄，齐苗后土壤见干见湿〔依据：山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250407323781639743.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "other",
+       "title": "间苗",
+       "desc": "条播的幼苗2—3片真叶时选晴好天气间苗，苗间距3—5厘米；4—5片叶时定苗，苗间距6—8厘米；点播的4—5片叶时选单株定苗〔依据：山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250407323781639743.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "other",
+       "title": "定苗后中耕培土",
+       "desc": "定苗后浅中耕，封垄前结合培土中耕2—3次，保持土壤疏松、促进肉质根膨大〔依据：山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250407323781639743.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "other",
+       "title": "温度管理",
+       "desc": "幼苗期及叶片生长盛期白天20—25℃、夜间15—18℃；肉质根膨大期适宜温度13—20℃；采用透光性好的薄膜并保持膜面清洁，白天揭开保温覆盖物、延长光照时间〔依据：山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250407323781639743.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 40,
+       "opType": "other",
+       "title": "二氧化碳施肥",
+       "desc": "定苗后开始施放CO2直到收获期结束，浓度保持600—700ppm；晴天上午气温达18℃时开始连续施放2小时，阴天和雨雪天不施〔依据：山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250407323781639743.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "fertilize",
+       "title": "前期控水与膨大期追肥",
+       "desc": "在播前浇透水的基础上前期控水；肉质根膨大期结合浇水追施氮磷钾复合肥，每次每亩10—15公斤，每10天一次；收获前15天停止浇水施肥〔依据：山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250407323781639743.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 75,
+       "opType": "pesticide",
+       "title": "病虫害防治",
+       "desc": "坚持农业防治、物理防治和生物防治为主，合理轮作、清洁田园；黄板诱杀蚜虫和粉虱，黑腐病、软腐病在发病初期及时用药并轮换，严格执行安全间隔期〔依据：山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250407323781639743.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 85,
+       "opType": "other",
+       "title": "叶面补肥与品质",
+       "desc": "膨大期叶面喷施0.3%磷酸二氢钾，每周一次连续2次；保持土壤湿润但不积水，雨后及时排水，防止劣根和烂根〔依据：山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250407323781639743.pdf",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 100,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "肉质根充分膨大、部分叶片开始发黄时适时收获；收获前15天停止浇水施肥，采收后按标准分级、建立生产档案〔依据：山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》〕",
+       "authority": {
+        "source": "山西省地方标准《日光温室早春茬胡萝卜高效固碳生产技术规程》",
+        "url": "https://scjgj.shanxi.gov.cn/gzzt/bzgl/dfbzcx/202504/P020250407323781639743.pdf",
+        "level": "provincial-official"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C053",
@@ -13082,7 +13614,141 @@
      "title": "成熟期采收",
      "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+     "sowMonths": [
+      12,
+      1
+     ],
+     "note": "按早春塑料大棚多层覆盖排期：12 月下旬至 1 月育苗、1 月下旬定植，株行距 25×25 厘米",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "sowing",
+       "title": "播种育苗",
+       "desc": "早春塑料大棚多层覆盖娃娃菜1月下旬定植，按苗龄倒推12月下旬至1月上旬育苗；选耐低温、抽薹晚的娃娃菜品种；采用工厂化穴盘育苗，种子质量符合GB 16715.5〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 1,
+       "opType": "other",
+       "title": "基质与播种",
+       "desc": "工厂化育苗，育苗技术及质量参照DB21/T 2657；包衣或丸粒化种子可直接播种；穴盘浇透底水后播种，覆基质0.5厘米左右，出苗前保湿保温〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 8,
+       "opType": "other",
+       "title": "出苗后管理",
+       "desc": "苗出齐后及时分苗并加强温湿度管理，既要防止冷害冻害，又要防止夜温过高造成秧苗徒长；这一时期昼夜温差保持10℃左右、床土温度不低于15℃〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 20,
+       "opType": "other",
+       "title": "定植前扣棚与施肥",
+       "desc": "定植前20—30天扣好大棚膜，做好内二膜、内三膜覆盖：内膜幅宽4—5米、厚0.014毫米以上，内三膜距地面约2米、内二膜距内三膜30厘米，接缝卷紧并用塑料夹夹严；定植前15天每亩撒施腐熟有机肥1500—2000公斤、平衡复合肥20—30公斤、微生物菌剂2.0—2.5公斤〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 28,
+       "opType": "other",
+       "title": "蘸盘与定植",
+       "desc": "定植前一天用含氨基酸或腐殖酸水溶肥50毫升加精甲霜灵·咯菌腈20毫升、噻虫嗪10毫升兑水15—25公斤蘸盘4—5秒；娃娃菜株行距25×25厘米，每亩定植4000—7000株；浇透定植水后插玻璃纤维杆或竹片扣小拱棚〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "other",
+       "title": "缓苗期覆盖管理",
+       "desc": "缓苗期小拱棚不放风以保温；定植20天后小拱棚开始白天放风；定植30天后内三膜、内二膜逐步放顶风；定植50天后白天棚温稳定25℃时大棚膜开始放风，并逐步撤去内三膜、内二膜〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "irrigation",
+       "title": "水肥一体化",
+       "desc": "采用滴灌或微喷浇水，每亩用水10—15立方米；定植后20—30天小拱棚放风后浇第一水，随水追施氮磷钾水溶复合肥10—15公斤（N:P:K=5:1:1）〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 65,
+       "opType": "fertilize",
+       "title": "结球期追肥",
+       "desc": "结球类叶菜结球初期随水追施氮磷钾水溶复合肥10—15公斤（N:P:K=5:1:1），结球中期增施钾肥10—15公斤；莲座后期喷磷酸二氢钾及含钙、硼叶面肥促进抱心、防干烧心〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 80,
+       "opType": "pesticide",
+       "title": "病虫害防控",
+       "desc": "早春多层覆盖叶菜主要病害霜霉病，主要虫害蚜虫、潜叶蝇；坚持预防为主，农业防治、物理防治、生物防治为主，化学防治为辅；通风口设防虫网、挂黄板诱杀，严格安全间隔期〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 95,
+       "opType": "irrigation",
+       "title": "采收前控水",
+       "desc": "采收前10天停止浇水，防止叶球含水过高、运输易损；根据包心程度分批采收，采收时保留少量外叶保护叶球〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      },
+      {
+       "dayOffset": 105,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "娃娃菜包心紧实后及时采收；早春多层覆盖茬口以 market 行情和商品性为准分批上市，避免留田过久导致抽薹或叶球开裂〔依据：河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》〕",
+       "authority": {
+        "source": "河北省地方标准《早春塑料大棚多层覆盖叶菜栽培技术规程》",
+        "url": "https://scjg.hebei.gov.cn/uploads/1/file/public/202407/20240702112606_kfnl0ufc00.doc",
+        "level": "provincial-official"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C123",

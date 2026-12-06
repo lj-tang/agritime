@@ -71,8 +71,11 @@ public class SowWindowHandler implements HttpHandler {
         ComputeStub.ModePlan plan = ComputeStub.modePlan(
                 protocolId != null ? protocolId : standard, mode);
         boolean protectedMode = com.cropcalendar.service.crop.Cultivation.isProtected(mode);
+        String zone = com.cropcalendar.service.crop.CultivationRegion.zoneOf(lat, lon);
+        List<Integer> effectiveMonths = plan == null ? List.of()
+                : com.cropcalendar.service.crop.CultivationRegion.monthsFor(plan.sowMonths(), zone);
         com.cropcalendar.service.crop.Cultivation.Window cw = protectedMode && plan != null
-                ? com.cropcalendar.service.crop.Cultivation.windowFor(plan.sowMonths(), today, plan.source())
+                ? com.cropcalendar.service.crop.Cultivation.windowFor(effectiveMonths, today, plan.source())
                 : null;
 
         PlantingWindow.Window win = PlantingWindow.of(props, lat, lon, today);
@@ -118,7 +121,10 @@ public class SowWindowHandler implements HttpHandler {
                             ? ("温室".equals(label) ? "定植" : "定植/播种") : "播种"),
                     "groupLabel", Json.str(label + "茬口"),
                     "precision", Json.str("researched"),
-                    "region", Json.str(label),
+                    // region 是真实农业大区；棚型标签放在 groupLabel，不再混为一谈
+                    "region", Json.str(zone),
+                    "regionBasis", Json.str(com.cropcalendar.service.crop.CultivationRegion.basis(zone)),
+                    "regionNote", Json.str(com.cropcalendar.service.crop.CultivationRegion.note(zone, plan.sowMonths())),
                     "suitable", "true",
                     "fallbackDate", "null",
                     "basis", Json.str(plan.source()));
@@ -165,6 +171,11 @@ public class SowWindowHandler implements HttpHandler {
                 "label", Json.str(plan != null && plan.label() != null && !plan.label().isBlank()
                         ? plan.label() : Cultivation.label(mode)),
                 "source", Json.str(!protectedMode ? "open-field" : (cw != null ? "official" : "fallback")),
+                "zone", Json.str(zone),
+                "regionBasis", Json.str(com.cropcalendar.service.crop.CultivationRegion.basis(zone)),
+                "regionNote", Json.str(protectedMode
+                        ? com.cropcalendar.service.crop.CultivationRegion.note(zone, plan == null ? List.of() : plan.sowMonths())
+                        : "露地窗口已按农业大区分别计算"),
                 "note", Json.str(cw != null
                         ? (plan.note() == null || plan.note().isBlank()
                             ? "按" + Cultivation.label(mode) + "专用茬口推荐播期，棚内温度与湿度按棚型把握"

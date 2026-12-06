@@ -220,7 +220,8 @@ public class SowCheckHandler implements HttpHandler {
             // 否则会出现"系统推荐的日期，自己校验不通过"这种自相矛盾。
             boolean modeSeason = protectedMode && modePlan != null && !modePlan.sowMonths().isEmpty();
             Set<Integer> months = modeSeason
-                    ? new java.util.LinkedHashSet<>(modePlan.sowMonths())
+                    ? new java.util.LinkedHashSet<>(com.cropcalendar.service.crop.CultivationRegion.monthsFor(
+                            modePlan.sowMonths(), region))
                     : PlantingWindow.monthsFor(props, lat, lon);
             if (modeSeason && !months.contains(sow.getMonthValue())) {
                 // 棚内可以人为造温，播期本就可跨季；只说"与棚内常规茬口不同"，不判死
@@ -365,7 +366,8 @@ public class SowCheckHandler implements HttpHandler {
         String seasonSuggested = null;
         // 建议日期也要跟着栽培方式走：大棚的"下一個合适日子"不该是露地窗口
         Set<Integer> months = protectedMode && modePlan != null && !modePlan.sowMonths().isEmpty()
-                ? new java.util.LinkedHashSet<>(modePlan.sowMonths())
+                ? new java.util.LinkedHashSet<>(com.cropcalendar.service.crop.CultivationRegion.monthsFor(
+                        modePlan.sowMonths(), region))
                 : PlantingWindow.monthsFor(props, lat, lon);
         if (sow != null && !months.isEmpty() && !months.contains(sow.getMonthValue())) {
             seasonSuggested = nearestSowDate(sow, months, today).toString();
@@ -389,7 +391,12 @@ public class SowCheckHandler implements HttpHandler {
                         "mode", Json.str(mode),
                         "label", Json.str(modeLabel),
                         "source", Json.str(!protectedMode ? "open-field"
-                                : (modeOfficial ? "official" : "fallback"))),
+                                : (modeOfficial ? "official" : "fallback")),
+                        "zone", Json.str(region),
+                        "regionBasis", Json.str(com.cropcalendar.service.crop.CultivationRegion.basis(region)),
+                        "regionNote", Json.str(!protectedMode ? "露地窗口已按农业大区分别计算"
+                                : com.cropcalendar.service.crop.CultivationRegion.note(region,
+                                        modePlan == null ? List.of() : modePlan.sowMonths()))),
                 "suggestedSowDate", Json.str(suggested),
                 "items", Json.arr(js)));
     }

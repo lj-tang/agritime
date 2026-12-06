@@ -876,7 +876,9 @@
         var bits = [];
         var cult = info && info.cultivation;
         if (cult && cult.mode && cult.mode !== 'open') {
-          bits.push((cult.label || (cult.mode === 'facility' ? '温室' : '大棚')) + '茬口'
+          bits.push((cult.zone ? cult.zone + '·' : '')
+            + (cult.label || (cult.mode === 'facility' ? '温室' : '大棚')) + '茬口'
+            + (cult.regionBasis === 'regional-estimate' ? '（大区经验修正）' : '')
             + (cult.source === 'fallback' ? '（无专用参数，按露地推算）' : ''));
         }
         if (window.__geoUnresolved) bits.push('地点未解析，按默认地点估算');

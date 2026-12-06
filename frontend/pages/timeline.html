@@ -1076,10 +1076,13 @@
               cvEl.textContent = '露地规程：按露地栽培排期';
               cvEl.className = 'cultivation-hint is-open';
             } else if (cv.source === 'official') {
-              cvEl.textContent = label + '规程：' + (cv.note || '按' + label + '专用参数排期');
+              var zone = cv.zone ? cv.zone + '·' : '';
+              var estimate = cv.regionBasis === 'regional-estimate' ? '（大区经验修正，非当地规程）' : '';
+              cvEl.textContent = zone + label + '规程' + estimate + '：'
+                + (cv.regionNote || cv.note || '按' + label + '专用参数排期');
               cvEl.className = 'cultivation-hint is-protected';
             } else {
-              cvEl.textContent = label + '地块 · 暂无专用参数，以下按露地规程排期；'
+              cvEl.textContent = (cv.zone ? cv.zone + '·' : '') + label + '地块 · 暂无专用参数，以下按露地规程排期；'
                 + '棚内温度、湿度与放风需按棚型另行把握';
               cvEl.className = 'cultivation-hint is-fallback';
             }

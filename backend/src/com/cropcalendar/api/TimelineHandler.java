@@ -153,6 +153,7 @@ public class TimelineHandler implements HttpHandler {
         String protocolIdEarly = CropRegistry.protocolIdOf(standardNameEarly);
         String buildCropIdEarly = protocolIdEarly != null ? protocolIdEarly : standardNameEarly;
         ComputeStub.ModePlan modePlan = ComputeStub.modePlan(buildCropIdEarly, mode);
+        String zone = com.cropcalendar.service.crop.CultivationRegion.zoneOf(lat, lon);
 
         // 播期可省略：用户只给作物和地点时，按适宜播期窗口自动取推荐日。
         // 前端新流程已经不传日期，老调用方仍可显式指定。
@@ -165,7 +166,8 @@ public class TimelineHandler implements HttpHandler {
             com.cropcalendar.service.crop.Cultivation.Window cw =
                     com.cropcalendar.service.crop.Cultivation.isProtected(mode) && modePlan != null
                             ? com.cropcalendar.service.crop.Cultivation.windowFor(
-                                    modePlan.sowMonths(), AppTime.today(), modePlan.source())
+                                    com.cropcalendar.service.crop.CultivationRegion.monthsFor(
+                                            modePlan.sowMonths(), zone), AppTime.today(), modePlan.source())
                             : null;
             if (cw != null && cw.recommendedDate() != null) {
                 sowDate = cw.recommendedDate();
@@ -467,6 +469,14 @@ public class TimelineHandler implements HttpHandler {
                         "mode", Json.str(r.mode()),
                         "label", Json.str(r.modeLabel()),
                         "source", Json.str(r.modeSource()),
+                        "zone", Json.str(com.cropcalendar.service.crop.CultivationRegion.zoneOf(lat, lon)),
+                        "regionBasis", Json.str(com.cropcalendar.service.crop.CultivationRegion.basis(
+                                com.cropcalendar.service.crop.CultivationRegion.zoneOf(lat, lon))),
+                        "regionNote", Json.str(!com.cropcalendar.service.crop.Cultivation.isProtected(mode)
+                                ? "露地窗口已按农业大区分别计算"
+                                : com.cropcalendar.service.crop.CultivationRegion.note(
+                                        com.cropcalendar.service.crop.CultivationRegion.zoneOf(lat, lon),
+                                        modePlan == null ? List.of() : modePlan.sowMonths())),
                         "note", r.modeNote() != null ? Json.str(r.modeNote()) : "null",
                         "sowMonths", Json.arr(modePlan == null ? List.of()
                                 : modePlan.sowMonths().stream().map(String::valueOf).toList())),
@@ -488,15 +498,19 @@ public class TimelineHandler implements HttpHandler {
         // 两者本来就不是一回事：温室番茄秋冬茬 8—9 月育苗，露地窗口是 3—4 月。
         boolean protectedMode = com.cropcalendar.service.crop.Cultivation.isProtected(mode);
         if (protectedMode && plan != null && plan.sowMonths() != null && !plan.sowMonths().isEmpty()) {
-            List<Integer> months = plan.sowMonths();
+            String zone = com.cropcalendar.service.crop.CultivationRegion.zoneOf(lat, lon);
+            List<Integer> months = com.cropcalendar.service.crop.CultivationRegion.monthsFor(plan.sowMonths(), zone);
             String label = plan.label() == null || plan.label().isBlank()
                     ? com.cropcalendar.service.crop.Cultivation.label(mode) : plan.label();
             boolean inWindow = months.contains(sowDate.getMonthValue());
-            String copy = "按" + label + "常规茬口（" + monthRange(months) + "），你填的 "
+            String copy = "按" + zone + "·" + label + "茬口（" + monthRange(months) + "），你填的 "
                     + sowDate.getMonthValue() + " 月" + (inWindow ? "在其内。" : "不在窗口内，仍会按你填的日期生成。")
+                    + "〔" + com.cropcalendar.service.crop.CultivationRegion.basis(zone) + "〕"
                     + (plan.source() != null && !plan.source().isBlank() ? "〔依据：" + plan.source() + "〕" : "");
             return Json.obj(
-                    "region", Json.str(label),
+                    "region", Json.str(zone),
+                    "regionBasis", Json.str(com.cropcalendar.service.crop.CultivationRegion.basis(zone)),
+                    "regionNote", Json.str(com.cropcalendar.service.crop.CultivationRegion.note(zone, plan.sowMonths())),
                     "months", Json.arr(months.stream().map(String::valueOf).toList()),
                     "inWindow", String.valueOf(inWindow),
                     "precision", Json.str("researched"),

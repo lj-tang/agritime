@@ -71,22 +71,42 @@ public final class Cultivation {
         Set<Integer> uniq = new TreeSet<>(months);
         List<Integer> ordered = new ArrayList<>(uniq);
 
+        boolean wrap = isWrap(ordered);
         YearMonth firstMonth = null;
         YearMonth lastMonth = null;
         LocalDate start = null;
         LocalDate end = null;
-        // 从今年往后找第一个还有效的窗口；整段都已过去就顺延到明年
-        for (int y = today.getYear(); y <= today.getYear() + 1; y++) {
-            YearMonth fm = YearMonth.of(y, ordered.get(0));
-            YearMonth lm = YearMonth.of(y, ordered.get(ordered.size() - 1));
-            LocalDate s = fm.atDay(1);
-            LocalDate e = lm.atEndOfMonth();
-            if (e.isBefore(today)) continue;
-            firstMonth = fm;
-            lastMonth = lm;
-            start = s.isBefore(today) ? today : s;
-            end = e;
-            break;
+        // 跨年的茬口（12—1 月）不能折成 1—12 月：起点是上一年的 12 月，
+        // 终点是下一年的 1 月。否则「1—12 月」会把整年都说成播种窗口。
+        if (wrap) {
+            int first = ordered.get(0);
+            int last = ordered.get(ordered.size() - 1);
+            for (int y = today.getYear() - 1; y <= today.getYear() + 1; y++) {
+                YearMonth lm = YearMonth.of(y, last);
+                YearMonth fm = YearMonth.of(y + 1, first);
+                LocalDate s = lm.atDay(1);
+                LocalDate e = fm.atEndOfMonth();
+                if (e.isBefore(today)) continue;
+                firstMonth = lm;
+                lastMonth = fm;
+                start = s.isBefore(today) ? today : s;
+                end = e;
+                break;
+            }
+        } else {
+            // 从今年往后找第一个还有效的窗口；整段都已过去就顺延到明年
+            for (int y = today.getYear(); y <= today.getYear() + 1; y++) {
+                YearMonth fm = YearMonth.of(y, ordered.get(0));
+                YearMonth lm = YearMonth.of(y, ordered.get(ordered.size() - 1));
+                LocalDate s = fm.atDay(1);
+                LocalDate e = lm.atEndOfMonth();
+                if (e.isBefore(today)) continue;
+                firstMonth = fm;
+                lastMonth = lm;
+                start = s.isBefore(today) ? today : s;
+                end = e;
+                break;
+            }
         }
         if (start == null || firstMonth == null || lastMonth == null) return null;
 
@@ -100,11 +120,23 @@ public final class Cultivation {
                 start.toString(), end.toString(), rec.toString(), end.toString(), days, basis);
     }
 
+    /** 跨年茬口：含 12 月与年初月份，且不是 1—12 全月。 */
+    public static boolean isWrap(List<Integer> months) {
+        if (months == null || months.size() < 2) return false;
+        List<Integer> sorted = new ArrayList<>(new TreeSet<>(months));
+        return sorted.get(0) <= 2 && sorted.get(sorted.size() - 1) >= 12 && sorted.size() < 12;
+    }
+
     /** 把月份写成"8—9 月""3—4、6—7 月"，与 PlantingWindow 的中文习惯一致。 */
     public static String monthsText(List<Integer> months) {
         if (months == null || months.isEmpty()) return "";
         List<Integer> sorted = new ArrayList<>(new LinkedHashSet<>(months));
         sorted.sort(Integer::compareTo);
+        if (isWrap(sorted)) {
+            int last = sorted.get(sorted.size() - 1);
+            int first = sorted.get(0);
+            return last + "—" + first + " 月";
+        }
         StringBuilder sb = new StringBuilder();
         int i = 0;
         while (i < sorted.size()) {
