@@ -201,6 +201,28 @@ test('数据一致性：400 作物显示名统一，旧产地/茬口示例保留
   assert.ok(garlic.nameAliases.includes('山东金乡大蒜'), '金乡产地示例应保留在别名里');
 });
 
+test('品种画像：58 作物有亚种/类型与诚实置信度，不拆规程', () => {
+  const p = JSON.parse(read(path.resolve(__dirname, '..', '..', 'backend', 'crop-protocols.json')));
+  const v = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'variety-profiles.json')));
+  const profiles = v.profiles || {};
+  assert.equal(Object.keys(profiles).length, 58, '应为已补强的 58 作物建立品种画像');
+  Object.keys(profiles).forEach((id) => {
+    const x = profiles[id];
+    assert.ok(x.name && x.level && Array.isArray(x.types), id + ' 品种画像结构不完整');
+    assert.ok(['high', 'medium', 'low', 'unknown'].includes(x.confidence), id + ' 置信度非法');
+    assert.ok(x.note && x.note.length > 10, id + ' 应诚实说明口径');
+  });
+  assert.equal(profiles.rice.level, 'subspecies', '水稻应标到亚种级');
+  assert.ok(profiles.rice.types.includes('籼稻') && profiles.rice.types.includes('粳稻'), '水稻应区分籼/粳');
+  assert.equal(profiles.C207.confidence, 'unknown', '苦参查不到品种级资料应标 unknown');
+  const byId = {};
+  p.crops.forEach((c) => { byId[c.cropId] = c; });
+  Object.keys(profiles).forEach((id) => {
+    assert.ok(byId[id] && byId[id].varietyProfile, id + ' 规程库应带 varietyProfile');
+    assert.equal(byId[id].varietyProfile.scope, 'crop-level', id + ' 不应拆 cropId');
+  });
+});
+
 test('农艺判断：精确播期 + 霜期/越冬拦截，不排出冬天里的夏天作物', () => {
   const props = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'properties.json')));
   const want = {
