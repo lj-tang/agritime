@@ -10132,7 +10132,229 @@
      "title": "成熟期采收",
      "desc": "分批采收"
     }
-   ]
+   ],
+   "modes": {
+    "facility": {
+     "label": "温室",
+     "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+     "sowMonths": [
+      4,
+      5
+     ],
+     "note": "茭白为水生蔬菜，此套按保护地/大棚浅水管理登记，核心是水层动态与孕茭控温",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "other",
+       "title": "选地整地",
+       "desc": "选水源充足、保水保肥粘壤土，深耕20—25厘米，田面平整，四周筑埂防渗漏〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 2,
+       "opType": "fertilize",
+       "title": "基肥",
+       "desc": "亩施腐熟有机肥2000—3000公斤作基肥；保持浅水层3—5厘米〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 4,
+       "opType": "other",
+       "title": "土壤调酸",
+       "desc": "酸性土壤每亩撒生石灰50—75公斤，调pH至6.0—7.0〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 12,
+       "opType": "other",
+       "title": "定植时期",
+       "desc": "春季4月中下旬至5月上旬定植，气温稳定15℃以上，选健壮双季茭种苗〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "other",
+       "title": "定植密度",
+       "desc": "行距1.0—1.2米、株距0.5—0.6米，每亩1000—1200穴，每穴3—4株〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 18,
+       "opType": "other",
+       "title": "定植深度",
+       "desc": "根茎入土3—5厘米，过深影响分蘖，过浅易倒伏〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "irrigation",
+       "title": "返青水层",
+       "desc": "定植期保持3—5厘米浅水，促返青〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 45,
+       "opType": "irrigation",
+       "title": "分蘖期水层",
+       "desc": "分蘖期加深至10—15厘米，控制无效分蘖〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "fertilize",
+       "title": "分蘖肥",
+       "desc": "分蘖初期亩施尿素10—15公斤〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 70,
+       "opType": "other",
+       "title": "中耕除草",
+       "desc": "中耕除草2—3次，及时拔除杂草〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 85,
+       "opType": "other",
+       "title": "老叶清理",
+       "desc": "割除枯黄老叶改善通风透光，每株保留绿叶6—8片〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 95,
+       "opType": "irrigation",
+       "title": "孕茭期水层",
+       "desc": "孕茭期保持15—20厘米深水层，降低土温促进肉质茎膨大，温度控制在15—25℃〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 105,
+       "opType": "fertilize",
+       "title": "孕茭肥",
+       "desc": "孕茭期亩施复合肥（15-15-15）25—30公斤加氯化钾10公斤；追肥先排水，施肥后2天再灌水〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 125,
+       "opType": "fertilize",
+       "title": "高温叶面肥",
+       "desc": "7—8月高温期叶面喷0.2%磷酸二氢钾+0.1%硼砂，每10天一次连喷2次〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 145,
+       "opType": "pesticide",
+       "title": "病害防治",
+       "desc": "胡麻斑病用50%多菌灵800倍液，锈病用15%三唑酮1000倍液〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 165,
+       "opType": "pesticide",
+       "title": "虫害防治",
+       "desc": "二化螟卵孵化高峰用20%氯虫苯甲酰胺3000倍液灌心叶，安全间隔期15天以上〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 180,
+       "opType": "irrigation",
+       "title": "采收前排水",
+       "desc": "采收前7天排浅水至5厘米，便于采挖〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 190,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "单季茭9—10月，双季茭夏茭5—6月、秋茭10—11月；心叶短缩、叶鞘抱合处微露白时采收，基部割取留茬2—3厘米，每3—5天一次持续20—30天〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 215,
+       "opType": "other",
+       "title": "产量目标",
+       "desc": "按本套管理，亩产鲜茭可达2000—2500公斤〔依据：惠农网农技学堂《茭白高产秘籍》(2026-05-08)〕",
+       "authority": {
+        "source": "惠农网农技学堂《茭白高产秘籍》(2026-05-08)",
+        "url": "https://www.cnhnb.com/xt/article-129291.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C055",
@@ -10195,7 +10417,218 @@
      "title": "成熟期采收",
      "desc": "播后约120天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)；惠农网农技学堂《芋头种植技术》(2017-01-17)；惠农网农技学堂《芋头的种植方法与管理》(2023-09-28)",
+     "sowMonths": [
+      3,
+      4
+     ],
+     "note": "芋头大棚/地膜早春栽培；播前催芽，行距80—100厘米或大小行配置",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "other",
+       "title": "选地整地",
+       "desc": "选肥沃、疏松、排水良好、土层深厚富含有机质地块，播种前深耕25—30厘米改善透气性〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "other",
+       "title": "种芋选择",
+       "desc": "选无病虫害、无损伤、大小适中种芋，一般50克左右，顶芽健壮、球茎充实〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 10,
+       "opType": "other",
+       "title": "晒种",
+       "desc": "播前15—20天将种芋晾晒1—2天，促进伤口愈合、减少病害〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "sowing",
+       "title": "催芽",
+       "desc": "种芋密排催芽畦，覆盖湿沙或湿布，保持18—20℃，15—20天后芽长1厘米左右播种〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 20,
+       "opType": "sowing",
+       "title": "播种期",
+       "desc": "气温稳定10℃以上时播种，一般3—4月；地膜覆盖可适当提前〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 25,
+       "opType": "other",
+       "title": "播种规格",
+       "desc": "行距80—100厘米、株距30—40厘米开沟，沟深约10厘米；种芋芽眼朝上，覆土4—6厘米〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 28,
+       "opType": "other",
+       "title": "大小行配置",
+       "desc": "也可大小行栽培：株距27—33厘米、大行60厘米、小行30厘米〔依据：惠农网农技学堂《芋头种植技术》(2017-01-17)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头种植技术》(2017-01-17)",
+        "url": "https://www.cnhnb.com/xt/article-585.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 30,
+       "opType": "other",
+       "title": "沟内处理",
+       "desc": "种植沟灌水造墒，水渗后按三角错位摆种芋，种芋间施适量化肥并用含辛硫磷熟大豆15—20粒防地下害虫〔依据：惠农网农技学堂《芋头种植技术》(2017-01-17)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头种植技术》(2017-01-17)",
+        "url": "https://www.cnhnb.com/xt/article-585.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "fertilize",
+       "title": "基肥",
+       "desc": "施足基肥，以有机肥为主，结合深耕施入土壤〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 40,
+       "opType": "other",
+       "title": "覆膜",
+       "desc": "播种后覆盖地膜保湿增温，促进种芋发芽〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 55,
+       "opType": "irrigation",
+       "title": "出苗期控水",
+       "desc": "出苗期切忌浇水过多，以免影响发根和出苗〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 75,
+       "opType": "irrigation",
+       "title": "中后期水分",
+       "desc": "芋头喜水怕旱，中后期气温高、生长量大，保持土壤湿润；灌水宜早晚进行，避免中午浇水〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 95,
+       "opType": "fertilize",
+       "title": "幼苗期追肥",
+       "desc": "幼苗期追施少量氮肥促进植株生长〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 115,
+       "opType": "fertilize",
+       "title": "发棵与膨大期追肥",
+       "desc": "发棵期和球茎膨大期追施磷钾肥，过磷酸钙20—30公斤/亩、硫酸钾10—15公斤/亩，促进球茎膨大〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 130,
+       "opType": "fertilize",
+       "title": "追肥方法",
+       "desc": "追肥结合浇水进行，避免肥料烧伤根系〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 150,
+       "opType": "irrigation",
+       "title": "采收前停水",
+       "desc": "采收前10天左右停止灌水，以利贮藏〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 165,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "秋季叶片枯黄、地上部倒伏时采收，此时块茎充分膨大、品质最佳〔依据：惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的栽培种植技术》(2025-03-26)",
+        "url": "https://m.cnhnb.com/xt/article-127838.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 175,
+       "opType": "other",
+       "title": "产量目标",
+       "desc": "按株距33—40厘米、每亩4500—5000株配置，秋季收获〔依据：惠农网农技学堂《芋头的种植方法与管理》(2023-09-28)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芋头的种植方法与管理》(2023-09-28)",
+        "url": "https://www.cnhnb.com/xt/article-122411.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C056",
@@ -16780,7 +17213,197 @@
      "title": "成熟期采收",
      "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "facility": {
+     "label": "温室",
+     "source": "《香椿大棚种植技术》(2021-03-08)",
+     "sowMonths": [
+      5,
+      6,
+      11
+     ],
+     "note": "大棚香椿：5—6月播种育苗，11月初移栽定植，元旦至春节前后采收嫩芽",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "other",
+       "title": "种子选择",
+       "desc": "选颜色红黄、颗粒饱满、无病虫害、无霉变、发芽率高的优良品种〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 3,
+       "opType": "other",
+       "title": "苗地选择",
+       "desc": "育苗地选土壤肥沃疏松、耕层深厚、排灌方便、背风向阳、光照充足的沙质土壤〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 5,
+       "opType": "other",
+       "title": "种子消毒催芽",
+       "desc": "种子晒干去翅膜，5%甲醛溶液浸泡1—2小时，温水冲洗后湿布包好置25℃保温箱1—2天催芽〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 10,
+       "opType": "fertilize",
+       "title": "苗床整地",
+       "desc": "深耕25—35厘米；亩施腐熟农家肥1500—2000公斤、尿素或三元复合肥15—20公斤，耙细整平，浇透水后浅锄防板结〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 15,
+       "opType": "sowing",
+       "title": "播种",
+       "desc": "5—6月播种，行距25—30厘米、沟深3—5厘米开沟，种子均匀撒入，浇足底水，覆土0.3—0.5厘米压实〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 20,
+       "opType": "other",
+       "title": "出苗管理",
+       "desc": "播后5—7天出芽，按时浇水及中耕松土〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "other",
+       "title": "壮苗移栽",
+       "desc": "香椿苗有5片真叶时可移栽定植〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 40,
+       "opType": "other",
+       "title": "定植整地",
+       "desc": "11月初定植；深耕30—40厘米，亩施农家肥2000—3000公斤、二铵80—100公斤，耙细耧平后起畦，畦宽1—1.2米、埂宽40厘米〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 45,
+       "opType": "other",
+       "title": "定植密度",
+       "desc": "香椿苗带土按行距25—35厘米栽入种植穴，栽后浇透定根水〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "other",
+       "title": "缓苗期",
+       "desc": "定植后10—12天为缓苗期，温度不宜过高，保持空气和土壤湿度，定期喷水保成活〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 60,
+       "opType": "other",
+       "title": "棚温管理",
+       "desc": "白天16—25℃、夜间12—18℃，避免逆温差；高于30℃扒膜缝通风1—2小时，夜温低加盖草苫棉被〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 70,
+       "opType": "irrigation",
+       "title": "湿度管理",
+       "desc": "移栽后空气湿度保持70%以上，及时灌溉；长期积水及时清沟排水，过湿扒膜缝通风〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 80,
+       "opType": "other",
+       "title": "光照管理",
+       "desc": "保证白天足够光照，但避免长期强光直射导致叶芽失水萎蔫或日灼〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 100,
+       "opType": "other",
+       "title": "打顶促分枝",
+       "desc": "第一茬采摘前不打顶；第一茬采摘后在距地面40—50厘米处摘顶并喷15%多效唑，促分枝增产〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 120,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "嫩芽长15—18厘米、叶柄未木质化时采收；晴天中午用刀片削下，避免手掰伤枝〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 130,
+       "opType": "fertilize",
+       "title": "采后管理",
+       "desc": "每次采摘后及时追肥浇水并打顶打杈，促侧芽隐芽发生，约10—15天后可采下一茬〔依据：《香椿大棚种植技术》(2021-03-08)〕",
+       "authority": {
+        "source": "《香椿大棚种植技术》(2021-03-08)",
+        "url": "http://baijiahao.baidu.com/s?id=1693634028548142215&wfr=spider&for=pc",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C132",
@@ -25474,7 +26097,209 @@
      "title": "成熟期采收",
      "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
-   ]
+   ],
+   "modes": {
+    "greenhouse": {
+     "label": "大棚",
+     "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+     "sowMonths": [
+      2,
+      3,
+      8,
+      9
+     ],
+     "note": "大棚芦笋高效种植；早春育苗盖膜、夏秋育苗遮阳，定植后多年生管理",
+     "nodes": [
+      {
+       "dayOffset": 0,
+       "opType": "other",
+       "title": "品种选择",
+       "desc": "选高产、优质、抗病性强、生长快的杂交种，如绿塔、紫色激情〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 2,
+       "opType": "other",
+       "title": "温汤浸种",
+       "desc": "芦笋种子55℃温水浸15—20分钟，捞出搓洗去除表面蜡质〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 4,
+       "opType": "other",
+       "title": "清水浸种",
+       "desc": "常温下清水浸泡72小时（夏秋48小时），每天早晚换水2次〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 7,
+       "opType": "sowing",
+       "title": "催芽播种",
+       "desc": "浸后沥干，多层湿纱布包裹置30℃恒温箱催芽，每天冲洗2次防闷种，部分露白即可播种〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 10,
+       "opType": "sowing",
+       "title": "基质育苗",
+       "desc": "8厘米×8厘米营养钵，草炭∶蛭石=2∶1，每立方米基质拌三元复合肥0.625公斤和多菌灵100克；每钵1粒，覆基质0.5—1.0厘米〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 20,
+       "opType": "other",
+       "title": "苗期温湿度",
+       "desc": "出苗50%揭除覆盖物；棚室温度保持23℃左右；浇水见干见湿。早春盖膜、夏秋遮遮阳网〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 35,
+       "opType": "pesticide",
+       "title": "定植前消毒",
+       "desc": "清理大棚，用辛硫磷喷地面及四周，再用百菌清和异丙威烟剂熏蒸〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 40,
+       "opType": "fertilize",
+       "title": "整地施肥",
+       "desc": "结合施肥深翻平整，亩施优质腐熟有机肥3000—5000公斤、三元复合肥30—50公斤；每棚4畦，畦宽约1米、高25厘米、沟宽50厘米〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 50,
+       "opType": "other",
+       "title": "定植",
+       "desc": "选长势一致苗，株行距40厘米×150厘米；深栽10—15厘米，地下茎鳞芽群方向与定植沟一致〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 65,
+       "opType": "irrigation",
+       "title": "缓苗与浇水",
+       "desc": "定植缓苗后及时浇水，渗下后覆土；夏秋确保水分，冬季封冻前浇越冬水；浇水不过勤过多防烂根〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 80,
+       "opType": "fertilize",
+       "title": "定植初期追肥",
+       "desc": "中耕除草后和新茎抽生前各施1次，以腐熟有机肥最好；或亩施三元复合肥5公斤，多施草木灰等高钾肥〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 110,
+       "opType": "other",
+       "title": "中耕培土",
+       "desc": "春季气温回升后中耕松土，夏季灌水后中耕除草；随生长分次培土，保持鳞芽盘离土面5—8厘米〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 150,
+       "opType": "other",
+       "title": "植株调整",
+       "desc": "春季采笋旺季后每株留2条母茎，母茎长至1米左右打顶；秋后割除衰老株并清理出田〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 180,
+       "opType": "other",
+       "title": "环境调控",
+       "desc": "春秋上午棚温23℃时透棚，下午低于19℃关风口；夏季侧通风口长期最大〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 210,
+       "opType": "pesticide",
+       "title": "病虫害防治",
+       "desc": "通风口设防虫网并挂黄蓝板；夜蛾用2.5%溴氰菊酯2000倍，蚜虫蓟马用10%吡虫啉2000倍；锈病敌力脱2000倍、茎枯病异菌脲1500倍、褐斑病多菌灵磺酸盐600倍，交替用药〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 240,
+       "opType": "harvest",
+       "title": "采收",
+       "desc": "笋尖不开散、长18—20厘米为采收标准；25℃以下每天早或晚采1次，25℃以上早晚各1次〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      },
+      {
+       "dayOffset": 250,
+       "opType": "other",
+       "title": "分级包装",
+       "desc": "分级捆扎，根部切齐，弯曲笋尖理向中部，切口上2厘米处胶带捆扎，每捆1公斤〔依据：惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)〕",
+       "authority": {
+        "source": "惠农网农技学堂《芦笋大棚高效种植技术》(2021-09-14)",
+        "url": "https://www.cnhnb.com/xt/article-43724.html",
+        "level": "industry-media"
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "cropId": "C270",

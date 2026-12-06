@@ -352,6 +352,27 @@ public class CultivationModeTest {
         ok(ComputeStub.modePlan("C114", Cultivation.FACILITY).sowMonths().contains(9),
                 "芥蓝保护地秋茬应含 9 月");
 
+        // ---- 5g6. 第十一批：芦笋/茭白/香椿/芋头，详细节点 >=15 ----
+        String[][] batch11 = {{"C269", "芦笋", "greenhouse", "2"},
+                {"C054", "茭白", "facility", "4"},
+                {"C131", "香椿", "facility", "11"},
+                {"C055", "芋头", "greenhouse", "3"}};
+        for (String[] row : batch11) {
+            List<RawNode> ns = ComputeStub.protocolNodes(row[0], row[2]);
+            ok(ns != null && ns.size() >= 15, row[1] + " 应有不少于 15 节点的详细规程");
+            ok(!ns.isEmpty() && ns.get(0).desc().contains("〔依据："), row[1] + " 节点应带依据");
+            ok(ComputeStub.modePlan(row[0], row[2]).sowMonths()
+                    .contains(Integer.parseInt(row[3])), row[1] + " 茬口月份应含 " + row[3]);
+        }
+        ok(ComputeStub.modePlan("C269", Cultivation.FACILITY) == null,
+                "芦笋未登记温室规程时应返回 null");
+        ok(ComputeStub.modePlan("C054", Cultivation.GREENHOUSE) == null,
+                "茭白未登记大棚规程时应返回 null");
+        ok(ComputeStub.modePlan("C131", Cultivation.GREENHOUSE) == null,
+                "香椿未登记大棚规程时应返回 null");
+        ok(ComputeStub.modePlan("C055", Cultivation.FACILITY) == null,
+                "芋头未登记温室规程时应返回 null");
+
         // ---- 5f. 全表规程详细度：每套棚型节点 >=10、有出处、dayOffset 严格递增 ----
         int sets = 0;
         for (ComputeStub.ProtocolMeta meta : ComputeStub.protocolMetas()) {
@@ -369,7 +390,7 @@ public class CultivationModeTest {
                         meta.name() + "/" + mode + " 每个节点都应带依据");
             }
         }
-        ok(sets >= 62, "至少应有 62 套棚型节点集（实际 " + sets + "）");
+        ok(sets >= 66, "至少应有 66 套棚型节点集（实际 " + sets + "）");
 
         // ---- 6. 水稻大棚育秧：继承露地本田管理，只改育秧阶段 ----
         List<RawNode> riceGh = ComputeStub.buildNodes("rice", "2026-04-10", 45.0, Cultivation.GREENHOUSE);
