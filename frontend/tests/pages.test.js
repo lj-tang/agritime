@@ -201,11 +201,15 @@ test('数据一致性：400 作物显示名统一，旧产地/茬口示例保留
   assert.ok(garlic.nameAliases.includes('山东金乡大蒜'), '金乡产地示例应保留在别名里');
 });
 
-test('品种画像：62 作物有亚种/类型与诚实置信度，不拆规程', () => {
+test('全量覆盖：400 作物均有档案节点与诚实品种画像', () => {
   const p = JSON.parse(read(path.resolve(__dirname, '..', '..', 'backend', 'crop-protocols.json')));
   const v = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'variety-profiles.json')));
   const profiles = v.profiles || {};
-  assert.equal(Object.keys(profiles).length, 62, '应为已补强的 62 作物建立品种画像');
+  assert.equal(Object.keys(profiles).length, 400, '应为全部 400 作物建立品种画像');
+  p.crops.forEach((c) => {
+    assert.ok((c.nodes || []).some((n) => (n.desc || '').includes('〔依据：')),
+      c.cropId + ' 应至少有一个带依据的档案节点');
+  });
   Object.keys(profiles).forEach((id) => {
     const x = profiles[id];
     assert.ok(x.name && x.level && Array.isArray(x.types), id + ' 品种画像结构不完整');

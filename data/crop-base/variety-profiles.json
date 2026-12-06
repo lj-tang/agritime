@@ -1,8 +1,8 @@
 {
  "version": "1.0",
- "generatedAt": "2026-12-06T18:13:39+08:00",
+ "generatedAt": "2026-12-06T18:20:58+08:00",
  "source": "农业农村部品种目录 + 权威科研机构资料 + 行业通用分类（逐条标置信度）",
- "note": "以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。",
+ "note": "全部 400 作物均有画像；有权威来源的细化，无来源的标 unknown 并沿用大类规程。",
  "sourceRegistry": {
   "moa2025": {
    "source": "农业农村部《国家农作物优良品种推广目录（2025年）》",
@@ -1671,6 +1671,5482 @@
     }
    ],
    "note": "未找到可引用的国家级菜豆目录；沿用菜豆大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
+  },
+  "dry_garlic": {
+   "name": "大蒜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "eggplant": {
+   "name": "茄子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C018": {
+   "name": "桑",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C019": {
+   "name": "苎麻",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C020": {
+   "name": "亚麻",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C022": {
+   "name": "小白菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C023": {
+   "name": "菠菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C025": {
+   "name": "生菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C028": {
+   "name": "蒜苗",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C030": {
+   "name": "西兰花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C035": {
+   "name": "冬瓜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C036": {
+   "name": "南瓜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C037": {
+   "name": "丝瓜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C038": {
+   "name": "苦瓜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C039": {
+   "name": "西葫芦",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C041": {
+   "name": "豆角",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C045": {
+   "name": "葱",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C049": {
+   "name": "苋菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C050": {
+   "name": "茼蒿",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C052": {
+   "name": "胡萝卜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C053": {
+   "name": "莲藕",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C054": {
+   "name": "茭白",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C055": {
+   "name": "芋头",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C057": {
+   "name": "生姜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C060": {
+   "name": "梨",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C062": {
+   "name": "李子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C063": {
+   "name": "杏",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C064": {
+   "name": "樱桃",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C068": {
+   "name": "橙子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C069": {
+   "name": "柚子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C070": {
+   "name": "柠檬",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C072": {
+   "name": "哈密瓜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C074": {
+   "name": "石榴",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C075": {
+   "name": "柿子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C076": {
+   "name": "枣",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C078": {
+   "name": "百香果",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C080": {
+   "name": "咖啡",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C081": {
+   "name": "可可",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C082": {
+   "name": "枸杞",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C083": {
+   "name": "金银花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C084": {
+   "name": "黄芪",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C086": {
+   "name": "当归",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C087": {
+   "name": "三七",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C088": {
+   "name": "板蓝根",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C089": {
+   "name": "薄荷",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C090": {
+   "name": "薰衣草",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C094": {
+   "name": "黑豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C096": {
+   "name": "红小豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C097": {
+   "name": "薏米",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C098": {
+   "name": "黍子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C101": {
+   "name": "大葱",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C102": {
+   "name": "分葱",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C103": {
+   "name": "香葱",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C104": {
+   "name": "韭黄",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C105": {
+   "name": "蒜薹",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C107": {
+   "name": "雪里蕻",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C108": {
+   "name": "榨菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C109": {
+   "name": "大头菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C110": {
+   "name": "儿菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C111": {
+   "name": "抱子甘蓝",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C112": {
+   "name": "羽衣甘蓝",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C113": {
+   "name": "紫甘蓝",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C114": {
+   "name": "芥蓝",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C115": {
+   "name": "菜心",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C116": {
+   "name": "奶白菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C117": {
+   "name": "乌塌菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C118": {
+   "name": "木耳菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C119": {
+   "name": "秋葵",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C120": {
+   "name": "黄秋葵",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C121": {
+   "name": "红秋葵",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C122": {
+   "name": "娃娃菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C123": {
+   "name": "快菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C124": {
+   "name": "鸡毛菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C125": {
+   "name": "油麦菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C126": {
+   "name": "苦菊",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C127": {
+   "name": "芝麻菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C128": {
+   "name": "穿心莲",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C129": {
+   "name": "紫苏",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C130": {
+   "name": "罗勒",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C131": {
+   "name": "香椿",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C132": {
+   "name": "蕨菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C133": {
+   "name": "马齿苋",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C134": {
+   "name": "蒲公英",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C135": {
+   "name": "鱼腥草",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C136": {
+   "name": "益母草",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C137": {
+   "name": "车前草",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C138": {
+   "name": "紫背天葵",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C139": {
+   "name": "雪莲果",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C140": {
+   "name": "佛手瓜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C142": {
+   "name": "嘎啦果",
+   "level": "cultivar",
+   "types": [
+    "嘎啦果"
+   ],
+   "cultivars": [
+    "嘎啦果"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C143": {
+   "name": "国光苹果",
+   "level": "cultivar",
+   "types": [
+    "国光苹果"
+   ],
+   "cultivars": [
+    "国光苹果"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C144": {
+   "name": "鸭梨",
+   "level": "cultivar",
+   "types": [
+    "鸭梨"
+   ],
+   "cultivars": [
+    "鸭梨"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C145": {
+   "name": "雪花梨",
+   "level": "cultivar",
+   "types": [
+    "雪花梨"
+   ],
+   "cultivars": [
+    "雪花梨"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C146": {
+   "name": "砀山梨",
+   "level": "cultivar",
+   "types": [
+    "砀山梨"
+   ],
+   "cultivars": [
+    "砀山梨"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C147": {
+   "name": "库尔勒梨",
+   "level": "cultivar",
+   "types": [
+    "库尔勒梨"
+   ],
+   "cultivars": [
+    "库尔勒梨"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C148": {
+   "name": "水蜜桃",
+   "level": "cultivar",
+   "types": [
+    "水蜜桃"
+   ],
+   "cultivars": [
+    "水蜜桃"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C149": {
+   "name": "油桃",
+   "level": "cultivar",
+   "types": [
+    "油桃"
+   ],
+   "cultivars": [
+    "油桃"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C150": {
+   "name": "蟠桃",
+   "level": "cultivar",
+   "types": [
+    "蟠桃"
+   ],
+   "cultivars": [
+    "蟠桃"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C151": {
+   "name": "黄桃",
+   "level": "cultivar",
+   "types": [
+    "黄桃"
+   ],
+   "cultivars": [
+    "黄桃"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C152": {
+   "name": "冬枣",
+   "level": "cultivar",
+   "types": [
+    "冬枣"
+   ],
+   "cultivars": [
+    "冬枣"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C153": {
+   "name": "灰枣",
+   "level": "cultivar",
+   "types": [
+    "灰枣"
+   ],
+   "cultivars": [
+    "灰枣"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C154": {
+   "name": "骏枣",
+   "level": "cultivar",
+   "types": [
+    "骏枣"
+   ],
+   "cultivars": [
+    "骏枣"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C155": {
+   "name": "板栗",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C156": {
+   "name": "核桃",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C157": {
+   "name": "巴旦木",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C158": {
+   "name": "开心果",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C159": {
+   "name": "碧根果",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C160": {
+   "name": "夏威夷果",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C161": {
+   "name": "腰果",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C162": {
+   "name": "榛子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C163": {
+   "name": "松子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C164": {
+   "name": "莲子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C165": {
+   "name": "桂圆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C168": {
+   "name": "山竹",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C169": {
+   "name": "榴莲",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C170": {
+   "name": "菠萝",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C171": {
+   "name": "凤梨",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C172": {
+   "name": "椰子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C173": {
+   "name": "芭乐",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C174": {
+   "name": "番石榴",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C175": {
+   "name": "莲雾",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C176": {
+   "name": "杨桃",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C177": {
+   "name": "释迦果",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C178": {
+   "name": "无花果",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C179": {
+   "name": "桑葚",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C180": {
+   "name": "蓝莓",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C181": {
+   "name": "香菇",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C182": {
+   "name": "平菇",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C183": {
+   "name": "金针菇",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C184": {
+   "name": "杏鲍菇",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C185": {
+   "name": "白灵菇",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C186": {
+   "name": "茶树菇",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C187": {
+   "name": "猴头菇",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C188": {
+   "name": "竹荪",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C189": {
+   "name": "木耳菌",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C190": {
+   "name": "银耳",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C191": {
+   "name": "松茸",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C192": {
+   "name": "羊肚菌",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C193": {
+   "name": "鸡枞菌",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C194": {
+   "name": "灰树花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C195": {
+   "name": "双孢菇",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C196": {
+   "name": "水芹",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C197": {
+   "name": "莼菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C198": {
+   "name": "蒲菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C199": {
+   "name": "菱角",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C200": {
+   "name": "芡实",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C201": {
+   "name": "桔梗",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C202": {
+   "name": "麦冬",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C203": {
+   "name": "柴胡",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C204": {
+   "name": "白术",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C205": {
+   "name": "白芍",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C206": {
+   "name": "甘草",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C208": {
+   "name": "黄连",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C209": {
+   "name": "黄柏",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C210": {
+   "name": "杜仲",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C211": {
+   "name": "厚朴",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C212": {
+   "name": "肉桂",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C213": {
+   "name": "五味子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C214": {
+   "name": "决明子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C215": {
+   "name": "薏苡仁",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C216": {
+   "name": "车前子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C217": {
+   "name": "菟丝子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C218": {
+   "name": "蛇床子",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C219": {
+   "name": "山茱萸",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C220": {
+   "name": "连翘",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C221": {
+   "name": "丹参",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C222": {
+   "name": "玄参",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C224": {
+   "name": "白芷",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C225": {
+   "name": "藿香",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C226": {
+   "name": "荆芥",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C227": {
+   "name": "防风",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C228": {
+   "name": "羌活",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C229": {
+   "name": "独活",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C230": {
+   "name": "前胡",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C231": {
+   "name": "玫瑰",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C232": {
+   "name": "月季",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C233": {
+   "name": "牡丹",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C234": {
+   "name": "芍药花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C235": {
+   "name": "菊花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C236": {
+   "name": "康乃馨",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C237": {
+   "name": "百合花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C238": {
+   "name": "郁金香",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C239": {
+   "name": "茉莉花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C240": {
+   "name": "桂花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C241": {
+   "name": "栀子花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C242": {
+   "name": "杜鹃花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C243": {
+   "name": "茶花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C244": {
+   "name": "梅花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C245": {
+   "name": "兰花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C246": {
+   "name": "水仙花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C247": {
+   "name": "荷花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C248": {
+   "name": "睡莲",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C249": {
+   "name": "鸢尾",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C250": {
+   "name": "大丽花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C251": {
+   "name": "一串红",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C252": {
+   "name": "万寿菊",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C253": {
+   "name": "孔雀草",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C254": {
+   "name": "三色堇",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C255": {
+   "name": "矮牵牛",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C256": {
+   "name": "金鱼草",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C257": {
+   "name": "石竹",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C258": {
+   "name": "满天星",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C259": {
+   "name": "葵花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C260": {
+   "name": "油菜花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C261": {
+   "name": "紫菜苔",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C262": {
+   "name": "红菜苔",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C263": {
+   "name": "洪山菜苔",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C264": {
+   "name": "有机花菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C265": {
+   "name": "松花菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C266": {
+   "name": "白菜花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C267": {
+   "name": "黄花菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C268": {
+   "name": "百合球",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C269": {
+   "name": "芦笋",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C270": {
+   "name": "竹笋",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C271": {
+   "name": "荠菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C272": {
+   "name": "马兰头",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C273": {
+   "name": "艾草",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C274": {
+   "name": "灰灰菜",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C276": {
+   "name": "豌豆尖",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C277": {
+   "name": "红薯叶",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C278": {
+   "name": "南瓜藤",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C279": {
+   "name": "丝瓜尖",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C280": {
+   "name": "辣椒叶",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C281": {
+   "name": "芝麻叶",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C282": {
+   "name": "花椒芽",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C283": {
+   "name": "香椿苗",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C284": {
+   "name": "萝卜苗",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C285": {
+   "name": "黄豆芽",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C286": {
+   "name": "绿豆芽",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C287": {
+   "name": "黑豆芽",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C288": {
+   "name": "萝卜芽",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C289": {
+   "name": "荞麦芽",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C290": {
+   "name": "苜蓿芽",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C291": {
+   "name": "豌豆苗",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C292": {
+   "name": "香椿芽",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C293": {
+   "name": "蒜黄",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C294": {
+   "name": "韭黄苗",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C295": {
+   "name": "姜芽",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C296": {
+   "name": "葱芽",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C297": {
+   "name": "彩椒",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C298": {
+   "name": "尖椒",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C299": {
+   "name": "朝天椒",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C300": {
+   "name": "小米椒",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C302": {
+   "name": "籽粒苋",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C303": {
+   "name": "莜麦",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C305": {
+   "name": "红米",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C306": {
+   "name": "黑米",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C307": {
+   "name": "紫米",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C308": {
+   "name": "糯米稻",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C311": {
+   "name": "旱稻",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C312": {
+   "name": "陆稻",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C313": {
+   "name": "鹰嘴豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C314": {
+   "name": "小扁豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C315": {
+   "name": "木豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C316": {
+   "name": "饭豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C317": {
+   "name": "眉豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C318": {
+   "name": "龙爪豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C319": {
+   "name": "草豌豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C320": {
+   "name": "刀豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C321": {
+   "name": "扁豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C323": {
+   "name": "芸豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C324": {
+   "name": "红芸豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C325": {
+   "name": "白芸豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C326": {
+   "name": "黑芸豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C327": {
+   "name": "花芸豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C328": {
+   "name": "绿豆种",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C329": {
+   "name": "赤小豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C330": {
+   "name": "赤豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C331": {
+   "name": "四季豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C332": {
+   "name": "蔓生豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C333": {
+   "name": "矮生豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C334": {
+   "name": "红花菜豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C335": {
+   "name": "龙芽豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C336": {
+   "name": "甜豌豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C337": {
+   "name": "食荚豌豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C338": {
+   "name": "皱粒豌豆",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C339": {
+   "name": "甜玉米",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C340": {
+   "name": "糯玉米",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C341": {
+   "name": "黑莓",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C342": {
+   "name": "树莓",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C343": {
+   "name": "蔓越莓",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C344": {
+   "name": "鹅莓",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C345": {
+   "name": "金桔",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C346": {
+   "name": "砂糖橘",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C347": {
+   "name": "蜜橘",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C348": {
+   "name": "血橙",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C349": {
+   "name": "脐橙",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C350": {
+   "name": "冰糖橙",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C351": {
+   "name": "丑橘",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C352": {
+   "name": "沃柑",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C353": {
+   "name": "皇帝柑",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C354": {
+   "name": "红心柚",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C355": {
+   "name": "葡萄柚",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C356": {
+   "name": "青柠",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C357": {
+   "name": "丑柠檬",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C358": {
+   "name": "佛手柑",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C359": {
+   "name": "金枣",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C360": {
+   "name": "酸枣",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C361": {
+   "name": "蜜枣",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C362": {
+   "name": "毛樱桃",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C363": {
+   "name": "酸樱桃",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C364": {
+   "name": "甜樱桃种",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C365": {
+   "name": "大樱桃",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C366": {
+   "name": "杨梅",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C367": {
+   "name": "青梅",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C368": {
+   "name": "乌梅",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C369": {
+   "name": "黄梅",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C370": {
+   "name": "黑李",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C371": {
+   "name": "红李",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C372": {
+   "name": "黄李",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C373": {
+   "name": "西梅",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C374": {
+   "name": "布朗",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C375": {
+   "name": "油奈",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C376": {
+   "name": "寿桃",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C377": {
+   "name": "蟠桃王",
+   "level": "cultivar",
+   "types": [
+    "蟠桃王"
+   ],
+   "cultivars": [
+    "蟠桃王"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C378": {
+   "name": "黄蟠桃",
+   "level": "cultivar",
+   "types": [
+    "黄蟠桃"
+   ],
+   "cultivars": [
+    "黄蟠桃"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C379": {
+   "name": "油蟠桃",
+   "level": "cultivar",
+   "types": [
+    "油蟠桃"
+   ],
+   "cultivars": [
+    "油蟠桃"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C380": {
+   "name": "蟠桃种",
+   "level": "cultivar",
+   "types": [
+    "蟠桃种"
+   ],
+   "cultivars": [
+    "蟠桃种"
+   ],
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "名称本身为品种/商品型，未逐条核验发布主体；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C381": {
+   "name": "花椒",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C382": {
+   "name": "八角",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C383": {
+   "name": "桂皮",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C384": {
+   "name": "丁香",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C385": {
+   "name": "胡椒",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C386": {
+   "name": "白胡椒",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C387": {
+   "name": "肉豆蔻",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C388": {
+   "name": "草果",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C389": {
+   "name": "砂仁",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C390": {
+   "name": "白蔻",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C391": {
+   "name": "孜然",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C392": {
+   "name": "小茴香",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C393": {
+   "name": "大茴香",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C394": {
+   "name": "香叶",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C395": {
+   "name": "咖喱叶",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C396": {
+   "name": "迷迭香",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C397": {
+   "name": "百里香",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C398": {
+   "name": "牛至",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C399": {
+   "name": "鼠尾草",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
+  },
+  "C400": {
+   "name": "番红花",
+   "level": "unknown",
+   "types": [],
+   "cultivars": [],
+   "confidence": "unknown",
+   "sources": [
+    {
+     "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "url": "",
+     "level": "project-curated"
+    }
+   ],
+   "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+   "scope": "crop-level"
   }
  }
 }
