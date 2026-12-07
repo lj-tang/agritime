@@ -50,7 +50,7 @@ public class PlotHistoryHandler implements HttpHandler {
 
         User me = Auth.current(ex);
         if (me == null) {
-            HttpSupport.write(ex, 401, Json.obj("code", "401", "message", Json.str("请先登录"), "data", "null"));
+            HttpSupport.write(ex, 401, HttpSupport.error(401, "请先登录"));
             return;
         }
 
@@ -66,10 +66,10 @@ public class PlotHistoryHandler implements HttpHandler {
             } else if (path.endsWith("/history") && "POST".equals(method)) {
                 handleAdd(ex, me.id());
             } else {
-                HttpSupport.write(ex, 404, Json.obj("code", "404", "message", Json.str("接口不存在"), "data", "null"));
+                HttpSupport.write(ex, 404, HttpSupport.error(404, "接口不存在"));
             }
         } catch (Exception e) {
-            HttpSupport.write(ex, 500, Json.obj("code", "500", "message", Json.str("服务器错误：" + e.getMessage()), "data", "null"));
+            HttpSupport.write(ex, 500, HttpSupport.error(500, "服务器错误：" + e.getMessage()));
         }
     }
 
@@ -78,7 +78,7 @@ public class PlotHistoryHandler implements HttpHandler {
     private void handleAnalyze(HttpExchange ex) throws IOException {
         Map<String, Object> body = HttpSupport.jsonBody(ex);
         if (body == null) {
-            HttpSupport.write(ex, 400, Json.obj("code", "400", "message", Json.str("请求体不是合法 JSON"), "data", "null"));
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "请求体不是合法 JSON"));
             return;
         }
         List<Map<String, Object>> records = new ArrayList<>();
@@ -105,7 +105,7 @@ public class PlotHistoryHandler implements HttpHandler {
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         String plotId = HttpSupport.trimToNull(q.get("plotId"));
         if (plotId == null) {
-            HttpSupport.write(ex, 400, Json.obj("code", "400", "message", Json.str("缺少 plotId"), "data", "null"));
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "缺少 plotId"));
             return;
         }
         Map<String, Object> result = PlotHistory.analyze(PlotHistory.listByPlot(userId, plotId));
@@ -135,12 +135,12 @@ public class PlotHistoryHandler implements HttpHandler {
     private void handleAdd(HttpExchange ex, String userId) throws IOException {
         Map<String, Object> body = HttpSupport.jsonBody(ex);
         if (body == null) {
-            HttpSupport.write(ex, 400, Json.obj("code", "400", "message", Json.str("请求体不是合法 JSON"), "data", "null"));
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "请求体不是合法 JSON"));
             return;
         }
         String plotId = str(body.get("plotId"));
         if (plotId.isEmpty()) {
-            HttpSupport.write(ex, 400, Json.obj("code", "400", "message", Json.str("缺少 plotId"), "data", "null"));
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "缺少 plotId"));
             return;
         }
         Map<String, Object> record = new LinkedHashMap<>();
@@ -157,7 +157,7 @@ public class PlotHistoryHandler implements HttpHandler {
 
         Map<String, Object> saved = PlotHistory.addRecord(userId, record);
         if (saved == null) {
-            HttpSupport.write(ex, 500, Json.obj("code", "500", "message", Json.str("保存失败"), "data", "null"));
+            HttpSupport.write(ex, 500, HttpSupport.error(500, "保存失败"));
             return;
         }
         HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj(
@@ -171,7 +171,7 @@ public class PlotHistoryHandler implements HttpHandler {
     private void handleUpdateYield(HttpExchange ex, String userId) throws IOException {
         Map<String, Object> body = HttpSupport.jsonBody(ex);
         if (body == null) {
-            HttpSupport.write(ex, 400, Json.obj("code", "400", "message", Json.str("请求体不是合法 JSON"), "data", "null"));
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "请求体不是合法 JSON"));
             return;
         }
         String recordId = str(body.get("recordId"));
@@ -181,7 +181,7 @@ public class PlotHistoryHandler implements HttpHandler {
         else try { yield = Double.parseDouble(str(y)); } catch (Exception ignored) { }
 
         if (recordId.isEmpty()) {
-            HttpSupport.write(ex, 400, Json.obj("code", "400", "message", Json.str("缺少 recordId"), "data", "null"));
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "缺少 recordId"));
             return;
         }
         boolean ok = PlotHistory.updateYield(userId, recordId, yield);
@@ -199,7 +199,7 @@ public class PlotHistoryHandler implements HttpHandler {
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         String plotId = HttpSupport.trimToNull(q.get("plotId"));
         if (plotId == null) {
-            HttpSupport.write(ex, 400, Json.obj("code", "400", "message", Json.str("缺少 plotId"), "data", "null"));
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "缺少 plotId"));
             return;
         }
         String csv = PlotHistory.exportCsv(userId, plotId);

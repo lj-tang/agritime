@@ -153,4 +153,8 @@ for _ in $(seq 1 30); do
 done
 curl -sf -o /dev/null http://127.0.0.1:8080/health || { echo "[reset] 服务未恢复，检查 journalctl -u $SERVICE" >&2; exit 1; }
 
-echo "[reset] 完成。备份：$BACKUP_TAR（如需回滚：systemctl stop $SERVICE && tar -xzf $BACKUP_TAR -C / && systemctl start $SERVICE）"
+if [ -f "$BACKUP_SQL" ]; then
+  echo "[reset] 完成。回滚：systemctl stop $SERVICE && tar -xzf $BACKUP_TAR -C / && set -a && . $ENV_FILE && set +a && gzip -dc $BACKUP_SQL | mysql -h127.0.0.1 -u\"\$STORE_MYSQL_USER\" agritime && systemctl start $SERVICE"
+else
+  echo "[reset] 完成。备份：$BACKUP_TAR（如需回滚：systemctl stop $SERVICE && tar -xzf $BACKUP_TAR -C / && systemctl start $SERVICE）"
+fi

@@ -1,454 +1,9589 @@
 {
-  "generatedAt": "2026-11-25T00:00:00+08:00",
-  "version": "1.0",
-  "comment": "20 个作物的适宜性档案。用来替换 PlotAnalyzeHandler 里「按作物名字猜」的三张硬编码名单（isWet/isDroughtTolerant/isSlopeCrop）。字段只写有农艺依据的区间；没有实测值的维度由引擎标「未测」，不做推断。",
-  "source": "作物栽培学各论（北方本/南方本）+ 各作物种植区划与栽培技术规范整理",
-  "profiles": [
-    {
-      "crop": "水稻",
-      "match": [
-        "水稻",
-        "稻"
-      ],
-      "exclude": [
-        "稻壳"
-      ],
-      "ph": [
-        5.5,
-        7.5
-      ],
-      "slopeMaxDeg": 3,
-      "floodDays": 30,
-      "aquatic": true,
-      "textures": [
-        "黏壤",
-        "壤",
-        "黏土",
-        "壤黏"
-      ],
-      "salinityMaxDsM": 3,
-      "droughtTolerant": false,
-      "note": "需保持水层，坡地须筑梯田；盐碱地需洗盐后种植"
-    },
-    {
-      "crop": "小麦",
-      "match": [
-        "小麦"
-      ],
-      "ph": [
-        6.0,
-        7.5
-      ],
-      "slopeMaxDeg": 15,
-      "floodDays": 2,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "黏壤",
-        "砂壤"
-      ],
-      "salinityMaxDsM": 6,
-      "droughtTolerant": false,
-      "note": "拔节后怕渍水，田间需沟系配套"
-    },
-    {
-      "crop": "玉米",
-      "match": [
-        "玉米"
-      ],
-      "ph": [
-        5.8,
-        7.5
-      ],
-      "slopeMaxDeg": 15,
-      "floodDays": 2,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "砂壤",
-        "黏壤"
-      ],
-      "salinityMaxDsM": 4,
-      "droughtTolerant": false,
-      "note": "苗期耐涝差，大喇叭口期需水最多"
-    },
-    {
-      "crop": "大豆",
-      "match": [
-        "大豆",
-        "黄豆",
-        "青豆"
-      ],
-      "ph": [
-        6.0,
-        7.0
-      ],
-      "slopeMaxDeg": 15,
-      "floodDays": 2,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "黏壤",
-        "砂壤"
-      ],
-      "salinityMaxDsM": 3,
-      "droughtTolerant": false,
-      "note": "根瘤菌喜中性土，过酸需施石灰"
-    },
-    {
-      "crop": "花生",
-      "match": [
-        "花生"
-      ],
-      "ph": [
-        5.5,
-        7.0
-      ],
-      "slopeMaxDeg": 10,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "砂壤",
-        "砂土",
-        "壤"
-      ],
-      "salinityMaxDsM": 2,
-      "droughtTolerant": true,
-      "note": "喜砂壤、怕积水，荚果发育期渍水会烂果"
-    },
-    {
-      "crop": "油菜",
-      "match": [
-        "油菜"
-      ],
-      "exclude": [
-        "油菜花"
-      ],
-      "ph": [
-        5.8,
-        7.3
-      ],
-      "slopeMaxDeg": 15,
-      "floodDays": 2,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "黏壤"
-      ],
-      "salinityMaxDsM": 3,
-      "droughtTolerant": false,
-      "note": "花期怕渍，稻油轮作区注意开沟排湿"
-    },
-    {
-      "crop": "棉花",
-      "match": [
-        "棉花"
-      ],
-      "ph": [
-        6.0,
-        8.0
-      ],
-      "slopeMaxDeg": 10,
-      "floodDays": 2,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "砂壤",
-        "黏壤"
-      ],
-      "salinityMaxDsM": 8,
-      "droughtTolerant": true,
-      "note": "耐盐碱能力较强，苗期仍怕低温渍水"
-    },
-    {
-      "crop": "马铃薯",
-      "match": [
-        "马铃薯",
-        "土豆",
-        "洋芋"
-      ],
-      "ph": [
-        5.0,
-        6.5
-      ],
-      "slopeMaxDeg": 15,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "砂壤",
-        "壤",
-        "砂土"
-      ],
-      "salinityMaxDsM": 2,
-      "droughtTolerant": false,
-      "note": "喜微酸疏松土，碱性土易生疮痂病"
-    },
-    {
-      "crop": "甘薯",
-      "match": [
-        "甘薯",
-        "红薯",
-        "地瓜",
-        "番薯"
-      ],
-      "ph": [
-        5.0,
-        6.8
-      ],
-      "slopeMaxDeg": 20,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "砂壤",
-        "砂土",
-        "壤"
-      ],
-      "salinityMaxDsM": 2,
-      "droughtTolerant": true,
-      "note": "耐旱怕渍，块根膨大期忌积水"
-    },
-    {
-      "crop": "高粱",
-      "match": [
-        "高粱"
-      ],
-      "ph": [
-        5.5,
-        8.5
-      ],
-      "slopeMaxDeg": 15,
-      "floodDays": 2,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "黏壤",
-        "砂壤"
-      ],
-      "salinityMaxDsM": 8,
-      "droughtTolerant": true,
-      "note": "耐旱耐盐碱，低洼易涝地不宜"
-    },
-    {
-      "crop": "谷子",
-      "match": [
-        "谷子",
-        "粟",
-        "糜子"
-      ],
-      "ph": [
-        5.5,
-        8.0
-      ],
-      "slopeMaxDeg": 15,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "砂壤"
-      ],
-      "salinityMaxDsM": 5,
-      "droughtTolerant": true,
-      "note": "耐旱耐瘠，苗期怕涝"
-    },
-    {
-      "crop": "甘蔗",
-      "match": [
-        "甘蔗"
-      ],
-      "ph": [
-        5.5,
-        7.5
-      ],
-      "slopeMaxDeg": 15,
-      "floodDays": 3,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "黏壤",
-        "砂壤"
-      ],
-      "salinityMaxDsM": 4,
-      "droughtTolerant": false,
-      "note": "生长期需水量大，但根际不能长期淹水"
-    },
-    {
-      "crop": "烟草",
-      "match": [
-        "烟草",
-        "烟叶"
-      ],
-      "ph": [
-        5.5,
-        7.0
-      ],
-      "slopeMaxDeg": 15,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "砂壤"
-      ],
-      "salinityMaxDsM": 2,
-      "droughtTolerant": false,
-      "note": "喜钾忌氯，渍水易发黑胫病"
-    },
-    {
-      "crop": "茶",
-      "match": [
-        "茶"
-      ],
-      "exclude": [
-        "茶树菇",
-        "茶花",
-        "油茶",
-        "茶薪菇"
-      ],
-      "ph": [
-        4.5,
-        6.0
-      ],
-      "slopeMaxDeg": 25,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "砂壤",
-        "黏壤"
-      ],
-      "salinityMaxDsM": 1.5,
-      "droughtTolerant": false,
-      "note": "典型喜酸作物，pH 高于 6.5 明显减产；适宜坡地"
-    },
-    {
-      "crop": "柑橘",
-      "match": [
-        "柑橘",
-        "橘",
-        "橙",
-        "柚",
-        "柠檬"
-      ],
-      "ph": [
-        5.0,
-        6.8
-      ],
-      "slopeMaxDeg": 20,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "砂壤",
-        "黏壤"
-      ],
-      "salinityMaxDsM": 1.5,
-      "droughtTolerant": false,
-      "note": "怕涝，园地需起垄与排水沟"
-    },
-    {
-      "crop": "苹果",
-      "match": [
-        "苹果"
-      ],
-      "ph": [
-        5.5,
-        7.0
-      ],
-      "slopeMaxDeg": 20,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "砂壤",
-        "黏壤"
-      ],
-      "salinityMaxDsM": 2,
-      "droughtTolerant": false,
-      "note": "需冷量因品种而异，低洼地易抽条"
-    },
-    {
-      "crop": "葡萄",
-      "match": [
-        "葡萄"
-      ],
-      "exclude": [
-        "葡萄柚"
-      ],
-      "ph": [
-        6.0,
-        7.5
-      ],
-      "slopeMaxDeg": 20,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "砂壤"
-      ],
-      "salinityMaxDsM": 2.5,
-      "droughtTolerant": true,
-      "note": "根怕积水，雨季需高畦栽培"
-    },
-    {
-      "crop": "蓝莓",
-      "match": [
-        "蓝莓"
-      ],
-      "ph": [
-        4.5,
-        5.5
-      ],
-      "slopeMaxDeg": 15,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "砂壤",
-        "壤"
-      ],
-      "salinityMaxDsM": 1,
-      "droughtTolerant": false,
-      "note": "对 pH 极敏感，中性/碱性土必须改土调酸，否则缺铁黄化"
-    },
-    {
-      "crop": "番茄",
-      "match": [
-        "番茄",
-        "西红柿"
-      ],
-      "ph": [
-        5.8,
-        7.0
-      ],
-      "slopeMaxDeg": 10,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "砂壤",
-        "黏壤"
-      ],
-      "salinityMaxDsM": 2.5,
-      "droughtTolerant": false,
-      "note": "忌连作，渍水易发青枯与疫病"
-    },
-    {
-      "crop": "黄瓜",
-      "match": [
-        "黄瓜"
-      ],
-      "ph": [
-        5.8,
-        7.0
-      ],
-      "slopeMaxDeg": 10,
-      "floodDays": 1,
-      "aquatic": false,
-      "textures": [
-        "壤",
-        "砂壤"
-      ],
-      "salinityMaxDsM": 2.2,
-      "droughtTolerant": false,
-      "note": "根系浅，既怕旱也怕涝，需小水勤浇"
-    }
-  ]
+ "generatedAt": "2026-12-07T17:42:02+08:00",
+ "version": "1.0",
+ "comment": "400 作物精确档案；20 个专项档案 + 380 个项目默认档案，不再按子串借档。",
+ "source": "专项农艺资料 + data/crop-base/properties.json（项目整理默认档案）",
+ "profiles": [
+  {
+   "crop": "水稻",
+   "match": [
+    "水稻",
+    "稻"
+   ],
+   "exclude": [
+    "稻壳"
+   ],
+   "ph": [
+    5.5,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "需保持水层，坡地须筑梯田；盐碱地需洗盐后种植"
+  },
+  {
+   "crop": "小麦",
+   "match": [
+    "小麦"
+   ],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "黏壤",
+    "砂壤"
+   ],
+   "salinityMaxDsM": 6,
+   "droughtTolerant": false,
+   "note": "拔节后怕渍水，田间需沟系配套"
+  },
+  {
+   "crop": "玉米",
+   "match": [
+    "玉米"
+   ],
+   "ph": [
+    5.8,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 4,
+   "droughtTolerant": false,
+   "note": "苗期耐涝差，大喇叭口期需水最多"
+  },
+  {
+   "crop": "大豆",
+   "match": [
+    "大豆",
+    "黄豆",
+    "青豆"
+   ],
+   "ph": [
+    6.0,
+    7.0
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "黏壤",
+    "砂壤"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "根瘤菌喜中性土，过酸需施石灰"
+  },
+  {
+   "crop": "花生",
+   "match": [
+    "花生"
+   ],
+   "ph": [
+    5.5,
+    7.0
+   ],
+   "slopeMaxDeg": 10,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "砂壤",
+    "砂土",
+    "壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": true,
+   "note": "喜砂壤、怕积水，荚果发育期渍水会烂果"
+  },
+  {
+   "crop": "油菜",
+   "match": [
+    "油菜"
+   ],
+   "exclude": [
+    "油菜花"
+   ],
+   "ph": [
+    5.8,
+    7.3
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "花期怕渍，稻油轮作区注意开沟排湿"
+  },
+  {
+   "crop": "棉花",
+   "match": [
+    "棉花"
+   ],
+   "ph": [
+    6.0,
+    8.0
+   ],
+   "slopeMaxDeg": 10,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 8,
+   "droughtTolerant": true,
+   "note": "耐盐碱能力较强，苗期仍怕低温渍水"
+  },
+  {
+   "crop": "马铃薯",
+   "match": [
+    "马铃薯",
+    "土豆",
+    "洋芋"
+   ],
+   "ph": [
+    5.0,
+    6.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "砂壤",
+    "壤",
+    "砂土"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "喜微酸疏松土，碱性土易生疮痂病"
+  },
+  {
+   "crop": "红薯",
+   "match": [
+    "甘薯",
+    "红薯",
+    "地瓜",
+    "番薯"
+   ],
+   "ph": [
+    5.0,
+    6.8
+   ],
+   "slopeMaxDeg": 20,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "砂壤",
+    "砂土",
+    "壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": true,
+   "note": "耐旱怕渍，块根膨大期忌积水"
+  },
+  {
+   "crop": "高粱",
+   "match": [
+    "高粱"
+   ],
+   "ph": [
+    5.5,
+    8.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "黏壤",
+    "砂壤"
+   ],
+   "salinityMaxDsM": 8,
+   "droughtTolerant": true,
+   "note": "耐旱耐盐碱，低洼易涝地不宜"
+  },
+  {
+   "crop": "谷子",
+   "match": [
+    "谷子",
+    "粟",
+    "糜子"
+   ],
+   "ph": [
+    5.5,
+    8.0
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤"
+   ],
+   "salinityMaxDsM": 5,
+   "droughtTolerant": true,
+   "note": "耐旱耐瘠，苗期怕涝"
+  },
+  {
+   "crop": "甘蔗",
+   "match": [
+    "甘蔗"
+   ],
+   "ph": [
+    5.5,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 3,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "黏壤",
+    "砂壤"
+   ],
+   "salinityMaxDsM": 4,
+   "droughtTolerant": false,
+   "note": "生长期需水量大，但根际不能长期淹水"
+  },
+  {
+   "crop": "烟草",
+   "match": [
+    "烟草",
+    "烟叶"
+   ],
+   "ph": [
+    5.5,
+    7.0
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "喜钾忌氯，渍水易发黑胫病"
+  },
+  {
+   "crop": "茶",
+   "match": [
+    "茶"
+   ],
+   "exclude": [
+    "茶树菇",
+    "茶花",
+    "油茶",
+    "茶薪菇"
+   ],
+   "ph": [
+    4.5,
+    6.0
+   ],
+   "slopeMaxDeg": 25,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 1.5,
+   "droughtTolerant": false,
+   "note": "典型喜酸作物，pH 高于 6.5 明显减产；适宜坡地"
+  },
+  {
+   "crop": "柑橘",
+   "match": [
+    "柑橘",
+    "橘",
+    "橙",
+    "柚",
+    "柠檬"
+   ],
+   "ph": [
+    5.0,
+    6.8
+   ],
+   "slopeMaxDeg": 20,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 1.5,
+   "droughtTolerant": false,
+   "note": "怕涝，园地需起垄与排水沟"
+  },
+  {
+   "crop": "苹果",
+   "match": [
+    "苹果"
+   ],
+   "ph": [
+    5.5,
+    7.0
+   ],
+   "slopeMaxDeg": 20,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "需冷量因品种而异，低洼地易抽条"
+  },
+  {
+   "crop": "葡萄",
+   "match": [
+    "葡萄"
+   ],
+   "exclude": [
+    "葡萄柚"
+   ],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 20,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤"
+   ],
+   "salinityMaxDsM": 2.5,
+   "droughtTolerant": true,
+   "note": "根怕积水，雨季需高畦栽培"
+  },
+  {
+   "crop": "蓝莓",
+   "match": [
+    "蓝莓"
+   ],
+   "ph": [
+    4.5,
+    5.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "砂壤",
+    "壤"
+   ],
+   "salinityMaxDsM": 1,
+   "droughtTolerant": false,
+   "note": "对 pH 极敏感，中性/碱性土必须改土调酸，否则缺铁黄化"
+  },
+  {
+   "crop": "番茄",
+   "match": [
+    "番茄",
+    "西红柿"
+   ],
+   "ph": [
+    5.8,
+    7.0
+   ],
+   "slopeMaxDeg": 10,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2.5,
+   "droughtTolerant": false,
+   "note": "忌连作，渍水易发青枯与疫病"
+  },
+  {
+   "crop": "黄瓜",
+   "match": [
+    "黄瓜"
+   ],
+   "ph": [
+    5.8,
+    7.0
+   ],
+   "slopeMaxDeg": 10,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤"
+   ],
+   "salinityMaxDsM": 2.2,
+   "droughtTolerant": false,
+   "note": "根系浅，既怕旱也怕涝，需小水勤浇"
+  },
+  {
+   "crop": "芝麻",
+   "match": [
+    "芝麻"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "向日葵",
+   "match": [
+    "向日葵"
+   ],
+   "exclude": [],
+   "ph": [
+    6.5,
+    8.0
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 6,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。该作物档案标注耐盐碱，仍需结合出苗情况确认。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "甜菜",
+   "match": [
+    "甜菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "桑",
+   "match": [
+    "桑"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "苎麻",
+   "match": [
+    "苎麻"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "亚麻",
+   "match": [
+    "亚麻"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "大白菜",
+   "match": [
+    "大白菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "小白菜",
+   "match": [
+    "小白菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "菠菜",
+   "match": [
+    "菠菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芹菜",
+   "match": [
+    "芹菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "生菜",
+   "match": [
+    "生菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "空心菜",
+   "match": [
+    "空心菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "韭菜",
+   "match": [
+    "韭菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蒜苗",
+   "match": [
+    "蒜苗"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "花椰菜",
+   "match": [
+    "花椰菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "西兰花",
+   "match": [
+    "西兰花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "茄子",
+   "match": [
+    "茄子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "辣椒",
+   "match": [
+    "辣椒"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "冬瓜",
+   "match": [
+    "冬瓜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "南瓜",
+   "match": [
+    "南瓜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "丝瓜",
+   "match": [
+    "丝瓜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "苦瓜",
+   "match": [
+    "苦瓜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "西葫芦",
+   "match": [
+    "西葫芦"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "西瓜",
+   "match": [
+    "西瓜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    8.0
+   ],
+   "slopeMaxDeg": 25,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": true,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。该作物档案标注耐旱/耐瘠，坡地与旱作条件可适当放宽。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "豆角",
+   "match": [
+    "豆角"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "豇豆",
+   "match": [
+    "豇豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "豌豆",
+   "match": [
+    "豌豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蚕豆",
+   "match": [
+    "蚕豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "葱",
+   "match": [
+    "葱"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "洋葱",
+   "match": [
+    "洋葱"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "大蒜",
+   "match": [
+    "大蒜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "甘蓝",
+   "match": [
+    "甘蓝"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "苋菜",
+   "match": [
+    "苋菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "茼蒿",
+   "match": [
+    "茼蒿"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "萝卜",
+   "match": [
+    "萝卜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "胡萝卜",
+   "match": [
+    "胡萝卜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "莲藕",
+   "match": [
+    "莲藕"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "茭白",
+   "match": [
+    "茭白"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芋头",
+   "match": [
+    "芋头"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "山药",
+   "match": [
+    "山药"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "生姜",
+   "match": [
+    "生姜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "莴笋",
+   "match": [
+    "莴笋"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "梨",
+   "match": [
+    "梨"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "桃",
+   "match": [
+    "桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "李子",
+   "match": [
+    "李子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "杏",
+   "match": [
+    "杏"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "樱桃",
+   "match": [
+    "樱桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "草莓",
+   "match": [
+    "草莓"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "橙子",
+   "match": [
+    "橙子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "柚子",
+   "match": [
+    "柚子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "柠檬",
+   "match": [
+    "柠檬"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "甜瓜",
+   "match": [
+    "甜瓜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "哈密瓜",
+   "match": [
+    "哈密瓜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "猕猴桃",
+   "match": [
+    "猕猴桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "石榴",
+   "match": [
+    "石榴"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "柿子",
+   "match": [
+    "柿子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "枣",
+   "match": [
+    "枣"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芒果",
+   "match": [
+    "芒果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "百香果",
+   "match": [
+    "百香果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "橡胶",
+   "match": [
+    "橡胶"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "咖啡",
+   "match": [
+    "咖啡"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "可可",
+   "match": [
+    "可可"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "枸杞",
+   "match": [
+    "枸杞"
+   ],
+   "exclude": [],
+   "ph": [
+    6.5,
+    8.0
+   ],
+   "slopeMaxDeg": 25,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 6,
+   "droughtTolerant": true,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。该作物档案标注耐旱/耐瘠，坡地与旱作条件可适当放宽。该作物档案标注耐盐碱，仍需结合出苗情况确认。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "金银花",
+   "match": [
+    "金银花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黄芪",
+   "match": [
+    "黄芪"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    8.0
+   ],
+   "slopeMaxDeg": 25,
+   "floodDays": 1,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": true,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。该作物档案标注耐旱/耐瘠，坡地与旱作条件可适当放宽。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "人参",
+   "match": [
+    "人参"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "当归",
+   "match": [
+    "当归"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "三七",
+   "match": [
+    "三七"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "板蓝根",
+   "match": [
+    "板蓝根"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "薄荷",
+   "match": [
+    "薄荷"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "薰衣草",
+   "match": [
+    "薰衣草"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "荞麦",
+   "match": [
+    "荞麦"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "燕麦",
+   "match": [
+    "燕麦"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "大麦",
+   "match": [
+    "大麦"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黑豆",
+   "match": [
+    "黑豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "绿豆",
+   "match": [
+    "绿豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "红小豆",
+   "match": [
+    "红小豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "薏米",
+   "match": [
+    "薏米"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黍子",
+   "match": [
+    "黍子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "糜子",
+   "match": [
+    "糜子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "青稞",
+   "match": [
+    "青稞"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "大葱",
+   "match": [
+    "大葱"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "分葱",
+   "match": [
+    "分葱"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "香葱",
+   "match": [
+    "香葱"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "韭黄",
+   "match": [
+    "韭黄"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蒜薹",
+   "match": [
+    "蒜薹"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芥菜",
+   "match": [
+    "芥菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "雪里蕻",
+   "match": [
+    "雪里蕻"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "榨菜",
+   "match": [
+    "榨菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "大头菜",
+   "match": [
+    "大头菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "儿菜",
+   "match": [
+    "儿菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "抱子甘蓝",
+   "match": [
+    "抱子甘蓝"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "羽衣甘蓝",
+   "match": [
+    "羽衣甘蓝"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "紫甘蓝",
+   "match": [
+    "紫甘蓝"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芥蓝",
+   "match": [
+    "芥蓝"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "菜心",
+   "match": [
+    "菜心"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "奶白菜",
+   "match": [
+    "奶白菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "乌塌菜",
+   "match": [
+    "乌塌菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "木耳菜",
+   "match": [
+    "木耳菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "秋葵",
+   "match": [
+    "秋葵"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黄秋葵",
+   "match": [
+    "黄秋葵"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "红秋葵",
+   "match": [
+    "红秋葵"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "娃娃菜",
+   "match": [
+    "娃娃菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "快菜",
+   "match": [
+    "快菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "鸡毛菜",
+   "match": [
+    "鸡毛菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "油麦菜",
+   "match": [
+    "油麦菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "苦菊",
+   "match": [
+    "苦菊"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芝麻菜",
+   "match": [
+    "芝麻菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "穿心莲",
+   "match": [
+    "穿心莲"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "紫苏",
+   "match": [
+    "紫苏"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "罗勒",
+   "match": [
+    "罗勒"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "香椿",
+   "match": [
+    "香椿"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蕨菜",
+   "match": [
+    "蕨菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "马齿苋",
+   "match": [
+    "马齿苋"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蒲公英",
+   "match": [
+    "蒲公英"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "鱼腥草",
+   "match": [
+    "鱼腥草"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "益母草",
+   "match": [
+    "益母草"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "车前草",
+   "match": [
+    "车前草"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "紫背天葵",
+   "match": [
+    "紫背天葵"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "雪莲果",
+   "match": [
+    "雪莲果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "佛手瓜",
+   "match": [
+    "佛手瓜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "红富士",
+   "match": [
+    "红富士"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "嘎啦果",
+   "match": [
+    "嘎啦果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "国光苹果",
+   "match": [
+    "国光苹果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "鸭梨",
+   "match": [
+    "鸭梨"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "雪花梨",
+   "match": [
+    "雪花梨"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "砀山梨",
+   "match": [
+    "砀山梨"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "库尔勒梨",
+   "match": [
+    "库尔勒梨"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "水蜜桃",
+   "match": [
+    "水蜜桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "油桃",
+   "match": [
+    "油桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蟠桃",
+   "match": [
+    "蟠桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黄桃",
+   "match": [
+    "黄桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "冬枣",
+   "match": [
+    "冬枣"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "灰枣",
+   "match": [
+    "灰枣"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "骏枣",
+   "match": [
+    "骏枣"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "板栗",
+   "match": [
+    "板栗"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "核桃",
+   "match": [
+    "核桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "巴旦木",
+   "match": [
+    "巴旦木"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "开心果",
+   "match": [
+    "开心果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "碧根果",
+   "match": [
+    "碧根果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "夏威夷果",
+   "match": [
+    "夏威夷果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "腰果",
+   "match": [
+    "腰果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "榛子",
+   "match": [
+    "榛子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "松子",
+   "match": [
+    "松子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "莲子",
+   "match": [
+    "莲子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "桂圆",
+   "match": [
+    "桂圆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "荔枝",
+   "match": [
+    "荔枝"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "龙眼",
+   "match": [
+    "龙眼"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "山竹",
+   "match": [
+    "山竹"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "榴莲",
+   "match": [
+    "榴莲"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "菠萝",
+   "match": [
+    "菠萝"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "凤梨",
+   "match": [
+    "凤梨"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "椰子",
+   "match": [
+    "椰子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芭乐",
+   "match": [
+    "芭乐"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "番石榴",
+   "match": [
+    "番石榴"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "莲雾",
+   "match": [
+    "莲雾"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "杨桃",
+   "match": [
+    "杨桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "释迦果",
+   "match": [
+    "释迦果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "无花果",
+   "match": [
+    "无花果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "桑葚",
+   "match": [
+    "桑葚"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "香菇",
+   "match": [
+    "香菇"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "平菇",
+   "match": [
+    "平菇"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "金针菇",
+   "match": [
+    "金针菇"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "杏鲍菇",
+   "match": [
+    "杏鲍菇"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "白灵菇",
+   "match": [
+    "白灵菇"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "茶树菇",
+   "match": [
+    "茶树菇"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "猴头菇",
+   "match": [
+    "猴头菇"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "竹荪",
+   "match": [
+    "竹荪"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "木耳菌",
+   "match": [
+    "木耳菌"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "银耳",
+   "match": [
+    "银耳"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "松茸",
+   "match": [
+    "松茸"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "羊肚菌",
+   "match": [
+    "羊肚菌"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "鸡枞菌",
+   "match": [
+    "鸡枞菌"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "灰树花",
+   "match": [
+    "灰树花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "双孢菇",
+   "match": [
+    "双孢菇"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "水芹",
+   "match": [
+    "水芹"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "莼菜",
+   "match": [
+    "莼菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蒲菜",
+   "match": [
+    "蒲菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "菱角",
+   "match": [
+    "菱角"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芡实",
+   "match": [
+    "芡实"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "桔梗",
+   "match": [
+    "桔梗"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "麦冬",
+   "match": [
+    "麦冬"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "柴胡",
+   "match": [
+    "柴胡"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "白术",
+   "match": [
+    "白术"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "白芍",
+   "match": [
+    "白芍"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "甘草",
+   "match": [
+    "甘草"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "苦参",
+   "match": [
+    "苦参"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黄连",
+   "match": [
+    "黄连"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黄柏",
+   "match": [
+    "黄柏"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "杜仲",
+   "match": [
+    "杜仲"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "厚朴",
+   "match": [
+    "厚朴"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "肉桂",
+   "match": [
+    "肉桂"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "五味子",
+   "match": [
+    "五味子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "决明子",
+   "match": [
+    "决明子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "薏苡仁",
+   "match": [
+    "薏苡仁"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "车前子",
+   "match": [
+    "车前子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "菟丝子",
+   "match": [
+    "菟丝子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蛇床子",
+   "match": [
+    "蛇床子"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "山茱萸",
+   "match": [
+    "山茱萸"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "连翘",
+   "match": [
+    "连翘"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "丹参",
+   "match": [
+    "丹参"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "玄参",
+   "match": [
+    "玄参"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "生地",
+   "match": [
+    "生地"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "白芷",
+   "match": [
+    "白芷"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "藿香",
+   "match": [
+    "藿香"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "荆芥",
+   "match": [
+    "荆芥"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "防风",
+   "match": [
+    "防风"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "羌活",
+   "match": [
+    "羌活"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "独活",
+   "match": [
+    "独活"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "前胡",
+   "match": [
+    "前胡"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "玫瑰",
+   "match": [
+    "玫瑰"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "月季",
+   "match": [
+    "月季"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "牡丹",
+   "match": [
+    "牡丹"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芍药花",
+   "match": [
+    "芍药花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "菊花",
+   "match": [
+    "菊花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "康乃馨",
+   "match": [
+    "康乃馨"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "百合花",
+   "match": [
+    "百合花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "郁金香",
+   "match": [
+    "郁金香"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "茉莉花",
+   "match": [
+    "茉莉花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "桂花",
+   "match": [
+    "桂花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "栀子花",
+   "match": [
+    "栀子花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "杜鹃花",
+   "match": [
+    "杜鹃花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "茶花",
+   "match": [
+    "茶花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "梅花",
+   "match": [
+    "梅花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "兰花",
+   "match": [
+    "兰花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "水仙花",
+   "match": [
+    "水仙花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "荷花",
+   "match": [
+    "荷花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "睡莲",
+   "match": [
+    "睡莲"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "鸢尾",
+   "match": [
+    "鸢尾"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "大丽花",
+   "match": [
+    "大丽花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "一串红",
+   "match": [
+    "一串红"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "万寿菊",
+   "match": [
+    "万寿菊"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "孔雀草",
+   "match": [
+    "孔雀草"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "三色堇",
+   "match": [
+    "三色堇"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "矮牵牛",
+   "match": [
+    "矮牵牛"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "金鱼草",
+   "match": [
+    "金鱼草"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "石竹",
+   "match": [
+    "石竹"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "满天星",
+   "match": [
+    "满天星"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "葵花",
+   "match": [
+    "葵花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "油菜花",
+   "match": [
+    "油菜花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "紫菜苔",
+   "match": [
+    "紫菜苔"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "红菜苔",
+   "match": [
+    "红菜苔"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "洪山菜苔",
+   "match": [
+    "洪山菜苔"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "有机花菜",
+   "match": [
+    "有机花菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "松花菜",
+   "match": [
+    "松花菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "白菜花",
+   "match": [
+    "白菜花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黄花菜",
+   "match": [
+    "黄花菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "百合球",
+   "match": [
+    "百合球"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芦笋",
+   "match": [
+    "芦笋"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "竹笋",
+   "match": [
+    "竹笋"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "荠菜",
+   "match": [
+    "荠菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "马兰头",
+   "match": [
+    "马兰头"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "艾草",
+   "match": [
+    "艾草"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "灰灰菜",
+   "match": [
+    "灰灰菜"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "苜蓿",
+   "match": [
+    "苜蓿"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "豌豆尖",
+   "match": [
+    "豌豆尖"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "红薯叶",
+   "match": [
+    "红薯叶"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "南瓜藤",
+   "match": [
+    "南瓜藤"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "丝瓜尖",
+   "match": [
+    "丝瓜尖"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "辣椒叶",
+   "match": [
+    "辣椒叶"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芝麻叶",
+   "match": [
+    "芝麻叶"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "花椒芽",
+   "match": [
+    "花椒芽"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "香椿苗",
+   "match": [
+    "香椿苗"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "萝卜苗",
+   "match": [
+    "萝卜苗"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黄豆芽",
+   "match": [
+    "黄豆芽"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "绿豆芽",
+   "match": [
+    "绿豆芽"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黑豆芽",
+   "match": [
+    "黑豆芽"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "萝卜芽",
+   "match": [
+    "萝卜芽"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "荞麦芽",
+   "match": [
+    "荞麦芽"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "苜蓿芽",
+   "match": [
+    "苜蓿芽"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "豌豆苗",
+   "match": [
+    "豌豆苗"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "香椿芽",
+   "match": [
+    "香椿芽"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蒜黄",
+   "match": [
+    "蒜黄"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "韭黄苗",
+   "match": [
+    "韭黄苗"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "姜芽",
+   "match": [
+    "姜芽"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "葱芽",
+   "match": [
+    "葱芽"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "彩椒",
+   "match": [
+    "彩椒"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "尖椒",
+   "match": [
+    "尖椒"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "朝天椒",
+   "match": [
+    "朝天椒"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "小米椒",
+   "match": [
+    "小米椒"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "藜麦",
+   "match": [
+    "藜麦"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "籽粒苋",
+   "match": [
+    "籽粒苋"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "莜麦",
+   "match": [
+    "莜麦"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黑麦",
+   "match": [
+    "黑麦"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "红米",
+   "match": [
+    "红米"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黑米",
+   "match": [
+    "黑米"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "紫米",
+   "match": [
+    "紫米"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "糯米稻",
+   "match": [
+    "糯米稻"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "粳稻",
+   "match": [
+    "粳稻"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "籼稻",
+   "match": [
+    "籼稻"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "旱稻",
+   "match": [
+    "旱稻"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "陆稻",
+   "match": [
+    "陆稻"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 3,
+   "floodDays": 30,
+   "aquatic": true,
+   "textures": [
+    "黏壤",
+    "壤",
+    "黏土",
+    "壤黏"
+   ],
+   "salinityMaxDsM": 3,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "鹰嘴豆",
+   "match": [
+    "鹰嘴豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "小扁豆",
+   "match": [
+    "小扁豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "木豆",
+   "match": [
+    "木豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "饭豆",
+   "match": [
+    "饭豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "眉豆",
+   "match": [
+    "眉豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "龙爪豆",
+   "match": [
+    "龙爪豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "草豌豆",
+   "match": [
+    "草豌豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "刀豆",
+   "match": [
+    "刀豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "扁豆",
+   "match": [
+    "扁豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "菜豆",
+   "match": [
+    "菜豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "芸豆",
+   "match": [
+    "芸豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "红芸豆",
+   "match": [
+    "红芸豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "白芸豆",
+   "match": [
+    "白芸豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黑芸豆",
+   "match": [
+    "黑芸豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "花芸豆",
+   "match": [
+    "花芸豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "绿豆种",
+   "match": [
+    "绿豆种"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "赤小豆",
+   "match": [
+    "赤小豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "赤豆",
+   "match": [
+    "赤豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "四季豆",
+   "match": [
+    "四季豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蔓生豆",
+   "match": [
+    "蔓生豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "矮生豆",
+   "match": [
+    "矮生豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "红花菜豆",
+   "match": [
+    "红花菜豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "龙芽豆",
+   "match": [
+    "龙芽豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "甜豌豆",
+   "match": [
+    "甜豌豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "食荚豌豆",
+   "match": [
+    "食荚豌豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "皱粒豌豆",
+   "match": [
+    "皱粒豌豆"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "甜玉米",
+   "match": [
+    "甜玉米"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "糯玉米",
+   "match": [
+    "糯玉米"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黑莓",
+   "match": [
+    "黑莓"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "树莓",
+   "match": [
+    "树莓"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蔓越莓",
+   "match": [
+    "蔓越莓"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "鹅莓",
+   "match": [
+    "鹅莓"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "金桔",
+   "match": [
+    "金桔"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "砂糖橘",
+   "match": [
+    "砂糖橘"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蜜橘",
+   "match": [
+    "蜜橘"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "血橙",
+   "match": [
+    "血橙"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "脐橙",
+   "match": [
+    "脐橙"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "冰糖橙",
+   "match": [
+    "冰糖橙"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "丑橘",
+   "match": [
+    "丑橘"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "沃柑",
+   "match": [
+    "沃柑"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "皇帝柑",
+   "match": [
+    "皇帝柑"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "红心柚",
+   "match": [
+    "红心柚"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "葡萄柚",
+   "match": [
+    "葡萄柚"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "青柠",
+   "match": [
+    "青柠"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "丑柠檬",
+   "match": [
+    "丑柠檬"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "佛手柑",
+   "match": [
+    "佛手柑"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "金枣",
+   "match": [
+    "金枣"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "酸枣",
+   "match": [
+    "酸枣"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蜜枣",
+   "match": [
+    "蜜枣"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "毛樱桃",
+   "match": [
+    "毛樱桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "酸樱桃",
+   "match": [
+    "酸樱桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "甜樱桃种",
+   "match": [
+    "甜樱桃种"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "大樱桃",
+   "match": [
+    "大樱桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "杨梅",
+   "match": [
+    "杨梅"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "青梅",
+   "match": [
+    "青梅"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "乌梅",
+   "match": [
+    "乌梅"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黄梅",
+   "match": [
+    "黄梅"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黑李",
+   "match": [
+    "黑李"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "红李",
+   "match": [
+    "红李"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黄李",
+   "match": [
+    "黄李"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "西梅",
+   "match": [
+    "西梅"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "布朗",
+   "match": [
+    "布朗"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "油奈",
+   "match": [
+    "油奈"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "寿桃",
+   "match": [
+    "寿桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蟠桃王",
+   "match": [
+    "蟠桃王"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "黄蟠桃",
+   "match": [
+    "黄蟠桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "油蟠桃",
+   "match": [
+    "油蟠桃"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "蟠桃种",
+   "match": [
+    "蟠桃种"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "花椒",
+   "match": [
+    "花椒"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "八角",
+   "match": [
+    "八角"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "桂皮",
+   "match": [
+    "桂皮"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "丁香",
+   "match": [
+    "丁香"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "胡椒",
+   "match": [
+    "胡椒"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "白胡椒",
+   "match": [
+    "白胡椒"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "肉豆蔻",
+   "match": [
+    "肉豆蔻"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "草果",
+   "match": [
+    "草果"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "砂仁",
+   "match": [
+    "砂仁"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "白蔻",
+   "match": [
+    "白蔻"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "孜然",
+   "match": [
+    "孜然"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "小茴香",
+   "match": [
+    "小茴香"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "大茴香",
+   "match": [
+    "大茴香"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "香叶",
+   "match": [
+    "香叶"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "咖喱叶",
+   "match": [
+    "咖喱叶"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "迷迭香",
+   "match": [
+    "迷迭香"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "百里香",
+   "match": [
+    "百里香"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "牛至",
+   "match": [
+    "牛至"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "鼠尾草",
+   "match": [
+    "鼠尾草"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  },
+  {
+   "crop": "番红花",
+   "match": [
+    "番红花"
+   ],
+   "exclude": [],
+   "ph": [
+    6.0,
+    7.5
+   ],
+   "slopeMaxDeg": 15,
+   "floodDays": 2,
+   "aquatic": false,
+   "textures": [
+    "壤",
+    "砂壤",
+    "黏壤"
+   ],
+   "salinityMaxDsM": 2,
+   "droughtTolerant": false,
+   "note": "按作物档案默认参数整理，非专项试验；具体以品种、土壤检测与当地农技建议为准。",
+   "profileSource": "data/crop-base/properties.json（项目整理默认档案，非专项试验）",
+   "confidence": "project-default"
+  }
+ ]
 }

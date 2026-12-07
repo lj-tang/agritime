@@ -8,6 +8,7 @@ set -uo pipefail
 BASE="${PROBE_BASE:-http://127.0.0.1}"
 LOG="${PROBE_LOG:-/var/log/crop-calendar/probe.log}"
 STATE="${PROBE_STATE:-/agritime/backend/var/probe-failures}"
+ALERTED="${PROBE_ALERTED:-/agritime/backend/var/probe-alerted}"
 THRESHOLD="${PROBE_THRESHOLD:-2}"
 WEBHOOK="${WEBHOOK_URL:-}"
 
@@ -23,6 +24,7 @@ done
 
 if [ "$fails" -eq 0 ]; then
   printf '0' > "$STATE"
+  printf '0' > "$ALERTED"
   exit 0
 fi
 
@@ -31,12 +33,14 @@ case "$total" in ''|*[!0-9]*) total=0 ;; esac
 total=$((total + 1))
 printf '%s' "$total" > "$STATE"
 
-if [ "$total" -ge "$THRESHOLD" ]; then
+alerted=$(cat "$ALERTED" 2>/dev/null || printf '0')
+if [ "$total" -ge "$THRESHOLD" ] && [ "$alerted" != "1" ]; then
   msg="知农时探活失败：连续 ${total} 轮，本轮 ${fails}/3 个端点异常"
   printf '%s %s\n' "$(date -Is)" "$msg" >> "$LOG"
   if [ -n "$WEBHOOK" ]; then
     curl -s --max-time 8 -H 'Content-Type: application/json' \
       -d "{\"msgtype\":\"text\",\"text\":{\"content\":\"$msg\"}}" "$WEBHOOK" >/dev/null 2>&1 || true
   fi
+  printf '1' > "$ALERTED"
 fi
 exit 0

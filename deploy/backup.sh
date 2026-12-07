@@ -45,10 +45,22 @@ alert_fail() {
   echo "[backup] 失败：$msg" >&2
   logger -t agritime-backup "备份失败：$msg" 2>/dev/null || true
   if [ -n "${BACKUP_ALERT_WEBHOOK:-}" ]; then
-    curl -sS -m 10 -H 'Content-Type: application/json' \
-      -d "{\"msgtype\":\"text\",\"text\":{\"content\":\"[知农时备份失败] $(hostname) $msg\"}}" \
-      "$BACKUP_ALERT_WEBHOOK" >/dev/null 2>&1 \
+    # webhook URL 常带 key，不能出现在 curl argv（ps 可见）；写 600 配置文件再 -K。
+    local cfg
+    cfg="$(mktemp)"
+    chmod 600 "$cfg"
+    python3 - "$cfg" "$BACKUP_ALERT_WEBHOOK" "$(hostname)" "$msg" <<'PY'
+import json, sys
+cfg, url, host, msg = sys.argv[1:5]
+payload = json.dumps({"msgtype": "text", "text": {"content": "[知农时备份失败] %s %s" % (host, msg)}}, ensure_ascii=False)
+with open(cfg, "w", encoding="utf-8") as f:
+    f.write('url = %s\n' % json.dumps(url))
+    f.write('header = "Content-Type: application/json"\n')
+    f.write('data = %s\n' % json.dumps(payload))
+PY
+    curl -sS -m 10 -K "$cfg" >/dev/null 2>&1 \
       || echo "[backup] 告警 webhook 发送失败（不影响备份失败状态）" >&2
+    rm -f "$cfg"
   fi
   exit 1
 }

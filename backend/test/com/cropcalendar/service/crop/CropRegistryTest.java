@@ -1,6 +1,7 @@
 package com.cropcalendar.service.crop;
 
 import com.cropcalendar.compute.ComputeStub;
+import com.cropcalendar.service.crop.SuitabilityProfiles;
 
 /**
  * T02 作物名称注册表单测：别名/拼音/规程 id 归一，模糊匹配闸门。
@@ -58,6 +59,10 @@ public class CropRegistryTest {
         boolean noJujube = CropRegistry.search("西红柿", 50).stream()
                 .noneMatch(m -> m.entry().displayName().equals("红枣"));
         check(noJujube, "首字不同的作物不应被模糊匹配带出");
+
+        // 适宜性档案精确优先，不许子串借档
+        eq("黄豆芽", SuitabilityProfiles.find("黄豆芽").crop(), "黄豆芽应使用自己的档案");
+        eq("葡萄柚", SuitabilityProfiles.find("葡萄柚").crop(), "葡萄柚不应借柑橘/葡萄档案");
 
         System.out.println("CropRegistryTest: " + passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);

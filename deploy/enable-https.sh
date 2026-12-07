@@ -61,6 +61,7 @@ systemctl enable --now certbot.timer >/dev/null 2>&1 || true
 if grep -q "listen 443 ssl" "$CONF"; then
   log "配置里已有 443 监听，跳过改写"
 else
+  mkdir -p /root/backups
   cp "$CONF" "/root/backups/nginx-agritime.before-https.$(date +%Y%m%d-%H%M%S)"
   python3 - "$CONF" "$DOMAIN" "$CERT_DIR" <<'PY'
 import sys
@@ -79,6 +80,9 @@ txt = txt.replace("    listen 80;\n", "    listen 80;\n" + ssl_block, 1)
 open(conf, "w", encoding="utf-8").write(txt)
 print("已写入 443 监听")
 PY
+  if ! grep -q "listen 443 ssl" "$CONF"; then
+    die "443 监听写入失败：配置文件格式与脚本预期不同，未继续"
+  fi
 fi
 
 # ---------- 4. 放行端口并重载 ----------
@@ -91,6 +95,9 @@ log "已重载 nginx"
 sleep 2
 CODE="$(curl -s -o /dev/null -w '%{http_code}' --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/" || true)"
 log "HTTPS 自测返回 $CODE"
+if [ "$CODE" != "200" ]; then
+  die "HTTPS 自测未返回 200，请检查证书、域名解析与安全组"
+fi
 systemctl list-timers 'certbot*' --no-pager 2>/dev/null | head -3 || true
 log "完成。访问 https://$DOMAIN/ ，证书到期前 certbot 会自动续期（systemd timer）"
 log "提醒：记得去华为云控制台安全组放行 443，否则公网仍访问不到"

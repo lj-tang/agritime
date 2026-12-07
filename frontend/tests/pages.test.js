@@ -1347,6 +1347,28 @@ test('深度缺陷修复：参数健壮性、权限与旧规则一致性', () =>
   assert.ok(crops.includes('varietyLevel') && crops.includes('varietyConfidence'), '/api/crops 应透出品种画像摘要');
 });
 
+test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健壮性', () => {
+  const readSrc = (rel) => read(path.resolve(__dirname, '..', '..', rel));
+  const suit = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'suitability-profiles.json')));
+  assert.equal(suit.profiles.length, 400, '适宜性档案应覆盖 400 作物');
+  assert.equal(new Set(suit.profiles.map((p) => p.crop)).size, 400, '适宜性档案不得重复');
+  assert.ok(suit.profiles.some((p) => p.crop === '黄豆芽'), '黄豆芽应有自己的档案');
+  assert.ok(suit.profiles.some((p) => p.crop === '葡萄柚'), '葡萄柚应有自己的档案');
+  assert.ok(readSrc('backend/src/com/cropcalendar/service/crop/SuitabilityProfiles.java').includes('name.equals(cache.get(i).crop())'), '档案查找应精确优先');
+
+  assert.ok(readSrc('frontend/assets/js/aqua-catalog.js').includes('AQUA_SPECIES_CATALOG'), '应生成单一水产目录');
+  assert.ok(readSrc('frontend/assets/js/home.js').includes('window.AQUA_SPECIES_CATALOG ||'), 'home.js 应优先读共享目录');
+  assert.ok(readSrc('frontend/assets/js/industry.js').includes('window.AQUA_SPECIES_CATALOG ||'), 'industry.js 应优先读共享目录');
+
+  const plotHistory = readSrc('backend/src/com/cropcalendar/api/PlotHistoryHandler.java');
+  assert.ok(!plotHistory.includes('Json.obj("code", "'), '历史接口错误码应统一为数字');
+  assert.ok(readSrc('deploy/tools/health-probe.sh').includes('probe-alerted'), '探活告警应只在阈值穿越时发一次');
+  assert.ok(readSrc('deploy/tools/restore-drill.sh').includes('gzip -dc "$SQLGZ" | mysql_admin'), '恢复演练应检查 SQL 导入失败');
+  assert.ok(readSrc('deploy/enable-https.sh').includes('443 监听写入失败'), 'HTTPS 配置应写后断言');
+  assert.ok(readSrc('deploy/tools/reset-demo-data.sh').includes('gzip -dc $BACKUP_SQL'), '演示数据回滚应包含 MySQL');
+  assert.ok(readSrc('deploy/backup.sh').includes('curl -sS -m 10 -K "$cfg"'), 'webhook URL 不应出现在 curl argv');
+});
+
 test('数据质量：规程描述具体化（带播期/月数/生育期，不空话）', () => {
   const p = JSON.parse(read(path.resolve(__dirname, '..', '..', 'backend', 'crop-protocols.json')));
   const prop = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'properties.json')));
@@ -3360,7 +3382,7 @@ test('W01 首页：静态资源收敛为 home.css + home.js，登录守卫独立
   const cssLinks = (indexHtml.match(/<link rel="stylesheet"/g) || []).length;
   assert.strictEqual(cssLinks, 2, 'home.css + home-layout.css');
   const jsLinks = (indexHtml.match(/<script src=/g) || []).length;
-  assert.strictEqual(jsLinks, 2, 'file-guard + home.js');
+  assert.strictEqual(jsLinks, 3, 'file-guard + aqua-catalog.js + home.js');
   assert.ok(homeJs.includes('auth') || indexHtml.includes('file-guard.js'), '登录守卫应随首页加载');
   assert.ok(indexHtml.includes('assets/css/home.css'));
   assert.ok(indexHtml.includes('assets/js/home.js'));

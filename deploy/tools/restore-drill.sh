@@ -112,8 +112,12 @@ fi
 
 echo "[drill] 3/4 导入 MySQL 备份到临时库 $TEMP_DB"
 if mysql_admin -e "CREATE DATABASE \`$TEMP_DB\` CHARACTER SET utf8mb4" 2>/dev/null; then
-  mysql_admin "$TEMP_DB" < <(gzip -dc "$SQLGZ")
-  echo "  导入成功"
+  if gzip -dc "$SQLGZ" | mysql_admin "$TEMP_DB"; then
+    echo "  导入成功"
+  else
+    echo "  MySQL 备份导入失败" >&2
+    FAIL=1
+  fi
   for t in userdata plot_history reminders sensors; do
     if mysql_admin -N -e "SELECT COUNT(*) FROM \`$TEMP_DB\`.\`$t\`" >/dev/null 2>&1; then
       C="$(mysql_admin -N -e "SELECT COUNT(*) FROM \`$TEMP_DB\`.\`$t\`")"
