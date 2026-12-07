@@ -649,9 +649,9 @@ public final class ComputeStub {
      */
     public static List<Candidate> identifyCrop(byte[] image) {
         return sortByConfidenceDesc(List.of(
-                new Candidate("dry_garlic", "山东金乡大蒜", 0.92),
-                new Candidate("white_garlic", "普通白皮蒜", 0.61),
-                new Candidate("garlic_sprout", "蒜苗", 0.34)
+                new Candidate("dry_garlic", CropRegistry.standardName("大蒜"), 0.92),
+                new Candidate("white_garlic", CropRegistry.standardName("大蒜"), 0.61),
+                new Candidate("garlic_sprout", CropRegistry.standardName("蒜苗"), 0.34)
         ));
     }
 
@@ -728,8 +728,8 @@ public final class ComputeStub {
     private static volatile Map<String, List<RawNode>> PROTOCOLS;
 
     /** 规程的作物级元信息（复核状态、来源、产区等），与 PROTOCOLS 同源同生命周期。 */
-    public record ProtocolMeta(String cropId, String name, String standardName, String source,
-                               String reviewStatus, int nodeCount, List<String> regions) {}
+    public record ProtocolMeta(String cropId, String name, String standardName, List<String> nameAliases,
+                               String source, String reviewStatus, int nodeCount, List<String> regions) {}
 
     private static volatile Map<String, ProtocolMeta> PROTOCOL_META;
 
@@ -940,6 +940,7 @@ public final class ComputeStub {
                         id,
                         textOf(crop.get("name")),
                         textOf(crop.get("standardName")),
+                        stringList(crop.get("nameAliases")),
                         textOf(crop.get("source")),
                         textOf(crop.get("reviewStatus")),
                         nodes.size(),

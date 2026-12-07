@@ -1,5 +1,7 @@
 package com.cropcalendar.service.crop;
 
+import com.cropcalendar.compute.ComputeStub;
+
 /**
  * T02 作物名称注册表单测：别名/拼音/规程 id 归一，模糊匹配闸门。
  *
@@ -24,6 +26,10 @@ public class CropRegistryTest {
         eq("大蒜", CropRegistry.standardName("山东金乡大蒜"), "产区名别名归一到作物");
         eq("杨梅", CropRegistry.standardName("浙江仙居杨梅"), "产区名别名归一到作物");
         eq("大蒜", CropRegistry.standardName("shandongjinxiangdasuan"), "产区名拼音归一到作物");
+        eq("大蒜", ComputeStub.identifyCrop(new byte[0]).get(0).name(),
+                "图片识别兜底候选不得残留旧产地示例名");
+        check(ComputeStub.protocolMeta("dry_garlic").nameAliases().contains("山东金乡大蒜"),
+                "规程元数据应保留旧产地示例名供后台检索");
 
         // ---- 2. 规程映射 ----
         eq("rice", CropRegistry.protocolIdOf("水稻"), "水稻应有规程");

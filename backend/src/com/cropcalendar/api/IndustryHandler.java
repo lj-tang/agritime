@@ -261,6 +261,8 @@ public class IndustryHandler implements HttpHandler {
                     "opType", Json.str(str(m.get("opType"))),
                     "title", Json.str(str(m.get("title"))),
                     "detail", Json.str(str(m.get("detail"))),
+                    "source", Json.str(str(m.get("source"))),
+                    "authority", authorityJson(m.get("authority")),
                     "status", Json.str(status),
                     "advice", Json.str(advice),
                     "tempC", temp != null ? String.valueOf(temp) : "null"));
@@ -411,5 +413,14 @@ public class IndustryHandler implements HttpHandler {
         } catch (Exception e) {
             return def;
         }
+    }
+
+    /** 水产节点 authority 原样透出，前端可展示来源/URL/等级。 */
+    private static String authorityJson(Object value) {
+        if (!(value instanceof Map<?, ?> m)) return "null";
+        return Json.obj(
+                "source", Json.str(str(m.get("source"))),
+                "url", Json.str(str(m.get("url"))),
+                "level", Json.str(str(m.get("level"))));
     }
 }

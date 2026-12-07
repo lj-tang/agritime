@@ -1258,7 +1258,24 @@ test('T09 渔业：50 品种均有 12+ 节点规程且逐节点带来源', () =>
     const offs = s.stages.map((st) => st.dayOffset);
     assert.deepStrictEqual(offs, [...offs].sort((a, b) => a - b),
       s.name + ' 阶段 dayOffset 应按时间递增：' + offs.join(','));
+    assert.equal(new Set(offs).size, offs.length,
+      s.name + ' 阶段 dayOffset 不应重复：' + offs.join(','));
   });
+});
+
+test('缺陷修复：来源透出、旧别名检索与非法 JSON 不再静默吞掉', () => {
+  const industry = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'IndustryHandler.java'));
+  assert.ok(industry.includes('"authority", authorityJson'), '水产时间线应透出节点 authority');
+  assert.ok(industry.includes('"source", Json.str(str(m.get("source")))'), '水产时间线应透出节点 source');
+
+  const admin = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'AdminHandler.java'));
+  assert.ok(admin.includes('meta.nameAliases()'), '后台规程检索应覆盖旧产地/茬口别名');
+
+  const pond = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'api', 'PondStatusHandler.java'));
+  assert.ok(pond.includes('JSON 请求体解析失败'), '非法 JSON 应返回 400，不能静默用默认值出建议');
+
+  const stub = read(path.resolve(__dirname, '..', '..', 'backend', 'src', 'com', 'cropcalendar', 'compute', 'ComputeStub.java'));
+  assert.ok(!stub.includes('new Candidate("dry_garlic", "山东金乡大蒜"'), '识别兜底不得残留旧产地示例名');
 });
 
 test('数据质量：规程描述具体化（带播期/月数/生育期，不空话）', () => {

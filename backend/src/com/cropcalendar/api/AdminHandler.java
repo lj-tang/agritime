@@ -273,7 +273,7 @@ public class AdminHandler implements HttpHandler {
     // ---------------- 作物规程复核 ----------------
 
     /**
-     * 规程列表。默认 reviewStatus 来自数据文件（387 套生成规程统一是 pending_review），
+     * 规程列表。默认 reviewStatus 来自数据文件（400 作物规程统一是 pending_review），
      * 后台复核过的作物在 var/protocol-reviews.json 里有覆盖记录，这里合并成有效状态。
      */
     private void protocols(HttpExchange ex) throws IOException {
@@ -315,6 +315,7 @@ public class AdminHandler implements HttpHandler {
                     "cropId", Json.str(meta.cropId()),
                     "name", Json.str(meta.name()),
                     "standardName", Json.str(meta.standardName()),
+                    "nameAliases", Json.arr(meta.nameAliases()),
                     "source", Json.str(meta.source()),
                     "nodeCount", String.valueOf(meta.nodeCount()),
                     "regions", Json.arr(regions),
@@ -386,6 +387,11 @@ public class AdminHandler implements HttpHandler {
         String[] fields = {meta.cropId(), meta.name(), meta.standardName(), meta.source()};
         for (String f : fields) {
             if (f != null && f.toLowerCase().contains(keyword)) return true;
+        }
+        if (meta.nameAliases() != null) {
+            for (String alias : meta.nameAliases()) {
+                if (alias != null && alias.toLowerCase().contains(keyword)) return true;
+            }
         }
         for (String region : meta.regions()) {
             if (region != null && region.toLowerCase().contains(keyword)) return true;

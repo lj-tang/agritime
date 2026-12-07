@@ -72,7 +72,8 @@ def generic_protocol(sp):
     feed_detail = detail_of(old, "feed", f"{name}按口径与水温少量多餐投喂，残饵及时清除")
     health_detail = detail_of(old, "health", f"{name}重点预防细菌性、病毒性和寄生虫病，病死个体无害化处理")
     harvest_detail = detail_of(old, "harvest", f"{name}达商品规格后起捕上市，捕前按规程停食")
-    last = max([s.get("dayOffset", 0) for s in old] + [150])
+    # 最后一站固定晚于常规 150 天节点，避免 old harvest=150 时生成重复 dayOffset。
+    last = max([s.get("dayOffset", 0) for s in old] + [180])
     offsets = sorted(set([0, 7, 15, 30, 45, 60, 75, 90, 110, 130, 150, last]))
     return [
         stage(0, "stock", "放苗放养",

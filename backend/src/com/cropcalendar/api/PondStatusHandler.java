@@ -80,8 +80,9 @@ public class PondStatusHandler implements HttpHandler {
                         }
                     }
                 }
-            } catch (Exception ignored) {
-                // 解析失败就只用 query 参数，不报错
+            } catch (Exception e) {
+                HttpSupport.write(ex, 400, HttpSupport.error(40001, "JSON 请求体解析失败：" + e.getMessage()));
+                return;
             }
         }
 
