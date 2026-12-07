@@ -87,6 +87,7 @@ JS_SOURCES = [
     "components/plot-3d/plot-3d.js",
     "components/voice-input/voice-input.js",
     "components/sidebar/sidebar.js",
+    "shared/utils/timeline-logic.js",  # 提醒中心要读 getSevereAlert / calcCountdown
     "components/reminder-center/reminder-center.js",
     "assets/js/user-chip.js",
     "assets/js/sowing-bridge.js",

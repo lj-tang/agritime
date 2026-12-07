@@ -3067,6 +3067,7 @@
     fishpond: '鱼塘', orchard: '果园', paddy: '水稻田'
   };
   var SHAPE_TYPES = { rectangle: '方形', strip: '条状', irregular: '不规则' };
+  var analyzeSeq = 0;
 
   function init() {
     var pane = document.querySelector('[data-module="plots"]');
@@ -3279,6 +3280,7 @@
   }
 
   function analyzePolygon(polygon, res) {
+    var seq = ++analyzeSeq;
     var box = document.getElementById('plot-analysis-preview');
     if (box) {
       box.hidden = false;
@@ -3296,6 +3298,7 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (out) {
+      if (seq !== analyzeSeq) return; // 只接受最新一次描边的分析结果
       var d = out && out.error ? null : out;
       if (!d || d.score == null) throw new Error((out && out.error) || '返回为空');
       var hidden = document.getElementById('plot-analysis');
@@ -3303,7 +3306,7 @@
       if (res) applyAnalysisToForm(d, res);
       renderAnalysisPreview(box, d);
     }).catch(function (err) {
-      if (!box) return;
+      if (seq !== analyzeSeq || !box) return;
       if (window.UiState) {
         window.UiState.error(box, {
           text: '分析失败：' + (err.message || '网络异常'),
@@ -4948,7 +4951,8 @@
 
   function withMeasured(payload, plotId) {
     if (!window.SensorsStore) return payload;
-    var pid = plotId || (document.getElementById('plot-id') && document.getElementById('plot-id').value) || null;
+    var pidEl = document.getElementById('plot-id') || document.querySelector('[name="plot-id"]');
+    var pid = plotId || (pidEl && pidEl.value) || null;
     if (!pid) return payload;
     var m = window.SensorsStore.measuredParams(pid);
     Object.keys(m).forEach(function (k) {
@@ -7479,6 +7483,7 @@
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '提交中…'; }
     post(API + '/ticket', { subject: subject, category: category, content: content, userName: userName })
       .then(function (d) {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '提交工单'; }
         form.reset();
         rememberMine(d.data.id);
         renderSubmitted(d.data);
@@ -7564,7 +7569,7 @@
   var API = '/api/support';
   var STATUS_LABEL = { open: '待处理', processing: '处理中', resolved: '已解决' };  // B5：对齐后端三态，清V4旧值
 
-  var loginBox, panel, listBox, detailBox, filterSel, countEl, refreshBtn;
+  var loginBox, panel, listBox, detailBox, filterSel, countEl, refreshBtn, logoutBtn;
 
   function toast(msg, kind) {
     if (window.showToast) window.showToast(msg, kind);
@@ -7579,9 +7584,17 @@
     filterSel = document.getElementById('admin-filter');
     countEl = document.getElementById('admin-count');
     refreshBtn = document.getElementById('admin-refresh');
+    logoutBtn = document.getElementById('admin-logout');
     if (!panel || !listBox) return;
 
     refreshBtn.addEventListener('click', load);
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function () {
+        fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
+          .then(function () { location.reload(); })
+          .catch(function () { toast('退出登录失败，请稍后再试', 'error'); });
+      });
+    }
     filterSel.addEventListener('change', load);
     var oldForm = document.getElementById('admin-login-form');
     if (oldForm) {
@@ -9696,6 +9709,241 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { MODULE_ENTRIES: MODULE_ENTRIES, switchModule: switchModule };
   }
+})();
+
+/* ==== shared/utils/timeline-logic.js ==== */
+
+(function () {
+  var WEATHER_ICON_MAP = {
+    clear: { label: '晴', icon: '☀️' },
+    sunny: { label: '晴', icon: '☀️' },
+    multiCloud: { label: '多云', icon: '⛅' },
+    cloudy: { label: '多云', icon: '⛅' },
+    overcast: { label: '阴', icon: '☁️' },
+    lightRain: { label: '小雨', icon: '🌦️' },
+    rain: { label: '雨', icon: '🌧️' },
+    heavyRain: { label: '大雨', icon: '🌧️' },
+    storm: { label: '暴雨', icon: '⛈️' },
+    thunder: { label: '雷', icon: '⛈️' },
+    snow: { label: '雪', icon: '❄️' },
+    fog: { label: '雾', icon: '🌫️' },
+    windy: { label: '风', icon: '🌬️' },
+    gale: { label: '大风', icon: '🌬️' },
+    hot: { label: '高温', icon: '🔥' },
+    cold: { label: '低温', icon: '🧊' },
+    haze: { label: '霾', icon: '😷' }
+  };
+  var WEATHER_ICON_FALLBACK = { label: '天气', icon: '🌡️' };
+
+  var SUITABILITY_MAP = {
+    green: { label: '适宜', class: 'tl-suit-green', tone: 'good' },
+    yellow: { label: '谨慎', class: 'tl-suit-yellow', tone: 'warn' },
+    red: { label: '不宜', class: 'tl-suit-red', tone: 'bad' }
+  };
+
+  var SEVERE_WEATHER_MAP = {
+    storm: { label: '暴雨', tip: '强降水易致涝渍与冲刷' },
+    heavyRain: { label: '暴雨', tip: '强降水易致涝渍与冲刷' },
+    gale: { label: '大风', tip: '大风易致倒伏与飘移' },
+    windy: { label: '大风', tip: '大风易致倒伏与飘移' },
+    highTemp: { label: '高温', tip: '高温易致灼伤与失水' },
+    hot: { label: '高温', tip: '高温易致灼伤与失水' },
+    frost: { label: '霜冻', tip: '霜冻易致冻害' },
+    cold: { label: '霜冻', tip: '霜冻易致冻害' }
+  };
+
+  function normStr(v) {
+    return typeof v === 'string' ? v.trim() : '';
+  }
+
+  function parseDate(s) {
+    var str = normStr(s);
+    if (!str) return null;
+    var m = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function todayOnly() {
+    var now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+
+  function calcCountdown(festivalDate, today) {
+    var target = parseDate(festivalDate);
+    if (!target) return { days: null, state: 'invalid' };
+    var base;
+    if (today instanceof Date) base = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    else if (typeof today === 'string') { var t = parseDate(today); base = t || todayOnly(); }
+    else base = todayOnly();
+    var days = Math.round((target.getTime() - base.getTime()) / 86400000);
+    var state = days > 0 ? 'future' : (days === 0 ? 'today' : 'past');
+    return { days: days, state: state };
+  }
+
+  function getWeatherIcon(type) {
+    if (type === null || type === undefined || type === '') return null;
+    var key = String(type);
+    var hit = WEATHER_ICON_MAP[key];
+    if (hit) return { label: hit.label, icon: hit.icon, known: true };
+    return { label: key, icon: WEATHER_ICON_FALLBACK.icon, known: false };
+  }
+
+  function getSuitability(value) {
+    if (value === null || value === undefined || value === '') return null;
+    var hit = SUITABILITY_MAP[String(value)];
+    if (!hit) return null;
+    return { label: hit.label, class: hit.class, tone: hit.tone };
+  }
+
+  function getSevereAlert(alert) {
+    if (alert === null || alert === undefined || alert === '') return null;
+    if (typeof alert === 'object') {
+      var t = alert.type || alert.code || alert.label;
+      if (!t) return null;
+      var hit = SEVERE_WEATHER_MAP[String(t)];
+      return { label: hit ? hit.label : String(t), tip: alert.tip || (hit ? hit.tip : '') };
+    }
+    var key = String(alert);
+    var known = SEVERE_WEATHER_MAP[key];
+    if (known) return { label: known.label, tip: known.tip };
+    return { label: key, tip: '' };
+  }
+
+  function normalizeFactors(input) {
+    if (input === null || input === undefined) return [];
+    if (typeof input === 'string') {
+      var s = input.trim();
+      return s ? [s] : [];
+    }
+    if (Array.isArray(input)) {
+      return input
+        .map(function (v) { return normStr(v); })
+        .filter(function (v) { return v.length > 0; });
+    }
+    return [];
+  }
+
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function formatDate(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function addDays(dateStr, days) {
+    var d = parseDate(dateStr);
+    if (!d) return '';
+    d.setDate(d.getDate() + Number(days || 0));
+    return formatDate(d);
+  }
+
+  function diffDays(a, b) {
+    var da = parseDate(a), db = parseDate(b);
+    if (!da || !db) return NaN;
+    return Math.round((da.getTime() - db.getTime()) / 86400000);
+  }
+
+  function nodeKey(node) {
+    if (!node) return '';
+    if (node.nodeId !== null && node.nodeId !== undefined && node.nodeId !== '') return 'n' + node.nodeId;
+    return 'o' + (node.daysAfterSowing != null ? node.daysAfterSowing : '') + '|' + (node.operationType || '');
+  }
+
+  function cloneNodes(nodes) {
+    return (Array.isArray(nodes) ? nodes : []).map(function (n) { return Object.assign({}, n); });
+  }
+
+  function reschedule(nodes, index, newDate) {
+    if (!Array.isArray(nodes) || index < 0 || index >= nodes.length) {
+      return { ok: false, error: '节点不存在' };
+    }
+    var target = nodes[index];
+    if (!parseDate(target.date)) return { ok: false, error: '该节点没有可调整的具体日期' };
+    if (!parseDate(newDate)) return { ok: false, error: '请选择有效日期' };
+
+    var prev = null;
+    for (var p = index - 1; p >= 0; p--) {
+      if (parseDate(nodes[p].date)) { prev = nodes[p]; break; }
+    }
+    if (prev && diffDays(newDate, prev.date) < 1) {
+      return { ok: false, error: '不能早于上一节点「' + (prev.name || '') + '」（' + prev.date + '），至少间隔 1 天' };
+    }
+
+    var delta = diffDays(newDate, target.date);
+    var out = cloneNodes(nodes);
+    if (delta !== 0) {
+      for (var i = index; i < out.length; i++) {
+        if (!parseDate(out[i].date)) continue;
+        out[i].date = addDays(out[i].date, delta);
+      }
+    }
+
+    var prevValid = null;
+    for (var k = 0; k < out.length; k++) {
+      if (!parseDate(out[k].date)) continue;
+      if (prevValid && diffDays(out[k].date, prevValid.date) < 0) {
+        return { ok: false, error: '调整后节点顺序会倒置，请换一个日期' };
+      }
+      prevValid = out[k];
+    }
+    return { ok: true, nodes: out };
+  }
+
+  function diffDates(protocolNodes, adjustedNodes) {
+    var base = {};
+    (protocolNodes || []).forEach(function (n) { base[nodeKey(n)] = n.date; });
+    var out = {};
+    (adjustedNodes || []).forEach(function (n) {
+      var k = nodeKey(n);
+      if (base[k] != null && n.date && n.date !== base[k]) out[k] = n.date;
+    });
+    return out;
+  }
+
+  function applyOverrides(nodes, overrides) {
+    var out = cloneNodes(nodes);
+    if (!overrides || !overrides.dates) return out;
+    out.forEach(function (n) {
+      var k = nodeKey(n);
+      if (overrides.dates[k] == null) return;
+      n.date = overrides.dates[k];
+      n.rescheduled = true;
+      n.manualReschedule = !!(overrides.manual && overrides.manual[k]);
+      n.originalDate = (overrides.manual && overrides.manual[k]) || n.date;
+    });
+    return out;
+  }
+
+  function hasOverrides(overrides) {
+    return !!(overrides && overrides.dates && Object.keys(overrides.dates).length > 0);
+  }
+
+  var api = {
+    WEATHER_ICON_MAP: WEATHER_ICON_MAP,
+    WEATHER_ICON_FALLBACK: WEATHER_ICON_FALLBACK,
+    SUITABILITY_MAP: SUITABILITY_MAP,
+    SEVERE_WEATHER_MAP: SEVERE_WEATHER_MAP,
+    calcCountdown: calcCountdown,
+    getWeatherIcon: getWeatherIcon,
+    getSuitability: getSuitability,
+    getSevereAlert: getSevereAlert,
+    normalizeFactors: normalizeFactors,
+    addDays: addDays,
+    diffDays: diffDays,
+    nodeKey: nodeKey,
+    reschedule: reschedule,
+    diffDates: diffDates,
+    applyOverrides: applyOverrides,
+    hasOverrides: hasOverrides
+  };
+
+  if (typeof window !== 'undefined') window.TimelineLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();
 
 /* ==== components/reminder-center/reminder-center.js ==== */

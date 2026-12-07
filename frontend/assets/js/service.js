@@ -390,6 +390,7 @@
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '提交中…'; }
     post(API + '/ticket', { subject: subject, category: category, content: content, userName: userName })
       .then(function (d) {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '提交工单'; }
         form.reset();
         rememberMine(d.data.id);
         renderSubmitted(d.data);

@@ -3394,6 +3394,25 @@ body[data-layout="app"] .sidebar-item.sidebar-item--active {
   .icon-breathe { animation: none !important; }
 }
 
+.cultivation-hint {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  font-size: var(--font-aux);
+  line-height: 1.6;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+}
+.cultivation-hint.is-protected {
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--line));
+  background: color-mix(in srgb, var(--brand) 8%, var(--surface));
+}
+.cultivation-hint.is-fallback {
+  border-style: dashed;
+  color: var(--muted);
+}
+
 /* ==== assets/css/state.css ==== */
 
 

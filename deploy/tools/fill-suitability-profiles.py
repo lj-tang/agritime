@@ -67,6 +67,7 @@ def main():
     props = json.load(open(PROPS, encoding="utf-8"))
     suit = json.load(open(SUIT, encoding="utf-8"))
     profiles = suit.setdefault("profiles", [])
+    changed = 0
     for p in profiles:
         old = p.get("crop")
         if old in CANONICAL:
@@ -77,6 +78,7 @@ def main():
                 match.append(old)
             if canonical not in match:
                 match.insert(0, canonical)
+            changed += 1
     existing = {p.get("crop") for p in profiles}
     added = 0
     for c in props.get("crops", []):
@@ -86,7 +88,8 @@ def main():
         profiles.append(default_profile(name, c))
         existing.add(name)
         added += 1
-    suit["generatedAt"] = datetime.now(TZ).isoformat(timespec="seconds")
+    if added or changed:
+        suit["generatedAt"] = datetime.now(TZ).isoformat(timespec="seconds")
     suit["comment"] = "400 作物精确档案；20 个专项档案 + 380 个项目默认档案，不再按子串借档。"
     suit["source"] = "专项农艺资料 + data/crop-base/properties.json（项目整理默认档案）"
     json.dump(suit, open(SUIT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

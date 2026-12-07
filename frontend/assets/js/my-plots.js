@@ -1976,7 +1976,8 @@
   /** 把该地块已有传感器的实测值塞进请求；没有设备时原样返回，不伪造字段。 */
   function withMeasured(payload, plotId) {
     if (!window.SensorsStore) return payload;
-    var pid = plotId || (document.getElementById('plot-id') && document.getElementById('plot-id').value) || null;
+    var pidEl = document.getElementById('plot-id') || document.querySelector('[name="plot-id"]');
+    var pid = plotId || (pidEl && pidEl.value) || null;
     if (!pid) return payload;
     var m = window.SensorsStore.measuredParams(pid);
     Object.keys(m).forEach(function (k) {

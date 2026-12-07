@@ -7,7 +7,7 @@
   var API = '/api/support';
   var STATUS_LABEL = { open: '待处理', processing: '处理中', resolved: '已解决' };  // B5：对齐后端三态，清V4旧值
 
-  var loginBox, panel, listBox, detailBox, filterSel, countEl, refreshBtn;
+  var loginBox, panel, listBox, detailBox, filterSel, countEl, refreshBtn, logoutBtn;
 
   function toast(msg, kind) {
     if (window.showToast) window.showToast(msg, kind);
@@ -22,9 +22,17 @@
     filterSel = document.getElementById('admin-filter');
     countEl = document.getElementById('admin-count');
     refreshBtn = document.getElementById('admin-refresh');
+    logoutBtn = document.getElementById('admin-logout');
     if (!panel || !listBox) return;
 
     refreshBtn.addEventListener('click', load);
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function () {
+        fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
+          .then(function () { location.reload(); })
+          .catch(function () { toast('退出登录失败，请稍后再试', 'error'); });
+      });
+    }
     filterSel.addEventListener('change', load);
     // 老的「密码登录」表单改为提示：去账号系统登录超管
     var oldForm = document.getElementById('admin-login-form');

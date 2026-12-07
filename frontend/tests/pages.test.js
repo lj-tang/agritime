@@ -1389,6 +1389,24 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   assert.ok(readSrc('backend/src/com/cropcalendar/api/TimelineHandler.java').includes('merged.sort('),
     '地块因子补充节点应插回正确时间顺序');
 
+  const serviceJs = readSrc('frontend/assets/js/service.js');
+  assert.equal((serviceJs.match(/submitBtn\.disabled = false/g) || []).length, 2,
+    '工单提交成功与失败都要恢复按钮');
+  const adminJs = readSrc('frontend/assets/js/admin.js');
+  assert.ok(adminJs.includes('admin-logout') && adminJs.includes('/api/auth/logout'),
+    '管理面板退出按钮应接线到账号退出接口');
+  assert.ok(readSrc('frontend/assets/js/my-plots.js').includes('[name="plot-id"]'),
+    '地块实测值应兼容只有 name 没有 id 的隐藏域');
+  assert.ok(readSrc('frontend/tools/build-home-bundle.py').includes('shared/utils/timeline-logic.js'),
+    '首页 bundle 应包含提醒中心依赖的 timeline-logic');
+  const bundle = readSrc('frontend/assets/js/home.js');
+  assert.ok(bundle.includes('==== shared/utils/timeline-logic.js ===='), 'bundle 应实际包含 timeline-logic');
+  assert.ok(bundle.includes('analyzeSeq'), 'bundle 应包含地块分析竞态保护');
+  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v7'"), '缓存版本应随 bundle 更新');
+  assert.ok(readSrc('frontend/pages/index.html').includes('20261207'), '静态资源 cache-busting 应更新');
+  assert.ok(readSrc('deploy/tools/fill-suitability-profiles.py').includes('if added or changed:'),
+    '适宜性档案生成脚本重跑不应更新时间戳');
+
   const aliases = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'alias.json')));
   const aliasOwners = aliases.mappings.filter((m) => (m.aliases || []).includes('胡麻'));
   assert.deepEqual(aliasOwners.map((m) => m.displayName), ['亚麻'], '胡麻不得双归属');
