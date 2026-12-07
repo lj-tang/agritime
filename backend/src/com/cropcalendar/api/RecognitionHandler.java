@@ -216,6 +216,7 @@ public class RecognitionHandler implements HttpHandler {
                 "fallback", Json.str("none"),
                 "modality", Json.str(modality),
                 "degraded", degraded ? "true" : "false",
-                "reason", Json.str(reason)));
+                "reason", Json.str(reason),
+                "message", Json.str(reason)));
     }
 }

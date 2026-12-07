@@ -1385,7 +1385,8 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   assert.ok(suitability.includes('CropRegistry.standardName(name)'), '适宜性档案查找前先归一别名');
   const recognition = readSrc('backend/src/com/cropcalendar/api/RecognitionHandler.java');
   assert.ok(recognition.includes('Base64.getDecoder().decode'), '识别接口应解码 data URL 图片');
-  assert.ok(recognition.includes('"message", Json.str(reason)'), '识别失败原因应回传 message 字段');
+  assert.ok((recognition.match(/"message", Json\.str\(reason\)/g) || []).length >= 2,
+    '识别成功/空候选两条响应分支都要回传 message 字段');
   assert.ok(readSrc('backend/src/com/cropcalendar/api/TimelineHandler.java').includes('merged.sort('),
     '地块因子补充节点应插回正确时间顺序');
 
