@@ -207,8 +207,8 @@ test('全量覆盖：400 作物均有档案节点与诚实品种画像', () => {
   const profiles = v.profiles || {};
   assert.equal(Object.keys(profiles).length, 400, '应为全部 400 作物建立品种画像');
   p.crops.forEach((c) => {
-    assert.ok((c.nodes || []).some((n) => (n.desc || '').includes('〔依据：')),
-      c.cropId + ' 应至少有一个带依据的档案节点');
+    assert.ok([...(c.nodes || []), ...(c.archive || [])].some((n) => (n.desc || '').includes('〔依据：')),
+      c.cropId + ' 应至少有一个带依据的档案节点（时间线或 archive）');
   });
   Object.keys(profiles).forEach((id) => {
     const x = profiles[id];
@@ -1383,6 +1383,8 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   const recognition = readSrc('backend/src/com/cropcalendar/api/RecognitionHandler.java');
   assert.ok(recognition.includes('Base64.getDecoder().decode'), '识别接口应解码 data URL 图片');
   assert.ok(recognition.includes('"message", Json.str(reason)'), '识别失败原因应回传 message 字段');
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/TimelineHandler.java').includes('merged.sort('),
+    '地块因子补充节点应插回正确时间顺序');
 
   const aliases = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'alias.json')));
   const aliasOwners = aliases.mappings.filter((m) => (m.aliases || []).includes('胡麻'));
@@ -1390,6 +1392,36 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   for (const a of ['夏玉米', '番茄（露地）', '马铃薯（春播）']) {
     assert.ok(aliases.mappings.some((m) => (m.aliases || []).includes(a)), a + ' 应保留在 alias.json');
   }
+});
+
+test('数据一致性：时间线节点不越界，档案节点单独存放', () => {
+  const p = JSON.parse(read(path.resolve(__dirname, '..', '..', 'backend', 'crop-protocols.json')));
+  const prop = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'properties.json')));
+  const days = {};
+  prop.crops.forEach((c) => { days[c.displayName] = c.totalDays; });
+  let checked = 0;
+  let archived = 0;
+  p.crops.forEach((c) => {
+    const name = c.displayName || c.name;
+    const total = days[name];
+    if (!total) return;
+    checked++;
+    assert.ok(c.nodes.length > 0, name + ' 至少应有一个农事节点');
+    assert.ok(c.nodes.some((n) => n.opType === 'harvest'), name + ' 应有收获节点');
+    let last = -1;
+    c.nodes.forEach((n) => {
+      assert.ok(n.dayOffset > last, name + ' 节点 dayOffset 应严格递增');
+      assert.ok(n.dayOffset <= total, name + ' 农事节点不应越出生育期：' + n.dayOffset + ' > ' + total);
+      last = n.dayOffset;
+    });
+    (c.archive || []).forEach((n) => {
+      archived++;
+      assert.ok(n.title && (n.source || (n.authority && n.authority.source)),
+        name + ' 档案节点应保留标题与出处');
+    });
+  });
+  assert.ok(checked >= 390, '应检查全部作物，实际 ' + checked);
+  assert.ok(archived >= 300, '越界档案节点应单独留档，实际 ' + archived);
 });
 
 test('数据质量：规程描述具体化（带播期/月数/生育期，不空话）', () => {

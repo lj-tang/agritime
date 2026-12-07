@@ -63,7 +63,30 @@
      "dayOffset": 240,
      "title": "采收窗口开启",
      "desc": "5 月下旬~6 月中旬，假茎变软、下部叶枯黄即可收，避开雨天"
-    },
+    }
+   ],
+   "standardName": "大蒜",
+   "nameAliases": [
+    "山东金乡大蒜"
+   ],
+   "nameNote": "原名「山东金乡大蒜」含产地或茬口示例，已统一显示为标准作物名「大蒜」；原名保留在 nameAliases 与 alias.json，cropId 不变。",
+   "varietyProfile": {
+    "name": "大蒜",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 270,
      "opType": "sowing",
@@ -130,28 +153,7 @@
       "level": "project-curated"
      }
     }
-   ],
-   "standardName": "大蒜",
-   "nameAliases": [
-    "山东金乡大蒜"
-   ],
-   "nameNote": "原名「山东金乡大蒜」含产地或茬口示例，已统一显示为标准作物名「大蒜」；原名保留在 nameAliases 与 alias.json，cropId 不变。",
-   "varietyProfile": {
-    "name": "大蒜",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
-      "url": "",
-      "level": "project-curated"
-     }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+   ]
   },
   {
    "cropId": "wheat_winter",
@@ -477,17 +479,6 @@
       "url": "https://www.moa.gov.cn/gk/nszd_1/2026n/202605/t20260529_6484528.htm",
       "level": "national-official"
      }
-    },
-    {
-     "dayOffset": 255,
-     "opType": "pesticide",
-     "title": "病虫草害防治",
-     "desc": "2月末至3月中下旬，对发病田块进行喷药防治，控制病害，以防出现大流行。〔依据：2011年冬小麦抗旱促春管技术方案〕",
-     "authority": {
-      "source": "2011年冬小麦抗旱促春管技术方案",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998772.htm",
-      "level": "national-official"
-     }
     }
    ],
    "standardName": "小麦",
@@ -554,7 +545,20 @@
      }
     ],
     "note": "品质类型按国家审定标准；品种来自国家优良品种推广目录。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "dayOffset": 255,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "2月末至3月中下旬，对发病田块进行喷药防治，控制病害，以防出现大流行。〔依据：2011年冬小麦抗旱促春管技术方案〕",
+     "authority": {
+      "source": "2011年冬小麦抗旱促春管技术方案",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110525_1998772.htm",
+      "level": "national-official"
+     }
+    }
+   ]
   },
   {
    "cropId": "corn_summer",
@@ -847,50 +851,6 @@
       "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220601_6401266.htm",
       "level": "national-official"
      }
-    },
-    {
-     "dayOffset": 114,
-     "opType": "sowing",
-     "title": "播种育苗",
-     "desc": "播种时，距玉米行10—15厘米亩施高氮缓控释肥（如N—P2O5—K2O=28—8—6）55—65公斤（折合纯氮15—18公斤/亩）。〔依据：2023年黄淮海大豆玉米带状复合种植技术意见〕",
-     "authority": {
-      "source": "2023年黄淮海大豆玉米带状复合种植技术意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230607_6429572.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 115,
-     "opType": "fertilize",
-     "title": "基肥与追肥",
-     "desc": "施肥建议 ： （1）产量水平550-700公斤/亩，配方肥推荐用量24-31公斤/亩，大喇叭口期再追施尿素13-16公斤/亩； （2）产量水平700-800公斤/亩，配方肥推荐用量31-35公斤/亩，大喇叭口期追施尿素16-18公斤/亩； （3）产量水平800公斤/亩以上，配方肥推荐用量35-40公斤/亩，大喇叭口期追施尿素18-21公斤/亩； （4）产量水平550公斤/亩以下，配方肥推荐用量20-24公斤/亩，大喇叭口期追施尿素10-13公斤/亩。〔依据：2014年春玉米科学施肥技术指导意见〕",
-     "authority": {
-      "source": "2014年春玉米科学施肥技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846594.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 116,
-     "opType": "fertilize",
-     "title": "基肥与追肥",
-     "desc": "施肥建议 ： （1）产量水平500-600公斤/亩，配方肥推荐用量24-29公斤/亩，大喇叭口期追施尿素14-16公斤/亩； （2）产量水平600-700公斤/亩，配方肥推荐用量29-34公斤/亩，大喇叭口期追施尿素16-19公斤/亩； （3）产量水平700公斤/亩以上，配方肥推荐用量34-39公斤/亩，大喇叭口期追施尿素19-22公斤/亩； （4）产量水平500公斤/亩以上，配方肥推荐用量20-24公斤/亩，大喇叭口期追施尿素11-14公斤/亩。〔依据：2014年春玉米科学施肥技术指导意见〕",
-     "authority": {
-      "source": "2014年春玉米科学施肥技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846594.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 120,
-     "opType": "harvest",
-     "title": "适时收获",
-     "desc": "专用青贮玉米最适收获期为乳熟末期至蜡熟初期，以籽粒乳线位置作为判别标准，乳线处于 1/2 至 2/3 时收获，收获后及时进行青贮加工。〔依据：黄淮海夏玉米生产技术指导意见〕",
-     "authority": {
-      "source": "黄淮海夏玉米生产技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201906/t20190606_6316285.htm",
-      "level": "national-official"
-     }
     }
    ],
    "standardName": "玉米",
@@ -963,7 +923,53 @@
      }
     ],
     "note": "青贮/甜糯为特专类型；其余目录品种为推广骨干/成长/苗头类型。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "dayOffset": 114,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "播种时，距玉米行10—15厘米亩施高氮缓控释肥（如N—P2O5—K2O=28—8—6）55—65公斤（折合纯氮15—18公斤/亩）。〔依据：2023年黄淮海大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2023年黄淮海大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230607_6429572.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 115,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "施肥建议 ： （1）产量水平550-700公斤/亩，配方肥推荐用量24-31公斤/亩，大喇叭口期再追施尿素13-16公斤/亩； （2）产量水平700-800公斤/亩，配方肥推荐用量31-35公斤/亩，大喇叭口期追施尿素16-18公斤/亩； （3）产量水平800公斤/亩以上，配方肥推荐用量35-40公斤/亩，大喇叭口期追施尿素18-21公斤/亩； （4）产量水平550公斤/亩以下，配方肥推荐用量20-24公斤/亩，大喇叭口期追施尿素10-13公斤/亩。〔依据：2014年春玉米科学施肥技术指导意见〕",
+     "authority": {
+      "source": "2014年春玉米科学施肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846594.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 116,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "施肥建议 ： （1）产量水平500-600公斤/亩，配方肥推荐用量24-29公斤/亩，大喇叭口期追施尿素14-16公斤/亩； （2）产量水平600-700公斤/亩，配方肥推荐用量29-34公斤/亩，大喇叭口期追施尿素16-19公斤/亩； （3）产量水平700公斤/亩以上，配方肥推荐用量34-39公斤/亩，大喇叭口期追施尿素19-22公斤/亩； （4）产量水平500公斤/亩以上，配方肥推荐用量20-24公斤/亩，大喇叭口期追施尿素11-14公斤/亩。〔依据：2014年春玉米科学施肥技术指导意见〕",
+     "authority": {
+      "source": "2014年春玉米科学施肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201404/t20140410_3846594.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 120,
+     "opType": "harvest",
+     "title": "适时收获",
+     "desc": "专用青贮玉米最适收获期为乳熟末期至蜡熟初期，以籽粒乳线位置作为判别标准，乳线处于 1/2 至 2/3 时收获，收获后及时进行青贮加工。〔依据：黄淮海夏玉米生产技术指导意见〕",
+     "authority": {
+      "source": "黄淮海夏玉米生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201906/t20190606_6316285.htm",
+      "level": "national-official"
+     }
+    }
+   ]
   },
   {
    "cropId": "rice",
@@ -1839,50 +1845,6 @@
       "url": "https://www.moa.gov.cn/gk/nszd_1/2023/202306/t20230607_6429576.htm",
       "level": "national-official"
      }
-    },
-    {
-     "dayOffset": 110,
-     "opType": "fertilize",
-     "title": "基肥与追肥",
-     "desc": "不同产量目标一般施肥量如下：产量水平250公斤/亩时，氮肥（N）2.7－4公斤/亩，磷肥（P2O5）2.3－5公斤/亩，钾肥（K2O）2.3－5公斤/亩；产量水平200公斤/亩时，氮肥（N）2.3－3.7公斤/亩，磷肥（P2O5）1.5－4.3公斤/亩，钾肥（K2O）1.5－4公斤/亩；产量水平150公斤/亩时，氮肥（N）3公斤/亩，磷肥（P2O5）3.7公斤/亩，钾肥（K2O）3.3公斤/亩。〔依据：2010年东北四省区大豆春播技术指导意见〕",
-     "authority": {
-      "source": "2010年东北四省区大豆春播技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2010nszd/201105/t20110525_1998780.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 115,
-     "opType": "irrigation",
-     "title": "水分管理",
-     "desc": "播后芽前，喷施 96% 精异丙甲草胺乳油（金都尔）或 33% 二甲戊灵乳油，如阔叶草较多可混加 20% 草胺磷水剂或 80% 唑嘧磺草胺水分散粒剂。〔依据：2022年黄淮海地区大豆玉米带状复合种植技术意见〕",
-     "authority": {
-      "source": "2022年黄淮海地区大豆玉米带状复合种植技术意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220602_6401376.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 120,
-     "opType": "fertilize",
-     "title": "基肥与追肥",
-     "desc": "产量目标250公斤的田块，亩施氮肥（N）2.7-4公斤、磷肥（P 2 O 5 ）2.3-5公斤、钾肥（K 2 O）2.3-5公斤；产量目标200公斤的田块，亩施氮肥（N）2.3-3.7公斤、磷肥（P 2 O 5 ）1.5-4.3公斤、钾肥（K 2 O）1.5-4公斤；产量目标150公斤的田块，亩施氮肥（N）3公斤、磷肥（P 2 O 5 ）3.7公斤、钾肥（K 2 O）3.3公斤。〔依据：2016年东北地区大豆春播技术指导意见〕",
-     "authority": {
-      "source": "2016年东北地区大豆春播技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160418_5097854.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 125,
-     "opType": "pesticide",
-     "title": "病虫草害防治",
-     "desc": "全国农技中心 2022年2月15日 大豆玉米带状复合种植除草剂 使用指导意见 大豆玉米带状复合种植技术对除草剂品种选择、施用时间、施药方式等提出了更高要求。〔依据：全国农技中心印发大豆玉米带状复合种植病虫草害防治技术指导意见〕",
-     "authority": {
-      "source": "全国农技中心印发大豆玉米带状复合种植病虫草害防治技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202202/t20220215_6388698.htm",
-      "level": "national-official"
-     }
     }
    ],
    "standardName": "大豆",
@@ -1939,7 +1901,53 @@
      }
     ],
     "note": "种皮颜色分类与目录品种均来自权威资料；菜用大豆沿用大豆大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "dayOffset": 110,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "不同产量目标一般施肥量如下：产量水平250公斤/亩时，氮肥（N）2.7－4公斤/亩，磷肥（P2O5）2.3－5公斤/亩，钾肥（K2O）2.3－5公斤/亩；产量水平200公斤/亩时，氮肥（N）2.3－3.7公斤/亩，磷肥（P2O5）1.5－4.3公斤/亩，钾肥（K2O）1.5－4公斤/亩；产量水平150公斤/亩时，氮肥（N）3公斤/亩，磷肥（P2O5）3.7公斤/亩，钾肥（K2O）3.3公斤/亩。〔依据：2010年东北四省区大豆春播技术指导意见〕",
+     "authority": {
+      "source": "2010年东北四省区大豆春播技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2010nszd/201105/t20110525_1998780.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 115,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "播后芽前，喷施 96% 精异丙甲草胺乳油（金都尔）或 33% 二甲戊灵乳油，如阔叶草较多可混加 20% 草胺磷水剂或 80% 唑嘧磺草胺水分散粒剂。〔依据：2022年黄淮海地区大豆玉米带状复合种植技术意见〕",
+     "authority": {
+      "source": "2022年黄淮海地区大豆玉米带状复合种植技术意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202206/t20220602_6401376.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 120,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "产量目标250公斤的田块，亩施氮肥（N）2.7-4公斤、磷肥（P 2 O 5 ）2.3-5公斤、钾肥（K 2 O）2.3-5公斤；产量目标200公斤的田块，亩施氮肥（N）2.3-3.7公斤、磷肥（P 2 O 5 ）1.5-4.3公斤、钾肥（K 2 O）1.5-4公斤；产量目标150公斤的田块，亩施氮肥（N）3公斤、磷肥（P 2 O 5 ）3.7公斤、钾肥（K 2 O）3.3公斤。〔依据：2016年东北地区大豆春播技术指导意见〕",
+     "authority": {
+      "source": "2016年东北地区大豆春播技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160418_5097854.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 125,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "全国农技中心 2022年2月15日 大豆玉米带状复合种植除草剂 使用指导意见 大豆玉米带状复合种植技术对除草剂品种选择、施用时间、施药方式等提出了更高要求。〔依据：全国农技中心印发大豆玉米带状复合种植病虫草害防治技术指导意见〕",
+     "authority": {
+      "source": "全国农技中心印发大豆玉米带状复合种植病虫草害防治技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/../xw/zxfb/202202/t20220215_6388698.htm",
+      "level": "national-official"
+     }
+    }
+   ]
   },
   {
    "cropId": "tomato",
@@ -2168,56 +2176,6 @@
      "dayOffset": 110,
      "title": "开始采收",
      "desc": "果实转色成熟，分批采收，及时摘除下部老叶病叶"
-    },
-    {
-     "dayOffset": 121,
-     "opType": "fertilize",
-     "title": "基肥与追肥",
-     "desc": "（三） “ 有机肥 + 水肥一体化 ” 模式 1. 设施番茄 （ 1 ）基肥 移栽前每亩基施猪粪、鸡粪、牛粪等经过充分腐熟的优质农家肥 3 — 4 方，或商品有机肥（含生物有机肥）用量 350 — 400kg ，同时根据有机肥用量基施 45% （ 18-18-9 或相近配方）的配方肥 30 — 40kg 。〔依据：2019年果菜茶有机肥替代化肥技术指导意见〕",
-     "authority": {
-      "source": "2019年果菜茶有机肥替代化肥技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190916_6327968.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 122,
-     "opType": "irrigation",
-     "title": "水分管理",
-     "desc": "3.冬季设施蔬菜水分管理要控制灌水量，一般番茄和黄瓜等果菜每亩一次灌水量在15～23吨，特别是冬季番茄18吨左右，黄瓜15吨左右，雾霾天气发生时尽量不灌水。〔依据：阴雪雾霾天气设施蔬菜生产管理技术指导意见〕",
-     "authority": {
-      "source": "阴雪雾霾天气设施蔬菜生产管理技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201401/t20140108_3733656.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 123,
-     "opType": "irrigation",
-     "title": "水分管理",
-     "desc": "一般番茄和黄瓜等果菜每亩一次灌水量在13～23吨，冬季番茄开始灌水的土壤含水量在60%～65%，灌水量15～18吨；黄瓜开始灌水的土壤含水量在65%～70%，灌水量13～15吨。〔依据：阴雪雾霾天气设施蔬菜生产管理技术指导意见〕",
-     "authority": {
-      "source": "阴雪雾霾天气设施蔬菜生产管理技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201511/t20151120_4909607.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 124,
-     "opType": "pesticide",
-     "title": "病虫草害防治",
-     "desc": "防控真菌病害，可选用 5% 百菌清复合粉尘剂；防治晚疫病、灰霉病，可选用 6.5% 万霉灵粉尘剂、 5% 霜克粉尘剂；防治细菌性病害，可选用 5% 脂铜粉尘剂；防治大棚黄瓜霜霉病、疫病、番茄早疫病、晚疫病和灰霉病等，可选用 45% 百菌清烟剂，每次每亩用药 250 克；防治黄瓜白粉病，可选用 15% 腐霉·百菌清烟剂，每次每亩用药 250 克；防治蔬菜菌核病，可选用 10% 腐霉利烟剂，每次每亩 250 ～ 300 克。〔依据：关于应对低温雨雪天气保障蔬菜生产的技术指导意见〕",
-     "authority": {
-      "source": "关于应对低温雨雪天气保障蔬菜生产的技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202001/t20200106_6334370.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 135,
-     "title": "采收盛期",
-     "desc": "继续分批采收，减轻植株负担"
     }
    ],
    "modes": {
@@ -2596,7 +2554,64 @@
      }
     ],
     "note": "未找到本项目可引用的国家级番茄目录；沿用番茄大类规程，不列未经核验品种。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "dayOffset": 121,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "（三） “ 有机肥 + 水肥一体化 ” 模式 1. 设施番茄 （ 1 ）基肥 移栽前每亩基施猪粪、鸡粪、牛粪等经过充分腐熟的优质农家肥 3 — 4 方，或商品有机肥（含生物有机肥）用量 350 — 400kg ，同时根据有机肥用量基施 45% （ 18-18-9 或相近配方）的配方肥 30 — 40kg 。〔依据：2019年果菜茶有机肥替代化肥技术指导意见〕",
+     "authority": {
+      "source": "2019年果菜茶有机肥替代化肥技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201909/t20190916_6327968.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 122,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "3.冬季设施蔬菜水分管理要控制灌水量，一般番茄和黄瓜等果菜每亩一次灌水量在15～23吨，特别是冬季番茄18吨左右，黄瓜15吨左右，雾霾天气发生时尽量不灌水。〔依据：阴雪雾霾天气设施蔬菜生产管理技术指导意见〕",
+     "authority": {
+      "source": "阴雪雾霾天气设施蔬菜生产管理技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201401/t20140108_3733656.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 123,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "一般番茄和黄瓜等果菜每亩一次灌水量在13～23吨，冬季番茄开始灌水的土壤含水量在60%～65%，灌水量15～18吨；黄瓜开始灌水的土壤含水量在65%～70%，灌水量13～15吨。〔依据：阴雪雾霾天气设施蔬菜生产管理技术指导意见〕",
+     "authority": {
+      "source": "阴雪雾霾天气设施蔬菜生产管理技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2015nszd/201511/t20151120_4909607.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 124,
+     "opType": "pesticide",
+     "title": "病虫草害防治",
+     "desc": "防控真菌病害，可选用 5% 百菌清复合粉尘剂；防治晚疫病、灰霉病，可选用 6.5% 万霉灵粉尘剂、 5% 霜克粉尘剂；防治细菌性病害，可选用 5% 脂铜粉尘剂；防治大棚黄瓜霜霉病、疫病、番茄早疫病、晚疫病和灰霉病等，可选用 45% 百菌清烟剂，每次每亩用药 250 克；防治黄瓜白粉病，可选用 15% 腐霉·百菌清烟剂，每次每亩用药 250 克；防治蔬菜菌核病，可选用 10% 腐霉利烟剂，每次每亩 250 ～ 300 克。〔依据：关于应对低温雨雪天气保障蔬菜生产的技术指导意见〕",
+     "authority": {
+      "source": "关于应对低温雨雪天气保障蔬菜生产的技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202001/t20200106_6334370.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "opType": "harvest",
+     "dayOffset": 135,
+     "title": "采收盛期",
+     "desc": "继续分批采收，减轻植株负担",
+     "authority": {
+      "source": "厦门市地方标准《番茄露地栽培技术规范》DB3502/T 004（1月中下旬播种、2月中下旬定植；定植后浇定根水与缓苗水；第一穗果膨大追高氮高钾复合肥15kg/亩；第二穗果采收追高钾复合肥20kg/亩；果实转色分批采收）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "cucumber",
@@ -4925,50 +4940,6 @@
       "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
       "level": "national-official"
      }
-    },
-    {
-     "dayOffset": 99,
-     "opType": "sowing",
-     "title": "播种育苗",
-     "desc": "（三）适期播种 高海拔地区（西藏、云贵高原海拔 2200 米以上，武陵山区、秦巴山区海拔 1000 米以上）大春马铃薯，一般 2 月— 3 月底播种，海拔越高播种越晚。〔依据：2019年全国马铃薯生产技术指导意见〕",
-     "authority": {
-      "source": "2019年全国马铃薯生产技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 100,
-     "opType": "fertilize",
-     "title": "基肥与追肥",
-     "desc": "2 ．施肥量及比例 （1）采用喷灌或常规灌溉技术，马铃薯块茎目标产量2000～2500公斤/亩时，亩施优质有机肥2000公斤，氮肥（N）15～18公斤，磷肥（P 2 O 5 ）6～8公斤，钾肥（K 2 O）18～20公斤。〔依据：2011年夏季主要作物科学施肥指导意见〕",
-     "authority": {
-      "source": "2011年夏季主要作物科学施肥指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110527_2001108.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 101,
-     "opType": "fertilize",
-     "title": "基肥与追肥",
-     "desc": "（2）采用滴灌技术，马铃薯块目标产量2000～2500公斤/亩时，在亩施优质有机肥2000公斤基础上，施用氮肥（N）13～15公斤，磷肥（P 2 O 5 ）5～6公斤，钾肥（K 2 O）15～18公斤。〔依据：2011年夏季主要作物科学施肥指导意见〕",
-     "authority": {
-      "source": "2011年夏季主要作物科学施肥指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110527_2001108.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 105,
-     "opType": "irrigation",
-     "title": "水分管理",
-     "desc": "2 、肥水管理 水分管理：大春马铃薯种植区为雨养农业，要注意清沟排渍防控涝灾。〔依据：2019年全国马铃薯生产技术指导意见〕",
-     "authority": {
-      "source": "2019年全国马铃薯生产技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
-      "level": "national-official"
-     }
     }
    ],
    "modes": {
@@ -5196,7 +5167,53 @@
      }
     ],
     "note": "用途分类与品种均来自权威资料。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "dayOffset": 99,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "（三）适期播种 高海拔地区（西藏、云贵高原海拔 2200 米以上，武陵山区、秦巴山区海拔 1000 米以上）大春马铃薯，一般 2 月— 3 月底播种，海拔越高播种越晚。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 100,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "2 ．施肥量及比例 （1）采用喷灌或常规灌溉技术，马铃薯块茎目标产量2000～2500公斤/亩时，亩施优质有机肥2000公斤，氮肥（N）15～18公斤，磷肥（P 2 O 5 ）6～8公斤，钾肥（K 2 O）18～20公斤。〔依据：2011年夏季主要作物科学施肥指导意见〕",
+     "authority": {
+      "source": "2011年夏季主要作物科学施肥指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110527_2001108.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 101,
+     "opType": "fertilize",
+     "title": "基肥与追肥",
+     "desc": "（2）采用滴灌技术，马铃薯块目标产量2000～2500公斤/亩时，在亩施优质有机肥2000公斤基础上，施用氮肥（N）13～15公斤，磷肥（P 2 O 5 ）5～6公斤，钾肥（K 2 O）15～18公斤。〔依据：2011年夏季主要作物科学施肥指导意见〕",
+     "authority": {
+      "source": "2011年夏季主要作物科学施肥指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2011nszd/201105/t20110527_2001108.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 105,
+     "opType": "irrigation",
+     "title": "水分管理",
+     "desc": "2 、肥水管理 水分管理：大春马铃薯种植区为雨养农业，要注意清沟排渍防控涝灾。〔依据：2019年全国马铃薯生产技术指导意见〕",
+     "authority": {
+      "source": "2019年全国马铃薯生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2019/201905/t20190531_6315983.htm",
+      "level": "national-official"
+     }
+    }
+   ]
   },
   {
    "cropId": "radish",
@@ -7255,12 +7272,6 @@
      "dayOffset": 125,
      "title": "晾晒",
      "desc": "荚果晾晒至安全水分"
-    },
-    {
-     "opType": "other",
-     "dayOffset": 130,
-     "title": "荚果入库",
-     "desc": "精选后荚果入库储藏"
     }
    ],
    "regions": [
@@ -7306,7 +7317,20 @@
      }
     ],
     "note": "含高含糖量鲜食、耐盐碱特专类型。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "opType": "other",
+     "dayOffset": 130,
+     "title": "荚果入库",
+     "desc": "精选后荚果入库储藏",
+     "authority": {
+      "source": "data/crop-base/crop-schedule.json 产区示范规程（河南南阳花生）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C008",
@@ -7534,16 +7558,37 @@
      }
     },
     {
+     "opType": "harvest",
      "dayOffset": 90,
-     "opType": "irrigation",
-     "title": "合理密植",
-     "desc": "华南一年三熟制产区以夏播和秋播为主，可采用免耕机械直播，适播期 6 月中下旬；秋播芝麻在墒情差时可采用“抢墒双层播种”，适播期 7 月上中旬，亩播种量 0.4 — 0.5 千克，密度 2.0 — 2.5 万株 / 亩。〔依据：2020年芝麻生产技术指导意见〕",
-     "authority": {
-      "source": "2020年芝麻生产技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341603.htm",
-      "level": "national-official"
+     "title": "收割",
+     "desc": "播后约110天按成熟特征分批采收，避开雨天与正午高温"
+    }
+   ],
+   "regions": [
+    "河南驻马店芝麻"
+   ],
+   "authoritySource": "《2020年芝麻生产技术指导意见》(全国农技推广服务中心)；https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341603.htm",
+   "varietyProfile": {
+    "scope": "crop-level",
+    "level": "type-group",
+    "types": [
+     "白芝麻",
+     "黑芝麻",
+     "单杆型",
+     "分枝型"
+    ],
+    "cultivars": [],
+    "confidence": "low",
+    "sources": [
+     {
+      "source": "行业通用分类（未逐条核验发布主体，仅作类型说明，不作规程依据）",
+      "url": "",
+      "level": "general-agronomy"
      }
-    },
+    ],
+    "note": "未找到可引用的国家级芝麻目录；沿用芝麻大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
+   },
+   "archive": [
     {
      "dayOffset": 92,
      "opType": "fertilize",
@@ -7570,7 +7615,12 @@
      "opType": "other",
      "dayOffset": 95,
      "title": "蒴果成熟",
-     "desc": "播后约95天进行蒴果成熟管理，结合当地气候与植株长势调整"
+     "desc": "播后约95天进行蒴果成熟管理，结合当地气候与植株长势调整",
+     "authority": {
+      "source": "data/crop-base/crop-schedule.json 产区示范规程（河南驻马店芝麻）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 97,
@@ -7642,33 +7692,14 @@
      "opType": "harvest",
      "dayOffset": 110,
      "title": "收割",
-     "desc": "播后约110天按成熟特征分批采收，避开雨天与正午高温"
-    }
-   ],
-   "regions": [
-    "河南驻马店芝麻"
-   ],
-   "authoritySource": "《2020年芝麻生产技术指导意见》(全国农技推广服务中心)；https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341603.htm",
-   "varietyProfile": {
-    "scope": "crop-level",
-    "level": "type-group",
-    "types": [
-     "白芝麻",
-     "黑芝麻",
-     "单杆型",
-     "分枝型"
-    ],
-    "cultivars": [],
-    "confidence": "low",
-    "sources": [
-     {
-      "source": "行业通用分类（未逐条核验发布主体，仅作类型说明，不作规程依据）",
+     "desc": "播后约110天按成熟特征分批采收，避开雨天与正午高温",
+     "authority": {
+      "source": "data/crop-base/crop-schedule.json 产区示范规程（河南驻马店芝麻）",
       "url": "",
-      "level": "general-agronomy"
+      "level": "project-curated"
      }
-    ],
-    "note": "未找到可引用的国家级芝麻目录；沿用芝麻大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+    }
+   ]
   },
   {
    "cropId": "C009",
@@ -7971,12 +8002,6 @@
       "url": "https://www.moa.gov.cn/gk/nszd_1/2022/202204/t20220418_6396660.htm",
       "level": "national-official"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 110,
-     "title": "成熟期采收",
-     "desc": "适时收获"
     }
    ],
    "authoritySource": "《2020年向日葵生产技术指导意见》(全国农技推广服务中心)；https://www.moa.gov.cn/gk/nszd_1/2020/202004/t20200415_6341600.htm",
@@ -7998,7 +8023,20 @@
      }
     ],
     "note": "未找到可引用的国家级向日葵目录；沿用以向日葵大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 110,
+     "title": "成熟期采收",
+     "desc": "适时收获",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C010",
@@ -8286,30 +8324,8 @@
      }
     },
     {
-     "dayOffset": 111,
-     "opType": "sowing",
-     "title": "合理密植",
-     "desc": "（四）合理密植 粒用高粱亩基本苗6000-7000株，亩播量1.0-1.5公斤。〔依据：2016年高粱生产技术指导意见〕",
-     "authority": {
-      "source": "2016年高粱生产技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109142.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 112,
-     "opType": "sowing",
-     "title": "播种育苗",
-     "desc": "粒用高粱亩基本苗一般在 7000 — 12000 株，特殊品种可达 2 万株，每亩播种量 1 — 1.5 公斤 。〔依据：2018年高粱生产技术指导意见〕",
-     "authority": {
-      "source": "2018年高粱生产技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141452.htm",
-      "level": "national-official"
-     }
-    },
-    {
      "opType": "harvest",
-     "dayOffset": 115,
+     "dayOffset": 110,
      "title": "成熟期采收",
      "desc": "适时收获"
     }
@@ -8346,7 +8362,42 @@
      }
     ],
     "note": "含帚用型特专品种。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "dayOffset": 111,
+     "opType": "sowing",
+     "title": "合理密植",
+     "desc": "（四）合理密植 粒用高粱亩基本苗6000-7000株，亩播量1.0-1.5公斤。〔依据：2016年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2016年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2016nszd/201604/t20160427_5109142.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "dayOffset": 112,
+     "opType": "sowing",
+     "title": "播种育苗",
+     "desc": "粒用高粱亩基本苗一般在 7000 — 12000 株，特殊品种可达 2 万株，每亩播种量 1 — 1.5 公斤 。〔依据：2018年高粱生产技术指导意见〕",
+     "authority": {
+      "source": "2018年高粱生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2018/201805/t20180507_6141452.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "opType": "harvest",
+     "dayOffset": 115,
+     "title": "成熟期采收",
+     "desc": "适时收获",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C011",
@@ -8666,18 +8717,6 @@
      "dayOffset": 100,
      "title": "收获",
      "desc": "籽粒蜡熟末期收获"
-    },
-    {
-     "opType": "other",
-     "dayOffset": 105,
-     "title": "晾晒",
-     "desc": "谷穗晾晒后脱粒"
-    },
-    {
-     "opType": "other",
-     "dayOffset": 110,
-     "title": "脱粒入库",
-     "desc": "脱粒清选后入库储藏"
     }
    ],
    "regions": [
@@ -8712,7 +8751,31 @@
      }
     ],
     "note": "品种来自国家优良品种推广目录。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "opType": "other",
+     "dayOffset": 105,
+     "title": "晾晒",
+     "desc": "谷穗晾晒后脱粒",
+     "authority": {
+      "source": "data/crop-base/crop-schedule.json 产区示范规程（河北石家庄谷子）",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "opType": "other",
+     "dayOffset": 110,
+     "title": "脱粒入库",
+     "desc": "脱粒清选后入库储藏",
+     "authority": {
+      "source": "data/crop-base/crop-schedule.json 产区示范规程（河北石家庄谷子）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C012",
@@ -9835,30 +9898,8 @@
      }
     },
     {
-     "dayOffset": 150,
-     "opType": "pesticide",
-     "title": "病虫草害防治",
-     "desc": "苗后除草剂机车作业喷液量每公顷100升以下，车速每小时6-8公里，人工背负式喷雾器喷液量100-150升，风速每秒4米以下。〔依据：当前甜菜生产技术指导意见〕",
-     "authority": {
-      "source": "当前甜菜生产技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2012nszd/201205/t20120515_2624972.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "dayOffset": 155,
-     "opType": "fertilize",
-     "title": "整地起垄",
-     "desc": "主抓一播全苗，要点是选择四年以上没种过甜菜的地块，早春及时切耙，使土地平松、细碎，耕深30厘米，适当增施钾肥。〔依据：2014年甜菜春季生产技术指导意见〕",
-     "authority": {
-      "source": "2014年甜菜春季生产技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140304_3803040.htm",
-      "level": "national-official"
-     }
-    },
-    {
      "opType": "harvest",
-     "dayOffset": 160,
+     "dayOffset": 150,
      "title": "挖掘采收",
      "desc": "播后约160天按成熟特征分批采收，避开雨天与正午高温"
     }
@@ -9885,7 +9926,31 @@
      }
     ],
     "note": "未找到可引用的国家级甜菜目录；沿用甜菜大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "dayOffset": 155,
+     "opType": "fertilize",
+     "title": "整地起垄",
+     "desc": "主抓一播全苗，要点是选择四年以上没种过甜菜的地块，早春及时切耙，使土地平松、细碎，耕深30厘米，适当增施钾肥。〔依据：2014年甜菜春季生产技术指导意见〕",
+     "authority": {
+      "source": "2014年甜菜春季生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2014nszd/201403/t20140304_3803040.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "opType": "harvest",
+     "dayOffset": 160,
+     "title": "挖掘采收",
+     "desc": "播后约160天按成熟特征分批采收，避开雨天与正午高温",
+     "authority": {
+      "source": "data/crop-base/crop-schedule.json 产区示范规程（新疆阿勒泰饲用甜菜）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C016",
@@ -9953,18 +10018,59 @@
      "dayOffset": 115,
      "title": "采烤下部叶",
      "desc": "成熟后采收下部叶烘烤"
-    },
+    }
+   ],
+   "regions": [
+    "云南曲靖烤烟"
+   ],
+   "varietyProfile": {
+    "scope": "crop-level",
+    "level": "type-group",
+    "types": [
+     "烤烟",
+     "晒烟",
+     "晾烟",
+     "云烟87",
+     "云烟121",
+     "云烟97"
+    ],
+    "cultivars": [
+     "云烟87",
+     "云烟121",
+     "云烟97"
+    ],
+    "confidence": "high",
+    "sources": [
+     {
+      "source": "安徽省烟草专卖局《2025年度施肥指导意见》",
+      "url": "http://ah.tobacco.gov.cn/wnyy/yyfw/schdd/webinfo/2024/12/1723101647619785.htm",
+      "level": "industry-official"
+     }
+    ],
+    "note": "品种与施肥分档来自安徽省烟草专卖局通知；沿用烟草大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
+   },
+   "archive": [
     {
      "opType": "harvest",
      "dayOffset": 125,
      "title": "采烤上部叶",
-     "desc": "成熟后采收上部叶烘烤"
+     "desc": "成熟后采收上部叶烘烤",
+     "authority": {
+      "source": "data/crop-base/crop-schedule.json 产区示范规程（云南曲靖烤烟）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "other",
      "dayOffset": 130,
      "title": "分级交售",
-     "desc": "烟叶分级初检交售"
+     "desc": "烟叶分级初检交售",
+     "authority": {
+      "source": "data/crop-base/crop-schedule.json 产区示范规程（云南曲靖烤烟）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 135,
@@ -10087,36 +10193,7 @@
       "level": "government-official"
      }
     }
-   ],
-   "regions": [
-    "云南曲靖烤烟"
-   ],
-   "varietyProfile": {
-    "scope": "crop-level",
-    "level": "type-group",
-    "types": [
-     "烤烟",
-     "晒烟",
-     "晾烟",
-     "云烟87",
-     "云烟121",
-     "云烟97"
-    ],
-    "cultivars": [
-     "云烟87",
-     "云烟121",
-     "云烟97"
-    ],
-    "confidence": "high",
-    "sources": [
-     {
-      "source": "安徽省烟草专卖局《2025年度施肥指导意见》",
-      "url": "http://ah.tobacco.gov.cn/wnyy/yyfw/schdd/webinfo/2024/12/1723101647619785.htm",
-      "level": "industry-official"
-     }
-    ],
-    "note": "品种与施肥分档来自安徽省烟草专卖局通知；沿用烟草大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   ]
   },
   {
    "cropId": "C017",
@@ -18375,12 +18452,6 @@
      "dayOffset": 85,
      "title": "采收前控水",
      "desc": "控水提质"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 95,
-     "title": "成熟期采收",
-     "desc": "播后约95天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -18398,7 +18469,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 95,
+     "title": "成熟期采收",
+     "desc": "播后约95天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C046",
@@ -19112,30 +19196,8 @@
      "desc": "控水提质"
     },
     {
-     "dayOffset": 41,
-     "opType": "other",
-     "title": "种植制度",
-     "desc": "种植制度：single；生长周期类型：短周期〔依据：人民日报《全年种植时间表》/ 南方蔬菜表；本条为项目档案整理，不替代权威规程〕",
-     "authority": {
-      "source": "人民日报《全年种植时间表》/ 南方蔬菜表",
-      "url": "",
-      "level": "project-curated"
-     }
-    },
-    {
-     "dayOffset": 42,
      "opType": "harvest",
-     "title": "预计收获窗口",
-     "desc": "按作物档案全生育期约40天推算收获窗口；具体以当地品种、播期和气象为准〔依据：人民日报《全年种植时间表》/ 南方蔬菜表；本条为项目档案整理，不替代权威规程〕",
-     "authority": {
-      "source": "人民日报《全年种植时间表》/ 南方蔬菜表",
-      "url": "",
-      "level": "project-curated"
-     }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 45,
+     "dayOffset": 40,
      "title": "成熟期采收",
      "desc": "分批采收"
     }
@@ -19334,7 +19396,42 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "dayOffset": 41,
+     "opType": "other",
+     "title": "种植制度",
+     "desc": "种植制度：single；生长周期类型：短周期〔依据：人民日报《全年种植时间表》/ 南方蔬菜表；本条为项目档案整理，不替代权威规程〕",
+     "authority": {
+      "source": "人民日报《全年种植时间表》/ 南方蔬菜表",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "dayOffset": 42,
+     "opType": "harvest",
+     "title": "预计收获窗口",
+     "desc": "按作物档案全生育期约40天推算收获窗口；具体以当地品种、播期和气象为准〔依据：人民日报《全年种植时间表》/ 南方蔬菜表；本条为项目档案整理，不替代权威规程〕",
+     "authority": {
+      "source": "人民日报《全年种植时间表》/ 南方蔬菜表",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "opType": "harvest",
+     "dayOffset": 45,
+     "title": "成熟期采收",
+     "desc": "分批采收",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C050",
@@ -21173,7 +21270,33 @@
       "url": "http://www.gongcheng.gov.cn/zfxxgk/fdzdgknr/jcxxgk/snfw/njtg/t27363961.shtml",
       "level": "government-official"
      }
-    },
+    }
+   ],
+   "varietyProfile": {
+    "scope": "crop-level",
+    "level": "type-group",
+    "types": [
+     "铁棍山药",
+     "细毛山药",
+     "日本山药",
+     "扁山药",
+     "水山药",
+     "参薯/山薯/甜薯/薯蓣"
+    ],
+    "cultivars": [
+     "铁棍山药"
+    ],
+    "confidence": "high",
+    "sources": [
+     {
+      "source": "恭城瑶族自治县人民政府/全国农技推广《2026年全国山药生产技术指导意见》",
+      "url": "http://www.gongcheng.gov.cn/zfxxgk/fdzdgknr/jcxxgk/snfw/njtg/t27363961.shtml",
+      "level": "national-official"
+     }
+    ],
+    "note": "地方特色品种与类型来自全国山药生产技术指导意见；沿用山药大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
+   },
+   "archive": [
     {
      "dayOffset": 185,
      "opType": "other",
@@ -21218,31 +21341,7 @@
       "level": "government-official"
      }
     }
-   ],
-   "varietyProfile": {
-    "scope": "crop-level",
-    "level": "type-group",
-    "types": [
-     "铁棍山药",
-     "细毛山药",
-     "日本山药",
-     "扁山药",
-     "水山药",
-     "参薯/山薯/甜薯/薯蓣"
-    ],
-    "cultivars": [
-     "铁棍山药"
-    ],
-    "confidence": "high",
-    "sources": [
-     {
-      "source": "恭城瑶族自治县人民政府/全国农技推广《2026年全国山药生产技术指导意见》",
-      "url": "http://www.gongcheng.gov.cn/zfxxgk/fdzdgknr/jcxxgk/snfw/njtg/t27363961.shtml",
-      "level": "national-official"
-     }
-    ],
-    "note": "地方特色品种与类型来自全国山药生产技术指导意见；沿用山药大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   ]
   },
   {
    "cropId": "C057",
@@ -26914,7 +27013,25 @@
      "dayOffset": 90,
      "title": "根膨大期灌溉",
      "desc": "保障膨大"
-    },
+    }
+   ],
+   "varietyProfile": {
+    "name": "板蓝根",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 99,
      "opType": "other",
@@ -26952,25 +27069,14 @@
      "opType": "harvest",
      "dayOffset": 110,
      "title": "成熟期采收",
-     "desc": "挖根采收"
-    }
-   ],
-   "varietyProfile": {
-    "name": "板蓝根",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "挖根采收",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C089",
@@ -28226,12 +28332,6 @@
       "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547976.htm",
       "level": "national-official"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 155,
-     "title": "成熟期采收",
-     "desc": "适时收获"
     }
    ],
    "authoritySource": "《2017年大麦生产技术指导意见》(全国农技推广服务中心)；https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170401_5547976.htm",
@@ -28255,7 +28355,20 @@
      }
     ],
     "note": "未找到可引用的国家级大麦目录；沿用大麦大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 155,
+     "title": "成熟期采收",
+     "desc": "适时收获",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C094",
@@ -28377,12 +28490,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "排水促熟"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "适时收获"
     }
    ],
    "varietyProfile": {
@@ -28400,7 +28507,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "适时收获",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C095",
@@ -28587,23 +28707,6 @@
       "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551108.htm",
       "level": "national-official"
      }
-    },
-    {
-     "dayOffset": 73,
-     "opType": "fertilize",
-     "title": "整地起垄",
-     "desc": "（三）整地施肥 选择土壤肥力较好，土层深厚的旱坡地，川台地为宜，秋季深翻耙耱，平整地面；春季结合播种将有机肥、种肥一次性施入；在施有机肥的基础上一般亩施纯N1.5公斤、P2O55.0公斤、K2O1.0公斤。〔依据：2017年绿豆生产技术指导意见〕",
-     "authority": {
-      "source": "2017年绿豆生产技术指导意见",
-      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551108.htm",
-      "level": "national-official"
-     }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 75,
-     "title": "成熟期采收",
-     "desc": "分批采收"
     }
    ],
    "authoritySource": "《2019年绿豆生产技术指导意见》(全国农技推广服务中心)；https://www.moa.gov.cn/gk/nszd_1/2019/201904/t20190416_6179330.htm",
@@ -28625,7 +28728,31 @@
      }
     ],
     "note": "未找到可引用的国家级绿豆目录；沿用绿豆大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "dayOffset": 73,
+     "opType": "fertilize",
+     "title": "整地起垄",
+     "desc": "（三）整地施肥 选择土壤肥力较好，土层深厚的旱坡地，川台地为宜，秋季深翻耙耱，平整地面；春季结合播种将有机肥、种肥一次性施入；在施有机肥的基础上一般亩施纯N1.5公斤、P2O55.0公斤、K2O1.0公斤。〔依据：2017年绿豆生产技术指导意见〕",
+     "authority": {
+      "source": "2017年绿豆生产技术指导意见",
+      "url": "https://www.moa.gov.cn/gk/nszd_1/2017nszd/201704/t20170406_5551108.htm",
+      "level": "national-official"
+     }
+    },
+    {
+     "opType": "harvest",
+     "dayOffset": 75,
+     "title": "成熟期采收",
+     "desc": "分批采收",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C096",
@@ -31942,75 +32069,8 @@
      "desc": "播后约40天（全生育期约45天）结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
     },
     {
+     "opType": "harvest",
      "dayOffset": 45,
-     "opType": "other",
-     "title": "生育周期",
-     "desc": "作物档案生育期约45天，生长周期短周期，一年生/多年生：一年生〔依据：南方蔬菜种植时间表；本条为项目档案整理，不替代权威规程〕",
-     "authority": {
-      "source": "南方蔬菜种植时间表",
-      "url": "",
-      "level": "project-curated"
-     }
-    },
-    {
-     "opType": "irrigation",
-     "dayOffset": 50,
-     "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
-    },
-    {
-     "dayOffset": 55,
-     "opType": "other",
-     "title": "适生区域",
-     "desc": "适宜区域：全国；适宜季节：春播/秋播〔依据：南方蔬菜种植时间表；本条为项目档案整理，不替代权威规程〕",
-     "authority": {
-      "source": "南方蔬菜种植时间表",
-      "url": "",
-      "level": "project-curated"
-     }
-    },
-    {
-     "opType": "irrigation",
-     "dayOffset": 60,
-     "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
-    {
-     "dayOffset": 64,
-     "opType": "other",
-     "title": "温度需求",
-     "desc": "温度需求：蔬菜类，生育期短，需水肥充足〔依据：南方蔬菜种植时间表；本条为项目档案整理，不替代权威规程〕",
-     "authority": {
-      "source": "南方蔬菜种植时间表",
-      "url": "",
-      "level": "project-curated"
-     }
-    },
-    {
-     "dayOffset": 65,
-     "opType": "other",
-     "title": "种植制度",
-     "desc": "种植制度：single；生长周期类型：短周期〔依据：南方蔬菜种植时间表；本条为项目档案整理，不替代权威规程〕",
-     "authority": {
-      "source": "南方蔬菜种植时间表",
-      "url": "",
-      "level": "project-curated"
-     }
-    },
-    {
-     "dayOffset": 66,
-     "opType": "harvest",
-     "title": "预计收获窗口",
-     "desc": "按作物档案全生育期约45天推算收获窗口；具体以当地品种、播期和气象为准〔依据：南方蔬菜种植时间表；本条为项目档案整理，不替代权威规程〕",
-     "authority": {
-      "source": "南方蔬菜种植时间表",
-      "url": "",
-      "level": "project-curated"
-     }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 70,
      "title": "成熟期采收",
      "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
@@ -32208,7 +32268,86 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "irrigation",
+     "dayOffset": 50,
+     "title": "旺盛期灌溉",
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "dayOffset": 55,
+     "opType": "other",
+     "title": "适生区域",
+     "desc": "适宜区域：全国；适宜季节：春播/秋播〔依据：南方蔬菜种植时间表；本条为项目档案整理，不替代权威规程〕",
+     "authority": {
+      "source": "南方蔬菜种植时间表",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "opType": "irrigation",
+     "dayOffset": 60,
+     "title": "采收前控水",
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "dayOffset": 64,
+     "opType": "other",
+     "title": "温度需求",
+     "desc": "温度需求：蔬菜类，生育期短，需水肥充足〔依据：南方蔬菜种植时间表；本条为项目档案整理，不替代权威规程〕",
+     "authority": {
+      "source": "南方蔬菜种植时间表",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "dayOffset": 65,
+     "opType": "other",
+     "title": "种植制度",
+     "desc": "种植制度：single；生长周期类型：短周期〔依据：南方蔬菜种植时间表；本条为项目档案整理，不替代权威规程〕",
+     "authority": {
+      "source": "南方蔬菜种植时间表",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "dayOffset": 66,
+     "opType": "harvest",
+     "title": "预计收获窗口",
+     "desc": "按作物档案全生育期约45天推算收获窗口；具体以当地品种、播期和气象为准〔依据：南方蔬菜种植时间表；本条为项目档案整理，不替代权威规程〕",
+     "authority": {
+      "source": "南方蔬菜种植时间表",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "opType": "harvest",
+     "dayOffset": 70,
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C116",
@@ -32583,11 +32722,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 60,
-     "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "木耳菜",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 64,
      "opType": "other",
@@ -32625,25 +32782,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "木耳菜",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C119",
@@ -33330,58 +33476,8 @@
      "desc": "播后约50天（全生育期约55天）依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
     },
     {
+     "opType": "harvest",
      "dayOffset": 55,
-     "opType": "other",
-     "title": "适生区域",
-     "desc": "适宜区域：全国；适宜季节：春播/秋播〔依据：公开娃娃菜栽培资料；本条为项目档案整理，不替代权威规程〕",
-     "authority": {
-      "source": "公开娃娃菜栽培资料",
-      "url": "",
-      "level": "project-curated"
-     }
-    },
-    {
-     "opType": "irrigation",
-     "dayOffset": 60,
-     "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
-    {
-     "dayOffset": 64,
-     "opType": "other",
-     "title": "温度需求",
-     "desc": "温度需求：蔬菜类，生育期短，需水肥充足〔依据：公开娃娃菜栽培资料；本条为项目档案整理，不替代权威规程〕",
-     "authority": {
-      "source": "公开娃娃菜栽培资料",
-      "url": "",
-      "level": "project-curated"
-     }
-    },
-    {
-     "dayOffset": 65,
-     "opType": "other",
-     "title": "种植制度",
-     "desc": "种植制度：single；生长周期类型：短周期〔依据：公开娃娃菜栽培资料；本条为项目档案整理，不替代权威规程〕",
-     "authority": {
-      "source": "公开娃娃菜栽培资料",
-      "url": "",
-      "level": "project-curated"
-     }
-    },
-    {
-     "dayOffset": 66,
-     "opType": "harvest",
-     "title": "预计收获窗口",
-     "desc": "按作物档案全生育期约55天推算收获窗口；具体以当地品种、播期和气象为准〔依据：公开娃娃菜栽培资料；本条为项目档案整理，不替代权威规程〕",
-     "authority": {
-      "source": "公开娃娃菜栽培资料",
-      "url": "",
-      "level": "project-curated"
-     }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 70,
      "title": "成熟期采收",
      "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
@@ -33579,7 +33675,64 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "irrigation",
+     "dayOffset": 60,
+     "title": "采收前控水",
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "dayOffset": 64,
+     "opType": "other",
+     "title": "温度需求",
+     "desc": "温度需求：蔬菜类，生育期短，需水肥充足〔依据：公开娃娃菜栽培资料；本条为项目档案整理，不替代权威规程〕",
+     "authority": {
+      "source": "公开娃娃菜栽培资料",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "dayOffset": 65,
+     "opType": "other",
+     "title": "种植制度",
+     "desc": "种植制度：single；生长周期类型：短周期〔依据：公开娃娃菜栽培资料；本条为项目档案整理，不替代权威规程〕",
+     "authority": {
+      "source": "公开娃娃菜栽培资料",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "dayOffset": 66,
+     "opType": "harvest",
+     "title": "预计收获窗口",
+     "desc": "按作物档案全生育期约55天推算收获窗口；具体以当地品种、播期和气象为准〔依据：公开娃娃菜栽培资料；本条为项目档案整理，不替代权威规程〕",
+     "authority": {
+      "source": "公开娃娃菜栽培资料",
+      "url": "",
+      "level": "project-curated"
+     }
+    },
+    {
+     "opType": "harvest",
+     "dayOffset": 70,
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C123",
@@ -33937,11 +34090,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 50,
-     "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "油麦菜",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 55,
      "opType": "other",
@@ -33957,7 +34128,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -33996,25 +34172,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "油麦菜",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C126",
@@ -39085,11 +39250,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 120,
-     "title": "采收前控水",
-     "desc": "播后约120天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "碧根果",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 129,
      "opType": "other",
@@ -39127,25 +39310,14 @@
      "opType": "harvest",
      "dayOffset": 140,
      "title": "成熟期采收",
-     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "碧根果",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C160",
@@ -39230,11 +39402,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 120,
-     "title": "采收前控水",
-     "desc": "播后约120天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "夏威夷果",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 129,
      "opType": "other",
@@ -39272,25 +39462,14 @@
      "opType": "harvest",
      "dayOffset": 140,
      "title": "成熟期采收",
-     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "夏威夷果",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C161",
@@ -39665,11 +39844,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 120,
-     "title": "采收前控水",
-     "desc": "播后约120天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "松子",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 129,
      "opType": "other",
@@ -39707,25 +39904,14 @@
      "opType": "harvest",
      "dayOffset": 140,
      "title": "成熟期采收",
-     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "松子",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C164",
@@ -39810,11 +39996,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 120,
-     "title": "采收前控水",
-     "desc": "播后约120天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "莲子",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 129,
      "opType": "other",
@@ -39852,25 +40056,14 @@
      "opType": "harvest",
      "dayOffset": 140,
      "title": "成熟期采收",
-     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "莲子",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C165",
@@ -42240,12 +42433,6 @@
      "dayOffset": 60,
      "title": "二茬打药",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 65,
-     "title": "二茬采收",
-     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -42263,7 +42450,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 65,
+     "title": "二茬采收",
+     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C182",
@@ -42385,12 +42585,6 @@
      "dayOffset": 60,
      "title": "二茬打药",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 65,
-     "title": "二茬采收",
-     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -42408,7 +42602,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 65,
+     "title": "二茬采收",
+     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C183",
@@ -42530,12 +42737,6 @@
      "dayOffset": 60,
      "title": "二茬打药",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 65,
-     "title": "二茬采收",
-     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -42553,7 +42754,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 65,
+     "title": "二茬采收",
+     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C184",
@@ -42820,12 +43034,6 @@
      "dayOffset": 60,
      "title": "二茬打药",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 65,
-     "title": "二茬采收",
-     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -42843,7 +43051,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 65,
+     "title": "二茬采收",
+     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C186",
@@ -43110,12 +43331,6 @@
      "dayOffset": 60,
      "title": "二茬打药",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 65,
-     "title": "二茬采收",
-     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -43133,7 +43348,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 65,
+     "title": "二茬采收",
+     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C188",
@@ -43400,12 +43628,6 @@
      "dayOffset": 60,
      "title": "二茬打药",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 65,
-     "title": "二茬采收",
-     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -43423,7 +43645,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 65,
+     "title": "二茬采收",
+     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C190",
@@ -43545,12 +43780,6 @@
      "dayOffset": 60,
      "title": "二茬打药",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 65,
-     "title": "二茬采收",
-     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -43568,7 +43797,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 65,
+     "title": "二茬采收",
+     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C191",
@@ -43690,12 +43932,6 @@
      "dayOffset": 60,
      "title": "二茬打药",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 65,
-     "title": "二茬采收",
-     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -43713,7 +43949,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 65,
+     "title": "二茬采收",
+     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C192",
@@ -43835,12 +44084,6 @@
      "dayOffset": 60,
      "title": "二茬打药",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 65,
-     "title": "二茬采收",
-     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -43858,7 +44101,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 65,
+     "title": "二茬采收",
+     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C193",
@@ -43980,12 +44236,6 @@
      "dayOffset": 60,
      "title": "二茬打药",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 65,
-     "title": "二茬采收",
-     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -44003,7 +44253,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 65,
+     "title": "二茬采收",
+     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C194",
@@ -44270,12 +44533,6 @@
      "dayOffset": 60,
      "title": "二茬打药",
      "desc": "播后约60天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 65,
-     "title": "二茬采收",
-     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -44293,7 +44550,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 65,
+     "title": "二茬采收",
+     "desc": "播后约65天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C196",
@@ -44389,10 +44659,39 @@
      }
     },
     {
+     "opType": "harvest",
+     "dayOffset": 90,
+     "title": "成熟期采收",
+     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "水芹",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
+    {
      "opType": "irrigation",
      "dayOffset": 95,
      "title": "成熟前控水",
-     "desc": "播后约95天控制浇水并及时排水，促进成熟、便于田间作业"
+     "desc": "播后约95天控制浇水并及时排水，促进成熟、便于田间作业",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 102,
@@ -44420,25 +44719,14 @@
      "opType": "harvest",
      "dayOffset": 110,
      "title": "成熟期采收",
-     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "水芹",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C197",
@@ -44534,10 +44822,39 @@
      }
     },
     {
+     "opType": "harvest",
+     "dayOffset": 90,
+     "title": "成熟期采收",
+     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "莼菜",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
+    {
      "opType": "irrigation",
      "dayOffset": 95,
      "title": "成熟前控水",
-     "desc": "播后约95天控制浇水并及时排水，促进成熟、便于田间作业"
+     "desc": "播后约95天控制浇水并及时排水，促进成熟、便于田间作业",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 102,
@@ -44565,25 +44882,14 @@
      "opType": "harvest",
      "dayOffset": 110,
      "title": "成熟期采收",
-     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "莼菜",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C198",
@@ -44679,10 +44985,39 @@
      }
     },
     {
+     "opType": "harvest",
+     "dayOffset": 90,
+     "title": "成熟期采收",
+     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "蒲菜",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
+    {
      "opType": "irrigation",
      "dayOffset": 95,
      "title": "成熟前控水",
-     "desc": "播后约95天控制浇水并及时排水，促进成熟、便于田间作业"
+     "desc": "播后约95天控制浇水并及时排水，促进成熟、便于田间作业",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 102,
@@ -44710,25 +45045,14 @@
      "opType": "harvest",
      "dayOffset": 110,
      "title": "成熟期采收",
-     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "蒲菜",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C199",
@@ -44824,10 +45148,39 @@
      }
     },
     {
+     "opType": "harvest",
+     "dayOffset": 90,
+     "title": "成熟期采收",
+     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "菱角",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
+    {
      "opType": "irrigation",
      "dayOffset": 95,
      "title": "成熟前控水",
-     "desc": "播后约95天控制浇水并及时排水，促进成熟、便于田间作业"
+     "desc": "播后约95天控制浇水并及时排水，促进成熟、便于田间作业",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 102,
@@ -44855,25 +45208,14 @@
      "opType": "harvest",
      "dayOffset": 110,
      "title": "成熟期采收",
-     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "菱角",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C200",
@@ -44969,10 +45311,39 @@
      }
     },
     {
+     "opType": "harvest",
+     "dayOffset": 90,
+     "title": "成熟期采收",
+     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "芡实",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
+    {
      "opType": "irrigation",
      "dayOffset": 95,
      "title": "成熟前控水",
-     "desc": "播后约95天控制浇水并及时排水，促进成熟、便于田间作业"
+     "desc": "播后约95天控制浇水并及时排水，促进成熟、便于田间作业",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 102,
@@ -45000,25 +45371,14 @@
      "opType": "harvest",
      "dayOffset": 110,
      "title": "成熟期采收",
-     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "芡实",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约110天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C201",
@@ -45226,6 +45586,30 @@
      "desc": "播后约120天（全生育期约130天）依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
     },
     {
+     "opType": "harvest",
+     "dayOffset": 130,
+     "title": "成熟期采收",
+     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "麦冬",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
+    {
      "dayOffset": 135,
      "opType": "other",
      "title": "生育周期",
@@ -45251,7 +45635,12 @@
      "opType": "irrigation",
      "dayOffset": 150,
      "title": "成熟前控水",
-     "desc": "播后约150天控制浇水并及时排水，促进成熟、便于田间作业"
+     "desc": "播后约150天控制浇水并及时排水，促进成熟、便于田间作业",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 164,
@@ -45290,25 +45679,14 @@
      "opType": "harvest",
      "dayOffset": 180,
      "title": "成熟期采收",
-     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "麦冬",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C203",
@@ -47090,6 +47468,30 @@
      "desc": "播后约120天（全生育期约130天）依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
     },
     {
+     "opType": "harvest",
+     "dayOffset": 130,
+     "title": "成熟期采收",
+     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "薏苡仁",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
+    {
      "dayOffset": 135,
      "opType": "other",
      "title": "生育周期",
@@ -47115,7 +47517,12 @@
      "opType": "irrigation",
      "dayOffset": 150,
      "title": "成熟前控水",
-     "desc": "播后约150天控制浇水并及时排水，促进成熟、便于田间作业"
+     "desc": "播后约150天控制浇水并及时排水，促进成熟、便于田间作业",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 164,
@@ -47154,25 +47561,14 @@
      "opType": "harvest",
      "dayOffset": 180,
      "title": "成熟期采收",
-     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "薏苡仁",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C216",
@@ -47229,11 +47625,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 120,
-     "title": "根膨大期灌溉",
-     "desc": "播后约120天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "车前子",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 135,
      "opType": "other",
@@ -47260,7 +47674,12 @@
      "opType": "irrigation",
      "dayOffset": 150,
      "title": "成熟前控水",
-     "desc": "播后约150天控制浇水并及时排水，促进成熟、便于田间作业"
+     "desc": "播后约150天控制浇水并及时排水，促进成熟、便于田间作业",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 164,
@@ -47299,25 +47718,14 @@
      "opType": "harvest",
      "dayOffset": 180,
      "title": "成熟期采收",
-     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "车前子",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C217",
@@ -48611,11 +49019,29 @@
      "desc": "播后约70天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 90,
-     "title": "旺盛期追肥",
-     "desc": "播后约90天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "荆芥",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 105,
      "opType": "sowing",
@@ -48631,7 +49057,12 @@
      "opType": "irrigation",
      "dayOffset": 120,
      "title": "根膨大期灌溉",
-     "desc": "播后约120天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约120天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 135,
@@ -48659,7 +49090,12 @@
      "opType": "irrigation",
      "dayOffset": 150,
      "title": "成熟前控水",
-     "desc": "播后约150天控制浇水并及时排水，促进成熟、便于田间作业"
+     "desc": "播后约150天控制浇水并及时排水，促进成熟、便于田间作业",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 164,
@@ -48698,25 +49134,14 @@
      "opType": "harvest",
      "dayOffset": 180,
      "title": "成熟期采收",
-     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "荆芥",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约180天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C227",
@@ -49998,12 +50423,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -50021,7 +50440,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C236",
@@ -50143,12 +50575,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -50166,7 +50592,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C237",
@@ -50288,12 +50727,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -50311,7 +50744,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C238",
@@ -50433,12 +50879,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -50456,7 +50896,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C239",
@@ -51593,12 +52046,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -51616,7 +52063,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C247",
@@ -51738,12 +52198,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -51761,7 +52215,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C248",
@@ -51883,12 +52350,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -51906,7 +52367,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C249",
@@ -52028,12 +52502,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -52051,7 +52519,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C250",
@@ -52173,12 +52654,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -52196,7 +52671,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C251",
@@ -52318,12 +52806,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -52341,7 +52823,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C252",
@@ -52463,12 +52958,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -52486,7 +52975,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C253",
@@ -52753,12 +53255,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -52776,7 +53272,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C255",
@@ -52898,12 +53407,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -52921,7 +53424,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C256",
@@ -53333,12 +53849,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -53356,7 +53866,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C259",
@@ -53478,12 +54001,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -53501,7 +54018,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C260",
@@ -53623,12 +54153,6 @@
       "url": "",
       "level": "project-curated"
      }
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 125,
-     "title": "成熟期采收",
-     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -53646,7 +54170,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 125,
+     "title": "成熟期采收",
+     "desc": "播后约125天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C261",
@@ -57209,22 +57746,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "萝卜苗",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -57241,7 +57806,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -57258,7 +57828,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -57275,7 +57850,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -57314,25 +57894,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "萝卜苗",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C285",
@@ -57354,22 +57923,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "黄豆芽",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -57386,7 +57983,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -57403,7 +58005,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -57420,7 +58027,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -57459,25 +58071,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "黄豆芽",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C286",
@@ -57499,22 +58100,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "绿豆芽",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -57531,7 +58160,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -57548,7 +58182,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -57565,7 +58204,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -57604,25 +58248,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "绿豆芽",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C287",
@@ -57644,22 +58277,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "黑豆芽",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -57676,7 +58337,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -57693,7 +58359,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -57710,7 +58381,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -57749,25 +58425,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "黑豆芽",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C288",
@@ -57789,22 +58454,61 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
+     "opType": "harvest",
+     "dayOffset": 10,
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "萝卜芽",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
+    {
      "opType": "fertilize",
      "dayOffset": 15,
      "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -57821,7 +58525,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -57838,7 +58547,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -57855,7 +58569,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -57894,25 +58613,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "萝卜芽",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C289",
@@ -57934,22 +58642,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "荞麦芽",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -57966,7 +58702,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -57983,7 +58724,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -58000,7 +58746,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -58039,25 +58790,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "荞麦芽",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C290",
@@ -58079,22 +58819,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "苜蓿芽",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -58111,7 +58879,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -58128,7 +58901,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -58145,7 +58923,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -58184,25 +58967,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "苜蓿芽",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C291",
@@ -58224,22 +58996,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "豌豆苗",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -58256,7 +59056,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -58273,7 +59078,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -58290,7 +59100,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -58329,25 +59144,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "豌豆苗",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C292",
@@ -58369,22 +59173,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "香椿芽",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -58401,7 +59233,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -58418,7 +59255,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -58435,7 +59277,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -58474,25 +59321,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "香椿芽",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C293",
@@ -58514,22 +59350,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "蒜黄",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -58546,7 +59410,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -58563,7 +59432,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -58580,7 +59454,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -58619,25 +59498,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "蒜黄",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C294",
@@ -58659,22 +59527,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "韭黄苗",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -58691,7 +59587,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -58708,7 +59609,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -58725,7 +59631,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -58764,25 +59675,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "韭黄苗",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C295",
@@ -58804,22 +59704,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "姜芽",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -58836,7 +59764,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -58853,7 +59786,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -58870,7 +59808,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -58909,25 +59852,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "姜芽",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C296",
@@ -58949,22 +59881,50 @@
      "desc": "播后约7天中耕除草或按当地草情选用登记除草剂，苗期浅锄避免伤根"
     },
     {
-     "opType": "fertilize",
+     "opType": "harvest",
      "dayOffset": 15,
-     "title": "幼苗追肥",
-     "desc": "播后约15天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "葱芽",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "opType": "irrigation",
      "dayOffset": 22,
      "title": "生长期灌溉",
-     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约22天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "opType": "pesticide",
      "dayOffset": 30,
      "title": "生长期打药",
-     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期"
+     "desc": "播后约30天按当地病虫测报选药防治，轮换药剂、控制浓度，严格遵守安全间隔期",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 35,
@@ -58981,7 +59941,12 @@
      "opType": "fertilize",
      "dayOffset": 40,
      "title": "旺盛期追肥",
-     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害"
+     "desc": "播后约40天结合长势追肥，苗期控氮促根、中后期氮磷钾配合，设施栽培注意通风防肥害",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 45,
@@ -58998,7 +59963,12 @@
      "opType": "irrigation",
      "dayOffset": 50,
      "title": "旺盛期灌溉",
-     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
+     "desc": "播后约50天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 55,
@@ -59015,7 +59985,12 @@
      "opType": "irrigation",
      "dayOffset": 60,
      "title": "采收前控水",
-     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度"
+     "desc": "播后约60天控制浇水并及时排水，控旺防倒、降低田间湿度",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
     },
     {
      "dayOffset": 64,
@@ -59054,25 +60029,14 @@
      "opType": "harvest",
      "dayOffset": 70,
      "title": "成熟期采收",
-     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "葱芽",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约70天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C297",
@@ -59194,12 +60158,6 @@
      "dayOffset": 85,
      "title": "采收前控水",
      "desc": "播后约85天（全生育期约90天）控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 95,
-     "title": "成熟期采收",
-     "desc": "播后约95天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -59217,7 +60175,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 95,
+     "title": "成熟期采收",
+     "desc": "播后约95天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C298",
@@ -59339,12 +60310,6 @@
      "dayOffset": 85,
      "title": "采收前控水",
      "desc": "播后约85天（全生育期约90天）控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 95,
-     "title": "成熟期采收",
-     "desc": "播后约95天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -59362,7 +60327,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 95,
+     "title": "成熟期采收",
+     "desc": "播后约95天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C299",
@@ -59484,12 +60462,6 @@
      "dayOffset": 85,
      "title": "采收前控水",
      "desc": "播后约85天（全生育期约90天）控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 95,
-     "title": "成熟期采收",
-     "desc": "播后约95天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -59507,7 +60479,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 95,
+     "title": "成熟期采收",
+     "desc": "播后约95天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C300",
@@ -59629,12 +60614,6 @@
      "dayOffset": 85,
      "title": "采收前控水",
      "desc": "播后约85天（全生育期约90天）控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 95,
-     "title": "成熟期采收",
-     "desc": "播后约95天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -59652,7 +60631,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 95,
+     "title": "成熟期采收",
+     "desc": "播后约95天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C301",
@@ -61496,12 +62488,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -61519,7 +62505,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C314",
@@ -61641,12 +62640,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -61664,7 +62657,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C315",
@@ -61786,12 +62792,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -61809,7 +62809,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C316",
@@ -61931,12 +62944,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -61954,7 +62961,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C317",
@@ -62076,12 +63096,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -62099,7 +63113,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C318",
@@ -62221,12 +63248,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -62244,7 +63265,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C319",
@@ -62366,12 +63400,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -62389,7 +63417,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C320",
@@ -62511,12 +63552,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -62534,7 +63569,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C321",
@@ -62656,12 +63704,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -62679,7 +63721,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C322",
@@ -62896,14 +63951,8 @@
      }
     },
     {
-     "opType": "irrigation",
-     "dayOffset": 90,
-     "title": "成熟前排水",
-     "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
      "opType": "harvest",
-     "dayOffset": 100,
+     "dayOffset": 90,
      "title": "成熟期采收",
      "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
@@ -63282,7 +64331,20 @@
      }
     ],
     "note": "未找到可引用的国家级菜豆目录；沿用菜豆大类规程。；以上为作物类型/品种画像，不拆 cropId、不拆规程；查不到权威品种级资料时沿用大类规程并如实标注置信度。"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C323",
@@ -63344,14 +64406,8 @@
      "desc": "播后约70天依墒情灌溉，保持土壤湿润不积水；高温避开正午，雨季及时排涝"
     },
     {
-     "opType": "irrigation",
-     "dayOffset": 90,
-     "title": "成熟前排水",
-     "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
      "opType": "harvest",
-     "dayOffset": 100,
+     "dayOffset": 90,
      "title": "成熟期采收",
      "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
@@ -63372,7 +64428,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C324",
@@ -63494,12 +64563,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -63517,7 +64580,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C325",
@@ -63639,12 +64715,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -63662,7 +64732,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C326",
@@ -63784,12 +64867,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -63807,7 +64884,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C327",
@@ -64074,12 +65164,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -64097,7 +65181,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C329",
@@ -64219,12 +65316,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -64242,7 +65333,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C330",
@@ -64364,12 +65468,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -64387,7 +65485,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C331",
@@ -64509,12 +65620,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -64532,7 +65637,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C332",
@@ -64654,12 +65772,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -64677,7 +65789,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C333",
@@ -64799,12 +65924,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -64822,7 +65941,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C334",
@@ -65089,12 +66221,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -65112,7 +66238,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C336",
@@ -65234,12 +66373,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -65257,7 +66390,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C337",
@@ -65379,12 +66525,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -65402,7 +66542,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C338",
@@ -65524,12 +66677,6 @@
      "dayOffset": 90,
      "title": "成熟前排水",
      "desc": "播后约90天控制浇水并及时排水，促进成熟、便于田间作业"
-    },
-    {
-     "opType": "harvest",
-     "dayOffset": 100,
-     "title": "成熟期采收",
-     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
     }
    ],
    "varietyProfile": {
@@ -65547,7 +66694,20 @@
     ],
     "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
     "scope": "crop-level"
-   }
+   },
+   "archive": [
+    {
+     "opType": "harvest",
+     "dayOffset": 100,
+     "title": "成熟期采收",
+     "desc": "播后约100天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
+      "url": "",
+      "level": "project-curated"
+     }
+    }
+   ]
   },
   {
    "cropId": "C339",
@@ -67662,11 +68822,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 120,
-     "title": "采收前控水",
-     "desc": "播后约120天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "皇帝柑",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 129,
      "opType": "other",
@@ -67704,25 +68882,14 @@
      "opType": "harvest",
      "dayOffset": 140,
      "title": "成熟期采收",
-     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "皇帝柑",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C354",
@@ -68097,11 +69264,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 120,
-     "title": "采收前控水",
-     "desc": "播后约120天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "青柠",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 129,
      "opType": "other",
@@ -68139,25 +69324,14 @@
      "opType": "harvest",
      "dayOffset": 140,
      "title": "成熟期采收",
-     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "青柠",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C357",
@@ -68387,11 +69561,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 120,
-     "title": "采收前控水",
-     "desc": "播后约120天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "佛手柑",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 129,
      "opType": "other",
@@ -68429,25 +69621,14 @@
      "opType": "harvest",
      "dayOffset": 140,
      "title": "成熟期采收",
-     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "佛手柑",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C359",
@@ -70749,11 +71930,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 120,
-     "title": "采收前控水",
-     "desc": "播后约120天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "布朗",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 129,
      "opType": "other",
@@ -70791,25 +71990,14 @@
      "opType": "harvest",
      "dayOffset": 140,
      "title": "成熟期采收",
-     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "布朗",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C375",
@@ -70894,11 +72082,29 @@
      }
     },
     {
-     "opType": "irrigation",
+     "opType": "harvest",
      "dayOffset": 120,
-     "title": "采收前控水",
-     "desc": "播后约120天控制浇水并及时排水，控旺防倒、降低田间湿度"
-    },
+     "title": "成熟期采收",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
+    }
+   ],
+   "varietyProfile": {
+    "name": "油奈",
+    "level": "unknown",
+    "types": [],
+    "cultivars": [],
+    "confidence": "unknown",
+    "sources": [
+     {
+      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+      "url": "",
+      "level": "project-curated"
+     }
+    ],
+    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
+    "scope": "crop-level"
+   },
+   "archive": [
     {
      "dayOffset": 129,
      "opType": "other",
@@ -70936,25 +72142,14 @@
      "opType": "harvest",
      "dayOffset": 140,
      "title": "成熟期采收",
-     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运"
-    }
-   ],
-   "varietyProfile": {
-    "name": "油奈",
-    "level": "unknown",
-    "types": [],
-    "cultivars": [],
-    "confidence": "unknown",
-    "sources": [
-     {
-      "source": "data/crop-base/properties.json（项目档案；未做品种级核验）",
+     "desc": "播后约140天按品种成熟特征分批采收，避开雨天与正午高温，采收后及时晾晒或储运",
+     "authority": {
+      "source": "知农时「后端乙 计算与规则层」data/init.sql crop_procedure 种子数据（400 作物 × 8 节点，导入时补 dayOffset=0 播种节点，未经农技复核）",
       "url": "",
       "level": "project-curated"
      }
-    ],
-    "note": "未检索到可确认的亚种/品种级资料；沿用作物大类规程，不编品种。",
-    "scope": "crop-level"
-   }
+    }
+   ]
   },
   {
    "cropId": "C376",

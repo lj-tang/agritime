@@ -23,6 +23,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -311,6 +312,9 @@ public class TimelineHandler implements HttpHandler {
                         e.dayOffset(), e.date(), e.opType(), e.title(), e.desc(),
                         "plan", "", e.desc(), "", true, "season", "", "", "", List.of()));
             }
+            // 补充节点按自己的 dayOffset 插入正确位置，不要追加在收获之后。
+            merged.sort(Comparator.comparingInt(NodeView::dayOffset)
+                    .thenComparing(NodeView::date, Comparator.nullsLast(Comparator.naturalOrder())));
             TimelineResult enriched = new TimelineResult(
                     r.cropId(), r.sowDate(), r.generatedAt(), r.dataTime(), r.weatherStatus(),
                     r.weatherNote(), r.weatherSummary(), r.termHint(), merged, r.marketHints(),
