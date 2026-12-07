@@ -8,7 +8,8 @@
   var KEY = 'agritime.prefs.v1';
   var DEFAULTS = {
     avatar: '',        // 头像 emoji，空串表示用昵称首字母
-    location: true     // 是否允许使用定位（自动定位 / 当前位置）
+    location: true,    // 是否允许使用定位（自动定位 / 当前位置）
+    assistant: true    // 农事助手浮球是否启用
   };
 
   function read() {

@@ -154,6 +154,22 @@ public class PlotHistoryHandler implements HttpHandler {
         record.put("unit", str(body.get("unit")));
         record.put("year", body.get("year"));
         record.put("note", str(body.get("note")));
+        String opType = str(body.get("opType"));
+        record.put("opType", opType.isEmpty() ? "plant" : opType);
+        Object rawYield = body.get("yield");
+        if (rawYield != null) {
+            double parsed;
+            if (rawYield instanceof Number n) parsed = n.doubleValue();
+            else {
+                try { parsed = Double.parseDouble(str(rawYield)); }
+                catch (Exception e) { parsed = Double.NaN; }
+            }
+            if (!Double.isFinite(parsed)) {
+                HttpSupport.write(ex, 400, HttpSupport.error(400, "产量必须是有限数值"));
+                return;
+            }
+            record.put("yield", parsed);
+        }
 
         Map<String, Object> saved = PlotHistory.addRecord(userId, record);
         if (saved == null) {
@@ -184,6 +200,10 @@ public class PlotHistoryHandler implements HttpHandler {
             HttpSupport.write(ex, 400, HttpSupport.error(400, "缺少 recordId"));
             return;
         }
+        if (!Double.isFinite(yield)) {
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "产量必须是有限数值"));
+            return;
+        }
         boolean ok = PlotHistory.updateYield(userId, recordId, yield);
         if (!ok) {
             HttpSupport.write(ex, 404, HttpSupport.error(404, "记录不存在或无权修改"));
@@ -205,7 +225,10 @@ public class PlotHistoryHandler implements HttpHandler {
         String csv = PlotHistory.exportCsv(userId, plotId);
         byte[] bytes = csv.getBytes(StandardCharsets.UTF_8);
         ex.getResponseHeaders().set("Content-Type", "text/csv; charset=utf-8");
-        ex.getResponseHeaders().set("Content-Disposition", "attachment; filename=plot-history-" + plotId + ".csv");
+        String safeId = plotId == null ? "all" : plotId.replaceAll("[^A-Za-z0-9_-]", "_");
+        if (safeId.length() > 80) safeId = safeId.substring(0, 80);
+        ex.getResponseHeaders().set("Content-Disposition",
+                "attachment; filename=plot-history-" + safeId + ".csv");
         ex.sendResponseHeaders(200, bytes.length);
         ex.getResponseBody().write(bytes);
         ex.getResponseBody().close();

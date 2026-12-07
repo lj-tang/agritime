@@ -41,7 +41,11 @@ public final class HistoryQuery {
             if (!c.isEmpty() && !matchCrop(r, c)) continue;
             if (!f.isEmpty() && !afterOrEqual(primaryDate(r), f)) continue;
             if (!t.isEmpty() && !beforeOrEqual(primaryDate(r), t)) continue;
-            if (!op.isEmpty() && !op.equalsIgnoreCase(str(r.get("opType")))) continue;
+            if (!op.isEmpty()) {
+                String recOp = str(r.get("opType"));
+                if (recOp.isEmpty()) recOp = "plant";  // 老记录没有 opType，按种植处理
+                if (!op.equalsIgnoreCase(recOp)) continue;
+            }
             filtered.add(r);
         }
         // 新记录在前：按 sowDate 倒序，缺日期的排最后

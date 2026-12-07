@@ -155,11 +155,42 @@ def main():
          "推荐布尔字段类型异常：" + str(recs[:1])[:200])
     check += 1
 
-    # 时间线顺序
+    # 时间线顺序 + 新字段
     code, body = call(client(), "GET", "/api/timeline?" + urllib.parse.urlencode(
         {"crop": "大蒜", "sowDate": "2027-09-25"}))
-    days = [n.get("daysAfterSowing") for n in (body.get("nodes") or [])]
+    nodes = body.get("nodes") or []
+    days = [n.get("daysAfterSowing") for n in nodes]
     must(code == 200 and days and days == sorted(days), "时间线节点未排序：" + str(days))
+    must(nodes and "severeWeatherAlert" in nodes[0], "节点缺 severeWeatherAlert 字段")
+    reminders = body.get("reminders") or []
+    must(all(r.get("festivalDate") for r in reminders), "提醒缺 festivalDate")
+    check += 1
+
+    # 会话退出只接受 POST
+    code, _ = call(a, "GET", "/api/auth/logout")
+    must(code == 405, "GET logout 应被拒绝，实际 " + str(code))
+    check += 1
+
+    # 成本接口 POST body 应被解析
+    code, body = call(client(), "POST", "/api/industry/cost", {"species": "grass_carp"})
+    must(code == 200 and (body.get("data") or {}).get("cost"), "POST 成本参数未解析：" + str(body)[:200])
+    check += 1
+
+    # 作业类型筛选应能命中
+    code, body = call(a, "POST", "/api/plots/history", {
+        "plotId": "smoke-plot", "cropName": "冒烟作物", "opType": "harvest",
+        "sowDate": "2027-01-01", "harvestDate": "2027-03-01", "yield": 12.5, "unit": "kg"
+    })
+    must(code == 200, "历史记录写入失败：" + str(body)[:200])
+    code, body = call(a, "GET", "/api/plots/history?plotId=smoke-plot&opType=harvest")
+    must(code == 200 and len((body.get("data") or {}).get("records") or []) >= 1,
+         "opType 筛选不到刚写入的记录：" + str(body)[:200])
+    check += 1
+
+    # 非有限产量必须拒绝，不能把 Infinity 写进 JSON 文件
+    code, _ = call(a, "POST", "/api/plots/history/yield", {
+        "recordId": "bad", "yield": 1e400})
+    must(code == 400, "Infinity 产量应返回 400")
     check += 1
 
     print("SMOKE PASS：" + str(check) + " 组流程通过")

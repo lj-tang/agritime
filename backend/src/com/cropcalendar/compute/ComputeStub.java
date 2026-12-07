@@ -140,7 +140,7 @@ public final class ComputeStub {
     }
 
     /** 销售节点提醒 */
-    public record MarketHint(String festival, int daysTo, String tip) {
+    public record MarketHint(String festival, int daysTo, String tip, LocalDate date) {
     }
 
     /** 拍照识别的候选结果 */
@@ -630,7 +630,8 @@ public final class ComputeStub {
             if (!f.appliesTo(cropId)) continue;
             LocalDate festivalDate = f.resolve(d);
             if (festivalDate == null || festivalDate.isBefore(d)) continue;
-            hints.add(new MarketHint(f.name(), (int) (festivalDate.toEpochDay() - d.toEpochDay()), f.tip()));
+            hints.add(new MarketHint(f.name(), (int) (festivalDate.toEpochDay() - d.toEpochDay()),
+                    f.tip(), festivalDate));
         }
         hints.sort(Comparator.comparingInt(MarketHint::daysTo));
         return hints;

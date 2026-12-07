@@ -29,8 +29,9 @@
 cd /agritime/backend
 javac -encoding UTF-8 -d build/classes $(find src -name '*.java')
 java -Dfile.encoding=UTF-8 -cp build/classes:/agritime/lib/mariadb-java-client-3.3.3.jar com.cropcalendar.Server
-# 另开终端起静态站点
-python3 -m http.server 3000 --directory /agritime/frontend/pages
+# 另开终端起静态站点（必须带 /assets/ /components/ /shared/ 路径映射，不能直接用 http.server）
+python3 deploy/tools/dev-server.py
+# 或：node deploy/dev-server.js
 ```
 
 MariaDB 驱动 jar 位于 `lib/`，被 `.gitignore` 忽略；`deploy/deploy.sh` 首次部署会自动下载，本地缺少时按同样 URL 取 3.3.3 版本。

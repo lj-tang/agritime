@@ -1,9 +1,18 @@
 const api = require('../../utils/api');
 const config = require('../../config');
+const DateWindow = require('../../utils/shared/date-window.js');
+const TimelineLogic = require('../../utils/shared/timeline-logic.js');
+
+// 后端 guidance 是 JSON 字符串；小程序 WXML 不做解析，这里先拍平。
+function parseGuidance(raw) {
+  if (!raw) return null;
+  if (typeof raw === 'object') return raw;
+  try { return JSON.parse(raw); } catch (e) { return null; }
+}
 
 // 把后端节点拍平成 WXML 能直接渲染的结构（WXML 里不做复杂表达式）
 function toView(n, index) {
-  const g = n.guidance || null;
+  const g = parseGuidance(n.guidance);
   const lines = [];
   if (g && g.watering) {
     lines.push({ section: '浇水', text: (g.watering.method || '') + ' · ' + (g.watering.duration || '') + ' · ' + (g.watering.waterPerMu || '') });
@@ -21,13 +30,15 @@ function toView(n, index) {
     lines.push({ section: '农具', text: g.tools.join('、') });
   }
 
+  const severe = TimelineLogic.getSevereAlert(n.severeWeatherAlert);
   return {
     index: index,
     name: n.name || n.operationType || '',
     date: n.date,
     copy: n.copy || '',
     status: n.status || 'green',
-    forecastNote: !!n.forecastNote,
+    severeAlert: severe ? severe.label : '',
+    forecastNote: !!n.forecastNote || DateWindow.needsForecastNote(n.date, new Date(), 5),
     lines: lines,
     open: false
   };

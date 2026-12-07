@@ -43,6 +43,19 @@
           "other"
         ]
       },
+      "opType": {
+        "type": "string",
+        "enum": [
+          "fertilize",
+          "pesticide",
+          "irrigation",
+          "harvest",
+          "sowing",
+          "emergence",
+          "other"
+        ],
+        "description": "crop-protocols.json 运行时使用的作业类型字段；与 operationType 并存"
+      },
       "name": {
         "type": "string",
         "minLength": 1

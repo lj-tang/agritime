@@ -300,6 +300,10 @@ public class IndustryHandler implements HttpHandler {
      */
     private void cost(HttpExchange ex) throws IOException {
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
+        if ("POST".equalsIgnoreCase(ex.getRequestMethod())) {
+            Map<String, Object> body = HttpSupport.jsonBody(ex);
+            if (body != null) body.forEach((k, v) -> q.put(k, str(v)));
+        }
         String id = HttpSupport.trimToNull(q.get("species"));
         if (id == null) {
             HttpSupport.write(ex, 400, Json.obj("code", Json.str("40001"), "message", Json.str("缺少参数 species")));

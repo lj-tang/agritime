@@ -50,6 +50,10 @@ public class EvidenceHandler implements HttpHandler {
         }
         if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
+        if ("POST".equalsIgnoreCase(ex.getRequestMethod())) {
+            Map<String, Object> body = HttpSupport.jsonBody(ex);
+            if (body != null) body.forEach((k, v) -> q.put(k, str(v)));
+        }
         double lat = HttpSupport.parseDouble(q.get("lat"), Double.NaN);
         double lon = HttpSupport.parseDouble(q.get("lon"), Double.NaN);
         String factorId = HttpSupport.trimToNull(q.get("factorId"));

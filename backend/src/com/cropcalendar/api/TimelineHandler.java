@@ -426,6 +426,7 @@ public class TimelineHandler implements HttpHandler {
                     "rescheduleAdvice", "null",
                     "certainty", Json.str(certainty),
                     "weatherIcon", n.weatherIcon() != null ? Json.str(n.weatherIcon()) : "null",
+                    "severeWeatherAlert", severeWeatherAlert(n) == null ? "null" : Json.str(severeWeatherAlert(n)),
                     "suitability", n.suitability() != null ? Json.str(n.suitability()) : "null",
                     "weatherFactors", n.weatherFactors() != null
                             ? Json.arr(n.weatherFactors().stream().map(Json::str).toList())
@@ -486,8 +487,8 @@ public class TimelineHandler implements HttpHandler {
 
         List<String> reminders = r.marketHints().stream().map(h -> Json.obj(
                 "festivalName", Json.str(h.festival()),
-                "festivalDate", "null",
-                "windowStart", "null",
+                "festivalDate", h.date() == null ? "null" : Json.str(h.date().toString()),
+                "windowStart", h.date() == null ? "null" : Json.str(h.date().minusDays(h.daysTo()).toString()),
                 "saleWindowDays", String.valueOf(h.daysTo()),
                 "reminderCopy", Json.str(h.tip())
         )).toList();
@@ -497,8 +498,8 @@ public class TimelineHandler implements HttpHandler {
             reminders = new ArrayList<>(reminders);
             reminders.add(Json.obj(
                     "festivalName", Json.str(t.name()),
-                    "festivalDate", "null",
-                    "windowStart", "null",
+                    "festivalDate", Json.str(AppTime.today().plusDays(t.daysTo()).toString()),
+                    "windowStart", Json.str(AppTime.today().toString()),
                     "saleWindowDays", String.valueOf(t.daysTo()),
                     "reminderCopy", Json.str(t.tip())));
         }
@@ -636,6 +637,18 @@ public class TimelineHandler implements HttpHandler {
             i++;
         }
         return sb.append(" 月").toString();
+    }
+
+    /** 把节点天气标识映射成共享 timeline-logic 认识的恶劣天气 code。 */
+    private static String severeWeatherAlert(NodeView n) {
+        if (n == null) return null;
+        String icon = n.weatherIcon() == null ? "" : n.weatherIcon();
+        if ("heavyRain".equals(icon) || "storm".equals(icon)) return "heavyRain";
+        if ("windy".equals(icon) || "gale".equals(icon)) return "gale";
+        String factors = n.weatherFactors() == null ? "" : String.join(" ", n.weatherFactors());
+        if (factors.contains("霜冻") || factors.contains("低温")) return "frost";
+        if (factors.contains("高温") || factors.contains("热害")) return "highTemp";
+        return null;
     }
 
     private static String lifespanLabel(String lifespan) {

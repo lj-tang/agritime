@@ -302,9 +302,12 @@
 
   /** 重置密码：不显示原密码，直接设新的 */
   function resetPwd(u) {
-    var pwd = prompt('给「' + u.username + '」设置新密码（至少 6 位）：');
+    var pwd = prompt('给「' + u.username + '」设置新密码（至少 8 位，含字母和数字）：');
     if (!pwd) return;
-    if (pwd.length < 6) { toast('密码至少 6 位', 'error'); return; }
+    if (pwd.length < 8 || !/[A-Za-z]/.test(pwd) || !/\d/.test(pwd)) {
+      toast('密码至少 8 位，且需含字母和数字', 'error');
+      return;
+    }
     send(API + '/users/password', 'POST', { id: u.id, password: pwd })
       .then(function () { toast('已重置，「' + u.username + '」下次登录请用新密码', 'info'); })
       .catch(function (e) { toast('重置失败：' + e.message, 'error'); });

@@ -212,11 +212,13 @@ public class AuthHandler implements HttpHandler {
     }
 
     private void logout(HttpExchange ex) throws IOException {
+        if (!HttpSupport.requireMethod(ex, "POST")) return;
         Auth.clearCookie(ex);
         HttpSupport.write(ex, 200, HttpSupport.ok("null"));
     }
 
     private void me(HttpExchange ex) throws IOException {
+        if (!HttpSupport.requireMethod(ex, "GET")) return;
         User u = Auth.current(ex);
         if (u == null) {
             HttpSupport.write(ex, 401, HttpSupport.error(401, "未登录"));

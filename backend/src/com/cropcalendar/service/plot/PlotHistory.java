@@ -114,6 +114,8 @@ public final class PlotHistory {
             rec.put("unit", str(record.get("unit")));
             rec.put("year", record.get("year") != null ? record.get("year") : extractYear(str(record.get("sowDate"))));
             rec.put("note", str(record.get("note")));
+            String opType = str(record.get("opType"));
+            rec.put("opType", opType.isEmpty() ? "plant" : opType);
             rec.put("createdAt", now);
             all.add(0, rec);
             if (all.size() > MAX_RECORDS) all = new ArrayList<>(all.subList(0, MAX_RECORDS));

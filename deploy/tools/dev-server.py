@@ -74,7 +74,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(payload)
 
     def do_GET(self):
-        if urlsplit(self.path).path.startswith("/api/") or self.path == "/health" or self.path.startswith("/api?"):
+        path = urlsplit(self.path).path
+        if path == "/":
+            self.send_response(302)
+            self.send_header("Location", "/auth.html")
+            self.end_headers()
+            return
+        if path.startswith("/api/") or self.path == "/health" or self.path.startswith("/api?"):
             return self._proxy()
         return super().do_GET()
 

@@ -53,7 +53,8 @@
     var p = pageParams();
     addButton(document.getElementById('hero-evidence'), '', '查看证据与来源台账', p);
     addButton(document.getElementById('conclusion-card'), 'region', '这条结论的依据', p);
-    var analysis = document.querySelector('.plot-analysis-card, #plot-analysis-result, .plot-analysis');
+    var analysis = document.getElementById('plot-analysis-preview')
+      || document.querySelector('.plot-analysis-card, #plot-analysis-result, .plot-analysis');
     addButton(analysis, 'soilPH', '看地块土壤证据', p);
     // 塘口证据只在水域地块下挂：种植模式下这块结果区是空的，别往里塞渔业入口
     var industry = document.getElementById('industry-result');
