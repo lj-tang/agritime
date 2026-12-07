@@ -1,14 +1,25 @@
 package com.cropcalendar.api;
 
+import com.cropcalendar.config.AppConfig;
+import com.cropcalendar.middleware.Auth;
+import com.cropcalendar.model.User;
 import com.cropcalendar.service.aqua.AquaSuitability;
 import com.cropcalendar.service.aqua.SpeciesCatalog;
 import com.cropcalendar.util.Json;
+import com.cropcalendar.util.JsonParser;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * /api/aqua/* —— 塘口与品种的适配判定（清单 G01/G05）。
@@ -31,11 +42,18 @@ public class AquaHandler implements HttpHandler {
             return;
         }
         // D3：入口显式限制方法。以前 PUT/DELETE 会误走到 site-evaluate 返回 200。
-        if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;
+        if (!HttpSupport.requireMethod(ex, "GET", "POST", "DELETE")) return;
         String path = ex.getRequestURI().getPath();
         if (path.endsWith("/site-evaluate")) {
             siteEvaluate(ex);
+        } else if (path.endsWith("/screen")) {
+            if (HttpSupport.requireMethod(ex, "GET")) screen(ex);
+        } else if (path.endsWith("/treatments")) {
+            treatments(ex);
+        } else if (path.endsWith("/harvest-window")) {
+            if (HttpSupport.requireMethod(ex, "GET")) harvestWindow(ex);
         } else if (path.endsWith("/species")) {
+            if (!HttpSupport.requireMethod(ex, "GET")) return;
             // 让 /api/aqua/species 与 /api/industry/species 同源，前端只记一个入口
             List<String> items = new java.util.ArrayList<>();
             for (Map<String, Object> s : SpeciesCatalog.all()) {
@@ -55,12 +73,26 @@ public class AquaHandler implements HttpHandler {
     }
 
     private void siteEvaluate(HttpExchange ex) throws IOException {
+        if (!HttpSupport.requireMethod(ex, "GET", "POST")) return;
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
 
         // POST 也支持：前端把塘口档案整体提交时字段多，放 body 更干净
         Map<String, Object> body = null;
         if ("POST".equalsIgnoreCase(ex.getRequestMethod())) {
-            body = HttpSupport.jsonBody(ex);
+            String raw = HttpSupport.body(ex);
+            if (!raw.isBlank()) {
+                try {
+                    Object parsed = JsonParser.parse(raw);
+                    if (!(parsed instanceof Map<?, ?>)) {
+                        HttpSupport.write(ex, 400, HttpSupport.error(40001, "请求体必须是 JSON 对象"));
+                        return;
+                    }
+                    body = (Map<String, Object>) parsed;
+                } catch (Exception e) {
+                    HttpSupport.write(ex, 400, HttpSupport.error(40001, "JSON 请求体解析失败：" + e.getMessage()));
+                    return;
+                }
+            }
         }
 
         String speciesId = first(q.get("species"), body == null ? null : str(body.get("species")));
@@ -90,6 +122,238 @@ public class AquaHandler implements HttpHandler {
         Map<String, Object> result = AquaSuitability.evaluate(
                 sp, siteType, salinity, tempC, depthM, SpeciesCatalog.all());
         HttpSupport.write(ex, 200, HttpSupport.ok(Json.stringify(result)));
+    }
+
+    /** 独立水产页的塘口筛选：复用同一套 AquaSuitability 结论，不另造判定逻辑。 */
+    private void screen(HttpExchange ex) throws IOException {
+        Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
+        String siteType = HttpSupport.trimToNull(q.get("waterType"));
+        Double salinity = num(q.get("salinity"));
+        Double tempC = num(q.get("tempC"));
+        Double depthM = num(q.get("depthM"));
+
+        List<String> checks = new ArrayList<>();
+        List<String> pending = new ArrayList<>();
+        checks.add(check("waterType", "水型", siteType == null ? "未选" : siteType,
+                siteType == null ? "先选淡水/半咸水/海水" : "塘口类型已确认",
+                siteType == null ? "到塘口档案里选水型" : ""));
+        if (siteType == null) pending.add("水型");
+        checks.add(check("salinity", "盐度", salinity == null ? "推断" : salinity + "‰",
+                salinity == null ? "未填盐度，按水型推断" : "按实测盐度判断",
+                salinity == null ? "用盐度计测塘口水，或按水源类型确认" : ""));
+        if (salinity == null) pending.add("盐度");
+        checks.add(check("tempC", "水温", tempC == null ? "未填" : tempC + "℃",
+                tempC == null ? "未填水温，只看水型适配" : "按实测水温判断",
+                tempC == null ? "放苗前用温度计测当日水温" : ""));
+        if (tempC == null) pending.add("水温");
+        checks.add(check("depthM", "水深", depthM == null ? "未填" : depthM + "m",
+                depthM == null ? "未填水深，跳过水深约束" : "按实测水深判断",
+                depthM == null ? "量塘口最浅处水深" : ""));
+
+        List<String> fit = new ArrayList<>();
+        List<String> rejected = new ArrayList<>();
+        String bestName = null;
+        String bestVerdict = null;
+        int bestScore = -1;
+        for (Map<String, Object> sp : SpeciesCatalog.all()) {
+            Map<String, Object> r = AquaSuitability.evaluate(sp, siteType, salinity, tempC, depthM, SpeciesCatalog.all());
+            boolean ok = Boolean.TRUE.equals(r.get("applicable"));
+            int score = r.get("score") instanceof Number n ? n.intValue() : 0;
+            String row = Json.obj(
+                    "name", Json.str(str(r.get("species"))),
+                    "category", Json.str(str(sp.get("category"))),
+                    "waterTypeLabel", Json.str(str(r.get("waterTypeLabel"))),
+                    "salinityRange", numArray(r.get("salinityRange")),
+                    "tempRange", numArray(List.of(sp.get("waterTempMin"), sp.get("waterTempMax"))),
+                    "minDepthM", Json.num(SpeciesCatalog.numOf(sp, "minDepthM", 0)),
+                    "score", String.valueOf(score),
+                    "verdict", Json.str(str(r.get("verdict"))),
+                    "note", Json.str(str(r.get("advice"))),
+                    "reason", Json.str(firstFailure(r.get("failures"))),
+                    "failures", Json.stringify(r.get("failures")));
+            if (ok) {
+                fit.add(row);
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestName = str(r.get("species"));
+                    bestVerdict = str(r.get("verdict"));
+                }
+            } else {
+                rejected.add(row);
+            }
+        }
+
+        List<String> blockers = new ArrayList<>();
+        if (fit.isEmpty()) blockers.add(Json.obj(
+                "message", Json.str("当前塘口条件下没有可放养的登记品种，先补齐水型/盐度/水深")));
+
+        String data = Json.obj(
+                "site", Json.obj("waterTypeLabel", Json.str(AquaSuitability.typeLabel(siteType))),
+                "pick", bestName == null ? "null" : Json.obj(
+                        "name", Json.str(bestName), "verdict", Json.str(bestVerdict)),
+                "checks", Json.arr(checks),
+                "pendingLabels", Json.arr(pending.stream().map(Json::str).toList()),
+                "blockers", Json.arr(blockers),
+                "counts", Json.obj("fit", String.valueOf(fit.size()), "rejected", String.valueOf(rejected.size())),
+                "basis", Json.str("盐度/水温/水深未填时按水型推断，不冒充实测；用药休药期以药品标签为准。"),
+                "fit", Json.arr(fit),
+                "rejected", Json.arr(rejected));
+        HttpSupport.write(ex, 200, HttpSupport.ok(data));
+    }
+
+    private static String check(String key, String label, String value, String message, String ask) {
+        String status = "unknown";
+        if (!"未选".equals(value) && !"推断".equals(value) && !"未填".equals(value)) status = "pass";
+        return Json.obj(
+                "key", Json.str(key), "label", Json.str(label), "status", Json.str(status),
+                "value", Json.str(value), "message", Json.str(message), "ask", Json.str(ask));
+    }
+
+    private static String numArray(Object value) {
+        if (!(value instanceof List<?> list)) return "[]";
+        List<String> out = new ArrayList<>();
+        for (Object o : list) out.add(o == null ? "0" : String.valueOf(o));
+        return Json.arr(out);
+    }
+
+    private static String firstFailure(Object failures) {
+        if (failures instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Map<?, ?> m) {
+            return str(m.get("message"));
+        }
+        return "条件不符";
+    }
+
+    /** 用药记录：服务端留档，前端 localStorage 仍是离线兜底。 */
+    private void treatments(HttpExchange ex) throws IOException {
+        User me = Auth.current(ex);
+        if (me == null) {
+            HttpSupport.write(ex, 401, HttpSupport.error(401, "请先登录"));
+            return;
+        }
+        Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
+        String plotId = HttpSupport.trimToNull(q.get("plotId")) == null ? "" : q.get("plotId").trim();
+        Path path = treatmentsPath();
+        List<Map<String, Object>> all = readTreatments(path);
+
+        if ("GET".equalsIgnoreCase(ex.getRequestMethod())) {
+            List<String> items = new ArrayList<>();
+            for (Map<String, Object> r : all) {
+                if (plotId.isEmpty() || plotId.equals(str(r.get("plotId")))) items.add(Json.stringify(r));
+            }
+            HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj("treatments", Json.arr(items))));
+            return;
+        }
+        if ("DELETE".equalsIgnoreCase(ex.getRequestMethod())) {
+            String id = HttpSupport.trimToNull(q.get("id"));
+            if (id == null) {
+                HttpSupport.write(ex, 400, HttpSupport.error(40001, "缺少 id"));
+                return;
+            }
+            all.removeIf(r -> id.equals(str(r.get("id"))));
+            writeTreatments(path, all);
+            HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj("deleted", "true")));
+            return;
+        }
+
+        Map<String, Object> body;
+        try {
+            Object parsed = JsonParser.parse(HttpSupport.body(ex));
+            if (!(parsed instanceof Map<?, ?> m)) throw new IllegalArgumentException("请求体必须是 JSON 对象");
+            body = (Map<String, Object>) m;
+        } catch (Exception e) {
+            HttpSupport.write(ex, 400, HttpSupport.error(40001, "JSON 请求体解析失败：" + e.getMessage()));
+            return;
+        }
+        String agent = HttpSupport.trimToNull(str(body.get("agentCategory")));
+        String date = HttpSupport.trimToNull(str(body.get("treatmentDate")));
+        if (agent == null || date == null) {
+            HttpSupport.write(ex, 400, HttpSupport.error(40001, "缺少 agentCategory 或 treatmentDate"));
+            return;
+        }
+        int days = (int) Math.max(0, Math.min(365, HttpSupport.parseDouble(str(body.get("withdrawalDays")), 0)));
+        Map<String, Object> rec = new LinkedHashMap<>();
+        rec.put("id", UUID.randomUUID().toString());
+        rec.put("plotId", plotId);
+        rec.put("agentCategory", agent);
+        rec.put("treatmentDate", date);
+        rec.put("withdrawalDays", days);
+        try {
+            rec.put("earliestHarvestDate", LocalDate.parse(date).plusDays(days).toString());
+        } catch (Exception e) {
+            rec.put("earliestHarvestDate", "");
+        }
+        all.add(rec);
+        writeTreatments(path, all);
+        HttpSupport.write(ex, 200, HttpSupport.ok(Json.stringify(rec)));
+    }
+
+    private void harvestWindow(HttpExchange ex) throws IOException {
+        User me = Auth.current(ex);
+        if (me == null) {
+            HttpSupport.write(ex, 401, HttpSupport.error(401, "请先登录"));
+            return;
+        }
+        Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
+        String plotId = HttpSupport.trimToNull(q.get("plotId")) == null ? "" : q.get("plotId").trim();
+        String planned = HttpSupport.trimToNull(q.get("plannedHarvestDate"));
+        List<Map<String, Object>> all = readTreatments(treatmentsPath());
+        LocalDate earliest = null;
+        int count = 0;
+        for (Map<String, Object> r : all) {
+            if (!plotId.isEmpty() && !plotId.equals(str(r.get("plotId")))) continue;
+            String s = str(r.get("earliestHarvestDate"));
+            if (s == null || s.isEmpty()) continue;
+            try {
+                LocalDate d = LocalDate.parse(s);
+                if (earliest == null || d.isAfter(earliest)) earliest = d;
+                count++;
+            } catch (Exception ignored) { /* 跳过坏日期 */ }
+        }
+        long shift = 0;
+        if (earliest != null && planned != null) {
+            try {
+                shift = Math.max(0, java.time.temporal.ChronoUnit.DAYS.between(LocalDate.parse(planned), earliest));
+            } catch (Exception ignored) { /* 计划日期非法则不算阻塞 */ }
+        }
+        String data = Json.obj(
+                "earliestHarvestDate", earliest == null ? "null" : Json.str(earliest.toString()),
+                "plannedHarvestDate", planned == null ? "null" : Json.str(planned),
+                "treatmentCount", String.valueOf(count),
+                "blocked", String.valueOf(shift > 0),
+                "shiftDays", String.valueOf(shift));
+        HttpSupport.write(ex, 200, HttpSupport.ok(data));
+    }
+
+    private static Path treatmentsPath() throws IOException {
+        Path p;
+        if (Files.isDirectory(Path.of("backend"))) p = Path.of("backend/var/aqua/treatments.json");
+        else if (Files.isDirectory(Path.of("../backend"))) p = Path.of("../backend/var/aqua/treatments.json");
+        else p = Path.of(AppConfig.siteRoot() + "/backend/var/aqua/treatments.json");
+        Path parent = p.toAbsolutePath().getParent();
+        if (parent != null) Files.createDirectories(parent);
+        return p;
+    }
+
+    private static List<Map<String, Object>> readTreatments(Path path) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        try {
+            if (!Files.isReadable(path)) return out;
+            Object root = JsonParser.parse(Files.readString(path, StandardCharsets.UTF_8));
+            List<?> arr = root instanceof List<?> l ? l
+                    : (root instanceof Map<?, ?> m && m.get("treatments") instanceof List<?> t ? t : List.of());
+            for (Object o : arr) if (o instanceof Map<?, ?> m) {
+                Map<String, Object> item = new LinkedHashMap<>();
+                m.forEach((k, v) -> item.put(String.valueOf(k), v));
+                out.add(item);
+            }
+        } catch (Exception ignored) { /* 坏档按空处理，不阻断页面 */ }
+        return out;
+    }
+
+    private static void writeTreatments(Path path, List<Map<String, Object>> all) throws IOException {
+        List<String> items = new ArrayList<>();
+        for (Map<String, Object> r : all) items.add(Json.stringify(r));
+        Files.writeString(path, Json.arr(items), StandardCharsets.UTF_8);
     }
 
     private static String first(String a, String b) {

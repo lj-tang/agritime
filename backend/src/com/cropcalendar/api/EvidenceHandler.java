@@ -35,6 +35,7 @@ public class EvidenceHandler implements HttpHandler {
 
     private static volatile List<Map<String, Object>> REGISTRY;
     private static volatile Map<String, Integer> COUNTS;
+    private static final List<String> DATA_ERRORS = new ArrayList<>();
     private static final String[] DATA_PATHS = {
             "../data", "data", AppConfig.siteRoot() + "/data"
     };
@@ -188,6 +189,11 @@ public class EvidenceHandler implements HttpHandler {
         limitations.add(Json.str("价格来自公开市场低频快照，带日期，不代表实时成交价"));
         limitations.add(Json.str("传感器读数：接入设备后按点位上报告，未接入时一律标估算"));
 
+        List<String> warnings = new ArrayList<>();
+        synchronized (DATA_ERRORS) {
+            for (String w : DATA_ERRORS) warnings.add(Json.str(w));
+        }
+
         String data = Json.obj(
                 "generatedAt", Json.str(AppTime.now().toString()),
                 "factorId", Json.str(factorId),
@@ -202,7 +208,8 @@ public class EvidenceHandler implements HttpHandler {
                 "registry", Json.arr(reg),
                 "sources", catalog == null ? "null" : Json.stringify(catalog),
                 "reachability", reach == null ? "null" : Json.stringify(reach),
-                "limitations", Json.arr(limitations));
+                "limitations", Json.arr(limitations),
+                "dataWarnings", Json.arr(warnings));
         HttpSupport.write(ex, 200, HttpSupport.ok(data));
     }
 
@@ -250,6 +257,13 @@ public class EvidenceHandler implements HttpHandler {
                 "citation", Json.str(citation));
     }
 
+    private static void warn(String rel, Exception e) {
+        String msg = rel + "：" + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+        synchronized (DATA_ERRORS) {
+            if (DATA_ERRORS.size() < 20 && !DATA_ERRORS.contains(msg)) DATA_ERRORS.add(msg);
+        }
+    }
+
     /** 按相对路径读 JSON；运行时工作目录可能是 backend/ 或项目根。 */
     private static Object readJson(String rel) {
         for (String base : DATA_PATHS) {
@@ -257,8 +271,8 @@ public class EvidenceHandler implements HttpHandler {
                 Path path = Path.of(base, rel);
                 if (!Files.isReadable(path)) continue;
                 return JsonParser.parse(Files.readString(path, StandardCharsets.UTF_8));
-            } catch (Exception ignored) {
-                // 证据文件坏了也不能让接口 500
+            } catch (Exception e) {
+                warn(rel, e); // 证据文件坏了不让接口 500，但要在响应里如实暴露
             }
         }
         return null;
@@ -315,8 +329,8 @@ public class EvidenceHandler implements HttpHandler {
                         c.put("nodes", nodes);
                         break;
                     }
-                } catch (Exception ignored) {
-                    // 统计不出来不影响证据接口
+                } catch (Exception e) {
+                    warn("crop-protocols.json", e);
                 }
             }
             COUNTS = c;
@@ -343,8 +357,8 @@ public class EvidenceHandler implements HttpHandler {
                         }
                         break;
                     }
-                } catch (Exception ignored) {
-                    // 台账读不到就返回空，不让证据接口 500
+                } catch (Exception e) {
+                    warn("dataset-provenance.json", e);
                 }
             }
             REGISTRY = list;

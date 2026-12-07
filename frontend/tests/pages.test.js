@@ -1325,6 +1325,26 @@ test('深度缺陷修复：参数健壮性、权限与旧规则一致性', () =>
   assert.ok(mysql.includes('MYSQL_PWD='), 'MySQL 密码不应出现在 argv');
   const deploy = readSrc('deploy/deploy.sh');
   assert.ok(deploy.includes('已回滚替换前的 nginx 配置'), '健康检查失败也要回滚 nginx 配置');
+
+  const aqua = readSrc('backend/src/com/cropcalendar/api/AquaHandler.java');
+  assert.ok(aqua.includes('path.endsWith("/screen")'), '独立水产页的塘口筛选端点应存在');
+  assert.ok(aqua.includes('path.endsWith("/treatments")'), '用药记录端点应存在');
+  assert.ok(aqua.includes('path.endsWith("/harvest-window")'), '起捕窗口端点应存在');
+  assert.ok(aqua.includes('JSON 请求体解析失败'), '水产 POST 非法 JSON 应返回 400');
+
+  const geo = readSrc('backend/src/com/cropcalendar/api/GeoHandler.java');
+  assert.ok(geo.includes('X-Real-IP'), 'IP 定位应优先用 nginx 覆盖写入的 X-Real-IP');
+  assert.ok(geo.includes('parts[parts.length - 1]'), 'XFF 应取 nginx 追加的末段');
+
+  const chart = readSrc('backend/src/com/cropcalendar/api/ChartHandler.java');
+  assert.ok(chart.includes('MAX_CACHE') && chart.includes('TTL_MS'), '图表缓存应有上限与 TTL');
+  assert.ok(chart.includes('请求体不是合法 JSON'), '图表非法 JSON 应返回 400');
+
+  const evidence = readSrc('backend/src/com/cropcalendar/api/EvidenceHandler.java');
+  assert.ok(evidence.includes('dataWarnings'), '证据页应暴露坏数据告警，不能静默吞掉');
+
+  const crops = readSrc('backend/src/com/cropcalendar/api/CropsHandler.java');
+  assert.ok(crops.includes('varietyLevel') && crops.includes('varietyConfidence'), '/api/crops 应透出品种画像摘要');
 });
 
 test('数据质量：规程描述具体化（带播期/月数/生育期，不空话）', () => {

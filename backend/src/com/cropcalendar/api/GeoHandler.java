@@ -112,12 +112,30 @@ public class GeoHandler implements HttpHandler {
     }
 
     private static String clientIp(HttpExchange ex) {
-        // nginx 的 proxy_add_x_forwarded_for 是追加不是覆盖，取第一段才是真实客户端
+        // 与 SupportHandler 同一口径：优先 nginx 覆盖写入的 X-Real-IP；
+        // XFF 的客户端首段可伪造，nginx 追加的末段才是它看到的来源。
+        String real = ex.getRequestHeaders().getFirst("X-Real-IP");
+        if (isIpLike(real)) return real.trim();
         String fwd = ex.getRequestHeaders().getFirst("X-Forwarded-For");
         if (fwd != null && !fwd.isBlank()) {
-            return fwd.split(",")[0].trim();
+            String[] parts = fwd.split(",");
+            String last = parts[parts.length - 1].trim();
+            if (isIpLike(last)) return last;
         }
         return ex.getRemoteAddress() == null ? "" : ex.getRemoteAddress().getAddress().getHostAddress();
+    }
+
+    private static boolean isIpLike(String s) {
+        if (s == null) return false;
+        String v = s.trim();
+        if (v.isEmpty() || v.length() > 45) return false;
+        for (int i = 0; i < v.length(); i++) {
+            char c = v.charAt(i);
+            if (!(Character.isDigit(c) || c == '.' || c == ':' || c == 'a' || c == 'A'
+                    || c == 'b' || c == 'B' || c == 'c' || c == 'C' || c == 'd' || c == 'D'
+                    || c == 'e' || c == 'E' || c == 'f' || c == 'F')) return false;
+        }
+        return true;
     }
 
     private void handleReverse(HttpExchange ex) throws IOException {

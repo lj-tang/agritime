@@ -141,6 +141,7 @@ public class CropsHandler implements HttpHandler {
                         List<String> aliases, List<String> pinyin) {
         CropProperties.Props p = CropProperties.of(displayName);
         CropTemplates.Group group = CropTemplates.groupOf(p);
+        String[] variety = varietySummary(cropId);
         return Json.obj(
                 "cropId", Json.str(cropId),
                 "name", Json.str(displayName),
@@ -157,6 +158,9 @@ public class CropsHandler implements HttpHandler {
                 "propsSource", Json.str(p == null ? "" : p.source()),
                 "hasProtocol", String.valueOf(hasProtocol),
                 "nodeCount", String.valueOf(nodeCount),
+                "varietyLevel", Json.str(variety[0]),
+                "varietyConfidence", Json.str(variety[1]),
+                "varietyTypes", variety[2],
                 "aliases", Json.arr(strArray(aliases)),
                 "pinyin", Json.arr(strArray(pinyin)));
     }
@@ -164,6 +168,7 @@ public class CropsHandler implements HttpHandler {
     /** 作物库列表的一条：比搜索结果多给窗口与类别，前端据此分组、标注"已校核/按季节推导"。 */
     private String libraryItem(LibItem x) {
         CropProperties.Props p = x.props();
+        String[] variety = varietySummary(x.protocolId());
         return Json.obj(
                 "cropId", Json.str(x.protocolId() != null ? x.protocolId() : x.entry().canonical()),
                 "name", Json.str(x.entry().displayName()),
@@ -180,6 +185,9 @@ public class CropsHandler implements HttpHandler {
                 "propsSource", Json.str(p == null ? "" : p.source()),
                 "hasProtocol", String.valueOf(x.protocolId() != null && x.nodeCount() > 0),
                 "nodeCount", String.valueOf(x.nodeCount()),
+                "varietyLevel", Json.str(variety[0]),
+                "varietyConfidence", Json.str(variety[1]),
+                "varietyTypes", variety[2],
                 "aliases", Json.arr(strArray(x.entry().aliases())),
                 "pinyin", Json.arr(strArray(x.entry().pinyin())));
     }
@@ -199,6 +207,23 @@ public class CropsHandler implements HttpHandler {
     private static String precisionOf(CropProperties.Props p) {
         if (p == null) return "unknown";
         return p.hasSowMonths() ? p.precision() : "season-rule";
+    }
+
+    /** 把作物画像压成三个可直接给前端展示的字段，避免整包 profile 撑大列表。 */
+    private static String[] varietySummary(String protocolId) {
+        if (protocolId == null) return new String[]{"", "", "[]"};
+        ComputeStub.ProtocolMeta meta = ComputeStub.protocolMeta(protocolId);
+        if (meta == null || meta.varietyProfile() == null || meta.varietyProfile().isEmpty()) {
+            return new String[]{"", "", "[]"};
+        }
+        Map<String, Object> vp = meta.varietyProfile();
+        String level = vp.get("level") == null ? "" : String.valueOf(vp.get("level"));
+        String confidence = vp.get("confidence") == null ? "" : String.valueOf(vp.get("confidence"));
+        List<String> types = new ArrayList<>();
+        if (vp.get("types") instanceof List<?> list) {
+            for (Object o : list) if (o != null) types.add(Json.str(String.valueOf(o)));
+        }
+        return new String[]{level, confidence, Json.arr(types)};
     }
 
     private static List<String> strArray(List<String> raw) {

@@ -733,7 +733,8 @@ public final class ComputeStub {
 
     /** 规程的作物级元信息（复核状态、来源、产区等），与 PROTOCOLS 同源同生命周期。 */
     public record ProtocolMeta(String cropId, String name, String standardName, List<String> nameAliases,
-                               String source, String reviewStatus, int nodeCount, List<String> regions) {}
+                               String source, String reviewStatus, int nodeCount, List<String> regions,
+                               Map<String, Object> varietyProfile) {}
 
     private static volatile Map<String, ProtocolMeta> PROTOCOL_META;
 
@@ -949,7 +950,8 @@ public final class ComputeStub {
                         textOf(crop.get("source")),
                         textOf(crop.get("reviewStatus")),
                         nodes.size(),
-                        stringList(crop.get("regions"))));
+                        stringList(crop.get("regions")),
+                        mapOf(crop.get("varietyProfile"))));
 
                 // ---- 栽培方式节点集 ----
                 // modes.<mode> 可以是「完整一套茬口」，也可以声明 base=open 在露地节点上覆盖/增删。
@@ -1043,6 +1045,13 @@ public final class ComputeStub {
 
     private static String textOf(Object v) {
         return v instanceof String s ? s : "";
+    }
+
+    private static Map<String, Object> mapOf(Object v) {
+        if (!(v instanceof Map<?, ?> map)) return Map.of();
+        Map<String, Object> out = new LinkedHashMap<>();
+        map.forEach((k, value) -> out.put(String.valueOf(k), value));
+        return out;
     }
 
     private static List<String> stringList(Object v) {

@@ -6,8 +6,8 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
 import java.io.IOException;
+import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * POST /api/chart —— 异步获取大模型生成的图表数据与卡通配文。
@@ -18,8 +18,19 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class ChartHandler implements HttpHandler {
 
-    /** A5: 同作物图表数据内存缓存，二次请求 < 0.5s */
-    private static final ConcurrentHashMap<String, String> CHART_CACHE = new ConcurrentHashMap<>();
+    /** A5: 同作物图表数据内存缓存，二次请求 < 0.5s；有上限+TTL，避免无界增长与陈旧配文。 */
+    private static final int MAX_CACHE = 64;
+    private static final long TTL_MS = 10 * 60 * 1000L;
+    private static final LinkedHashMap<String, Cached> CHART_CACHE =
+            new LinkedHashMap<>(16, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Cached> eldest) {
+                    return size() > MAX_CACHE;
+                }
+            };
+
+    private record Cached(String json, long at) {
+    }
 
     @Override
     public void handle(HttpExchange ex) throws IOException {
@@ -35,21 +46,42 @@ public class ChartHandler implements HttpHandler {
         boolean responded = false;
         try {
             String body = HttpSupport.body(ex);
-            Object parsed = JsonParser.parse(body);
+            Object parsed;
+            try {
+                parsed = JsonParser.parse(body);
+            } catch (RuntimeException badJson) {
+                HttpSupport.write(ex, 400, HttpSupport.error(40001, "请求体不是合法 JSON"));
+                responded = true;
+                return;
+            }
             String crop = "";
             int totalDays = 200;
             if (parsed instanceof Map<?, ?> m) {
                 Object c = m.get("crop");
-                if (c != null) crop = c.toString();
+                if (c != null) crop = c.toString().trim();
                 Object d = m.get("totalDays");
                 if (d instanceof Number n) totalDays = n.intValue();
             }
+            if (crop.isEmpty()) {
+                HttpSupport.write(ex, 400, HttpSupport.error(40001, "缺少 crop"));
+                responded = true;
+                return;
+            }
+            totalDays = Math.max(1, Math.min(400, totalDays));
 
             String key = crop + ":" + totalDays;
-            String chartJson = CHART_CACHE.get(key);
+            Cached hit;
+            synchronized (CHART_CACHE) {
+                hit = CHART_CACHE.get(key);
+            }
+            String chartJson = hit != null && System.currentTimeMillis() - hit.at() < TTL_MS ? hit.json() : null;
             if (chartJson == null) {
                 chartJson = LlmService.generateChartData(crop, totalDays);
-                if (chartJson != null) CHART_CACHE.put(key, chartJson);
+                if (chartJson != null) {
+                    synchronized (CHART_CACHE) {
+                        CHART_CACHE.put(key, new Cached(chartJson, System.currentTimeMillis()));
+                    }
+                }
             }
             if (chartJson == null) {
                 HttpSupport.write(ex, 500, HttpSupport.error(50001, "大模型生成失败"));
