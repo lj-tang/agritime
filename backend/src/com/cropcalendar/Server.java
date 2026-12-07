@@ -13,6 +13,7 @@ import com.cropcalendar.api.EvidenceHandler;
 import com.cropcalendar.api.GeoHandler;
 import com.cropcalendar.api.WeatherHandler;
 import com.cropcalendar.api.WorkLogHandler;
+import com.cropcalendar.api.CompletionHandler;
 import com.cropcalendar.api.HealthHandler;
 import com.cropcalendar.api.IndustryHandler;
 import com.cropcalendar.api.MeHandler;
@@ -103,6 +104,7 @@ public class Server {
         server.createContext("/api/dispatch", new DispatchHandler());
         // 作业回填三统计（F05）：回填记录由前端持有，这里只做纯计算
         server.createContext("/api/worklog", new WorkLogHandler());
+        server.createContext("/api/completion", new CompletionHandler());
         java.util.concurrent.ExecutorService pool = Executors.newFixedThreadPool(8);
         server.setExecutor(pool);
 

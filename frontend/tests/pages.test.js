@@ -1367,6 +1367,13 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   assert.ok(readSrc('deploy/enable-https.sh').includes('443 监听写入失败'), 'HTTPS 配置应写后断言');
   assert.ok(readSrc('deploy/tools/reset-demo-data.sh').includes('gzip -dc $BACKUP_SQL'), '演示数据回滚应包含 MySQL');
   assert.ok(readSrc('deploy/backup.sh').includes('curl -sS -m 10 -K "$cfg"'), 'webhook URL 不应出现在 curl argv');
+
+  const server = readSrc('backend/src/com/cropcalendar/Server.java');
+  assert.ok(server.includes('createContext("/api/completion"'), '时间线作业回填端点应注册');
+  const completion = readSrc('backend/src/com/cropcalendar/api/CompletionHandler.java');
+  assert.ok(completion.includes('path.endsWith("/list")'), '作业回填应支持列表读取');
+  assert.ok(completion.includes('path.endsWith("/stats")'), '作业回填应支持统计');
+  assert.ok(completion.includes('Auth.current(ex)'), '作业回填应登录后使用');
 });
 
 test('数据质量：规程描述具体化（带播期/月数/生育期，不空话）', () => {
