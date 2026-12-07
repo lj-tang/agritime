@@ -521,7 +521,8 @@
     // F07：完整历史列表入口（筛选 + 翻页），独立页不占用 20 条快取
     var full = document.createElement('a');
     full.className = 'btn btn-ghost my-plots-history-full';
-    full.href = 'history.html' + (plot && plot.id ? '?plotId=' + encodeURIComponent(plot.id) : '');
+    var fullPlotId = plot && (plot.plotId || plot.recordId || plot.id);
+    full.href = 'history.html' + (fullPlotId ? '?plotId=' + encodeURIComponent(fullPlotId) : '');
     full.textContent = '完整历史列表';
     host.appendChild(full);
   }
@@ -2091,7 +2092,7 @@
       renderEnvironment(container, plot, data);
       // 把这次评估结果快照回记录，列表里能看到分值
       if (data && data.farmingSuitability && window.MyPlotsStore) {
-        window.MyPlotsStore.update(plot.recordId || plot.id, {
+        window.MyPlotsStore.update(plot.plotId || plot.recordId || plot.id, {
           suitability: {
             status: data.farmingSuitability.level,
             score: data.farmingSuitability.score,

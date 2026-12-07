@@ -398,7 +398,8 @@
         dayOffset: day,
         opType: isStock ? 'stock' : 'care',
         detail: s[2],
-        advice: s[3],
+        source: s[3] || '',  // 生成目录第 4 位是出处，不是建议；建议由天气逻辑再填
+        advice: '',
         status: 'unknown',
         tempC: null
       };

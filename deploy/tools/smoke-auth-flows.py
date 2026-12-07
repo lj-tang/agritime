@@ -128,6 +128,33 @@ def main():
          "别名归一失败：" + str(body)[:200])
     check += 1
 
+    # 地图框选可种植性：POST 不能被 GeoHandler 的 GET 闸门拦掉
+    poly = [{"lat": 30.58, "lng": 114.28}, {"lat": 30.58, "lng": 114.32},
+            {"lat": 30.62, "lng": 114.32}, {"lat": 30.62, "lng": 114.28}]
+    code, body = call(client(), "POST", "/api/geo/suitability", {"polygon": poly})
+    must(code == 200 and (body.get("data") or {}).get("status"),
+         "地块适宜性 POST 失败：" + str(body)[:200])
+    check += 1
+
+    # 派工链接：assignee 应保存并回传
+    code, body = call(a, "POST", "/api/dispatch/preview", {
+        "plotName": "冒烟地块", "assignee": "家人", "date": "2027-01-02",
+        "tasks": [{"title": "浇水", "date": "2027-01-02"}],
+    })
+    token = ((body.get("data") or {}).get("token"))
+    must(code == 200 and token, "派工预览失败：" + str(body)[:200])
+    code, body = call(client(), "GET", "/api/dispatch/view?token=" + urllib.parse.quote(token))
+    must(code == 200 and (body.get("data") or {}).get("assignee") == "家人",
+         "派工查看丢失 assignee：" + str(body)[:200])
+    check += 1
+
+    # 推荐接口的布尔字段应保持 JSON boolean，前端已按 boolean 渲染
+    code, body = call(client(), "GET", "/api/recommend?month=4&limit=3")
+    recs = (body.get("data") or {}).get("items") or []
+    must(code == 200 and all(isinstance(r.get("monthMatch"), bool) for r in recs[:1]),
+         "推荐布尔字段类型异常：" + str(recs[:1])[:200])
+    check += 1
+
     # 时间线顺序
     code, body = call(client(), "GET", "/api/timeline?" + urllib.parse.urlencode(
         {"crop": "大蒜", "sowDate": "2027-09-25"}))

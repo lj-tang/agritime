@@ -21,6 +21,13 @@
     return n;
   }
 
+  function daysBetween(planned, actual) {
+    var a = Date.parse(String(planned || '') + 'T00:00:00');
+    var b = Date.parse(String(actual || '') + 'T00:00:00');
+    if (!isFinite(a) || !isFinite(b)) return 0;
+    return Math.max(0, Math.round((b - a) / 86400000));
+  }
+
   function loadRecords(cb) {
     fetch(API + '/list?crop=' + encodeURIComponent(crop) + '&sowDate=' + encodeURIComponent(sowDate),
       { credentials: 'same-origin' })
@@ -41,9 +48,15 @@
       credentials: 'same-origin',
       body: JSON.stringify(rec)
     })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (b) { if (b && b.data) records.push(b.data.record); cb && cb(b && b.data); })
-      .catch(function () { cb && cb(null); });
+      .then(function (r) {
+        if (r.status === 401) return { __status: 401 };
+        return r.ok ? r.json() : { __status: r.status };
+      })
+      .then(function (b) {
+        if (b && b.data) records.push(b.data.record);
+        cb && cb(b && b.data, b && b.__status);
+      })
+      .catch(function () { cb && cb(null, 0); });
   }
 
   function ensureStatsBox() {
@@ -142,6 +155,14 @@
     var status = el('span', 'f05-status', rec ? label(rec.status) : '未回填');
     row.appendChild(status);
 
+    var avoidLabel = el('label', 'f05-avoid');
+    var avoid = el('input');
+    avoid.type = 'checkbox';
+    if (rec && rec.avoidedBadWeather) avoid.checked = true;
+    avoidLabel.appendChild(avoid);
+    avoidLabel.appendChild(el('span', null, '避开坏天气'));
+    row.appendChild(avoidLabel);
+
     function setStatus(s) {
       status.textContent = label(s);
       status.className = 'f05-status f05-' + s;
@@ -154,15 +175,20 @@
       btn.addEventListener('click', function () {
         var payload = {
           key: key, nodeId: nodeId, status: pair[0], crop: crop, sowDate: sowDate,
-          plannedDate: date, actualDate: date, reason: '', avoidedBadWeather: false
+          plannedDate: date, actualDate: date, reason: '', shiftDays: 0,
+          avoidedBadWeather: pair[0] === 'done' && avoid.checked
         };
         if (pair[0] === 'delayed') {
           openDelayForm(row, payload, function (finalPayload) {
-            post(finalPayload, function (r) { if (r) { rec = r.record; setStatus('delayed'); renderStats(); } });
+            post(finalPayload, function (r, httpStatus) {
+              if (httpStatus === 401) { status.textContent = '请先登录后回填'; return; }
+              if (r) { rec = r.record; setStatus('delayed'); renderStats(); }
+            });
           });
           return;
         }
-        post(payload, function (r) {
+        post(payload, function (r, httpStatus) {
+          if (httpStatus === 401) { status.textContent = '请先登录后回填'; return; }
           if (!r) { status.textContent = '保存失败'; return; }
           rec = r.record;
           setStatus(pair[0]);
@@ -198,7 +224,8 @@
     save.addEventListener('click', function () {
       payload.actualDate = input.value || payload.plannedDate;
       payload.reason = sel.value;
-      payload.avoidedBadWeather = sel.value === 'weather';
+      payload.shiftDays = daysBetween(payload.plannedDate, payload.actualDate);
+      payload.avoidedBadWeather = sel.value === 'rain' || sel.value === 'weather';
       box.remove();
       done(payload);
     });

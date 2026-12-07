@@ -717,7 +717,9 @@
     if (confirmBusy) return;
     if (vertices.length < 3) { setInfo('请至少绘制 3 个顶点围成地块'); return; }
     dedupeVertices();
-    var ring = vertices.map(function (v) { return [round6(v.lat), round6(v.lng)]; });
+    // 显式 {lat,lng} 对象，避免 [lat,lon] 与 [lon,lat] 两套约定互相猜。
+    // 后端两个接口都支持对象形式；plot-3d 仍用 GeoJSON 数组，也保持兼容。
+    var ring = vertices.map(function (v) { return { lat: round6(v.lat), lng: round6(v.lng) }; });
     var center = polygonCentroid(vertices);
 
     setConfirmBusy(true, '校验中…');

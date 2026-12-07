@@ -108,11 +108,37 @@
     captureBtn.addEventListener('click', function () { captureInput.click(); });
     uploadBtn.addEventListener('click', function () { uploadInput.click(); });
 
+    function shrinkDataUrl(dataUrl, maxEdge, quality, cb) {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, maxEdge / Math.max(img.width || 1, img.height || 1));
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round((img.width || 1) * scale));
+        canvas.height = Math.max(1, Math.round((img.height || 1) * scale));
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        var out = canvas.toDataURL('image/jpeg', quality);
+        // JPEG 仍可能偏大时逐级再压，保证 JSON body 不撞后端的 512KB 上限。
+        while (out.length > 360000 && quality > 0.35) {
+          quality = Math.max(0.35, quality - 0.15);
+          out = canvas.toDataURL('image/jpeg', quality);
+        }
+        cb(out);
+      };
+      img.onerror = function () { cb(dataUrl); };
+      img.src = dataUrl;
+    }
+
     function handleFile(input) {
       var file = input.files && input.files[0];
       if (!file) return;
       var reader = new FileReader();
-      reader.onload = function () { runRecognition(reader.result, status, candidatesBox, fallbackBox, actionBtns); };
+      reader.onload = function () {
+        // 后端 body 上限 512KB，base64 会膨胀 1/3；手机原图必须先压到上限内。
+        shrinkDataUrl(reader.result, 1024, 0.72, function (small) {
+          runRecognition(small, status, candidatesBox, fallbackBox, actionBtns);
+        });
+      };
       reader.readAsDataURL(file);
     }
     captureInput.addEventListener('change', function () { handleFile(captureInput); });

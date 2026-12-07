@@ -501,10 +501,12 @@
 
     var tags = document.createElement('div');
     tags.className = 'recommend-tags';
-    tags.appendChild(tag(r.monthMatch === 'true' ? '本月适播' : '临近月份', r.monthMatch === 'true'));
-    tags.appendChild(tag(r.climateMatch === 'true' ? '气候匹配' : '气候一般', r.climateMatch === 'true'));
+    var monthMatch = r.monthMatch === true || String(r.monthMatch) === 'true';
+    var climateMatch = r.climateMatch === true || String(r.climateMatch) === 'true';
+    tags.appendChild(tag(monthMatch ? '本月适播' : '临近月份', monthMatch));
+    tags.appendChild(tag(climateMatch ? '气候匹配' : '气候一般', climateMatch));
     if (r.market && r.market !== '') tags.appendChild(tag('市场需求 ' + r.market, false));
-    if (r.plotMatch === 'true') tags.appendChild(tag('匹配所选地块', true));
+    if (r.plotMatch === true || String(r.plotMatch) === 'true') tags.appendChild(tag('匹配所选地块', true));
     card.appendChild(tags);
 
     if (r.reason) {

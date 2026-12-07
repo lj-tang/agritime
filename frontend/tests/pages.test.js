@@ -1403,8 +1403,8 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   const bundle = readSrc('frontend/assets/js/home.js');
   assert.ok(bundle.includes('==== shared/utils/timeline-logic.js ===='), 'bundle 应实际包含 timeline-logic');
   assert.ok(bundle.includes('analyzeSeq'), 'bundle 应包含地块分析竞态保护');
-  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v8'"), '缓存版本应随 bundle 更新');
-  assert.ok(readSrc('frontend/pages/index.html').includes('20261208'), '静态资源 cache-busting 应更新');
+  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v9'"), '缓存版本应随 bundle 更新');
+  assert.ok(readSrc('frontend/pages/index.html').includes('20261209'), '静态资源 cache-busting 应更新');
   assert.ok(bundle.includes('==== assets/js/api.js ===='), '首页必须打包 api.js，否则 POST 会被发成 [object Object]');
   assert.ok(serviceJs.includes("JSON.stringify(init.body)"),
     '即使没有 window.Api，fetch 兜底也要序列化 JSON 请求体');
@@ -1416,6 +1416,43 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   assert.deepEqual(aliasOwners.map((m) => m.displayName), ['亚麻'], '胡麻不得双归属');
   for (const a of ['夏玉米', '番茄（露地）', '马铃薯（春播）']) {
     assert.ok(aliases.mappings.some((m) => (m.aliases || []).includes(a)), a + ' 应保留在 alias.json');
+  }
+});
+
+test('第十三轮：全模块审计修复点', () => {
+  const readSrc = (rel) => read(path.resolve(__dirname, '..', '..', rel));
+  const geo = readSrc('backend/src/com/cropcalendar/api/GeoHandler.java');
+  assert.ok(geo.includes('!"GET".equals(method) && !"POST".equals(method)'),
+    'geo 路由应同时放 GET 与 POST');
+  const picker = readSrc('frontend/components/location-picker/location-picker.js');
+  assert.ok(picker.includes('{ lat: round6(v.lat), lng: round6(v.lng) }'),
+    '框选 polygon 应用显式 lat/lng 对象，避免经纬度顺序歧义');
+  const plots = readSrc('frontend/assets/js/my-plots.js');
+  assert.ok(plots.includes('plot.plotId || plot.recordId || plot.id'), '环境适宜性快照应按 plotId 回写');
+  assert.ok(plots.includes('fullPlotId ?'), '历史入口应携带 plotId');
+  const completion = readSrc('frontend/assets/js/completion.js');
+  assert.ok(completion.includes('shiftDays: 0,'), '回填请求应带 shiftDays 字段');
+  assert.ok(completion.includes('daysBetween(payload.plannedDate, payload.actualDate)'), '顺延天数应计算并上报');
+  assert.ok(completion.includes("pair[0] === 'done' && avoid.checked"), '完成态应可标记避开坏天气');
+  assert.ok(completion.includes("httpStatus === 401"), '游客回填应提示登录而不是笼统保存失败');
+  const recommend = readSrc('frontend/assets/js/recommend.js');
+  assert.ok(recommend.includes('r.monthMatch === true'), '推荐布尔字段应兼容 JSON boolean');
+  const admin = readSrc('frontend/assets/js/admin.js');
+  assert.ok(admin.includes('payload.items'), '超管工单列表应读 data.items 而不是把 data 当数组');
+  const dispatch = readSrc('backend/src/com/cropcalendar/api/DispatchHandler.java');
+  assert.ok(dispatch.includes('body.put("assignee"') && dispatch.includes('"assignee", Json.str'),
+    '派工链接应保存并回传 assignee');
+  const guidance = readSrc('backend/src/com/cropcalendar/service/guidance/GuidanceService.java');
+  assert.ok(!guidance.includes('pestJson(d.get("name"), d.get("symptoms"), d.get("medicine")'),
+    '时间线指导不应下发商品名');
+  assert.ok(readSrc('frontend/pages/register.html').includes('至少 8 位'), '密码提示应与后端 8 位一致');
+  assert.ok(readSrc('frontend/assets/js/auth.js').includes("removeItem('agritime.guest')"),
+    '登录应清除游客标记');
+  assert.ok(readSrc('frontend/pages/photo-capture.js').includes('shrinkDataUrl('), '拍照上传应先压缩');
+  assert.ok(readSrc('frontend/pages/index.html').includes('window.__aquaStockWindow = function'),
+    '鱼种放养季节应能算出日期');
+  for (const page of ['admin.html', 'admin-tickets.html']) {
+    assert.ok(readSrc('frontend/pages/' + page).includes('admin-logout-small'), page + ' 应有退出按钮');
   }
 });
 

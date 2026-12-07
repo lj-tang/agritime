@@ -822,11 +822,35 @@
     captureBtn.addEventListener('click', function () { captureInput.click(); });
     uploadBtn.addEventListener('click', function () { uploadInput.click(); });
 
+    function shrinkDataUrl(dataUrl, maxEdge, quality, cb) {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, maxEdge / Math.max(img.width || 1, img.height || 1));
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round((img.width || 1) * scale));
+        canvas.height = Math.max(1, Math.round((img.height || 1) * scale));
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        var out = canvas.toDataURL('image/jpeg', quality);
+        while (out.length > 360000 && quality > 0.35) {
+          quality = Math.max(0.35, quality - 0.15);
+          out = canvas.toDataURL('image/jpeg', quality);
+        }
+        cb(out);
+      };
+      img.onerror = function () { cb(dataUrl); };
+      img.src = dataUrl;
+    }
+
     function handleFile(input) {
       var file = input.files && input.files[0];
       if (!file) return;
       var reader = new FileReader();
-      reader.onload = function () { runRecognition(reader.result, status, candidatesBox, fallbackBox, actionBtns); };
+      reader.onload = function () {
+        shrinkDataUrl(reader.result, 1024, 0.72, function (small) {
+          runRecognition(small, status, candidatesBox, fallbackBox, actionBtns);
+        });
+      };
       reader.readAsDataURL(file);
     }
     captureInput.addEventListener('change', function () { handleFile(captureInput); });
@@ -3693,7 +3717,8 @@
 
     var full = document.createElement('a');
     full.className = 'btn btn-ghost my-plots-history-full';
-    full.href = 'history.html' + (plot && plot.id ? '?plotId=' + encodeURIComponent(plot.id) : '');
+    var fullPlotId = plot && (plot.plotId || plot.recordId || plot.id);
+    full.href = 'history.html' + (fullPlotId ? '?plotId=' + encodeURIComponent(fullPlotId) : '');
     full.textContent = '完整历史列表';
     host.appendChild(full);
   }
@@ -5210,7 +5235,7 @@
       loading.remove();
       renderEnvironment(container, plot, data);
       if (data && data.farmingSuitability && window.MyPlotsStore) {
-        window.MyPlotsStore.update(plot.recordId || plot.id, {
+        window.MyPlotsStore.update(plot.plotId || plot.recordId || plot.id, {
           suitability: {
             status: data.farmingSuitability.level,
             score: data.farmingSuitability.score,
@@ -6392,7 +6417,8 @@
         dayOffset: day,
         opType: isStock ? 'stock' : 'care',
         detail: s[2],
-        advice: s[3],
+        source: s[3] || '',  // 生成目录第 4 位是出处，不是建议；建议由天气逻辑再填
+        advice: '',
         status: 'unknown',
         tempC: null
       };
@@ -7118,10 +7144,12 @@
 
     var tags = document.createElement('div');
     tags.className = 'recommend-tags';
-    tags.appendChild(tag(r.monthMatch === 'true' ? '本月适播' : '临近月份', r.monthMatch === 'true'));
-    tags.appendChild(tag(r.climateMatch === 'true' ? '气候匹配' : '气候一般', r.climateMatch === 'true'));
+    var monthMatch = r.monthMatch === true || String(r.monthMatch) === 'true';
+    var climateMatch = r.climateMatch === true || String(r.climateMatch) === 'true';
+    tags.appendChild(tag(monthMatch ? '本月适播' : '临近月份', monthMatch));
+    tags.appendChild(tag(climateMatch ? '气候匹配' : '气候一般', climateMatch));
     if (r.market && r.market !== '') tags.appendChild(tag('市场需求 ' + r.market, false));
-    if (r.plotMatch === 'true') tags.appendChild(tag('匹配所选地块', true));
+    if (r.plotMatch === true || String(r.plotMatch) === 'true') tags.appendChild(tag('匹配所选地块', true));
     card.appendChild(tags);
 
     if (r.reason) {
@@ -7741,6 +7769,7 @@
     refreshBtn.addEventListener('click', load);
     if (logoutBtn) {
       logoutBtn.addEventListener('click', function () {
+        try { localStorage.removeItem('agritime.guest'); } catch (e) { /* 隐私模式忽略 */ }
         fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
           .then(function () { location.reload(); })
           .catch(function () { toast('退出登录失败，请稍后再试', 'error'); });
@@ -7784,8 +7813,10 @@
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (d) {
         if (d.code !== 0) throw new Error(d.message || '加载失败');
-        var list = d.data || [];
-        if (countEl) countEl.textContent = '共 ' + list.length + ' 条';
+        var payload = d.data || {};
+        var list = Array.isArray(payload) ? payload : (Array.isArray(payload.items) ? payload.items : []);
+        var total = payload && payload.total != null ? payload.total : list.length;
+        if (countEl) countEl.textContent = '共 ' + total + ' 条';
         renderList(list);
       })
       .catch(function (e) {
@@ -8807,7 +8838,7 @@
     if (confirmBusy) return;
     if (vertices.length < 3) { setInfo('请至少绘制 3 个顶点围成地块'); return; }
     dedupeVertices();
-    var ring = vertices.map(function (v) { return [round6(v.lat), round6(v.lng)]; });
+    var ring = vertices.map(function (v) { return { lat: round6(v.lat), lng: round6(v.lng) }; });
     var center = polygonCentroid(vertices);
 
     setConfirmBusy(true, '校验中…');
@@ -10904,6 +10935,7 @@
     logout.type = 'button';
     logout.innerHTML = '<span class="user-menu-icon">' + ic('logout') + '</span><span>退出登录</span>';
     logout.addEventListener('click', function () {
+      try { localStorage.removeItem('agritime.guest'); } catch (e) { /* 隐私模式忽略 */ }
       fetch(API + '/logout', { method: 'POST' })
         .catch(function () { /* 忽略 */ })
         .then(function () { location.reload(); });

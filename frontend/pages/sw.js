@@ -2,7 +2,7 @@
  * 目标：弱网/离线下页面壳与静态资源可用，接口数据一律不缓存（避免看到隔夜天气与旧时间线）。
  * 版本号只在需要强制刷新缓存时递增。
  */
-var VERSION = 'v8';  // 删页面下方历史盒子后递增  // W09：样式/脚本改动后递增，客户端才会换新缓存
+var VERSION = 'v9';  // 删页面下方历史盒子后递增  // W09：样式/脚本改动后递增，客户端才会换新缓存
 var SHELL_CACHE = 'agritime-shell-' + VERSION;
 var ASSET_CACHE = 'agritime-asset-' + VERSION;
 

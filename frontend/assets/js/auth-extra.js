@@ -26,7 +26,7 @@
 
   function sync() {
     var v = pwd.value || '';
-    hint.classList.toggle('is-ok', v.length >= 6);
+    hint.classList.toggle('is-ok', v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v));
   }
   pwd.addEventListener('input', sync);
   pwd.addEventListener('change', sync);

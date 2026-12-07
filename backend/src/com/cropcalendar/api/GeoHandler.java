@@ -33,7 +33,13 @@ public class GeoHandler implements HttpHandler {
             ex.close();
             return;
         }
-        if (!HttpSupport.requireMethod(ex, "GET")) return;  // bugfix：PUT/DELETE 不该返回 200
+        // /api/geo/* 下既有 GET（search/ip/landuse/reverse），也有 POST（suitability）。
+        // 不能在这里一刀切只放 GET，否则地图框选的可种植性判定永远 405。
+        String method = ex.getRequestMethod().toUpperCase(java.util.Locale.ROOT);
+        if (!"GET".equals(method) && !"POST".equals(method)) {
+            HttpSupport.methodNotAllowed(ex, "仅支持 GET / POST");
+            return;
+        }
         String path = ex.getRequestURI().getPath();
         if (path.endsWith("/search")) {
             handleSearch(ex);
@@ -221,12 +227,20 @@ public class GeoHandler implements HttpHandler {
         }
         java.util.List<double[]> ring = new java.util.ArrayList<>();
         for (Object o : raw) {
-            if (!(o instanceof List<?> pt) || pt.size() < 2) {
-                HttpSupport.write(ex, 400, err(400, "polygon 的点格式应为 [lat, lon]"));
-                return;
+            Double la = null;
+            Double lo = null;
+            if (o instanceof Map<?, ?> m) {
+                la = dbl(m.get("lat"));
+                Object lonObj = m.containsKey("lon") ? m.get("lon") : m.get("lng");
+                lo = dbl(lonObj);
+            } else if (o instanceof List<?> pt && pt.size() >= 2) {
+                la = dbl(pt.get(0));
+                lo = dbl(pt.get(1));
+                // 兼容 GeoJSON [lon,lat]：中国经度常 >90，纬度不会。
+                if (la != null && lo != null && Math.abs(la) > 90 && Math.abs(lo) <= 90) {
+                    double tmp = la; la = lo; lo = tmp;
+                }
             }
-            Double la = dbl(pt.get(0));
-            Double lo = dbl(pt.get(1));
             if (la == null || lo == null || !valid(la, lo)) {
                 HttpSupport.write(ex, 400, err(400, "polygon 含非法经纬度"));
                 return;

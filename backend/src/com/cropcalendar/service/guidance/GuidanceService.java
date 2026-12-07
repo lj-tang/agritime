@@ -148,7 +148,8 @@ public final class GuidanceService {
                 }
             }
             if (!hit) continue;
-            pests.add(pestJson(d.get("name"), d.get("symptoms"), d.get("medicine"),
+            // 不把库里的商品名/复配方案下发到时间线；病害检查页只展示药剂类别。
+            pests.add(pestJson(d.get("name"), d.get("symptoms"), "按登记标签用药",
                     "按标签用量兑水喷雾", d.get("prevention"), areaMu));
             pestSource = "病害库（" + cropName + "）";
             if (pests.size() >= 2) break;

@@ -26,6 +26,7 @@
     </div>
     <span class="admin-who" id="admin-who"></span>
     <a class="admin-back" href="./index.html">返回主页</a>
+    <button type="button" class="admin-back" id="admin-logout-small" style="margin-left:auto;">退出登录</button>
   </header>
 
   <main class="admin-main" id="admin-main">
@@ -226,5 +227,14 @@
   <script src="../assets/js/ui-state.js"></script>
   <script src="../assets/js/admin-console.js"></script>
   <script src="../assets/js/pwa.js"></script>
+  <script>
+    var btn = document.getElementById('admin-logout-small');
+    if (btn) btn.addEventListener('click', function () {
+      try { localStorage.removeItem('agritime.guest'); } catch (e) { /* 隐私模式忽略 */ }
+      fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
+        .catch(function () { /* 网络失败也回登录页 */ })
+        .then(function () { location.href = './auth.html'; });
+    });
+  </script>
 </body>
 </html>

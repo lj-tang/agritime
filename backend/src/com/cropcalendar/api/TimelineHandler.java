@@ -638,6 +638,16 @@ public class TimelineHandler implements HttpHandler {
         return sb.append(" 月").toString();
     }
 
+    private static String lifespanLabel(String lifespan) {
+        if (lifespan == null) return "";
+        return switch (lifespan) {
+            case "annual" -> "一年生";
+            case "biennial" -> "二年生";
+            case "perennial" -> "多年生";
+            default -> "";
+        };
+    }
+
     /** T07：把作物属性带出去，前端可显示熟制与年限，也让"为什么有两季"有据可查 */
     private static String propsJson(CropProperties.Props p) {
         if (p == null) return "null";
@@ -645,6 +655,7 @@ public class TimelineHandler implements HttpHandler {
                 "displayName", Json.str(p.displayName()),
                 "growthCycle", Json.str(p.growthCycle()),
                 "lifespan", Json.str(p.lifespan()),
+                "lifespanLabel", Json.str(lifespanLabel(p.lifespan())),
                 "croppingSystem", Json.str(p.croppingSystem()),
                 "totalDays", String.valueOf(p.totalDays()),
                 "suitableSeason", Json.str(p.suitableSeason()),

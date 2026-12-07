@@ -28,6 +28,7 @@
     refreshBtn.addEventListener('click', load);
     if (logoutBtn) {
       logoutBtn.addEventListener('click', function () {
+        try { localStorage.removeItem('agritime.guest'); } catch (e) { /* 隐私模式忽略 */ }
         fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
           .then(function () { location.reload(); })
           .catch(function () { toast('退出登录失败，请稍后再试', 'error'); });
@@ -73,8 +74,10 @@
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (d) {
         if (d.code !== 0) throw new Error(d.message || '加载失败');
-        var list = d.data || [];
-        if (countEl) countEl.textContent = '共 ' + list.length + ' 条';
+        var payload = d.data || {};
+        var list = Array.isArray(payload) ? payload : (Array.isArray(payload.items) ? payload.items : []);
+        var total = payload && payload.total != null ? payload.total : list.length;
+        if (countEl) countEl.textContent = '共 ' + total + ' 条';
         renderList(list);
       })
       .catch(function (e) {

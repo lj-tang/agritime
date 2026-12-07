@@ -524,7 +524,7 @@
             lon: query.lon
           };
           // 地点与地块单独赋值：位置主参数仍是 lat/lon 标量，地名只作展示与归档
-          detail.location = query.location || null;
+          detail.location = query.county || query.location || null;
           // 从地块详情带过来的 plotId 要一路传下去，否则记录永远关联不上地块
           detail.plotId = query.plotId || null;
 
@@ -1062,6 +1062,7 @@
             var parts = [];
             if (cp.lifespanLabel) parts.push(cp.lifespanLabel);
             else if (cp.lifespan === 'perennial') parts.push('多年生');
+            else if (cp.lifespan === 'annual') parts.push('一年生');
             if (cp.croppingSystem === 'single') parts.push('一年一熟');
             else if (cp.croppingSystem === 'double') parts.push('一年多熟');
             else if (cp.croppingSystem === 'multi') parts.push('一年多茬');

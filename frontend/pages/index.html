@@ -13,8 +13,8 @@
   <link rel="manifest" href="/manifest.json" />
   <!-- W01 性能：首页 18 个样式文件打包成 home.css（tools/build-home-bundle.py 生成，改源文件后要重新生成）。
        包内顺序与逐个引入完全一致，主题深色兜底/装饰层仍排在最后；leaflet 仍由 location-picker 按需引入 -->
-  <link rel="stylesheet" href="../assets/css/home.css?v=20261208" />
-  <link rel="stylesheet" href="../assets/css/home-layout.css?v=20261208" />
+  <link rel="stylesheet" href="../assets/css/home.css?v=20261209" />
+  <link rel="stylesheet" href="../assets/css/home-layout.css?v=20261209" />
   <!-- leaflet 的 css/js 由 location-picker 在首次打开地图时按需注入，首屏不加载（省约 160KB） -->
   <style>
     /* 页头退出登录入口：与长辈模式按钮同一行，未登录时不占位 */
@@ -621,7 +621,7 @@
   <!-- W01 性能：首页 36 个脚本 + pwa.js + home-hero.js 打包成 home.js（tools/build-home-bundle.py 生成）。
        执行顺序与原来逐个引入完全一致；页内 2000+ 行的业务逻辑仍是内联脚本，紧跟在本包之后执行 -->
   <script src="../assets/js/aqua-catalog.js"></script>
-  <script src="../assets/js/home.js?v=20261208"></script>
+  <script src="../assets/js/home.js?v=20261209"></script>
   <script>
     /* 页头「退出登录」：复用会话 Cookie，退出后回到登录页 */
     (function () {
@@ -2731,6 +2731,39 @@
       var d = new Date();
       return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
     }
+
+    // 鱼种放养季节 → 最近一个可下苗月份。原先这里调用了不存在的 __aquaStockWindow，
+    // 结果无论选草鱼还是鲫鱼都只显示「按今天排期」。
+    window.__aquaStockWindow = function (name) {
+      var list = window.__AQUA_SPECIES || [];
+      var hit = null;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].name === name || list[i].id === name) { hit = list[i]; break; }
+      }
+      if (!hit || !hit.season) return null;
+      var text = String(hit.season);
+      var re = /(\d{1,2})(?:\s*[-–—到至]\s*(\d{1,2}))?\s*月/g;
+      var months = [];
+      var m;
+      while ((m = re.exec(text)) !== null) {
+        var start = parseInt(m[1], 10);
+        if (start >= 1 && start <= 12) months.push(start);
+      }
+      if (!months.length) return null;
+      var now = new Date();
+      var picks = months.map(function (mo) {
+        var y = now.getFullYear();
+        if (mo < now.getMonth() + 1) y += 1;
+        return { y: y, m: mo };
+      }).sort(function (a, b) {
+        return (a.y - b.y) || (a.m - b.m);
+      });
+      var pick = picks[0];
+      return {
+        date: pick.y + '-' + pad2(pick.m) + '-01',
+        season: text
+      };
+    };
 
     // 放养日期自动落点：品种 + 数据里的放养季节 → 最近一天；用户手改过就不再覆盖
     function refreshStockDate() {

@@ -123,6 +123,8 @@
         }
         var data = r.data && r.data.data;
         var user = data && data.user;
+        // 游客态不能被记住到登录之后，否则会话过期会被静默降级成游客而不跳登录页
+        try { localStorage.removeItem('agritime.guest'); } catch (e) { /* 隐私模式忽略 */ }
         // 还在用初始密码的管理员先去改密，改完再进后台
         if (data && String(data.mustChangePassword) === 'true') {
           location.href = './account.html?force=1';

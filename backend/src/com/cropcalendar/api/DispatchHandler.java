@@ -140,6 +140,7 @@ public class DispatchHandler implements HttpHandler {
             }
             if (q.get("plotName") != null) body.put("plotName", q.get("plotName"));
             if (q.get("date") != null) body.put("date", q.get("date"));
+            if (q.get("assignee") != null) body.put("assignee", q.get("assignee"));
         }
         if (body == null) {
             HttpSupport.write(ex, 400, HttpSupport.error(40001, "请求体应为 JSON：{tasks, plotName, date}"));
@@ -175,6 +176,7 @@ public class DispatchHandler implements HttpHandler {
         record.put("createdAt", AppTime.now().toString());
         record.put("expiresOn", expires.toString());
         record.put("plotName", plotName == null ? "" : plotName);
+        record.put("assignee", str(body.get("assignee")) == null ? "" : str(body.get("assignee")));
         record.put("date", date);
         record.put("message", message);
         record.put("tasks", tasks);
@@ -324,6 +326,7 @@ public class DispatchHandler implements HttpHandler {
                 HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj(
                         "date", Json.str(str(r.get("date"))),
                         "plotName", Json.str(str(r.get("plotName"))),
+                        "assignee", Json.str(str(r.get("assignee"))),
                         "message", Json.str(str(r.get("message"))),
                         "tasks", Json.stringify(r.get("tasks")),
                         "expiresOn", Json.str(expires),

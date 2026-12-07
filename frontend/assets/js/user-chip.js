@@ -294,6 +294,7 @@
     logout.type = 'button';
     logout.innerHTML = '<span class="user-menu-icon">' + ic('logout') + '</span><span>退出登录</span>';
     logout.addEventListener('click', function () {
+      try { localStorage.removeItem('agritime.guest'); } catch (e) { /* 隐私模式忽略 */ }
       fetch(API + '/logout', { method: 'POST' })
         .catch(function () { /* 忽略 */ })
         .then(function () { location.reload(); });
