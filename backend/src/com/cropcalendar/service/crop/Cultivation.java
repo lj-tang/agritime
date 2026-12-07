@@ -79,8 +79,9 @@ public final class Cultivation {
         // 跨年的茬口（12—1 月）不能折成 1—12 月：起点是上一年的 12 月，
         // 终点是下一年的 1 月。否则「1—12 月」会把整年都说成播种窗口。
         if (wrap) {
-            int first = ordered.get(0);
-            int last = ordered.get(ordered.size() - 1);
+            int[] bounds = wrapBounds(ordered);
+            int last = bounds[0]; // 今年靠后的那一段，如 10/11/12
+            int first = bounds[1]; // 明年靠前的那一段，如 1/2/3
             for (int y = today.getYear() - 1; y <= today.getYear() + 1; y++) {
                 YearMonth lm = YearMonth.of(y, last);
                 YearMonth fm = YearMonth.of(y + 1, first);
@@ -120,6 +121,19 @@ public final class Cultivation {
                 start.toString(), end.toString(), rec.toString(), end.toString(), days, basis);
     }
 
+    /**
+     * 跨年窗口的真实边界：[今年起始月, 明年结束月]。
+     * 例：[1,2,10,11,12] → [10,2]，而不是只看 12→1 把 10/11/2 月丢掉。
+     */
+    private static int[] wrapBounds(List<Integer> months) {
+        Set<Integer> set = new TreeSet<>(months);
+        int end = 1;
+        while (set.contains(end + 1)) end++;
+        int start = 12;
+        while (set.contains(start - 1)) start--;
+        return new int[]{start, end};
+    }
+
     /** 跨年茬口：含 12 月与年初月份，且不是 1—12 全月。 */
     public static boolean isWrap(List<Integer> months) {
         if (months == null || months.size() < 2) return false;
@@ -133,9 +147,8 @@ public final class Cultivation {
         List<Integer> sorted = new ArrayList<>(new LinkedHashSet<>(months));
         sorted.sort(Integer::compareTo);
         if (isWrap(sorted)) {
-            int last = sorted.get(sorted.size() - 1);
-            int first = sorted.get(0);
-            return last + "—" + first + " 月";
+            int[] bounds = wrapBounds(sorted);
+            return bounds[0] + "—" + bounds[1] + " 月";
         }
         StringBuilder sb = new StringBuilder();
         int i = 0;

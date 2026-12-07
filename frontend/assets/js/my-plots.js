@@ -8,6 +8,7 @@
     fishpond: '鱼塘', orchard: '果园', paddy: '水稻田'
   };
   var SHAPE_TYPES = { rectangle: '方形', strip: '条状', irregular: '不规则' };
+  var analyzeSeq = 0;
 
   function init() {
     var pane = document.querySelector('[data-module="plots"]');
@@ -235,6 +236,7 @@
    * 前端只负责展示，避免"前端自己编一个分数"。
    */
   function analyzePolygon(polygon, res) {
+    var seq = ++analyzeSeq;
     var box = document.getElementById('plot-analysis-preview');
     if (box) {
       box.hidden = false;
@@ -253,6 +255,7 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (out) {
+      if (seq !== analyzeSeq) return; // 只接受最新一次描边的分析结果
       var d = out && out.error ? null : out;
       if (!d || d.score == null) throw new Error((out && out.error) || '返回为空');
       var hidden = document.getElementById('plot-analysis');
@@ -260,7 +263,7 @@
       if (res) applyAnalysisToForm(d, res);
       renderAnalysisPreview(box, d);
     }).catch(function (err) {
-      if (!box) return;
+      if (seq !== analyzeSeq || !box) return;
       if (window.UiState) {
         window.UiState.error(box, {
           text: '分析失败：' + (err.message || '网络异常'),

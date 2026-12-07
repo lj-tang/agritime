@@ -84,6 +84,31 @@
   <script src="../assets/js/my-crops-store.js"></script>
   <script src="../assets/js/spray-plan-store.js"></script>
   <script src="../assets/js/evidence-drawer.js"></script>
+  <script>
+    // 作物下拉按 /api/crops 动态填充；静态 8 项仅作离线兜底。
+    (function () {
+      var sel = document.getElementById('disease-crop');
+      if (!sel) return;
+      fetch('/api/crops', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (body) {
+          var arr = (body && body.data && body.data.crops) || (body && body.crops) || [];
+          if (!arr.length) return;
+          sel.textContent = '';
+          var blank = document.createElement('option');
+          blank.value = '';
+          blank.textContent = '不确定（在全部作物里找）';
+          sel.appendChild(blank);
+          arr.forEach(function (c) {
+            var opt = document.createElement('option');
+            opt.value = c.displayName || c.name || '';
+            opt.textContent = opt.value;
+            if (opt.value) sel.appendChild(opt);
+          });
+        })
+        .catch(function () { /* 离线时保留静态兜底选项 */ });
+    })();
+  </script>
   <script src="../assets/js/disease.js"></script>
   <script src="../assets/js/crop-cost.js"></script>  <!-- B2/F04：收支账接线，挂 #disease-result -->
   <script src="../assets/js/font-scale.js"></script>

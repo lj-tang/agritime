@@ -178,7 +178,9 @@
   /** 与后端 UserStore.passwordProblem 保持一致的即时校验，省一次往返 */
   function pwdProblem(pwd) {
     if (!pwd) return '请输入新密码';
-    if (pwd.length < 6) return '新密码至少 6 位';
+    // 与后端 UserStore.passwordProblem 共用同一套规则，避免本地放过、服务端拒绝。
+    if (window.PasswordRules) return window.PasswordRules.validate(pwd) || null;
+    if (pwd.length < 8) return '新密码至少 8 位';
     if (!/[A-Za-z]/.test(pwd) || !/\d/.test(pwd)) return '新密码需同时包含字母和数字';
     return null;
   }

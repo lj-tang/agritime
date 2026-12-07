@@ -19,6 +19,12 @@ if ! command -v rsync >/dev/null 2>&1; then
   exit 1
 fi
 
+# --delete 很危险：备份源没挂上时必须拒绝同步，否则会清空远端镜像。
+if ! compgen -G "$SRC"/agritime-*.tar.gz >/dev/null 2>&1; then
+  printf '%s FAIL：备份源 %s 没有 agritime 归档，拒绝 --delete 同步\n' "$(date -Is)" "$SRC" >> "$LOG"
+  exit 1
+fi
+
 # --partial 允许断点续传；--delete 让异地副本与源一致；失败只记日志，不影响线上
 if rsync -az --partial --delete "$SRC" "$TARGET" >>"$LOG" 2>&1; then
   printf '%s OK：%s -> %s\n' "$(date -Is)" "$SRC" "$TARGET" >> "$LOG"

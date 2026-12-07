@@ -101,9 +101,14 @@ final class HttpSupport {
             if (pair.isBlank()) continue;
             int i = pair.indexOf('=');
             if (i <= 0) continue;
-            String k = URLDecoder.decode(pair.substring(0, i), StandardCharsets.UTF_8);
-            String v = URLDecoder.decode(pair.substring(i + 1), StandardCharsets.UTF_8);
-            m.put(k, v);
+            try {
+                String k = URLDecoder.decode(pair.substring(0, i), StandardCharsets.UTF_8);
+                String v = URLDecoder.decode(pair.substring(i + 1), StandardCharsets.UTF_8);
+                m.put(k, v);
+            } catch (IllegalArgumentException badEncoding) {
+                // 畸形百分号编码（如 %ZZ）不应把连接直接打挂；跳过这对参数，其余照常处理。
+                // 调用方会对缺失的必填参数返回 400。
+            }
         }
         return m;
     }

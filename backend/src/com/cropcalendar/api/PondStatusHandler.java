@@ -89,9 +89,10 @@ public class PondStatusHandler implements HttpHandler {
         double lat = HttpSupport.parseDouble(q.get("lat"), AppConfig.defaultLat());
         double lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
         String species = HttpSupport.trimToNull(q.get("species"));
-        double areaMu = HttpSupport.parseDouble(q.get("areaMu"), 5);
-        double density = HttpSupport.parseDouble(q.get("densityPerMu"), 1000);
-        double avgWeightG = HttpSupport.parseDouble(q.get("avgWeightG"), 250);
+        // 负数/0 会算出负的生物量与投喂量；这里直接夹紧到合理区间。
+        double areaMu = Math.max(0.1, Math.min(10000, HttpSupport.parseDouble(q.get("areaMu"), 5)));
+        double density = Math.max(1, Math.min(100000, HttpSupport.parseDouble(q.get("densityPerMu"), 1000)));
+        double avgWeightG = Math.max(1, Math.min(10000, HttpSupport.parseDouble(q.get("avgWeightG"), 250)));
 
         // 用户实测值：给了就用实测，并在返回里标 source=measured
         Double ph = dblOrNull(q.get("ph"));

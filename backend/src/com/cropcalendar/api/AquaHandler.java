@@ -43,7 +43,9 @@ public class AquaHandler implements HttpHandler {
                         "id", Json.str(SpeciesCatalog.str(s.get("id"))),
                         "name", Json.str(SpeciesCatalog.str(s.get("name"))),
                         "waterType", Json.str(SpeciesCatalog.str(s.get("waterType"))),
-                        "waterTypeLabel", Json.str(AquaSuitability.typeLabel(SpeciesCatalog.str(s.get("waterType"))))));
+                        "waterTypeLabel", Json.str(AquaSuitability.typeLabel(SpeciesCatalog.str(s.get("waterType")))),
+                        "category", Json.str(SpeciesCatalog.str(s.get("category"))),
+                        "stockSeason", Json.str(SpeciesCatalog.str(s.get("stockSeason")))));
             }
             HttpSupport.write(ex, 200, HttpSupport.ok(
                     Json.obj("total", String.valueOf(items.size()), "species", Json.arr(items))));

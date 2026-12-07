@@ -45,14 +45,10 @@ for crop in protocols.get("crops", []):
     crop["name"] = std
     crop["standardName"] = std
 
-protocol_doc = {
-    "version": protocols.get("version", "1.0"),
-    "comment": protocols.get("comment", ""),
-    "nameNormalizedAt": datetime.now(TZ).isoformat(timespec="seconds"),
-    "nameNormalization": "name = standardName = properties.displayName；旧名保留在 nameAliases",
-    "crops": protocols["crops"],
-}
-json.dump(protocol_doc, open(PROTO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+# 就地修改，保住后续新增的顶层字段（nameNormalization 等），别用白名单重建文档。
+protocols["nameNormalizedAt"] = datetime.now(TZ).isoformat(timespec="seconds")
+protocols["nameNormalization"] = "name = standardName = properties.displayName；旧名保留在 nameAliases"
+json.dump(protocols, open(PROTO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("统一显示名", len(protocols["crops"]), "作物；改名", len(changed))
 for cid, old, std in changed:
     print(" ", cid, old, "→", std)

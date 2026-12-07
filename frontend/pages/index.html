@@ -1013,6 +1013,31 @@
       var suggestActive = -1;
       var suggestTimer = null;
 
+      // 病害诊断的作物下拉：以 /api/crops 为准，静态 8 项只作离线兜底。
+      function loadDiseaseCrops() {
+        var sel = document.getElementById('disease-crop');
+        if (!sel) return;
+        fetch('/api/crops', { credentials: 'same-origin' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (body) {
+            var arr = (body && body.data && body.data.crops) || (body && body.crops) || [];
+            if (!arr.length) return;
+            sel.textContent = '';
+            var blank = document.createElement('option');
+            blank.value = '';
+            blank.textContent = '全部作物';
+            sel.appendChild(blank);
+            arr.forEach(function (c) {
+              var opt = document.createElement('option');
+              opt.value = c.displayName || c.name || '';
+              opt.textContent = opt.value;
+              if (opt.value) sel.appendChild(opt);
+            });
+          })
+          .catch(function () { /* 离线时保留静态兜底选项 */ });
+      }
+      loadDiseaseCrops();
+
       /** 水域模式下品种这一格填的是鱼虾名，下拉不能再给作物表 */
       function inAquaMode() { return !!window.__homeAquaMode; }
 
@@ -1033,16 +1058,16 @@
               window.__AQUA_SPECIES = arr.map(function (s) {
                 return {
                   id: s.id, name: s.name,
-                  category: s.waterTypeLabel || (s.waterType === 'fresh' ? '淡水鱼' : ''),
-                  season: '', waterType: s.waterType
+                  category: s.category || s.waterTypeLabel || '',
+                  season: s.stockSeason || '', waterType: s.waterType
                 };
               });
               aquaLoaded = true;
               if (cb) cb(window.__AQUA_SPECIES);
             })
             .catch(function () {
-              aquaLoaded = true;
-              window.__AQUA_SPECIES = [];
+              // 一次网络失败不能永久禁用水产模式：不标记 loaded，下次输入会重试。
+              aquaLoaded = false;
               if (cb) cb([]);
             })
             .finally(function () { aquaLoading = false; });
@@ -1178,6 +1203,7 @@
 
       var suggestTimer = null;
       var suggestSeq = 0;
+      var sowCheckSeq = 0;
 
       /**
        * 展开全部品种（下拉）与打字搜索走同一个列表：
@@ -2275,7 +2301,7 @@
         if (aquaticPlot) {
           if (!cropName) { goPlant(); return; }
           if (isAquaName(window.__AQUA_SPECIES)) { goAqua(); return; }
-          if (typeof window.__loadAquaSpecies === 'function' && !window.__AQUA_SPECIES) {
+          if (typeof window.__loadAquaSpecies === 'function' && !(window.__AQUA_SPECIES || []).length) {
             showGenLoading('正在识别品种…');
             window.__loadAquaSpecies(function (list) {
               hideGenLoading();
@@ -2288,7 +2314,7 @@
         }
         if (!cropName) { goPlant(); return; }
         if (isAquaName(window.__AQUA_SPECIES)) { blockAquaOnPlot(); return; }
-        if (typeof window.__loadAquaSpecies === 'function' && !window.__AQUA_SPECIES) {
+        if (typeof window.__loadAquaSpecies === 'function' && !(window.__AQUA_SPECIES || []).length) {
           // 水产列表还没加载（用户直接打字没点候选）：加载后重判，别误用作物库报错
           showGenLoading('正在识别品种…');
           window.__loadAquaSpecies(function (list) {
@@ -2406,6 +2432,7 @@
       }
 
       function runSowCheck(cropName, location, sowDate, termInfo) {
+        var seq = ++sowCheckSeq;
         var urbanForce0 = document.getElementById('sow-auto-urban-force');
         if (urbanForce0) urbanForce0.hidden = true;
         // 交给用户一句正在拿哪儿的数据核什么，比只把按钮置灰更让人安心
@@ -2447,6 +2474,7 @@
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
         }).then(function (d) {
+          if (seq !== sowCheckSeq) return; // 旧请求迟到，不能覆盖新一次生成的结果
           hideGenLoading();
           if (btn) { btn.disabled = false; delete btn.dataset.busy; }
           setDemoBusy(false);
@@ -2465,6 +2493,7 @@
             showToast('这个播期安排不合理，已阻止生成', 'error');
           }
         }).catch(function (err) {
+          if (seq !== sowCheckSeq) return;
           hideGenLoading();
           setDemoBusy(false);
           // 校验服务不可用时不阻断用户 —— 但要说明这次没校验过
@@ -2996,8 +3025,16 @@
       var lat = (ll.lat != null) ? ll.lat : ((window.AgriDefaults || {}).lat || 35.07);
       var lon = (ll.lon != null) ? ll.lon : ((window.AgriDefaults || {}).lon || 116.31);
 
+      var setMsg = function (text) {
+        if (!out) return;
+        out.textContent = '';
+        var box = document.createElement('div');
+        box.className = 'industry-empty';
+        box.textContent = text;
+        out.appendChild(box);
+      };
       var doGenerate = function () {
-        if (out) out.innerHTML = '<div class="industry-empty">正在生成' + name + '的生产日历…</div>';
+        setMsg('正在生成' + name + '的生产日历…');
         if (genBtn) genBtn.disabled = true;
         fetch('/api/industry/timeline?species=' + encodeURIComponent(name)
           + '&stockDate=' + encodeURIComponent(stock)
@@ -3006,13 +3043,12 @@
           .then(function (body) {
             if (genBtn) genBtn.disabled = false;
             var d = body && body.data;
-            if (body && body.code === '0' && d && d.nodes) { renderAquaCalendar(d); return; }
-            if (out) out.innerHTML = '<div class="industry-empty">'
-              + '没能生成日历：' + ((body && body.message) || '服务暂不可用') + '</div>';
+            if (body && (body.code === 0 || body.code === '0') && d && d.nodes) { renderAquaCalendar(d); return; }
+            setMsg('没能生成日历：' + ((body && body.message) || '服务暂不可用'));
           })
           .catch(function () {
             if (genBtn) genBtn.disabled = false;
-            if (out) out.innerHTML = '<div class="industry-empty">生成失败，请稍后重试</div>';
+            setMsg('生成失败，请稍后重试');
           });
       };
 

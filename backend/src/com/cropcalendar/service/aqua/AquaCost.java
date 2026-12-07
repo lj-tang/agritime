@@ -72,7 +72,8 @@ public final class AquaCost {
         Map<?, ?> defaults = model.get("defaults") instanceof Map<?, ?> d ? d : Map.of();
 
         List<String> assumptions = new ArrayList<>();
-        boolean estimated = in.actualFeedKg() == null && in.actualHarvestKg() == null;
+        // 只填了一个实际值也算部分估算，不能标成 actual。
+        boolean estimated = in.actualFeedKg() == null || in.actualHarvestKg() == null;
 
         double areaMu = clamp(pick(in.areaMu(), defaults.get("areaMu"), 10), MIN_AREA, MAX_AREA);
         double survival = rate(pick(in.survivalRate(), defaults.get("survivalRate"), 0.75), 0.75);

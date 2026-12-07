@@ -281,8 +281,13 @@ public class AuthHandler implements HttpHandler {
             HttpSupport.write(ex, 400, HttpSupport.error(400, err));
             return;
         }
+        User updated = UserStore.findById(u.id());
+        if (updated == null) {
+            HttpSupport.write(ex, 401, HttpSupport.error(401, "账号已不存在，请重新登录"));
+            return;
+        }
         HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj(
-                "user", UserStore.findById(u.id()).toJson(),
+                "user", updated.toJson(),
                 "message", Json.str("昵称已更新"))));
     }
 

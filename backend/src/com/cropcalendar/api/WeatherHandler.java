@@ -43,6 +43,7 @@ public class WeatherHandler implements HttpHandler {
 
     @Override
     public void handle(HttpExchange ex) throws IOException {
+        HttpSupport.cors(ex);
         try {
             if (!"GET".equalsIgnoreCase(ex.getRequestMethod())) {
                 HttpSupport.methodNotAllowed(ex, null);
@@ -83,7 +84,7 @@ public class WeatherHandler implements HttpHandler {
             StringBuilder url = new StringBuilder(UPSTREAM)
                     .append("?latitude=").append(lat)
                     .append("&longitude=").append(lon)
-                    .append("&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m")
+                    .append("&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m")
                     .append("&timezone=auto");
             if (daily != null && !daily.isBlank()) {
                 url.append("&daily=").append(daily);

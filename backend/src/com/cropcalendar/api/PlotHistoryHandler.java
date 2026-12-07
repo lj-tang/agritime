@@ -123,8 +123,8 @@ public class PlotHistoryHandler implements HttpHandler {
      */
     private void handleFullList(HttpExchange ex, String userId) throws IOException {
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
-        int page = (int) HttpSupport.parseDouble(q.get("page"), 1);
-        int size = (int) HttpSupport.parseDouble(q.get("size"), HistoryQuery.DEFAULT_SIZE);
+        int page = (int) Math.max(1, Math.min(100000, HttpSupport.parseDouble(q.get("page"), 1)));
+        int size = (int) Math.max(1, Math.min(200, HttpSupport.parseDouble(q.get("size"), HistoryQuery.DEFAULT_SIZE)));
         Map<String, Object> result = HistoryQuery.query(
                 PlotHistory.listAll(userId),
                 q.get("plotId"), q.get("crop"), q.get("from"), q.get("to"),
@@ -185,10 +185,14 @@ public class PlotHistoryHandler implements HttpHandler {
             return;
         }
         boolean ok = PlotHistory.updateYield(userId, recordId, yield);
-        HttpSupport.write(ex, ok ? 200 : 404, HttpSupport.ok(Json.obj(
+        if (!ok) {
+            HttpSupport.write(ex, 404, HttpSupport.error(404, "记录不存在或无权修改"));
+            return;
+        }
+        HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj(
                 "recordId", Json.str(recordId),
                 "yield", String.valueOf(yield),
-                "updated", String.valueOf(ok))));
+                "updated", "true")));
     }
 
     private void handleExport(HttpExchange ex, String userId) throws IOException {

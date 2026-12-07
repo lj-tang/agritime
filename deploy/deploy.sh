@@ -102,12 +102,13 @@ if command -v nginx >/dev/null 2>&1 && [ -f "$NGINX_SRC" ] && [ -d /etc/nginx/si
     if nginx -t >/dev/null 2>&1; then
       systemctl reload nginx && log "nginx 配置校验通过并已热加载"
     else
-      log "警告：nginx 配置校验失败，保持当前进程配置；请检查 $NGINX_SRC"
+      log "nginx 配置校验失败，保持当前进程配置；请检查 $NGINX_SRC"
       nginx -t 2>&1 | head -5 >&2 || true
       if [ -n "$NGINX_BAK" ] && [ -f "$NGINX_BAK" ]; then
         rm -f "$NGINX_LINK" && cp -a "$NGINX_BAK" "$NGINX_LINK"
         log "已恢复替换前的站点配置（$NGINX_BAK）"
       fi
+      die "nginx 配置校验失败，未继续部署"
     fi
   else
     log "跳过 nginx：未找到 $NGINX_LINK（非本仓库部署形态）"
@@ -148,6 +149,12 @@ fi
 
 # ---------- 回滚 ----------
 log "健康检查未通过，回滚到 ${PREV:0:7}"
+if [ -n "$NGINX_BAK" ] && [ -f "$NGINX_BAK" ]; then
+  rm -f "$NGINX_LINK"
+  cp -a "$NGINX_BAK" "$NGINX_LINK"
+  systemctl reload nginx >/dev/null 2>&1 || true
+  log "已回滚替换前的 nginx 配置"
+fi
 git reset --hard "$PREV" >/dev/null 2>&1 || true
 rm -rf "$BACKEND_DIR/build/classes"
 [ -d "$BACKEND_DIR/build/classes.prev" ] && mv "$BACKEND_DIR/build/classes.prev" "$BACKEND_DIR/build/classes"

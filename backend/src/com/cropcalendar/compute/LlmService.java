@@ -379,7 +379,7 @@ public final class LlmService {
 
     private static boolean isValidOpType(String op) {
         return op.equals("sowing") || op.equals("irrigation") || op.equals("fertilize")
-                || op.equals("pesticide") || op.equals("harvest");
+                || op.equals("pesticide") || op.equals("harvest") || op.equals("other");
     }
 
     private static String strOf(Object o) {

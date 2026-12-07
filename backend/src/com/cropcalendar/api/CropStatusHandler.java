@@ -7,6 +7,7 @@ import com.cropcalendar.compute.ComputeStub.RawNode;
 import com.cropcalendar.orchestration.CacheStore;
 import com.cropcalendar.service.crop.CropProperties;
 import com.cropcalendar.service.crop.CropRegistry;
+import com.cropcalendar.service.crop.Cultivation;
 import com.cropcalendar.util.Json;
 import com.cropcalendar.util.JsonParser;
 import com.sun.net.httpserver.HttpExchange;
@@ -71,6 +72,7 @@ public class CropStatusHandler implements HttpHandler {
         String sowDate = HttpSupport.trimToNull(q.get("sowDate"));
         double lat = HttpSupport.parseDouble(q.get("lat"), AppConfig.defaultLat());
         double lon = HttpSupport.parseDouble(q.get("lon"), AppConfig.defaultLon());
+        String mode = Cultivation.normalize(HttpSupport.trimToNull(q.get("plotType")));
 
         if (crop == null || sowDate == null) {
             HttpSupport.write(ex, 400, HttpSupport.compatError("缺少 crop 或 sowDate"));
@@ -85,7 +87,7 @@ public class CropStatusHandler implements HttpHandler {
         }
 
         String key = "crop-status:" + crop + ":" + sowDate + ":" + Math.round(lat * 100) + ":" + Math.round(lon * 100)
-                + ":" + AppTime.today();
+                + ":" + mode + ":" + AppTime.today();
         String cached = CACHE.get(key, String.class);
         if (cached != null) {
             HttpSupport.write(ex, 200, cached);
@@ -93,7 +95,7 @@ public class CropStatusHandler implements HttpHandler {
         }
 
         try {
-            String out = build(crop, sow, sowDate, lat, lon);
+            String out = build(crop, sow, sowDate, lat, lon, mode);
             CACHE.put(key, out, TTL_SECONDS);
             HttpSupport.write(ex, 200, out);
         } catch (IllegalArgumentException e) {
@@ -103,14 +105,14 @@ public class CropStatusHandler implements HttpHandler {
         }
     }
 
-    private String build(String crop, LocalDate sow, String sowDate, double lat, double lon) {
+    private String build(String crop, LocalDate sow, String sowDate, double lat, double lon, String mode) {
         String std = CropRegistry.standardName(crop);
         String display = std != null ? std : crop;
         String protocolId = CropRegistry.protocolIdOf(crop);
         String buildId = protocolId != null ? protocolId : crop;
 
         CropProperties.Props props = CropProperties.of(display);
-        List<RawNode> nodes = new ArrayList<>(ComputeStub.buildNodes(buildId, sowDate, lat));
+        List<RawNode> nodes = new ArrayList<>(ComputeStub.buildNodes(buildId, sowDate, lat, mode));
         nodes.sort(Comparator.comparingInt(RawNode::dayOffset));
 
         LocalDate today = AppTime.today();
@@ -160,7 +162,8 @@ public class CropStatusHandler implements HttpHandler {
 
         List<String> kv = new ArrayList<>();
         kv.add("crop"); kv.add(Json.str(display));
-        kv.add("cropId"); kv.add(Json.str(props == null ? null : props.cropId()));
+        // 与 /api/crops 一致：对外暴露规程 id（rice/tomato），properties 的 C001 仅内部使用。
+        kv.add("cropId"); kv.add(Json.str(buildId));
         kv.add("sowDate"); kv.add(Json.str(sowDate));
         kv.add("today"); kv.add(Json.str(today.format(D)));
         kv.add("daysSince"); kv.add(Json.num((double) n));

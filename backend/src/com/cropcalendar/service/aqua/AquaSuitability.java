@@ -38,9 +38,17 @@ public final class AquaSuitability {
     private AquaSuitability() {
     }
 
+    private static String normalizeType(String type) {
+        if (type == null || type.isBlank()) return null;
+        String t = type.trim().toLowerCase();
+        int dash = t.indexOf('-');
+        return dash > 0 ? t.substring(0, dash) : t;
+    }
+
     public static String typeLabel(String type) {
-        if (type == null) return "未指定";
-        return switch (type) {
+        String t = normalizeType(type);
+        if (t == null) return "未指定";
+        return switch (t) {
             case "fresh" -> "淡水";
             case "brackish" -> "半咸水";
             case "sea" -> "海水";
@@ -64,9 +72,10 @@ public final class AquaSuitability {
                                                List<Map<String, Object>> catalog) {
         String id = SpeciesCatalog.str(sp.get("id"));
         String name = SpeciesCatalog.str(sp.get("name"));
+        siteType = normalizeType(siteType);
 
         // 品种侧参数：缺字段时按「淡水、不限水深」兜底，并在证据里标明是默认值
-        String spType = SpeciesCatalog.str(sp.get("waterType"));
+        String spType = normalizeType(SpeciesCatalog.str(sp.get("waterType")));
         double spMin = SpeciesCatalog.numOf(sp, "salinityPptMin", 0);
         double spMax = SpeciesCatalog.numOf(sp, "salinityPptMax", 3);
         double minDepth = SpeciesCatalog.numOf(sp, "minDepthM", 0);
@@ -208,14 +217,14 @@ public final class AquaSuitability {
 
     /** 不适用时给同水型替代：优先盐度区间覆盖当前塘口的品种，最多 3 个。 */
     private static String alternatives(Map<String, Object> sp, List<Map<String, Object>> catalog) {
-        String type = SpeciesCatalog.str(sp.get("waterType"));
+        String type = normalizeType(SpeciesCatalog.str(sp.get("waterType")));
         String self = SpeciesCatalog.str(sp.get("id"));
         List<String> names = new ArrayList<>();
         for (Map<String, Object> s : catalog) {
             if (s == null) continue;
             String id = SpeciesCatalog.str(s.get("id"));
             if (id != null && id.equals(self)) continue;
-            String t = SpeciesCatalog.str(s.get("waterType"));
+            String t = normalizeType(SpeciesCatalog.str(s.get("waterType")));
             if (t == null || type == null) continue;
             // 同水型，或至少有一段盐度区间重叠
             double a = SpeciesCatalog.numOf(s, "salinityPptMin", 0);

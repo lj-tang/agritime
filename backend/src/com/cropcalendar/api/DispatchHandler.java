@@ -1,6 +1,8 @@
 package com.cropcalendar.api;
 
 import com.cropcalendar.config.AppConfig;
+import com.cropcalendar.middleware.Auth;
+import com.cropcalendar.model.User;
 import com.cropcalendar.util.AppTime;
 import com.cropcalendar.util.Json;
 import com.cropcalendar.util.JsonParser;
@@ -57,6 +59,18 @@ public class DispatchHandler implements HttpHandler {
         }
         String path = ex.getRequestURI().getPath();
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
+        // /view 是给家里人免登录看的只读页；其余写操作与日志必须登录，日志/发送仅管理员。
+        if (!path.endsWith("/view")) {
+            User me = Auth.current(ex);
+            if (me == null) {
+                HttpSupport.write(ex, 401, HttpSupport.error(401, "请先登录"));
+                return;
+            }
+            if ((path.endsWith("/logs") || path.endsWith("/send") || path.endsWith("/config")) && !me.isAdmin()) {
+                HttpSupport.write(ex, 403, HttpSupport.error(403, "需要管理员权限"));
+                return;
+            }
+        }
         try {
             if (path.endsWith("/config")) {
                 config(ex);
@@ -273,7 +287,8 @@ public class DispatchHandler implements HttpHandler {
         for (int i = all.size() - 1; i >= 0 && items.size() < limit; i--) {
             Map<String, Object> r = all.get(i);
             items.add(Json.obj(
-                    "token", Json.str(str(r.get("token"))),
+                    // 日志只做审计展示；不再回传完整 token，避免拿到日志的人直接访问派工页。
+                    "tokenTail", Json.str(tail(str(r.get("token")))),
                     "createdAt", Json.str(str(r.get("createdAt"))),
                     "date", Json.str(str(r.get("date"))),
                     "plotName", Json.str(str(r.get("plotName"))),
@@ -387,6 +402,11 @@ public class DispatchHandler implements HttpHandler {
         if (o == null) return null;
         String s = String.valueOf(o).trim();
         return s.isEmpty() || "null".equals(s) ? null : s;
+    }
+
+    private static String tail(String s) {
+        if (s == null || s.length() <= 4) return "";
+        return "****" + s.substring(s.length() - 4);
     }
 
     private static double dbl(Object o, double def) {

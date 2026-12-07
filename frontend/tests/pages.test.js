@@ -1278,6 +1278,55 @@ test('缺陷修复：来源透出、旧别名检索与非法 JSON 不再静默�
   assert.ok(!stub.includes('new Candidate("dry_garlic", "山东金乡大蒜"'), '识别兜底不得残留旧产地示例名');
 });
 
+test('深度缺陷修复：参数健壮性、权限与旧规则一致性', () => {
+  const readSrc = (rel) => read(path.resolve(__dirname, '..', '..', rel));
+  const http = readSrc('backend/src/com/cropcalendar/api/HttpSupport.java');
+  assert.ok(http.includes('catch (IllegalArgumentException badEncoding)'), '畸形百分号编码不能打挂连接');
+
+  const weather = readSrc('backend/src/com/cropcalendar/api/WeatherHandler.java');
+  assert.ok(weather.includes('HttpSupport.cors(ex)'), '天气代理必须输出 CORS');
+  assert.ok(weather.includes('wind_direction_10m'), '天气代理不得丢掉风向字段');
+
+  const dispatch = readSrc('backend/src/com/cropcalendar/api/DispatchHandler.java');
+  assert.ok(dispatch.includes('Auth.current(ex)'), '派工日志/发送必须登录');
+  assert.ok(dispatch.includes('tokenTail'), '派工日志不得回传完整 token');
+
+  const cropStatus = readSrc('backend/src/com/cropcalendar/api/CropStatusHandler.java');
+  assert.ok(cropStatus.includes('kv.add("cropId"); kv.add(Json.str(buildId))'), '状态页 cropId 应与 /api/crops 一致');
+  assert.ok(cropStatus.includes('Cultivation.normalize'), '状态页应支持 plotType');
+
+  const llm = readSrc('backend/src/com/cropcalendar/compute/LlmService.java');
+  assert.ok(llm.includes('|| op.equals("other")'), 'LLM 节点应允许 other 操作');
+
+  const cultivation = readSrc('backend/src/com/cropcalendar/service/crop/Cultivation.java');
+  assert.ok(cultivation.includes('wrapBounds'), '跨年播期窗口应包含全部相邻月份');
+
+  const cost = readSrc('backend/src/com/cropcalendar/service/aqua/AquaCost.java');
+  assert.ok(cost.includes('actualFeedKg() == null || in.actualHarvestKg() == null'), '部分实际数据应算估算');
+
+  const account = readSrc('frontend/pages/account.html');
+  const register = readSrc('frontend/pages/register.html');
+  assert.ok(account.includes('password-rules.js') && register.includes('password-rules.js'), '前后台密码规则应同源');
+
+  const history = readSrc('frontend/pages/history.html');
+  assert.ok(history.includes('page < totalPages'), '历史分页不应越过末页');
+
+  const sync = readSrc('deploy/tools/offsite-sync.sh');
+  assert.ok(sync.includes('拒绝 --delete 同步'), '异地同步前应校验备份源');
+
+  const disease = readSrc('frontend/pages/disease.html');
+  assert.ok(disease.includes("fetch('/api/crops'"), '病害页作物下拉应按 400 作物动态填充');
+  assert.ok(readSrc('frontend/pages/index.html').includes("fetch('/api/crops'"), '首页病害入口也应动态填充');
+  assert.ok(readSrc('frontend/pages/index.html').includes('sowCheckSeq'), '播期校验应丢弃过期响应');
+  assert.ok(readSrc('frontend/assets/js/my-plots.js').includes('analyzeSeq'), '地块分析应丢弃过期响应');
+
+  const mysql = readSrc('deploy/setup-mysql.sh');
+  assert.ok(mysql.includes('install -m 600'), 'MySQL 配置必须 600 权限');
+  assert.ok(mysql.includes('MYSQL_PWD='), 'MySQL 密码不应出现在 argv');
+  const deploy = readSrc('deploy/deploy.sh');
+  assert.ok(deploy.includes('已回滚替换前的 nginx 配置'), '健康检查失败也要回滚 nginx 配置');
+});
+
 test('数据质量：规程描述具体化（带播期/月数/生育期，不空话）', () => {
   const p = JSON.parse(read(path.resolve(__dirname, '..', '..', 'backend', 'crop-protocols.json')));
   const prop = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'properties.json')));

@@ -91,7 +91,13 @@
 
     if (!username) { showError('请填写用户名'); usernameEl.focus(); return; }
     if (!password) { showError('请填写密码'); passwordEl.focus(); return; }
-    if (password.length < 6) { showError('密码至少 6 位'); passwordEl.focus(); return; }
+    if (mode === 'register' && window.PasswordRules) {
+      var pwdProblem = window.PasswordRules.validate(password, username);
+      if (pwdProblem) { showError(pwdProblem); passwordEl.focus(); return; }
+    } else if (password.length < 6) {
+      // 老账号登录仍按历史 6 位规则，避免已有短密码无法登录。
+      showError('密码至少 6 位'); passwordEl.focus(); return;
+    }
 
     var payload = { username: username, password: password };
     if (mode === 'register' && nickname) payload.nickname = nickname;

@@ -361,6 +361,7 @@ public final class ComputeStub {
         synchronized (ComputeStub.class) {
             PROTOCOLS = null;
             PROTOCOL_META = null;
+            MODE_PLANS = null;
         }
     }
 
@@ -684,6 +685,8 @@ public final class ComputeStub {
         for (var entry : presets.entrySet()) {
             String cropId = entry.getKey();
             int dist = levenshteinDistance(canonical, cropId);
+            // 只保留真正接近的候选，别把 400 个作物全塞给识别页。
+            if (dist > 2 && !CROP_ALIAS.containsKey(name)) continue;
             double confidence = 1.0 / (1.0 + dist);
             result.add(new Candidate(cropId, cropId, confidence));
         }
@@ -695,7 +698,8 @@ public final class ComputeStub {
             result.add(new Candidate(name, name, 0.8));
         }
 
-        return sortByConfidenceDesc(result);
+        List<Candidate> sorted = sortByConfidenceDesc(result);
+        return sorted.size() <= 3 ? sorted : new ArrayList<>(sorted.subList(0, 3));
     }
 
     /**
@@ -862,7 +866,8 @@ public final class ComputeStub {
                     f2 = false;
                     sb.append("{\"opType\":").append(Json.str(n.opType()))
                       .append(",\"dayOffset\":").append(n.dayOffset())
-                      .append(",\"title\":").append(Json.str(n.title())).append('}');
+                      .append(",\"title\":").append(Json.str(n.title()))
+                      .append(",\"desc\":").append(Json.str(n.desc())).append('}');
                 }
                 sb.append("]}");
             }

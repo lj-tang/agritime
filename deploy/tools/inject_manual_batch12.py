@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 """补充手动核实来源的 3 作物：山药、桃、烟草。"""
 import json
+import os
 import shutil
+import sys
 
-P = 'backend/crop-protocols.json'
-BAK = '.tmp/crop-protocols.bak14.json'
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+P = os.path.join(ROOT, 'backend/crop-protocols.json')
+BAK = os.path.join(ROOT, '.tmp/crop-protocols.bak14.json')
+os.makedirs(os.path.dirname(BAK), exist_ok=True)
 shutil.copyfile(P, BAK)
 d = json.load(open(P, encoding='utf-8'))
 
@@ -71,6 +75,10 @@ for cid, name, nodes in targets:
     c = next((x for x in d['crops'] if x.get('cropId') == cid or x.get('name') == name), None)
     if c is None:
         raise SystemExit('missing ' + name)
+    source_tags = {S_YS, S_TAO, S_TOB}
+    if any(source in n.get('desc', '') for n in c['nodes'] for source in source_tags):
+        print('skip', name, 'already injected')
+        continue
     existing = {n.get('dayOffset') for n in c['nodes']}
     # 新节点 dayOffset 顺延到末尾之后，保持严格递增
     last = max(existing) if existing else -1

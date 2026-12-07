@@ -22,8 +22,14 @@ if [ -z "$PW" ]; then
   exit 1
 fi
 
-mysql -uroot -e "CREATE USER IF NOT EXISTS 'agritime'@'127.0.0.1' IDENTIFIED BY '$PW'; \
-GRANT ALL PRIVILEGES ON agritime.* TO 'agritime'@'127.0.0.1'; FLUSH PRIVILEGES;"
+# 密码放 stdin，不放 argv（ps 可见）；单引号做 SQL 转义。
+SQL_PW="${PW//\'/\'\'}"
+MYSQL_PWD="$PW" mysql -uroot <<SQL
+CREATE USER IF NOT EXISTS 'agritime'@'127.0.0.1' IDENTIFIED BY '$SQL_PW';
+ALTER USER 'agritime'@'127.0.0.1' IDENTIFIED BY '$SQL_PW';
+GRANT ALL PRIVILEGES ON agritime.* TO 'agritime'@'127.0.0.1';
+FLUSH PRIVILEGES;
+SQL
 
 ENV=/etc/agritime.env
 TMP="$ENV.tmp"
@@ -35,7 +41,8 @@ grep -vE '^STORE_' "$ENV" > "$TMP" || true
   echo "STORE_MYSQL_USER=agritime"
   echo "STORE_MYSQL_PASSWORD=$PW"
 } >> "$TMP"
-mv "$TMP" "$ENV"
+install -m 600 "$TMP" "$ENV"
+rm -f "$TMP"
 
 systemctl restart crop-calendar
 echo "已配置并重启。验证：curl http://127.0.0.1:8080/health"

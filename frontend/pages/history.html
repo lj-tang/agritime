@@ -51,6 +51,7 @@
     'use strict';
     var API = '/api/plots/history/list';
     var page = 1;
+    var totalPages = 1;
     var out = document.getElementById('hist-out');
     var pageEl = document.getElementById('hist-page');
 
@@ -115,12 +116,13 @@
       note.className = 'hist-note';
       note.textContent = '共 ' + d.total + ' 条 · 每页 ' + d.size + ' 条 · 共 ' + d.pages + ' 页';
       out.appendChild(note);
-      pageEl.textContent = '第 ' + d.page + ' / ' + Math.max(1, d.pages) + ' 页';
+      totalPages = Math.max(1, d.pages || 1);
+      pageEl.textContent = '第 ' + d.page + ' / ' + totalPages + ' 页';
     }
 
     document.getElementById('f-go').addEventListener('click', function () { page = 1; load(); });
     document.getElementById('hist-prev').addEventListener('click', function () { if (page > 1) { page--; load(); } });
-    document.getElementById('hist-next').addEventListener('click', function () { page++; load(); });
+    document.getElementById('hist-next').addEventListener('click', function () { if (page < totalPages) { page++; load(); } });
     var qp = new URLSearchParams(location.search);
     if (qp.get('plotId')) document.getElementById('f-plot').value = qp.get('plotId');
     load();
