@@ -1374,6 +1374,22 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   assert.ok(completion.includes('path.endsWith("/list")'), '作业回填应支持列表读取');
   assert.ok(completion.includes('path.endsWith("/stats")'), '作业回填应支持统计');
   assert.ok(completion.includes('Auth.current(ex)'), '作业回填应登录后使用');
+
+  const aqua = readSrc('backend/src/com/cropcalendar/api/AquaHandler.java');
+  assert.ok(aqua.includes('str(body.get("plotId"))'), '用药记录应读 POST body 的 plotId');
+  assert.ok(aqua.includes('me.id().equals(str(r.get("userId")))'), '用药记录应按用户隔离');
+  const suitability = readSrc('backend/src/com/cropcalendar/service/crop/SuitabilityProfiles.java');
+  assert.ok(suitability.includes('CropRegistry.standardName(name)'), '适宜性档案查找前先归一别名');
+  const recognition = readSrc('backend/src/com/cropcalendar/api/RecognitionHandler.java');
+  assert.ok(recognition.includes('Base64.getDecoder().decode'), '识别接口应解码 data URL 图片');
+  assert.ok(recognition.includes('"message", Json.str(reason)'), '识别失败原因应回传 message 字段');
+
+  const aliases = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'alias.json')));
+  const aliasOwners = aliases.mappings.filter((m) => (m.aliases || []).includes('胡麻'));
+  assert.deepEqual(aliasOwners.map((m) => m.displayName), ['亚麻'], '胡麻不得双归属');
+  for (const a of ['夏玉米', '番茄（露地）', '马铃薯（春播）']) {
+    assert.ok(aliases.mappings.some((m) => (m.aliases || []).includes(a)), a + ' 应保留在 alias.json');
+  }
 });
 
 test('数据质量：规程描述具体化（带播期/月数/生育期，不空话）', () => {

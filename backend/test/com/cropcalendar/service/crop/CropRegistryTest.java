@@ -63,6 +63,9 @@ public class CropRegistryTest {
         // 适宜性档案精确优先，不许子串借档
         eq("黄豆芽", SuitabilityProfiles.find("黄豆芽").crop(), "黄豆芽应使用自己的档案");
         eq("葡萄柚", SuitabilityProfiles.find("葡萄柚").crop(), "葡萄柚不应借柑橘/葡萄档案");
+        eq("马铃薯", CropRegistry.standardName("山药蛋"), "山药蛋应归一到马铃薯");
+        eq("马铃薯", SuitabilityProfiles.find("山药蛋").crop(), "山药蛋不应命中山药档案");
+        eq("草莓", SuitabilityProfiles.find("士多啤梨").crop(), "士多啤梨不应命中梨档案");
 
         System.out.println("CropRegistryTest: " + passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);

@@ -1,5 +1,6 @@
 package com.cropcalendar.api;
 
+import com.cropcalendar.service.crop.CropRegistry;
 import com.cropcalendar.service.crop.SuitabilityProfiles;
 import com.cropcalendar.service.suitability.CropSuitability;
 import com.cropcalendar.util.Json;
@@ -59,9 +60,13 @@ public class SuitabilityHandler implements HttpHandler {
             HttpSupport.write(ex, 400, HttpSupport.error(40001, "缺少参数 crop，或传 list=1 查看档案清单"));
             return;
         }
-        SuitabilityProfiles.Profile p = SuitabilityProfiles.find(crop);
+        // 别名先归一：山药蛋→马铃薯、士多啤梨→草莓，不能直接拿子串去匹配档案，
+        // 否则会命中「山药」「梨」这种短名字段。
+        String standard = CropRegistry.standardName(crop);
+        String lookup = standard == null ? crop : standard;
+        SuitabilityProfiles.Profile p = SuitabilityProfiles.find(lookup);
         Map<String, Object> result = CropSuitability.evaluate(
-                p, crop,
+                p, lookup,
                 num(q.get("slopeDeg")),
                 num(q.get("moisture")),
                 num(q.get("ph")),

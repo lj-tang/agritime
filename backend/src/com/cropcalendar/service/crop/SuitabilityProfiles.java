@@ -111,6 +111,9 @@ public final class SuitabilityProfiles {
         if (cropName == null || cropName.isBlank()) return null;
         load();
         String name = normalize(cropName);
+        // 别名先归一，否则「山药蛋」会命中「山药」、「士多啤梨」会命中「梨」。
+        String canonical = CropRegistry.standardName(name);
+        if (canonical != null && !canonical.isBlank()) name = canonical;
         // 精确档案优先：400 作物都应有自己的档案，不能被「葡萄/柑橘」这类短别名借走。
         for (int i = 0; i < cache.size(); i++) {
             if (name.equals(cache.get(i).crop())) return cache.get(i);

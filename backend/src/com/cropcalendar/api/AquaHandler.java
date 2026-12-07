@@ -238,6 +238,7 @@ public class AquaHandler implements HttpHandler {
         if ("GET".equalsIgnoreCase(ex.getRequestMethod())) {
             List<String> items = new ArrayList<>();
             for (Map<String, Object> r : all) {
+                if (!me.id().equals(str(r.get("userId")))) continue; // 用药记录按用户隔离
                 if (plotId.isEmpty() || plotId.equals(str(r.get("plotId")))) items.add(Json.stringify(r));
             }
             HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj("treatments", Json.arr(items))));
@@ -249,7 +250,8 @@ public class AquaHandler implements HttpHandler {
                 HttpSupport.write(ex, 400, HttpSupport.error(40001, "缺少 id"));
                 return;
             }
-            all.removeIf(r -> id.equals(str(r.get("id"))));
+            final String recordId = id;
+            all.removeIf(r -> recordId.equals(str(r.get("id"))) && me.id().equals(str(r.get("userId"))));
             writeTreatments(path, all);
             HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj("deleted", "true")));
             return;
@@ -271,8 +273,12 @@ public class AquaHandler implements HttpHandler {
             return;
         }
         int days = (int) Math.max(0, Math.min(365, HttpSupport.parseDouble(str(body.get("withdrawalDays")), 0)));
+        // 前端把 plotId 放在 POST body 里，不是 query；两边都要认。
+        String bodyPlotId = HttpSupport.trimToNull(str(body.get("plotId")));
+        if (plotId.isEmpty() && bodyPlotId != null) plotId = bodyPlotId;
         Map<String, Object> rec = new LinkedHashMap<>();
         rec.put("id", UUID.randomUUID().toString());
+        rec.put("userId", me.id());
         rec.put("plotId", plotId);
         rec.put("agentCategory", agent);
         rec.put("treatmentDate", date);
@@ -300,6 +306,7 @@ public class AquaHandler implements HttpHandler {
         LocalDate earliest = null;
         int count = 0;
         for (Map<String, Object> r : all) {
+            if (!me.id().equals(str(r.get("userId")))) continue;
             if (!plotId.isEmpty() && !plotId.equals(str(r.get("plotId")))) continue;
             String s = str(r.get("earliestHarvestDate"));
             if (s == null || s.isEmpty()) continue;

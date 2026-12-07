@@ -16,6 +16,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -81,6 +82,16 @@ public class RecognitionHandler implements HttpHandler {
                 String name = m.get("name").toString();
                 writeResponse(ex, ComputeStub.matchCropByName(name), "text", false, "");
                 return;
+            }
+            if (parsed instanceof Map<?, ?> m && m.get("image") != null) {
+                // 前端传的是 {image: "data:image/jpeg;base64,..."}，不是裸图片。
+                // 之前把这串 JSON 原文当图片喂给桥接，识别永远拿不到真实像素。
+                try {
+                    bodyBytes = decodeImage(m.get("image"));
+                } catch (IllegalArgumentException badImage) {
+                    HttpSupport.write(ex, 400, HttpSupport.compatError("INVALID_INPUT", "image 不是合法 base64"));
+                    return;
+                }
             }
 
             BridgeResult br = null;
@@ -163,6 +174,17 @@ public class RecognitionHandler implements HttpHandler {
         }
     }
 
+    private static byte[] decodeImage(Object value) {
+        String s = value == null ? "" : String.valueOf(value).trim();
+        if (s.startsWith("data:")) {
+            int comma = s.indexOf(',');
+            if (comma < 0) throw new IllegalArgumentException("data URL 缺少逗号");
+            s = s.substring(comma + 1);
+        }
+        if (s.isEmpty()) throw new IllegalArgumentException("image 为空");
+        return Base64.getDecoder().decode(s);
+    }
+
     private static String readAll(InputStream in) throws IOException {
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         byte[] buf = new byte[4096];
@@ -180,7 +202,8 @@ public class RecognitionHandler implements HttpHandler {
                     "fallback", Json.str("search"),
                     "modality", Json.str(modality),
                     "degraded", degraded ? "true" : "false",
-                    "reason", Json.str(reason)));
+                    "reason", Json.str(reason),
+                    "message", Json.str(reason)));
             return;
         }
         List<String> cJson = candidates.stream().map(c -> Json.obj(
