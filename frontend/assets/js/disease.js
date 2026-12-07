@@ -102,8 +102,12 @@
     img.src = url;
   }
 
+  var requestSeq = 0;
+
   function onSubmit(e) {
     e.preventDefault();
+    // 每次提交都作废旧请求：慢响应回来时不能覆盖用户当前输入对应的结果。
+    var seq = ++requestSeq;
     var q = (textInput.value || '').trim();
     var hasImage = !!(photoInput.files && photoInput.files.length);
     if (!q && !hasImage) {
@@ -121,6 +125,7 @@
     }
 
     function run(f) {
+      if (seq !== requestSeq) return;
       var url = API + '?crop=' + encodeURIComponent(cropSel.value || '') +
         '&q=' + encodeURIComponent(q) +
         '&hasImage=' + (hasImage ? '1' : '0');
@@ -140,7 +145,7 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
-        .then(function (data) { render(data); })
+        .then(function (data) { if (seq === requestSeq) render(data); })
         .catch(function (err) {
           clearTimeout(timer);
           var msg = err && err.name === 'AbortError' ? '查询超时' : '查询失败：' + (err.message || '网络异常');

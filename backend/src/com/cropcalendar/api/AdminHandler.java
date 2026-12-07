@@ -61,6 +61,12 @@ public class AdminHandler implements HttpHandler {
             HttpSupport.write(ex, 403, HttpSupport.error(403, "需要管理员权限"));
             return;
         }
+        // 还在用预置初始密码的超管，只能调用 GET 类只读接口；写操作必须先自助改密，
+        // 否则前端 auth.html?force=1 的拦截可以被 curl 直接绕过。
+        if (AuthHandler.mustChangePassword(me) && !"GET".equalsIgnoreCase(ex.getRequestMethod())) {
+            HttpSupport.write(ex, 403, HttpSupport.error(403, "请先修改初始密码"));
+            return;
+        }
 
         String path = ex.getRequestURI().getPath();
         String method = ex.getRequestMethod();
@@ -170,8 +176,9 @@ public class AdminHandler implements HttpHandler {
         Map<String, Object> body = HttpSupport.jsonBody(ex);
         String id = HttpSupport.field(body, "id");
         String password = HttpSupport.field(body, "password");
-        if (id.isEmpty() || password.length() < 6) {
-            HttpSupport.write(ex, 400, HttpSupport.error(400, "账号 id 缺失，或密码少于 6 位"));
+        if (id.isEmpty() || password.length() < 8
+                || !password.matches(".*[A-Za-z].*") || !password.matches(".*\\d.*")) {
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "账号 id 缺失，或密码不符合 8 位字母数字规则"));
             return;
         }
         if (!UserStore.resetPassword(id, password)) {
@@ -205,6 +212,10 @@ public class AdminHandler implements HttpHandler {
             HttpSupport.write(ex, 400, HttpSupport.error(400, "账号不存在"));
             return;
         }
+        com.cropcalendar.service.reminder.ReminderStore.delete(id);
+        com.cropcalendar.service.plot.PlotHistory.delete(id);
+        com.cropcalendar.service.sensor.SensorStore.purge(id);
+        SupportHandler.purgeUser(id);
         AdminAudit.log(meName(ex), "删号", id, target == null ? "" : target.username());
         HttpSupport.write(ex, 200, HttpSupport.ok("null"));
     }
@@ -366,9 +377,10 @@ public class AdminHandler implements HttpHandler {
                     "cropId", Json.str(cropId),
                     "reviewStatus", Json.str(effective))));
         } catch (IllegalArgumentException e) {
-            HttpSupport.write(ex, 400, HttpSupport.error(400, e.getMessage()));
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "参数无效"));
         } catch (IOException e) {
-            HttpSupport.write(ex, 500, HttpSupport.error(500, "保存复核记录失败：" + e.getMessage()));
+            e.printStackTrace();
+            HttpSupport.write(ex, 500, HttpSupport.error(500, "保存复核记录失败"));
         }
     }
 
@@ -466,7 +478,7 @@ public class AdminHandler implements HttpHandler {
                 AdminAudit.log(meName(ex), isDir ? "新建目录" : "新建文件", target, "");
                 HttpSupport.write(ex, 200, HttpSupport.ok("null"));
             } catch (IOException e) {
-                HttpSupport.write(ex, 400, HttpSupport.error(400, e.getMessage()));
+                HttpSupport.write(ex, 400, HttpSupport.error(400, "参数无效"));
             }
             return;
         }
@@ -504,7 +516,7 @@ public class AdminHandler implements HttpHandler {
                 return;
             }
         } catch (IOException e) {
-            HttpSupport.write(ex, 400, HttpSupport.error(400, e.getMessage()));
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "参数无效"));
             return;
         }
 

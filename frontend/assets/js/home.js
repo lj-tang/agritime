@@ -918,6 +918,7 @@
     setStatusSpinner(status, '正在识别…');
     setDisabled(actionBtns, true);
 
+    if (state.controller) state.controller.abort();  // 新识别开始，旧候选不能再渲染
     var controller = new AbortController();
     state.controller = controller;
     var timer = setTimeout(function () { controller.abort(); }, FALLBACK_TIMEOUT_MS);
@@ -5592,8 +5593,11 @@
     img.src = url;
   }
 
+  var requestSeq = 0;
+
   function onSubmit(e) {
     e.preventDefault();
+    var seq = ++requestSeq;
     var q = (textInput.value || '').trim();
     var hasImage = !!(photoInput.files && photoInput.files.length);
     if (!q && !hasImage) {
@@ -5610,6 +5614,7 @@
     }
 
     function run(f) {
+      if (seq !== requestSeq) return;
       var url = API + '?crop=' + encodeURIComponent(cropSel.value || '') +
         '&q=' + encodeURIComponent(q) +
         '&hasImage=' + (hasImage ? '1' : '0');
@@ -5629,7 +5634,7 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
-        .then(function (data) { render(data); })
+        .then(function (data) { if (seq === requestSeq) render(data); })
         .catch(function (err) {
           clearTimeout(timer);
           var msg = err && err.name === 'AbortError' ? '查询超时' : '查询失败：' + (err.message || '网络异常');
@@ -6693,6 +6698,8 @@
 (function () {
   var API = '/api/recommend';
   var GEO = '/api/geo/search';
+  var geoSeq = 0;
+  var recommendSeq = 0;
   var MONTHS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
 
   var DEFAULT_LAT = (window.AgriDefaults||{}).lat || 35.07;
@@ -6882,8 +6889,10 @@
     }
     if (locState.name === text && locState.lat != null) return; // 已经解析过
 
+    var seq = ++geoSeq;
     setStatus('正在解析「' + text + '」…');
     geocode(text).then(function (res) {
+      if (seq !== geoSeq) return;
       var hit = res.hit;
       if (!hit) {
         clearLoc('没能解析「' + text + '」，请改用市/县全称、地图标点或关联地块', 'error');
@@ -6902,6 +6911,7 @@
         + (hit.title && hit.title !== res.name ? '（' + hit.title + '）' : ''), 'ok');
       if (loud) showHint('地点已解析，可以获取推荐了');
     }).catch(function (err) {
+      if (seq !== geoSeq) return;
       clearLoc('地点解析服务不可用（' + (err.message || '网络异常') + '），请稍后重试或使用地图标点', 'error');
     });
   }
@@ -6951,8 +6961,10 @@
       return;
     }
     if (text && (locState.lat == null || locState.name !== text)) {
+      var geoReq = ++geoSeq;
       setStatus('正在解析地点…');
       geocode(text).then(function (res) {
+        if (geoReq !== geoSeq) return;
         if (!res.hit) {
           clearLoc('没能解析「' + text + '」，请改用市/县全称或地图标点', 'error');
           showMessage('地点未能确认，本次没有生成推荐');
@@ -6970,6 +6982,7 @@
         setStatus('已解析「' + res.name + '」→ ' + lat.toFixed(2) + ', ' + lon.toFixed(2), 'ok');
         doRequest(month);
       }).catch(function () {
+        if (geoReq !== geoSeq) return;
         clearLoc('地点解析服务不可用，请稍后重试或使用地图标点', 'error');
         showMessage('地点未能确认，本次没有生成推荐');
       });
@@ -7005,9 +7018,11 @@
     } else {
       resultBox.innerHTML = '<div class="recommend-loading">正在综合节气、气候与市场数据…</div>';
     }
+    var req = ++recommendSeq;
     window.Api.get(API + '?' + params.join('&'))
-      .then(function (data) { render(data, plot); })
+      .then(function (data) { if (req === recommendSeq) render(data, plot); })
       .catch(function (err) {
+        if (req !== recommendSeq) return;
         var msg = err && err.name === 'AbortError' ? '请求超时，请稍后重试' : '获取推荐失败：' + (err.message || '网络异常');
         if (window.UiState) {
           window.UiState.error(resultBox, {
@@ -9969,7 +9984,7 @@
   }
 
   function getWeatherIcon(type) {
-    if (type === null || type === undefined || type === '') return null;
+    if (type === null || type === undefined || type === '' || type === 'null') return null;
     var key = String(type);
     var hit = WEATHER_ICON_MAP[key];
     if (hit) return { label: hit.label, icon: hit.icon, known: true };
@@ -9977,14 +9992,14 @@
   }
 
   function getSuitability(value) {
-    if (value === null || value === undefined || value === '') return null;
+    if (value === null || value === undefined || value === '' || value === 'null') return null;
     var hit = SUITABILITY_MAP[String(value)];
     if (!hit) return null;
     return { label: hit.label, class: hit.class, tone: hit.tone };
   }
 
   function getSevereAlert(alert) {
-    if (alert === null || alert === undefined || alert === '') return null;
+    if (alert === null || alert === undefined || alert === '' || alert === 'null') return null;
     if (typeof alert === 'object') {
       var t = alert.type || alert.code || alert.label;
       if (!t) return null;
@@ -10295,9 +10310,17 @@
         var data = body && body.data;
         if (!data) throw new Error('bad-response');
         var serverItems = Array.isArray(data.items) ? data.items : [];
-        var hadLocal = state.items.length > 0;
+        var localItems = state.items.slice();
+        var localSettings = Object.assign({}, state.settings);
+        if (serverItems.length === 0 && localItems.length > 0) {
+          state.items = localItems;
+          state.settings = localSettings;
+          state.storage = 'server';
+          saveLocal();
+          emit();
+          return push();
+        }
         applyServer(data);
-        if (hadLocal && serverItems.length === 0) return push();
         return state;
       })
       .catch(function () {
@@ -10855,9 +10878,11 @@
     trigger.setAttribute('aria-haspopup', 'menu');
     trigger.setAttribute('aria-expanded', 'false');
     trigger.innerHTML =
-      '<span class="user-chip-avatar" aria-hidden="true">' + avatarText(name, avatar) + '</span>'
-      + '<span class="user-chip-name">' + name + '</span>'
+      '<span class="user-chip-avatar" aria-hidden="true"></span>'
+      + '<span class="user-chip-name"></span>'
       + '<span class="user-chip-caret" aria-hidden="true">' + ic('chevronDown', 14) + '</span>';
+    trigger.querySelector('.user-chip-avatar').textContent = avatarText(name, avatar);
+    trigger.querySelector('.user-chip-name').textContent = name;
     chip.appendChild(trigger);
 
     var menu = buildMenu(user, name, avatar);
@@ -10920,11 +10945,15 @@
 
     var head = el('div', 'user-menu-header');
     head.innerHTML =
-      '<span class="user-menu-avatar" aria-hidden="true">' + avatarText(name, avatar) + '</span>'
+      '<span class="user-menu-avatar" aria-hidden="true"></span>'
       + '<div class="user-menu-id">'
-      + '<div class="user-menu-name">' + name + '</div>'
-      + '<div class="user-menu-sub">' + user.username + ' · ' + (user.role === 'admin' ? '管理员' : '普通用户') + '</div>'
+      + '<div class="user-menu-name"></div>'
+      + '<div class="user-menu-sub"></div>'
       + '</div>';
+    head.querySelector('.user-menu-avatar').textContent = avatarText(name, avatar);
+    head.querySelector('.user-menu-name').textContent = name;
+    head.querySelector('.user-menu-sub').textContent =
+      user.username + ' · ' + (user.role === 'admin' ? '管理员' : '普通用户');
     menu.appendChild(head);
 
     var body = el('div', 'user-menu-body');

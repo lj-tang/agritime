@@ -11,8 +11,9 @@ cropId 一律不变，避免打断历史链接和缓存。
 import json
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else "/agritime"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[2])
 PROTO = f"{ROOT}/backend/crop-protocols.json"
 PROPS = f"{ROOT}/data/crop-base/properties.json"
 TZ = timezone(timedelta(hours=8))
@@ -46,9 +47,12 @@ for crop in protocols.get("crops", []):
     crop["standardName"] = std
 
 # 就地修改，保住后续新增的顶层字段（nameNormalization 等），别用白名单重建文档。
-protocols["nameNormalizedAt"] = datetime.now(TZ).isoformat(timespec="seconds")
-protocols["nameNormalization"] = "name = standardName = properties.displayName；旧名保留在 nameAliases"
-json.dump(protocols, open(PROTO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+if changed:
+    protocols["nameNormalizedAt"] = datetime.now(TZ).isoformat(timespec="seconds")
+    protocols["nameNormalization"] = "name = standardName = properties.displayName；旧名保留在 nameAliases"
+    json.dump(protocols, open(PROTO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+else:
+    print("无改名，保持文件不变（幂等）")
 print("统一显示名", len(protocols["crops"]), "作物；改名", len(changed))
 for cid, old, std in changed:
     print(" ", cid, old, "→", std)

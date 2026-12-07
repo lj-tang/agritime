@@ -20,7 +20,7 @@ function Invoke-Step([string]$Name, [scriptblock]$Block) {
 Invoke-Step "1/6 后端编译" {
     New-Item -ItemType Directory -Force -Path "backend\build\classes" | Out-Null
     $src = Get-ChildItem backend\src -Recurse -Filter *.java | ForEach-Object { $_.FullName }
-    javac -encoding UTF-8 -d backend\build\classes $src
+    javac --release 21 -encoding UTF-8 -d backend\build\classes $src
 }
 
 Invoke-Step "2/6 后端回归测试" {
@@ -56,6 +56,14 @@ if ($env:SKIP_E2E -eq "1") {
     Invoke-Step "6/6 浏览器冒烟测试" {
         node frontend/tests/e2e/run.js
     }
+}
+
+Invoke-Step "7/8 小程序共享模块漂移检查" {
+    node miniprogram/scripts/verify.js
+}
+
+Invoke-Step "8/8 静态全仓审计" {
+    python deploy/tools/static-audit.py
 }
 
 Write-Host "全部通过。"

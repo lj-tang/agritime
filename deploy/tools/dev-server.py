@@ -25,19 +25,28 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return
         super().log_message(fmt, *args)
 
+    @staticmethod
+    def safe_join(base, relative):
+        """禁止 ../ 逃出 base，本地服务器也不能成为任意文件读取入口。"""
+        base_abs = os.path.abspath(base)
+        target = os.path.abspath(os.path.join(base_abs, relative.lstrip("/")))
+        if os.path.commonpath([base_abs, target]) != base_abs:
+            return os.path.join(PAGES, "404.html")
+        return target
+
     def translate_path(self, path):
         path = unquote(urlsplit(path).path)
         if path == "/" or path == "":
             return os.path.join(PAGES, "index.html")
         if path.startswith("/assets/"):
-            return os.path.join(REPO, "frontend", path.lstrip("/"))
+            return self.safe_join(os.path.join(REPO, "frontend"), path)
         if path.startswith("/components/"):
-            return os.path.join(REPO, "frontend", path.lstrip("/"))
+            return self.safe_join(os.path.join(REPO, "frontend"), path)
         if path.startswith("/shared/"):
-            return os.path.join(REPO, path.lstrip("/"))
+            return self.safe_join(REPO, path)
         if path.startswith("/data/voice/"):
-            return os.path.join(REPO, path.lstrip("/"))
-        return os.path.join(PAGES, path.lstrip("/"))
+            return self.safe_join(REPO, path)
+        return self.safe_join(PAGES, path)
 
     def _proxy(self):
         length = int(self.headers.get("Content-Length") or 0)

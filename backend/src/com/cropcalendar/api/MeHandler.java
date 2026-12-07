@@ -59,7 +59,8 @@ public class MeHandler implements HttpHandler {
             try {
                 UserDataStore.write(me.id(), body);
             } catch (IOException e) {
-                HttpSupport.write(ex, 500, HttpSupport.error(500, "保存失败：" + e.getMessage()));
+                e.printStackTrace();
+                HttpSupport.write(ex, 500, HttpSupport.error(500, "保存失败"));
                 return;
             }
             HttpSupport.write(ex, 200, HttpSupport.ok("null"));

@@ -13,6 +13,8 @@
 (function () {
   var API = '/api/recommend';
   var GEO = '/api/geo/search';
+  var geoSeq = 0;
+  var recommendSeq = 0;
   var MONTHS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
 
   var DEFAULT_LAT = (window.AgriDefaults||{}).lat || 35.07;
@@ -230,8 +232,10 @@
     }
     if (locState.name === text && locState.lat != null) return; // 已经解析过
 
+    var seq = ++geoSeq;
     setStatus('正在解析「' + text + '」…');
     geocode(text).then(function (res) {
+      if (seq !== geoSeq) return;
       var hit = res.hit;
       if (!hit) {
         clearLoc('没能解析「' + text + '」，请改用市/县全称、地图标点或关联地块', 'error');
@@ -251,6 +255,7 @@
         + (hit.title && hit.title !== res.name ? '（' + hit.title + '）' : ''), 'ok');
       if (loud) showHint('地点已解析，可以获取推荐了');
     }).catch(function (err) {
+      if (seq !== geoSeq) return;
       clearLoc('地点解析服务不可用（' + (err.message || '网络异常') + '），请稍后重试或使用地图标点', 'error');
     });
   }
@@ -301,8 +306,10 @@
       return;
     }
     if (text && (locState.lat == null || locState.name !== text)) {
+      var geoReq = ++geoSeq;
       setStatus('正在解析地点…');
       geocode(text).then(function (res) {
+        if (geoReq !== geoSeq) return;
         if (!res.hit) {
           clearLoc('没能解析「' + text + '」，请改用市/县全称或地图标点', 'error');
           showMessage('地点未能确认，本次没有生成推荐');
@@ -320,6 +327,7 @@
         setStatus('已解析「' + res.name + '」→ ' + lat.toFixed(2) + ', ' + lon.toFixed(2), 'ok');
         doRequest(month);
       }).catch(function () {
+        if (geoReq !== geoSeq) return;
         clearLoc('地点解析服务不可用，请稍后重试或使用地图标点', 'error');
         showMessage('地点未能确认，本次没有生成推荐');
       });
@@ -355,9 +363,11 @@
     } else {
       resultBox.innerHTML = '<div class="recommend-loading">正在综合节气、气候与市场数据…</div>';
     }
+    var req = ++recommendSeq;
     window.Api.get(API + '?' + params.join('&'))
-      .then(function (data) { render(data, plot); })
+      .then(function (data) { if (req === recommendSeq) render(data, plot); })
       .catch(function (err) {
+        if (req !== recommendSeq) return;
         var msg = err && err.name === 'AbortError' ? '请求超时，请稍后重试' : '获取推荐失败：' + (err.message || '网络异常');
         // 错误态给重试：一键重新拉取，用户不用重新填月份和地点
         if (window.UiState) {

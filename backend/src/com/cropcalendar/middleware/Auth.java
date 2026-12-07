@@ -83,14 +83,20 @@ public final class Auth {
         return u;
     }
 
+    private static String secureAttr(HttpExchange ex) {
+        String proto = ex.getRequestHeaders().getFirst("X-Forwarded-Proto");
+        return proto != null && "https".equalsIgnoreCase(proto.trim()) ? "; Secure" : "";
+    }
+
     public static void setCookie(HttpExchange ex, String token) {
         ex.getResponseHeaders().add("Set-Cookie",
-                COOKIE + "=" + token + "; Path=/; HttpOnly; SameSite=Lax; Max-Age=" + TTL_SECONDS);
+                COOKIE + "=" + token + "; Path=/; HttpOnly; SameSite=Lax"
+                        + secureAttr(ex) + "; Max-Age=" + TTL_SECONDS);
     }
 
     public static void clearCookie(HttpExchange ex) {
         ex.getResponseHeaders().add("Set-Cookie",
-                COOKIE + "=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0");
+                COOKIE + "=; Path=/; HttpOnly; SameSite=Lax" + secureAttr(ex) + "; Max-Age=0");
     }
 
     private static String readToken(HttpExchange ex) {

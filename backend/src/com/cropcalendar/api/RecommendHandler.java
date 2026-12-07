@@ -90,7 +90,7 @@ public class RecommendHandler implements HttpHandler {
         }
 
         // 同地点同一天复用：key 里带日期、地块与作物条件，任何一项变了都重新算
-        String cacheKey = month + "|" + Math.round(lat * 100) / 100.0 + "|" + Math.round(lon * 100) / 100.0
+        String cacheKey = month + "|" + lat + "|" + lon
                 + "|" + locationName + "|" + locationSource + "|" + plotName + "|" + plotCrops
                 + "|" + AppTime.today();
         long nowMs = System.currentTimeMillis();
@@ -210,7 +210,7 @@ public class RecommendHandler implements HttpHandler {
             String name = part.substring(0, idx).trim();
             try {
                 double sc = Double.parseDouble(part.substring(idx + 1).trim());
-                if (!name.isEmpty()) map.put(name, sc);
+                if (!name.isEmpty() && Double.isFinite(sc)) map.put(name, sc);
             } catch (NumberFormatException ignored) {
                 // 单个条目格式不对就跳过，不影响其它作物
             }

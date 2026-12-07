@@ -233,8 +233,8 @@ public class TimelineHandler implements HttpHandler {
 
             // 结果缓存：同作物同播期同地点同面积同栽培方式的重复请求直接命中。
             // 栽培方式必须进 key：大棚与露地是两套节点集，混用缓存会串规程。
-            String cacheKey = buildCropId + "|" + sowDate + "|"
-                    + Math.round(lat * 100) / 100.0 + "|" + Math.round(lon * 100) / 100.0
+            String cacheKey = buildCropId + "|" + cropId + "|" + sowDate + "|"
+                    + lat + "|" + lon
                     + "|" + areaMu + "|" + mode + "|" + plotPh + "|" + plotMoisturePct
                     + "|" + plotSoilType + "|" + AppTime.today();
             long nowMs = System.currentTimeMillis();

@@ -128,6 +128,9 @@ public class AquaHandler implements HttpHandler {
     private void screen(HttpExchange ex) throws IOException {
         Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
         String siteType = HttpSupport.trimToNull(q.get("waterType"));
+        if (siteType != null) {
+            siteType = com.cropcalendar.service.aqua.AquaSuitability.normalizeType(siteType);
+        }
         Double salinity = num(q.get("salinity"));
         Double tempC = num(q.get("tempC"));
         Double depthM = num(q.get("depthM"));
@@ -188,7 +191,8 @@ public class AquaHandler implements HttpHandler {
                 "message", Json.str("当前塘口条件下没有可放养的登记品种，先补齐水型/盐度/水深")));
 
         String data = Json.obj(
-                "site", Json.obj("waterTypeLabel", Json.str(AquaSuitability.typeLabel(siteType))),
+                "site", Json.obj("waterType", Json.str(siteType == null ? "" : siteType),
+                        "waterTypeLabel", Json.str(AquaSuitability.typeLabel(siteType))),
                 "pick", bestName == null ? "null" : Json.obj(
                         "name", Json.str(bestName), "verdict", Json.str(bestVerdict)),
                 "checks", Json.arr(checks),
@@ -270,6 +274,12 @@ public class AquaHandler implements HttpHandler {
         String date = HttpSupport.trimToNull(str(body.get("treatmentDate")));
         if (agent == null || date == null) {
             HttpSupport.write(ex, 400, HttpSupport.error(40001, "缺少 agentCategory 或 treatmentDate"));
+            return;
+        }
+        try {
+            LocalDate.parse(date);
+        } catch (Exception e) {
+            HttpSupport.write(ex, 400, HttpSupport.error(40001, "treatmentDate 必须是 YYYY-MM-DD"));
             return;
         }
         int days = (int) Math.max(0, Math.min(365, HttpSupport.parseDouble(str(body.get("withdrawalDays")), 0)));

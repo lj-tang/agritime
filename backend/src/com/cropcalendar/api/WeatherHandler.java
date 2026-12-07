@@ -58,7 +58,7 @@ public class WeatherHandler implements HttpHandler {
                 return;
             }
             // 坐标只保留 2 位小数（约 1 公里），既是缓存键，也避免无意义的跨境请求
-            String key = round2(lat) + "," + round2(lon) + "," + (q.getOrDefault("daily", ""));
+            String key = lat + "," + lon + "," + (q.getOrDefault("daily", ""));
             Cached hit = CACHE.get(key);
             if (hit != null && System.currentTimeMillis() - hit.at() < CACHE_TTL_MS) {
                 writeRaw(ex, hit.body());

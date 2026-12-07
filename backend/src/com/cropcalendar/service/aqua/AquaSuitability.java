@@ -38,11 +38,19 @@ public final class AquaSuitability {
     private AquaSuitability() {
     }
 
-    private static String normalizeType(String type) {
+    public static String normalizeType(String type) {
         if (type == null || type.isBlank()) return null;
         String t = type.trim().toLowerCase();
         int dash = t.indexOf('-');
-        return dash > 0 ? t.substring(0, dash) : t;
+        if (dash > 0) t = t.substring(0, dash);
+        // 用户在塘口档案里填的是中文，后端内部统一 fresh/brackish/sea；
+        // 之前只有 site-evaluate 做了转换，screen 直接拿中文比，海水鱼会被误判为淡水可养。
+        return switch (t) {
+            case "淡水", "freshwater" -> "fresh";
+            case "半咸水", "brackishwater" -> "brackish";
+            case "海水", "seawater", "salt" -> "sea";
+            default -> t;
+        };
     }
 
     public static String typeLabel(String type) {

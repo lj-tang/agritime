@@ -62,6 +62,16 @@ if grep -q "listen 443 ssl" "$CONF"; then
   log "配置里已有 443 监听，跳过改写"
 else
   mkdir -p /root/backups
+  # sites-enabled/agritime 通常是指向仓库内 tracked 文件的软链。直接写会改到 git 仓库，
+  # 下次 deploy.sh 的 git reset --hard 会把 443 块抹掉。先复制成 /etc 下的独立站点文件。
+  LINK=/etc/nginx/sites-enabled/agritime
+  if [ -L "$LINK" ]; then
+    REAL_TARGET="$(readlink -f "$LINK")"
+    cp "$REAL_TARGET" /etc/nginx/sites-available/agritime-https.conf
+    ln -sfn /etc/nginx/sites-available/agritime-https.conf "$LINK"
+    CONF=/etc/nginx/sites-available/agritime-https.conf
+    log "已把站点配置从仓库软链分离到 $CONF"
+  fi
   cp "$CONF" "/root/backups/nginx-agritime.before-https.$(date +%Y%m%d-%H%M%S)"
   python3 - "$CONF" "$DOMAIN" "$CERT_DIR" <<'PY'
 import sys

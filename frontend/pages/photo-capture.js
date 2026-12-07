@@ -206,6 +206,7 @@
     setStatusSpinner(status, '正在识别…');
     setDisabled(actionBtns, true);
 
+    if (state.controller) state.controller.abort();  // 新识别开始，旧候选不能再渲染
     var controller = new AbortController();
     state.controller = controller;
     var timer = setTimeout(function () { controller.abort(); }, FALLBACK_TIMEOUT_MS);

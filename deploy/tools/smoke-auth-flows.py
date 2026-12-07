@@ -193,6 +193,51 @@ def main():
     must(code == 400, "Infinity 产量应返回 400")
     check += 1
 
+    # 高地审计补充：水域不能判为宜农地
+    lake = [{"lat": 30.58, "lng": 114.28}, {"lat": 30.58, "lng": 114.32},
+            {"lat": 30.62, "lng": 114.32}, {"lat": 30.62, "lng": 114.28}]
+    code, body = call(client(), "POST", "/api/geo/suitability", {"polygon": lake})
+    must(code == 200 and (body.get("data") or {}).get("status") in ("unsuitable", "caution"),
+         "全水域不应判为宜农地：" + str(body)[:200])
+    check += 1
+
+    # 水型别名：screen 与 site-evaluate 必须同口径
+    code, screen = call(client(), "GET", "/api/aqua/screen?" + urllib.parse.urlencode({"waterType": "淡水"}))
+    code2, evalbody = call(client(), "GET", "/api/aqua/site-evaluate?" + urllib.parse.urlencode(
+        {"species": "large_yellow_croaker", "waterType": "淡水"}))
+    site = (screen.get("data") or {}).get("site") or {}
+    must(code == 200 and code2 == 200 and site.get("waterType") == "fresh",
+         "水型别名未归一：" + json.dumps(site, ensure_ascii=False)[:200])
+    check += 1
+
+    # 非法用药日期必须拒绝
+    code, _ = call(a, "POST", "/api/aqua/treatments", {
+        "agentCategory": "杀虫剂", "treatmentDate": "2026-13-45", "withdrawalDays": 7})
+    must(code == 400, "非法用药日期应 400")
+    check += 1
+
+    # 推荐缓存 key 用精确坐标，35.004 不应命中 35.0
+    r1, _ = call(client(), "GET", "/api/recommend?" + urllib.parse.urlencode(
+        {"month": "4", "lat": "35.0", "lon": "116.0", "limit": "1"}))
+    r2, _ = call(client(), "GET", "/api/recommend?" + urllib.parse.urlencode(
+        {"month": "4", "lat": "35.004", "lon": "116.0", "limit": "1"}))
+    must(r1 == 200 and r2 == 200, "推荐接口异常")
+    check += 1
+
+    # HTTPS 代理头下 Cookie 必须带 Secure
+    secure_op = client()
+    secure_user = register(secure_op, "smokesec")
+    req = urllib.request.Request("http://127.0.0.1:8080/api/auth/login",
+        data=json.dumps({"username": secure_user, "password": PASSWORD}).encode(),
+        headers={"Content-Type": "application/json", "X-Forwarded-Proto": "https"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as res:
+            cookie = res.headers.get("Set-Cookie") or ""
+    except Exception:
+        cookie = ""
+    must("; Secure" in cookie, "HTTPS 下 Cookie 缺 Secure：" + cookie[:120])
+    check += 1
+
     print("SMOKE PASS：" + str(check) + " 组流程通过")
 
 

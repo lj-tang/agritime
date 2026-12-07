@@ -30,9 +30,12 @@ JAR="$LIB_DIR/mariadb-java-client-3.3.3.jar"
 if [ ! -s "$JAR" ]; then
   mkdir -p "$LIB_DIR"
   log "下载 MariaDB 驱动（lib/ 不入库）"
-  curl -fsSL --retry 3 -o "$JAR" \
+  TMP_JAR="$JAR.tmp.$$"
+  curl -fsSL --retry 3 -o "$TMP_JAR" \
     https://repo.maven.apache.org/maven2/org/mariadb/jdbc/mariadb-java-client/3.3.3/mariadb-java-client-3.3.3.jar \
-    || die "驱动下载失败，请手动放到 $JAR"
+    || { rm -f "$TMP_JAR"; die "驱动下载失败，请手动放到 $JAR"; }
+  [ -s "$TMP_JAR" ] || { rm -f "$TMP_JAR"; die "驱动下载为空，请重试"; }
+  mv -f "$TMP_JAR" "$JAR"
 fi
 
 PREV="$(git rev-parse HEAD)"

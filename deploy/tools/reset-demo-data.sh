@@ -49,8 +49,7 @@ doc = json.load(open(path))
 users = doc["users"] if isinstance(doc, dict) and "users" in doc else doc
 keep_names = {n.strip() for n in keep_raw.split(",") if n.strip()}
 ids = [u["id"] for u in users
-       if u.get("id") == "u_super_admin" or u.get("role") == "admin"
-       or u.get("username") in keep_names]
+       if u.get("id") == "u_super_admin" or u.get("username") in keep_names]
 print(" ".join(ids))
 PY
 )"
@@ -93,6 +92,8 @@ if [ "$DRY" = "1" ]; then
 fi
 
 mkdir -p "$DEST"
+# 备份含 users.json / token 签名密钥，必须是 600，不能跟随调用方 umask。
+umask 077
 echo "[reset] 备份到 $BACKUP_TAR / $BACKUP_SQL"
 tar -czf "$BACKUP_TAR" -C / agritime/backend/var
 DB_USER="$(sed -n 's/^STORE_MYSQL_USER=//p' "$ENV_FILE" | tail -n1 | tr -d '"')"
@@ -154,7 +155,7 @@ done
 curl -sf -o /dev/null http://127.0.0.1:8080/health || { echo "[reset] 服务未恢复，检查 journalctl -u $SERVICE" >&2; exit 1; }
 
 if [ -f "$BACKUP_SQL" ]; then
-  echo "[reset] 完成。回滚：systemctl stop $SERVICE && tar -xzf $BACKUP_TAR -C / && set -a && . $ENV_FILE && set +a && gzip -dc $BACKUP_SQL | mysql -h127.0.0.1 -u\"\$STORE_MYSQL_USER\" agritime && systemctl start $SERVICE"
+  echo "[reset] 完成。回滚：systemctl stop $SERVICE && tar -xzf $BACKUP_TAR -C / && set -a && . $ENV_FILE && set +a && gzip -dc $BACKUP_SQL | MYSQL_PWD=\"\$STORE_MYSQL_PASSWORD\" mysql -h127.0.0.1 -u\"\$STORE_MYSQL_USER\" agritime && systemctl start $SERVICE"
 else
   echo "[reset] 完成。备份：$BACKUP_TAR（如需回滚：systemctl stop $SERVICE && tar -xzf $BACKUP_TAR -C / && systemctl start $SERVICE）"
 fi

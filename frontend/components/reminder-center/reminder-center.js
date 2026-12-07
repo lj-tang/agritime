@@ -178,10 +178,19 @@
         var data = body && body.data;
         if (!data) throw new Error('bad-response');
         var serverItems = Array.isArray(data.items) ? data.items : [];
-        // 首次登录：服务端还没有档案时，把本地已有提醒补上去，别让老数据凭空消失
-        var hadLocal = state.items.length > 0;
+        // 首次登录：服务端还没有档案时，把本地已有提醒补上去，别让老数据凭空消失。
+        // 必须先保存本地快照，applyServer 会把 state.items 替换成空数组。
+        var localItems = state.items.slice();
+        var localSettings = Object.assign({}, state.settings);
+        if (serverItems.length === 0 && localItems.length > 0) {
+          state.items = localItems;
+          state.settings = localSettings;
+          state.storage = 'server';
+          saveLocal();
+          emit();
+          return push();
+        }
         applyServer(data);
-        if (hadLocal && serverItems.length === 0) return push();
         return state;
       })
       .catch(function () {

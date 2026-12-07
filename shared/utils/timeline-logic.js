@@ -85,7 +85,8 @@
    * 天气类型 → 图标 + 文案。null 返回 null；未识别返回兜底且保留原文案。
    */
   function getWeatherIcon(type) {
-    if (type === null || type === undefined || type === '') return null;
+    // 后端部分分支会下发字符串 "null"，不能显示成字面量 null。
+    if (type === null || type === undefined || type === '' || type === 'null') return null;
     var key = String(type);
     var hit = WEATHER_ICON_MAP[key];
     if (hit) return { label: hit.label, icon: hit.icon, known: true };
@@ -96,7 +97,7 @@
    * 适宜度枚举 → 文案/样式。仅消费后端枚举，null 或未知返回 null（不臆造等级）。
    */
   function getSuitability(value) {
-    if (value === null || value === undefined || value === '') return null;
+    if (value === null || value === undefined || value === '' || value === 'null') return null;
     var hit = SUITABILITY_MAP[String(value)];
     if (!hit) return null;
     return { label: hit.label, class: hit.class, tone: hit.tone };
@@ -106,7 +107,7 @@
    * 恶劣天气标识 → {label, tip}。空返回 null；未识别保留原文。
    */
   function getSevereAlert(alert) {
-    if (alert === null || alert === undefined || alert === '') return null;
+    if (alert === null || alert === undefined || alert === '' || alert === 'null') return null;
     if (typeof alert === 'object') {
       var t = alert.type || alert.code || alert.label;
       if (!t) return null;

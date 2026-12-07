@@ -58,12 +58,19 @@
       "rejectionReason": {
         "type": "string"
       },
+      "citation": {
+        "type": "string"
+      },
+      "note": {
+        "type": "string"
+      },
       "dataSourceType": {
         "enum": [
           "realtime",
           "predicted",
           "cache",
-          "unavailable"
+          "unavailable",
+          "reference"
         ]
       }
     },

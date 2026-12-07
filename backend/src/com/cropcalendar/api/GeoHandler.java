@@ -277,13 +277,15 @@ public class GeoHandler implements HttpHandler {
         }
 
         String status;
-        if (urban > 0) status = "unsuitable";
+        // 水域绝不能算可耕地：全是水体时按不适宜处理；有城市建成区也不适宜。
+        if (urban > 0 || (water > 0 && farm == 0 && green == 0)) status = "unsuitable";
         else if (green > 0) status = "caution";
-        else if (farm > 0 || water > 0) status = "suitable";
+        else if (farm > 0) status = "suitable";
+        else if (water > 0) status = "caution";
         else status = "unknown";
 
         String reason = switch (status) {
-            case "unsuitable" -> "该区域包含城市建成区/核心区（如商务区、商业区、住宅区等），明显不适合农业种植，请重新框选地块。";
+            case "unsuitable" -> "该区域包含城市建成区或全部为水域，明显不适合农业种植，请重新框选地块。";
             case "caution" -> "该区域为城市绿地（公园/花园等），可尝试种植，但请确认您拥有合法的使用与管理权限。";
             case "suitable" -> "该区域土地类型适宜农业种植。";
             default -> "未能识别该区域土地类型，请自行判断是否符合种植与用地规定。";

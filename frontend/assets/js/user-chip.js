@@ -210,9 +210,12 @@
     trigger.setAttribute('aria-haspopup', 'menu');
     trigger.setAttribute('aria-expanded', 'false');
     trigger.innerHTML =
-      '<span class="user-chip-avatar" aria-hidden="true">' + avatarText(name, avatar) + '</span>'
-      + '<span class="user-chip-name">' + name + '</span>'
+      '<span class="user-chip-avatar" aria-hidden="true"></span>'
+      + '<span class="user-chip-name"></span>'
       + '<span class="user-chip-caret" aria-hidden="true">' + ic('chevronDown', 14) + '</span>';
+    // 昵称来自用户资料，必须走 textContent，不能拼进 innerHTML。
+    trigger.querySelector('.user-chip-avatar').textContent = avatarText(name, avatar);
+    trigger.querySelector('.user-chip-name').textContent = name;
     chip.appendChild(trigger);
 
     var menu = buildMenu(user, name, avatar);
@@ -277,11 +280,15 @@
     // 头部
     var head = el('div', 'user-menu-header');
     head.innerHTML =
-      '<span class="user-menu-avatar" aria-hidden="true">' + avatarText(name, avatar) + '</span>'
+      '<span class="user-menu-avatar" aria-hidden="true"></span>'
       + '<div class="user-menu-id">'
-      + '<div class="user-menu-name">' + name + '</div>'
-      + '<div class="user-menu-sub">' + user.username + ' · ' + (user.role === 'admin' ? '管理员' : '普通用户') + '</div>'
+      + '<div class="user-menu-name"></div>'
+      + '<div class="user-menu-sub"></div>'
       + '</div>';
+    head.querySelector('.user-menu-avatar').textContent = avatarText(name, avatar);
+    head.querySelector('.user-menu-name').textContent = name;
+    head.querySelector('.user-menu-sub').textContent =
+      user.username + ' · ' + (user.role === 'admin' ? '管理员' : '普通用户');
     menu.appendChild(head);
 
     var body = el('div', 'user-menu-body');

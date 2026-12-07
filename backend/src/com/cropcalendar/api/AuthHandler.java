@@ -333,6 +333,7 @@ public class AuthHandler implements HttpHandler {
         ReminderStore.delete(u.id());
         com.cropcalendar.service.plot.PlotHistory.delete(u.id());
         com.cropcalendar.service.sensor.SensorStore.purge(u.id());
+        SupportHandler.purgeUser(u.id());
         Auth.clearCookie(ex);
         HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj("message", Json.str("账号已注销"))));
     }
@@ -342,7 +343,7 @@ public class AuthHandler implements HttpHandler {
      * PBKDF2 一次要 120ms 左右，me 又是高频接口，所以按「用户 + 密码哈希」缓存结果，
      * 改密后哈希变了缓存自然失效。
      */
-    private static boolean mustChangePassword(User u) {
+    static boolean mustChangePassword(User u) {
         if (u == null || !u.isAdmin()) return false;
         String key = u.id() + "@" + Integer.toHexString(u.passwordHash().hashCode());
         Boolean cached = INIT_PWD.get(key);

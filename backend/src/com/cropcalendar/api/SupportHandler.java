@@ -94,7 +94,8 @@ public class SupportHandler implements HttpHandler {
                 HttpSupport.write(ex, 404, HttpSupport.error(404, "接口不存在"));
             }
         } catch (Exception e) {
-            HttpSupport.write(ex, 500, HttpSupport.error(500, "服务异常：" + e.getMessage()));
+            e.printStackTrace();
+            HttpSupport.write(ex, 500, HttpSupport.error(500, "服务异常"));
         }
     }
 
@@ -495,6 +496,39 @@ public class SupportHandler implements HttpHandler {
 
     private static int clamp(int v, int min, int max) {
         return Math.max(min, Math.min(max, v));
+    }
+
+    /**
+     * 账号注销/管理员删号时级联清理工单里的个人信息。
+     * 工单本身保留用于审计，但 userId/userName/replies 中的 PII 必须移除。
+     */
+    @SuppressWarnings("unchecked")
+    public static void purgeUser(String userId) {
+        if (userId == null || userId.isBlank()) return;
+        SupportHandler h = new SupportHandler();
+        h.lock.writeLock().lock();
+        try {
+            Map<String, Object> s = h.store();
+            List<Object> tickets = (List<Object>) s.getOrDefault("tickets", new ArrayList<>());
+            tickets.removeIf(o -> {
+                if (!(o instanceof Map<?, ?> raw)) return false;
+                boolean hit = userId.equals(str(raw.get("userId")));
+                if (hit) {
+                    Map<String, Object> t = (Map<String, Object>) raw;
+                    t.put("userId", "");
+                    t.put("userName", "");
+                    t.put("visitorId", "");
+                    t.put("replies", new ArrayList<>());
+                    t.put("purgedAt", AppTime.now().toString());
+                }
+                return false;  // 工单留档，只清 PII
+            });
+            h.persist(s);
+        } catch (IOException e) {
+            System.err.println("[support] 清理用户工单失败：" + e.getMessage());
+        } finally {
+            h.lock.writeLock().unlock();
+        }
     }
 
     // ---------- 存储 ----------

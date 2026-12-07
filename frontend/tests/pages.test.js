@@ -1403,8 +1403,8 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   const bundle = readSrc('frontend/assets/js/home.js');
   assert.ok(bundle.includes('==== shared/utils/timeline-logic.js ===='), 'bundle 应实际包含 timeline-logic');
   assert.ok(bundle.includes('analyzeSeq'), 'bundle 应包含地块分析竞态保护');
-  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v11'"), '缓存版本应随 bundle 更新');
-  assert.ok(readSrc('frontend/pages/index.html').includes('20261211'), '静态资源 cache-busting 应更新');
+  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v12'"), '缓存版本应随 bundle 更新');
+  assert.ok(readSrc('frontend/pages/index.html').includes('20261212'), '静态资源 cache-busting 应更新');
   assert.ok(bundle.includes('==== assets/js/api.js ===='), '首页必须打包 api.js，否则 POST 会被发成 [object Object]');
   assert.ok(serviceJs.includes("JSON.stringify(init.body)"),
     '即使没有 window.Api，fetch 兜底也要序列化 JSON 请求体');
@@ -1431,12 +1431,13 @@ test('第十三轮：全模块审计修复点', () => {
   assert.ok(plots.includes('plot.plotId || plot.recordId || plot.id'), '环境适宜性快照应按 plotId 回写');
   assert.ok(plots.includes('fullPlotId ?'), '历史入口应携带 plotId');
   const completion = readSrc('frontend/assets/js/completion.js');
-  assert.ok(completion.includes('shiftDays: 0,'), '回填请求应带 shiftDays 字段');
-  assert.ok(completion.includes('daysBetween(payload.plannedDate, payload.actualDate)'), '顺延天数应计算并上报');
+  assert.ok(completion.includes('payload.shiftDays = daysBetween(payload.plannedDate, payload.actualDate)'),
+    '顺延天数必须真正写回 payload，不能只在初始值里出现');
   assert.ok(completion.includes("pair[0] === 'done' && avoid.checked"), '完成态应可标记避开坏天气');
   assert.ok(completion.includes("httpStatus === 401"), '游客回填应提示登录而不是笼统保存失败');
   const recommend = readSrc('frontend/assets/js/recommend.js');
-  assert.ok(recommend.includes('r.monthMatch === true'), '推荐布尔字段应兼容 JSON boolean');
+  assert.ok(recommend.includes("r.monthMatch === true || String(r.monthMatch) === 'true'"),
+    '推荐布尔字段应同时兼容 JSON boolean 与字符串');
   const admin = readSrc('frontend/assets/js/admin.js');
   assert.ok(admin.includes('payload.items'), '超管工单列表应读 data.items 而不是把 data 当数组');
   const dispatch = readSrc('backend/src/com/cropcalendar/api/DispatchHandler.java');
@@ -1482,6 +1483,36 @@ test('第十四轮：剩余前端、后端与运维修复点', () => {
   assert.ok(readSrc('README.md').includes('python3 deploy/tools/dev-server.py'), 'README 启动命令应可真正加载资源');
   assert.ok(readSrc('frontend/pages/index.html').includes('window.__refreshStockDate()'),
     '水产目录异步加载完必须重算放养日期');
+});
+
+test('第十五轮：全面深度审计修复点', () => {
+  const readSrc = (rel) => read(path.resolve(__dirname, '..', '..', rel));
+  assert.ok(readSrc('deploy/tools/static-audit.py').includes('STATIC AUDIT PASS'), '应有静态全仓审计脚本');
+  assert.ok(readSrc('deploy/tools/test-all.sh').includes('deploy/tools/static-audit.py'), '全量测试应跑静态审计');
+  assert.ok(readSrc('deploy/tools/test-all.sh').includes('smoke-auth-flows.py'), '全量测试应跑接口冒烟');
+  assert.ok(readSrc('deploy/tools/test-all.sh').includes('( cd backend && java'),
+    '冒烟后端必须以 backend/ 为工作目录启动');
+  assert.ok(readSrc('deploy/tools/test-all.sh').includes('miniprogram/scripts/verify.js'), '全量测试应跑小程序漂移检查');
+  assert.ok(readSrc('frontend/assets/js/user-chip.js').includes('.textContent = name'), '昵称不能再拼 innerHTML');
+  assert.ok(readSrc('frontend/components/reminder-center/reminder-center.js').includes('localItems = state.items.slice()'),
+    '首次登录迁移不能先清空本地提醒');
+  assert.ok(readSrc('frontend/assets/js/disease.js').includes('requestSeq'), '病害诊断要有竞态序号');
+  assert.ok(readSrc('frontend/assets/js/recommend.js').includes('recommendSeq'), '推荐请求要有竞态序号');
+  assert.ok(readSrc('shared/utils/timeline-logic.js').includes("type === 'null'"), '共享逻辑要吞掉字符串 null');
+  assert.ok(readSrc('frontend/pages/sw.js').includes('/assets/js/home.js?v='), 'SW 要预缓存首页 bundle');
+  const geo = readSrc('backend/src/com/cropcalendar/api/GeoHandler.java');
+  assert.ok(geo.includes('water > 0 && farm == 0 && green == 0'), '全水域不能判为宜农地');
+  assert.ok(readSrc('backend/src/com/cropcalendar/middleware/Auth.java').includes('secureAttr'), 'HTTPS 下会话 Cookie 要带 Secure');
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/AdminHandler.java').includes('请先修改初始密码'),
+    '初始超管不能再绕过前端直接调管理接口');
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/SupportHandler.java').includes('purgeUser'),
+    '注销账号应级联清理工单 PII');
+  assert.ok(readSrc('deploy/tools/dev-server.py').includes('safe_join'), '本地服务器要防路径穿越');
+  assert.ok(readSrc('deploy/tools/reset-demo-data.sh').includes('umask 077'), '演示重置备份权限应为 600');
+  assert.ok(readSrc('deploy/deploy.sh').includes('TMP_JAR'), 'JDBC jar 应原子下载');
+  assert.ok(readSrc('data/schema/dataset-provenance-schema.json').includes('"reference"'), 'provenance schema 要覆盖实际类型');
+  const apiContract = JSON.parse(readSrc('shared/constants/api-contract.json'));
+  assert.ok(apiContract.endpoints['GET /api/timeline'], '契约要覆盖首页实际 GET 时间线接口');
 });
 
 test('数据一致性：时间线节点不越界，档案节点单独存放', () => {
@@ -2671,7 +2702,7 @@ test('timeline 结果缓存：同作物同播期同地点直接命中，key 带�
   assert.ok(th.includes('removeEldestEntry'), '应按访问序淘汰最久未用');
   assert.ok(th.includes('cached'), '应回传 cached 标记');
   assert.ok(th.includes('AppTime.today()'), '缓存 key 应带日期，跨天自动失效');
-  assert.ok(th.includes('Math.round(lat * 100)'), 'key 应含地点，换地点重新计算');
+  assert.ok(th.includes('+ lat + "|" + lon'), 'key 应使用精确经纬度，不能用四舍五入值串缓存');
   assert.ok(th.includes('areaMu'), 'key 应含面积，换面积重新计算');
   assert.ok(th.includes('AppConfig.cacheTtlSeconds()'), 'TTL 应由配置控制');
 });
