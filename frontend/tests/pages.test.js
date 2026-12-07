@@ -1403,8 +1403,8 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   const bundle = readSrc('frontend/assets/js/home.js');
   assert.ok(bundle.includes('==== shared/utils/timeline-logic.js ===='), 'bundle 应实际包含 timeline-logic');
   assert.ok(bundle.includes('analyzeSeq'), 'bundle 应包含地块分析竞态保护');
-  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v10'"), '缓存版本应随 bundle 更新');
-  assert.ok(readSrc('frontend/pages/index.html').includes('20261210'), '静态资源 cache-busting 应更新');
+  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v11'"), '缓存版本应随 bundle 更新');
+  assert.ok(readSrc('frontend/pages/index.html').includes('20261211'), '静态资源 cache-busting 应更新');
   assert.ok(bundle.includes('==== assets/js/api.js ===='), '首页必须打包 api.js，否则 POST 会被发成 [object Object]');
   assert.ok(serviceJs.includes("JSON.stringify(init.body)"),
     '即使没有 window.Api，fetch 兜底也要序列化 JSON 请求体');
@@ -1480,6 +1480,8 @@ test('第十四轮：剩余前端、后端与运维修复点', () => {
     '小程序应解析 JSON guidance 并复用共享逻辑');
   assert.ok(readSrc('deploy/tools/dev-server.py').includes('"/auth.html"'), '本地服务器根路径应与 nginx 一致');
   assert.ok(readSrc('README.md').includes('python3 deploy/tools/dev-server.py'), 'README 启动命令应可真正加载资源');
+  assert.ok(readSrc('frontend/pages/index.html').includes('window.__refreshStockDate()'),
+    '水产目录异步加载完必须重算放养日期');
 });
 
 test('数据一致性：时间线节点不越界，档案节点单独存放', () => {
