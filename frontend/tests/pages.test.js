@@ -1374,6 +1374,9 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   assert.ok(completion.includes('path.endsWith("/list")'), '作业回填应支持列表读取');
   assert.ok(completion.includes('path.endsWith("/stats")'), '作业回填应支持统计');
   assert.ok(completion.includes('Auth.current(ex)'), '作业回填应登录后使用');
+  assert.ok(readSrc('backend/src/com/cropcalendar/service/crop/WorkLogStats.java').includes('"skipped", skipped'),
+    '统计接口必须输出 skipped，前端不能显示 undefined');
+  assert.ok(readSrc('frontend/assets/js/completion.js').includes('d.skipped'), '前端应展示跳过数');
 
   const aqua = readSrc('backend/src/com/cropcalendar/api/AquaHandler.java');
   assert.ok(aqua.includes('str(body.get("plotId"))'), '用药记录应读 POST body 的 plotId');

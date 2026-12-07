@@ -48,6 +48,8 @@ public class WorkLogStatsTest {
         eq(true, WorkLogStats.calc(null).get("lowSample"), "null 输入不崩");
 
         // 中文天气原因也识别
+        eq(1, WorkLogStats.calc(List.of(rec("s", "skipped", null, false))).get("skipped"), "跳过三态应单独计数");
+        eq(0, WorkLogStats.calc(List.of(rec("s", "skipped", null, false))).get("invalid"), "skipped 不应算无效");
         eq(1, WorkLogStats.calc(List.of(rec("r", "delayed", "大雨", false))).get("delayedByWeather"), "中文雨因识别");
         eq(0, WorkLogStats.calc(List.of(rec("r", "delayed", "忙", false))).get("delayedByWeather"), "非天气原因不识别");
 

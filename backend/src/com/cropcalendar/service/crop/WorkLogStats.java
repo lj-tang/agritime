@@ -36,6 +36,7 @@ public final class WorkLogStats {
         List<?> records = recordsObj instanceof List<?> l ? l : List.of();
         int done = 0;
         int delayed = 0;
+        int skipped = 0;
         int delayedByWeather = 0;
         int avoided = 0;
         int invalid = 0;
@@ -52,6 +53,8 @@ public final class WorkLogStats {
             } else if ("delayed".equalsIgnoreCase(status)) {
                 delayed++;
                 if (weather) delayedByWeather++;
+            } else if ("skipped".equalsIgnoreCase(status)) {
+                skipped++;
             } else {
                 invalid++;
             }
@@ -62,6 +65,7 @@ public final class WorkLogStats {
         out.put("sample", sample);
         out.put("done", done);
         out.put("delayed", delayed);
+        out.put("skipped", skipped);
         out.put("delayedByWeather", delayedByWeather);
         out.put("avoidedBadWeather", avoided);
         out.put("invalid", invalid);
