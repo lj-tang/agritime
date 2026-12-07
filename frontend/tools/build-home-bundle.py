@@ -58,6 +58,7 @@ JS_SOURCES = [
     "shared/utils/date-window.js",
     "assets/js/dialect.js",
     "assets/js/page-url.js",
+    "assets/js/api.js",  # service.js / 地块分析等依赖 window.Api 统一处理 JSON 与访客身份
     "assets/js/crop-map.js",
     "shared/utils/storage.js",
     "pages/photo-capture.js",

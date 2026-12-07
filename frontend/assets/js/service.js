@@ -451,6 +451,13 @@
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, REQUEST_TIMEOUT_MS);
     var init = Object.assign({}, opts || {});
+    // 没有 window.Api 时（首页曾漏打包 api.js），fetch 不会自动序列化对象，
+    // 直接把 {subject:...} 变成 "[object Object]" 并以 text/plain 发出。
+    if (init.body && typeof init.body === 'object' && !(init.body instanceof FormData)
+        && !(init.body instanceof Blob) && !(init.body instanceof ArrayBuffer)) {
+      init.headers = Object.assign({ 'Content-Type': 'application/json' }, init.headers || {});
+      init.body = JSON.stringify(init.body);
+    }
     if (ctrl) init.signal = ctrl.signal;
     return fetch(url, init).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);

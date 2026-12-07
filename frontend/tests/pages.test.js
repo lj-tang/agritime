@@ -1403,8 +1403,11 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   const bundle = readSrc('frontend/assets/js/home.js');
   assert.ok(bundle.includes('==== shared/utils/timeline-logic.js ===='), 'bundle 应实际包含 timeline-logic');
   assert.ok(bundle.includes('analyzeSeq'), 'bundle 应包含地块分析竞态保护');
-  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v7'"), '缓存版本应随 bundle 更新');
-  assert.ok(readSrc('frontend/pages/index.html').includes('20261207'), '静态资源 cache-busting 应更新');
+  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v8'"), '缓存版本应随 bundle 更新');
+  assert.ok(readSrc('frontend/pages/index.html').includes('20261208'), '静态资源 cache-busting 应更新');
+  assert.ok(bundle.includes('==== assets/js/api.js ===='), '首页必须打包 api.js，否则 POST 会被发成 [object Object]');
+  assert.ok(serviceJs.includes("JSON.stringify(init.body)"),
+    '即使没有 window.Api，fetch 兜底也要序列化 JSON 请求体');
   assert.ok(readSrc('deploy/tools/fill-suitability-profiles.py').includes('if added or changed:'),
     '适宜性档案生成脚本重跑不应更新时间戳');
 

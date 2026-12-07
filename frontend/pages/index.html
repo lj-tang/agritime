@@ -13,8 +13,8 @@
   <link rel="manifest" href="/manifest.json" />
   <!-- W01 性能：首页 18 个样式文件打包成 home.css（tools/build-home-bundle.py 生成，改源文件后要重新生成）。
        包内顺序与逐个引入完全一致，主题深色兜底/装饰层仍排在最后；leaflet 仍由 location-picker 按需引入 -->
-  <link rel="stylesheet" href="../assets/css/home.css?v=20261207" />
-  <link rel="stylesheet" href="../assets/css/home-layout.css?v=20261207" />
+  <link rel="stylesheet" href="../assets/css/home.css?v=20261208" />
+  <link rel="stylesheet" href="../assets/css/home-layout.css?v=20261208" />
   <!-- leaflet 的 css/js 由 location-picker 在首次打开地图时按需注入，首屏不加载（省约 160KB） -->
   <style>
     /* 页头退出登录入口：与长辈模式按钮同一行，未登录时不占位 */
@@ -621,7 +621,7 @@
   <!-- W01 性能：首页 36 个脚本 + pwa.js + home-hero.js 打包成 home.js（tools/build-home-bundle.py 生成）。
        执行顺序与原来逐个引入完全一致；页内 2000+ 行的业务逻辑仍是内联脚本，紧跟在本包之后执行 -->
   <script src="../assets/js/aqua-catalog.js"></script>
-  <script src="../assets/js/home.js?v=20261207"></script>
+  <script src="../assets/js/home.js?v=20261208"></script>
   <script>
     /* 页头「退出登录」：复用会话 Cookie，退出后回到登录页 */
     (function () {

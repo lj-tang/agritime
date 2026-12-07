@@ -203,6 +203,152 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();
 
+/* ==== assets/js/api.js ==== */
+
+(function () {
+  'use strict';
+
+  var TIMEOUT_MS = 20000;
+  var VISITOR_KEY = 'agritime.visitorId';
+  var nativeFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
+
+  function visitorId() {
+    try {
+      var v = localStorage.getItem(VISITOR_KEY);
+      if (v && /^[A-Za-z0-9_-]{8,64}$/.test(v)) return v;
+      var buf = new Uint8Array(16);
+      (window.crypto || window.msCrypto).getRandomValues(buf);
+      v = Array.prototype.map.call(buf, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      localStorage.setItem(VISITOR_KEY, v);
+      return v;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function withVisitor(headers) {
+    var h = {};
+    if (typeof Headers !== 'undefined' && headers instanceof Headers) {
+      headers.forEach(function (v, k) { h[k] = v; });
+    } else if (headers && typeof headers.forEach === 'function') {
+      headers.forEach(function (v, k) { h[k] = v; });
+    } else if (headers) {
+      Object.keys(headers).forEach(function (k) { h[k] = headers[k]; });
+    }
+    var v = visitorId();
+    if (v && !h['X-Visitor-Id'] && !h['x-visitor-id']) h['X-Visitor-Id'] = v;
+    return h;
+  }
+
+  function isInternal(url) {
+    return typeof url === 'string' && (url.indexOf('/api/') === 0 || url === '/api');
+  }
+
+  function request(url, opts) {
+    var o = opts || {};
+    if (!nativeFetch || !isInternal(url) || o.signal || o.skipWrapper) {
+      return nativeFetch(url, o);
+    }
+
+    var method = String(o.method || 'GET').toUpperCase();
+    var timeout = o.timeout == null ? TIMEOUT_MS : o.timeout;
+    var canRetry = o.retry !== false && method === 'GET';
+
+    function attempt(n) {
+      var controller = null;
+      var init = {};
+      Object.keys(o).forEach(function (k) { init[k] = o[k]; });
+      init.headers = withVisitor(o.headers);
+      init.credentials = o.credentials || 'same-origin';
+      if (typeof AbortController !== 'undefined' && timeout > 0) {
+        controller = new AbortController();
+        init.signal = controller.signal;
+      }
+      var timedOut = false;
+      var timer = controller && timeout > 0 ? setTimeout(function () {
+        timedOut = true;
+        controller.abort();
+      }, timeout) : null;
+
+      return nativeFetch(url, init).then(function (res) {
+        if (timer) clearTimeout(timer);
+        return res;
+      }, function (err) {
+        if (timer) clearTimeout(timer);
+        if (timedOut) {
+          var e = new Error('请求超时（' + Math.round(timeout / 1000) + ' 秒），请检查网络后重试');
+          e.name = 'AbortError';
+          throw e;
+        }
+        if (n === 0 && canRetry && err && err.name !== 'AbortError') {
+          return new Promise(function (resolve) { setTimeout(resolve, 400); }).then(function () {
+            return attempt(1);
+          });
+        }
+        throw err;
+      });
+    }
+
+    return attempt(0);
+  }
+
+  function parse(url, opts) {
+    return request(url, opts).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        return { res: res, body: body || {} };
+      });
+    });
+  }
+
+  function json(url, opts) {
+    return request(url, opts).then(function (res) {
+      if (!res.ok) return null;
+      return res.json().catch(function () { return null; });
+    });
+  }
+
+  function checked(url, opts) {
+    return parse(url, opts).then(function (out) {
+      var body = out.body;
+      if (!out.res.ok) throw new Error(body.message || ('HTTP ' + out.res.status));
+      if (body.code != null && body.code !== 0) {
+        throw new Error(body.message || '请求失败');
+      }
+      return body;
+    });
+  }
+
+  function get(url, opts) {
+    var o = {};
+    Object.keys(opts || {}).forEach(function (k) { o[k] = opts[k]; });
+    o.method = 'GET';
+    return checked(url, o);
+  }
+
+  function post(url, body, opts) {
+    var o = {};
+    Object.keys(opts || {}).forEach(function (k) { o[k] = opts[k]; });
+    o.method = 'POST';
+    o.headers = o.headers || {};
+    o.headers['Content-Type'] = 'application/json';
+    o.body = typeof body === 'string' ? body : JSON.stringify(body == null ? {} : body);
+    return checked(url, o);
+  }
+
+  window.Api = {
+    request: request,
+    json: json,
+    get: get,
+    post: post,
+    visitorId: visitorId,
+    TIMEOUT_MS: TIMEOUT_MS
+  };
+
+  if (nativeFetch && !window.__APIFETCH_SKIP) {
+    window.fetch = function (url, opts) { return request(url, opts); };
+  }
+})();
+
 /* ==== assets/js/crop-map.js ==== */
 
 (function () {
@@ -7536,6 +7682,11 @@
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, REQUEST_TIMEOUT_MS);
     var init = Object.assign({}, opts || {});
+    if (init.body && typeof init.body === 'object' && !(init.body instanceof FormData)
+        && !(init.body instanceof Blob) && !(init.body instanceof ArrayBuffer)) {
+      init.headers = Object.assign({ 'Content-Type': 'application/json' }, init.headers || {});
+      init.body = JSON.stringify(init.body);
+    }
     if (ctrl) init.signal = ctrl.signal;
     return fetch(url, init).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
