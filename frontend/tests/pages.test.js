@@ -1625,6 +1625,17 @@ test('第十九轮：遗留观察项复审修复点', () => {
     'SSH 手册不能再关闭主机校验');
 });
 
+test('农事助手口吻：先给办法再补边界', () => {
+  const readSrc = (rel) => read(path.resolve(__dirname, '..', '..', rel));
+  const prompt = readSrc('backend/src/com/cropcalendar/compute/LlmService.java');
+  assert.ok(prompt.includes('先给能直接照做的办法'), '系统提示词要先给办法，不要先讲限制');
+  assert.ok(!prompt.includes('严格边界：'), '系统提示词不能再带防御性开场');
+  const rules = readSrc('backend/src/com/cropcalendar/api/ChatHandler.java');
+  assert.ok(rules.includes('去「病害检查」选作物'), '规则兜底要先给操作路径');
+  assert.ok(!rules.includes('系统只给到处置类别'), '规则兜底不能再堆限制话术');
+  assert.ok(!rules.includes('you 那块地'), '回答里不能混入英文残留');
+});
+
 test('数据一致性：时间线节点不越界，档案节点单独存放', () => {
   const p = JSON.parse(read(path.resolve(__dirname, '..', '..', 'backend', 'crop-protocols.json')));
   const prop = JSON.parse(read(path.resolve(__dirname, '..', '..', 'data', 'crop-base', 'properties.json')));
