@@ -1403,8 +1403,8 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   const bundle = readSrc('frontend/assets/js/home.js');
   assert.ok(bundle.includes('==== shared/utils/timeline-logic.js ===='), 'bundle 应实际包含 timeline-logic');
   assert.ok(bundle.includes('analyzeSeq'), 'bundle 应包含地块分析竞态保护');
-  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v16'"), '缓存版本应随 bundle 更新');
-  assert.ok(readSrc('frontend/pages/index.html').includes('20261216'), '静态资源 cache-busting 应更新');
+  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v17'"), '缓存版本应随 bundle 更新');
+  assert.ok(readSrc('frontend/pages/index.html').includes('20261217'), '静态资源 cache-busting 应更新');
   assert.ok(bundle.includes('==== assets/js/api.js ===='), '首页必须打包 api.js，否则 POST 会被发成 [object Object]');
   assert.ok(serviceJs.includes("JSON.stringify(init.body)"),
     '即使没有 window.Api，fetch 兜底也要序列化 JSON 请求体');
@@ -1634,6 +1634,13 @@ test('农事助手口吻：先给办法再补边界', () => {
   assert.ok(rules.includes('去「病害检查」选作物'), '规则兜底要先给操作路径');
   assert.ok(!rules.includes('系统只给到处置类别'), '规则兜底不能再堆限制话术');
   assert.ok(!rules.includes('you 那块地'), '回答里不能混入英文残留');
+  assert.ok(readSrc('backend/src/com/cropcalendar/config/AppConfig.java').includes('llmChatTimeoutMs'),
+    '问答要有独立短超时');
+  assert.ok(readSrc('backend/src/com/cropcalendar/compute/LlmService.java').includes('AppConfig.llmChatTimeoutMs()'),
+    '问答调用必须使用短超时');
+  const ball = readSrc('frontend/components/floating-ball/floating-ball.js');
+  assert.ok(ball.includes('AbortController') && ball.includes('10000'), '前端问答要有 10s 兜底超时');
+  assert.ok(!ball.includes('问答服务暂不可用'), '超时不能再甩一句笼统的暂不可用');
 });
 
 test('数据一致性：时间线节点不越界，档案节点单独存放', () => {

@@ -137,9 +137,14 @@ public final class AppConfig {
         return (v != null && !v.isBlank()) ? v.trim() : "openPangu-2.0-flash";
     }
 
-    /** 大模型调用超时（毫秒） */
+    /** 规程生成等长任务的大模型调用超时（毫秒） */
     public static int llmTimeoutMs() {
         return intOf("llm.timeout.ms", 10000);
+    }
+
+    /** 问答要秒回：超时后立刻回落到内置规则答案，不让用户干等 60 秒。 */
+    public static int llmChatTimeoutMs() {
+        return intOf("llm.chat.timeout.ms", 5000);
     }
 
     /**

@@ -155,8 +155,9 @@ public final class LlmService {
             conn.setRequestMethod("POST");
             conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
             conn.setRequestProperty("Authorization", "Bearer " + key);
-            conn.setConnectTimeout(AppConfig.llmTimeoutMs());
-            conn.setReadTimeout(AppConfig.llmTimeoutMs());
+            // 问答单独短超时，超时后 ChatHandler 会立刻回规则库答案。
+            conn.setConnectTimeout(AppConfig.llmChatTimeoutMs());
+            conn.setReadTimeout(AppConfig.llmChatTimeoutMs());
             conn.setDoOutput(true);
 
             try (OutputStream os = conn.getOutputStream()) {

@@ -204,20 +204,30 @@
     addMessage('user', text);
     input.value = '';
     addMessage('bot', '正在查询…');
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, 10000);
     fetch(CHAT_API_URL, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text })
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: text }),
+      signal: controller ? controller.signal : undefined
     }).then(function (r) {
       if (!r.ok) throw new Error('API error');
       return r.json();
     }).then(function (data) {
+      clearTimeout(timer);
       var msgs = document.getElementById('chat-messages');
       if (msgs && msgs.lastChild) msgs.removeChild(msgs.lastChild);
       var body = data && data.data ? data.data : data;
       addMessage('bot', body.answer || body.reply || body.message || '暂时没有可提供的答案');
-    }).catch(function () {
+    }).catch(function (e) {
+      clearTimeout(timer);
       var msgs = document.getElementById('chat-messages');
       if (msgs && msgs.lastChild) msgs.removeChild(msgs.lastChild);
-      addMessage('bot', '问答服务暂不可用。你仍可使用农事日历、种植推荐、病害检查和我的地块。');
+      var timedOut = e && e.name === 'AbortError';
+      addMessage('bot', timedOut
+        ? '这次回答有点慢，我已经停止等待。请再问一次，或直接用下面的功能入口。'
+        : '刚才没连上问答服务，请稍后重试；农事日历、种植推荐、病害检查和我的地块仍可正常使用。');
     });
   }
 
