@@ -182,6 +182,15 @@
         // 必须先保存本地快照，applyServer 会把 state.items 替换成空数组。
         var localItems = state.items.slice();
         var localSettings = Object.assign({}, state.settings);
+        // 服务端已有档案时也要把本地独有的提醒并进去，不能整份替换丢掉。
+        if (serverItems.length > 0 && localItems.length > 0) {
+          var ids = {};
+          serverItems.forEach(function (it) { ids[String(it.id)] = true; });
+          localItems.forEach(function (it) {
+            if (!ids[String(it.id)]) { serverItems.push(it); ids[String(it.id)] = true; }
+          });
+          data = Object.assign({}, data, { items: serverItems });
+        }
         if (serverItems.length === 0 && localItems.length > 0) {
           state.items = localItems;
           state.settings = localSettings;
@@ -546,6 +555,16 @@
   function init() {
     // 时间线页有自己的内嵌提醒面板，不再挂一个浮在 iframe 里的铃铛
     if (!window.__reminderCenterNoEntry) mountEntry();
+    // 多标签页：另一个标签标记已读后，本标签的铃铛也要跟着更新。
+    window.addEventListener('storage', function (e) {
+      if (e.key !== KEY || !e.newValue) return;
+      var local = readLocal();
+      state.items = local.items;
+      state.settings = local.settings;
+      renderEntry();
+      if (state.panelBody && state.panel && !state.panel.hidden) renderPanel(state.panelBody);
+      if (state.inlineHost) renderPanel(state.inlineHost);
+    });
   }
 
   var api = {

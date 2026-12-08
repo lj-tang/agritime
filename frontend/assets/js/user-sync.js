@@ -197,7 +197,14 @@
 
   function pull() {
     return fetch(API, { method: 'GET' })
-      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (res) {
+        if (res.status === 401) {
+          enabled = false;
+          setStatus('error', '登录已过期，请重新登录后再同步');
+          return null;
+        }
+        return res.ok ? res.json() : null;
+      })
       .then(function (d) {
         if (!d || !d.data) return;
         var remote = d.data;
@@ -242,10 +249,16 @@
       body: JSON.stringify(snapshot())
     })
       .then(function (res) {
+        if (res.status === 401) {
+          enabled = false;
+          setStatus('error', '登录已过期，请重新登录后再同步');
+          return;
+        }
         if (!res.ok) throw new Error('HTTP ' + res.status);
         setStatus('synced');
       })
-      .catch(function () {
+      .catch(function (e) {
+        if (!enabled) return;
         setStatus('error');
         retryTimer = setTimeout(push, RETRY_MS);
       })

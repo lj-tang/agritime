@@ -28,6 +28,10 @@
   display: inline-block; margin-top: 12rpx; font-size: 22rpx; color: #a8602a;
   background: #fbeee1; border-radius: 999rpx; padding: 4rpx 14rpx;
 }
+.severe-alert {
+  display: inline-block; margin-top: 12rpx; margin-right: 10rpx; font-size: 22rpx; color: #b42318;
+  background: #fee4e2; border-radius: 999rpx; padding: 4rpx 14rpx;
+}
 
 .guide { margin-top: 18rpx; padding-top: 16rpx; border-top: 1rpx dashed #e2e5e0; }
 .guide-line { margin-bottom: 10rpx; }

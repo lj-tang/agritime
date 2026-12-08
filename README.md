@@ -49,8 +49,8 @@ bash deploy/tools/restore-drill.sh               # 备份恢复演练（只读�
 
 ## 数据文件
 
-- `data/region/dataset-catalog.json`：25 条数据集来源、许可、消费者、回退方案
-- `data/region/reachability-latest.json`：数据源实测 HTTP 状态（19 可用 / 3 受限 / 3 不可达）
+- `data/region/dataset-catalog.json`：29 条数据集来源、许可、消费者、回退方案
+- `data/region/reachability-latest.json`：29 个数据源实测 HTTP 状态（23 可用，其中 2 个需指定域名/跟随跳转；3 受限；3 不可达）
 - `data/soil/soil-slices.json`、`data/water/water-landcover-slices.json`：三县 250m / 30m 格点切片
 - `data/price/snapshots.json`：公开市场低频价格快照（带市场/品种/日期/来源）
 - `backend/crop-protocols.json`：400 套作物规程、3643 个节点

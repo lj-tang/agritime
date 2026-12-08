@@ -148,6 +148,7 @@
         .then(function (data) { if (seq === requestSeq) render(data); })
         .catch(function (err) {
           clearTimeout(timer);
+          if (seq !== requestSeq) return;
           var msg = err && err.name === 'AbortError' ? '查询超时' : '查询失败：' + (err.message || '网络异常');
           // 错误态给重试：重新提交同一份描述，用户不用重填
           if (window.UiState) {

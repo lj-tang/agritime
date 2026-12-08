@@ -13,8 +13,9 @@ import json
 import re
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else "/agritime"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[2])
 CORPUS = f"{ROOT}/data/raw/moa-docs.json"
 PROTO = f"{ROOT}/backend/crop-protocols.json"
 ALIAS = f"{ROOT}/data/crop-base/alias.json"

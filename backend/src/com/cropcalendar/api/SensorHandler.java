@@ -138,7 +138,13 @@ public class SensorHandler implements HttpHandler {
         if (!(body.get("values") instanceof Map<?, ?> v)) throw new IllegalArgumentException("缺少 values");
 
         Map<String, Object> values = new LinkedHashMap<>();
-        v.forEach((k, val) -> values.put(String.valueOf(k), val));
+        for (Map.Entry<?, ?> e : v.entrySet()) {
+            Object val = e.getValue();
+            if (!(val instanceof Number n) || !Double.isFinite(n.doubleValue())) {
+                throw new IllegalArgumentException("读数必须是有限数字：" + e.getKey());
+            }
+            values.put(String.valueOf(e.getKey()), val);
+        }
         Map<String, Object> rec = SensorStore.addReading(userId, plotId, deviceId, values, "manual");
         if (rec == null) throw new IllegalStateException("读数保存失败");
 

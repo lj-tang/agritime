@@ -18,6 +18,7 @@
             <text class="date">{{item.date}}</text>
           </view>
           <text class="copy">{{item.copy}}</text>
+          <text wx:if="{{item.severeAlert}}" class="severe-alert">恶劣天气：{{item.severeAlert}}</text>
           <text wx:if="{{item.forecastNote}}" class="forecast">天气为预测数据，仅供参考</text>
 
           <view wx:if="{{item.open}}" class="guide">

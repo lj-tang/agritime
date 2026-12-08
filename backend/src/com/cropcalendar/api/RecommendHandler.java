@@ -90,8 +90,9 @@ public class RecommendHandler implements HttpHandler {
         }
 
         // 同地点同一天复用：key 里带日期、地块与作物条件，任何一项变了都重新算
+        // 用户可输入 |，直接拼接会让 A|geo/X 与 A/geo|X 命中同一缓存。
         String cacheKey = month + "|" + lat + "|" + lon
-                + "|" + locationName + "|" + locationSource + "|" + plotName + "|" + plotCrops
+                + "|" + key(locationName) + "|" + key(locationSource) + "|" + key(plotName) + "|" + key(plotCrops)
                 + "|" + AppTime.today();
         long nowMs = System.currentTimeMillis();
         long ttlMs = Math.max(1, AppConfig.cacheTtlSeconds()) * 1000L;
@@ -201,6 +202,11 @@ public class RecommendHandler implements HttpHandler {
     }
 
     /** 解析前端传来的地块适宜作物："大蒜:86,小麦:74"。格式不对就当作没传。 */
+    private static String key(Object s) {
+        String v = s == null ? "" : String.valueOf(s);
+        return v.length() + ":" + v;
+    }
+
     private static Map<String, Double> parsePlotCrops(String raw) {
         Map<String, Double> map = new LinkedHashMap<>();
         if (raw == null || raw.isBlank()) return map;

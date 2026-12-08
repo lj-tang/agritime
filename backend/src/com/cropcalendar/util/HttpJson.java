@@ -69,11 +69,12 @@ public final class HttpJson {
     public static Double num(Object o) {
         if (o instanceof Number n) {
             double v = n.doubleValue();
-            return Double.isNaN(v) ? null : v;
+            return Double.isFinite(v) ? v : null;
         }
         if (o instanceof String s) {
             try {
-                return Double.parseDouble(s);
+                double v = Double.parseDouble(s);
+                return Double.isFinite(v) ? v : null;
             } catch (Exception e) {
                 return null;
             }

@@ -62,5 +62,18 @@
     } else {
       window.addEventListener('load', register);
     }
+
+    // SKIP_WAITING 会让新 SW 静默接管；旧 DOM 配新 JS 容易出错，必须提示用户刷新。
+    var notified = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (notified) return;
+      notified = true;
+      var bar = document.createElement('div');
+      bar.setAttribute('role', 'status');
+      bar.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;'
+        + 'background:#1f2937;color:#fff;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px #0003;font:14px system-ui';
+      bar.innerHTML = '知农时已更新，<a href="javascript:location.reload()" style="color:#fff;text-decoration:underline">点此刷新</a>';
+      document.body.appendChild(bar);
+    });
   }
 })();

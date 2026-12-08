@@ -1403,8 +1403,8 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   const bundle = readSrc('frontend/assets/js/home.js');
   assert.ok(bundle.includes('==== shared/utils/timeline-logic.js ===='), 'bundle 应实际包含 timeline-logic');
   assert.ok(bundle.includes('analyzeSeq'), 'bundle 应包含地块分析竞态保护');
-  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v12'"), '缓存版本应随 bundle 更新');
-  assert.ok(readSrc('frontend/pages/index.html').includes('20261212'), '静态资源 cache-busting 应更新');
+  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v15'"), '缓存版本应随 bundle 更新');
+  assert.ok(readSrc('frontend/pages/index.html').includes('20261215'), '静态资源 cache-busting 应更新');
   assert.ok(bundle.includes('==== assets/js/api.js ===='), '首页必须打包 api.js，否则 POST 会被发成 [object Object]');
   assert.ok(serviceJs.includes("JSON.stringify(init.body)"),
     '即使没有 window.Api，fetch 兜底也要序列化 JSON 请求体');
@@ -1490,7 +1490,7 @@ test('第十五轮：全面深度审计修复点', () => {
   assert.ok(readSrc('deploy/tools/static-audit.py').includes('STATIC AUDIT PASS'), '应有静态全仓审计脚本');
   assert.ok(readSrc('deploy/tools/test-all.sh').includes('deploy/tools/static-audit.py'), '全量测试应跑静态审计');
   assert.ok(readSrc('deploy/tools/test-all.sh').includes('smoke-auth-flows.py'), '全量测试应跑接口冒烟');
-  assert.ok(readSrc('deploy/tools/test-all.sh').includes('( cd backend && java'),
+  assert.ok(readSrc('deploy/tools/test-all.sh').includes('( cd backend && AUTH_ALLOW_REGISTER=true java'),
     '冒烟后端必须以 backend/ 为工作目录启动');
   assert.ok(readSrc('deploy/tools/test-all.sh').includes('miniprogram/scripts/verify.js'), '全量测试应跑小程序漂移检查');
   assert.ok(readSrc('frontend/assets/js/user-chip.js').includes('.textContent = name'), '昵称不能再拼 innerHTML');
@@ -1513,6 +1513,83 @@ test('第十五轮：全面深度审计修复点', () => {
   assert.ok(readSrc('data/schema/dataset-provenance-schema.json').includes('"reference"'), 'provenance schema 要覆盖实际类型');
   const apiContract = JSON.parse(readSrc('shared/constants/api-contract.json'));
   assert.ok(apiContract.endpoints['GET /api/timeline'], '契约要覆盖首页实际 GET 时间线接口');
+});
+
+test('第十六轮：遗留项与未覆盖模块审计修复点', () => {
+  const readSrc = (rel) => read(path.resolve(__dirname, '..', '..', rel));
+  const photo = readSrc('frontend/pages/photo-capture.js');
+  assert.ok(photo.includes('FALLBACK_TIMEOUT_MS = 25000'), '识别超时必须覆盖后端 20s 桥接');
+  assert.ok(photo.includes('state.seq'), '连续选图必须有请求序号');
+  assert.ok(photo.includes('本地兜底候选，非真实识别'), '降级候选必须显式告知');
+  assert.ok(photo.includes('图片格式不支持或超过 512KB'), '解码失败要有明确文案');
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/GeoHandler.java').includes('数组一律按 GeoJSON [lon,lat]'),
+    'GeoJSON 数组不能再按 lat/lon 猜');
+  assert.ok(readSrc('frontend/components/voice-input/voice-input.js').includes('请授权麦克风后重试'),
+    '语音失败不能静默');
+  const sw = readSrc('frontend/pages/sw.js');
+  assert.ok(sw.includes('/assets/css/timeline.css') && sw.includes('/assets/js/timeline-ui.js'),
+    'SW 必须预缓存时间线资源');
+  assert.ok(sw.includes('当前离线'), '离线未缓存页面不能伪装成首页');
+  assert.ok(readSrc('frontend/assets/js/pwa.js').includes('controllerchange'), 'SW 更新要提示刷新');
+  const mini = readSrc('miniprogram/pages/timeline/timeline.js');
+  assert.ok(!mini.includes('decodeURIComponent(options.crop'), '小程序不能二次解码 query');
+  assert.ok(readSrc('miniprogram/pages/timeline/timeline.wxml').includes('item.severeAlert'),
+    '小程序要展示恶劣天气提醒');
+  assert.ok(readSrc('miniprogram/utils/api.js').includes("code !== '0'"),
+    '小程序 202/业务错误不能当成功');
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/DiseaseHandler.java').includes('defaultIntervalDays'),
+    '病害识别与施药计划要共用默认间隔期');
+  assert.ok(readSrc('deploy/tools/reset-demo-data.sh').includes('SERVICE_STOPPED=1'),
+    '重置失败时不能把服务留在停机状态');
+  assert.ok(readSrc('shared/constants/validate-contracts.js').includes('KNOWN_REMOVED'),
+    '契约校验跳过模块必须有白名单');
+});
+
+test('第十七轮：对抗式运行时审计修复点', () => {
+  const readSrc = (rel) => read(path.resolve(__dirname, '..', '..', rel));
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/PondStatusHandler.java').includes(':ph='),
+    '实测水质必须进缓存 key');
+  assert.ok(readSrc('backend/src/com/cropcalendar/util/HttpJson.java').includes('Double.isFinite'),
+    '字符串 NaN/Infinity 不能进农艺结论');
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/CompletionHandler.java').includes('private static final Object LOCK'),
+    '回填记录读写要加锁');
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/CompletionHandler.java').includes('ATOMIC_MOVE'),
+    '回填记录要原子落盘');
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/AquaHandler.java').includes('TREATMENT_LOCK'),
+    '用药记录读写要加锁');
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/SupportHandler.java').includes('SupportHandler h = instance'),
+    '工单清理必须复用单例锁');
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/AdminHandler.java').includes('运行时数据文件请通过对应的管理接口修改'),
+    '文件编辑器不能绕过运行时缓存');
+  const disease = readSrc('frontend/assets/js/disease.js');
+  assert.ok(disease.split('if (seq !== requestSeq) return;').length >= 3,
+    '病害成功和错误分支都要作废旧响应');
+  assert.ok(readSrc('frontend/assets/js/admin-tickets.js').includes('state.replying'),
+    'Ctrl+Enter 重复回复要防抖');
+  assert.ok(readSrc('frontend/assets/js/completion.js').includes('if (submitting) return;'),
+    '回填按钮要防重复提交');
+  assert.ok(readSrc('frontend/assets/js/user-sync.js').includes('登录已过期，请重新登录后再同步'),
+    '401 不能再伪装成网络失败');
+  assert.ok(readSrc('frontend/components/reminder-center/reminder-center.js').includes("window.addEventListener('storage'"),
+    '提醒已读要跨标签页同步');
+  assert.ok(readSrc('miniprogram/pages/index/index.js').includes('if (this.data.busy) return;'),
+    '小程序节气推荐要防连点');
+});
+
+test('第十八轮：上线安全与回归修复点', () => {
+  const readSrc = (rel) => read(path.resolve(__dirname, '..', '..', rel));
+  assert.ok(readSrc('deploy/deploy.sh').includes('检测到独立 HTTPS 站点配置'), '部署不能覆盖 HTTPS 站点');
+  assert.ok(readSrc('deploy/enable-https.sh').includes('curl -sL'), 'HTTPS 自测要跟随 302');
+  assert.ok(readSrc('deploy/enable-https.sh').includes('Strict-Transport-Security'), 'HTTPS 要带 HSTS');
+  assert.ok(readSrc('deploy/nginx/agritime.conf').includes('Content-Security-Policy'), 'nginx 要有 CSP');
+  assert.ok(readSrc('backend/application.properties').includes('auth.allow.register=false'), '线上注册默认关闭');
+  assert.ok(readSrc('deploy/tools/test-all.sh').includes('AUTH_ALLOW_REGISTER=true'), '冒烟显式打开注册');
+  assert.ok(readSrc('deploy/rollback-to-file.sh').includes('plot_history:plot-history'), '回滚必须覆盖四张表');
+  assert.ok(readSrc('deploy/backup.sh').includes('etc/nginx/sites-available'), '备份要包含 HTTPS 独立站点');
+  assert.ok(readSrc('deploy/deploy.sh').includes('pre-deploy-rollback'), '回滚前要留 WIP 标记');
+  assert.ok(readSrc('deploy/tools/test-all.ps1').includes('8/9 登录态接口冒烟'), 'Windows 测试入口要与 shell 版对齐');
+  assert.ok(readSrc('README.md').includes('29 条数据集来源'), 'README 数据数量要与实际一致');
+  assert.ok(readSrc('frontend/pages/index.html').includes('diseaseNav.addEventListener'), '400 作物下拉要懒加载');
 });
 
 test('数据一致性：时间线节点不越界，档案节点单独存放', () => {

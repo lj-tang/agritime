@@ -207,18 +207,19 @@ public class DispatchHandler implements HttpHandler {
         String prefix = String.valueOf(cfg.getOrDefault("messagePrefix", "明日农活"));
         StringBuilder head = new StringBuilder(prefix);
         if (plotName != null && !plotName.isBlank()) head.append("·").append(plotName);
+        if (date == null || !date.matches("\\d{4}-\\d{2}-\\d{2}")) date = "待定";
         String md = date.length() >= 10 ? date.substring(5) : date;
         head.append("（").append(md).append("）：");
 
         List<String> names = new ArrayList<>();
         StringBuilder tail = new StringBuilder();
         for (Map<String, Object> t : tasks) {
-            String name = str(t.get("name"));
-            if (name != null) names.add(name);
-            String bring = str(t.get("bring"));
-            if (bring != null && tail.length() == 0) tail.append("带").append(bring);
-            String advice = str(t.get("advice"));
-            if (advice != null && tail.length() == 0) tail.append(advice);
+            Object nameObj = t.get("name");
+            if (nameObj instanceof String name && !name.isBlank()) names.add(name);
+            Object bringObj = t.get("bring");
+            if (bringObj instanceof String bring && !bring.isBlank() && tail.length() == 0) tail.append("带").append(bring);
+            Object adviceObj = t.get("advice");
+            if (adviceObj instanceof String advice && !advice.isBlank() && tail.length() == 0) tail.append(advice);
         }
         String msg = head + String.join("、", names);
         if (tail.length() > 0) msg += "；" + tail;

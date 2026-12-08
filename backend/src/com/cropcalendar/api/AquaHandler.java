@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -32,6 +33,7 @@ import java.util.UUID;
  * 两件事的输入不同、结论也不同，混在一起会让「不适用」被投喂建议冲淡。
  */
 public class AquaHandler implements HttpHandler {
+    private static final Object TREATMENT_LOCK = new Object();
 
     @Override
     public void handle(HttpExchange ex) throws IOException {
@@ -255,8 +257,11 @@ public class AquaHandler implements HttpHandler {
                 return;
             }
             final String recordId = id;
-            all.removeIf(r -> recordId.equals(str(r.get("id"))) && me.id().equals(str(r.get("userId"))));
-            writeTreatments(path, all);
+            synchronized (TREATMENT_LOCK) {
+                all = readTreatmentsUnlocked(path);
+                all.removeIf(r -> recordId.equals(str(r.get("id"))) && me.id().equals(str(r.get("userId"))));
+                writeTreatmentsUnlocked(path, all);
+            }
             HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj("deleted", "true")));
             return;
         }
@@ -298,8 +303,11 @@ public class AquaHandler implements HttpHandler {
         } catch (Exception e) {
             rec.put("earliestHarvestDate", "");
         }
-        all.add(rec);
-        writeTreatments(path, all);
+        synchronized (TREATMENT_LOCK) {
+            all = readTreatmentsUnlocked(path);
+            all.add(rec);
+            writeTreatmentsUnlocked(path, all);
+        }
         HttpSupport.write(ex, 200, HttpSupport.ok(Json.stringify(rec)));
     }
 
@@ -352,6 +360,10 @@ public class AquaHandler implements HttpHandler {
     }
 
     private static List<Map<String, Object>> readTreatments(Path path) {
+        synchronized (TREATMENT_LOCK) { return readTreatmentsUnlocked(path); }
+    }
+
+    private static List<Map<String, Object>> readTreatmentsUnlocked(Path path) {
         List<Map<String, Object>> out = new ArrayList<>();
         try {
             if (!Files.isReadable(path)) return out;
@@ -367,10 +379,18 @@ public class AquaHandler implements HttpHandler {
         return out;
     }
 
-    private static void writeTreatments(Path path, List<Map<String, Object>> all) throws IOException {
+    private static void writeTreatmentsUnlocked(Path path, List<Map<String, Object>> all) throws IOException {
         List<String> items = new ArrayList<>();
         for (Map<String, Object> r : all) items.add(Json.stringify(r));
-        Files.writeString(path, Json.arr(items), StandardCharsets.UTF_8);
+        Path parent = path.toAbsolutePath().getParent();
+        if (parent != null) Files.createDirectories(parent);
+        Path tmp = path.resolveSibling(path.getFileName() + ".tmp");
+        Files.writeString(tmp, Json.arr(items), StandardCharsets.UTF_8);
+        try {
+            Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        } catch (IOException e) {
+            Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING);
+        }
     }
 
     private static String first(String a, String b) {

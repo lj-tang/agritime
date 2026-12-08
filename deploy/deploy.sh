@@ -93,7 +93,11 @@ NGINX_LINK="/etc/nginx/sites-enabled/agritime"
 NGINX_BAK=""
 if command -v nginx >/dev/null 2>&1 && [ -f "$NGINX_SRC" ] && [ -d /etc/nginx/sites-enabled ]; then
   if [ -e "$NGINX_LINK" ] || [ -L "$NGINX_LINK" ]; then
-    if [ -L "$NGINX_LINK" ] && [ "$(readlink "$NGINX_LINK")" = "$NGINX_SRC" ]; then
+    if [ -L "$NGINX_LINK" ] && grep -q "listen 443 ssl" "$NGINX_LINK" 2>/dev/null; then
+      # enable-https.sh 会把站点分离到 /etc 下的独立 HTTPS 配置；
+      # 这里若强行指回仅 80 端口的仓库配置，HTTPS 会被静默抹掉。
+      log "检测到独立 HTTPS 站点配置，保留 $NGINX_LINK"
+    elif [ -L "$NGINX_LINK" ] && [ "$(readlink "$NGINX_LINK")" = "$NGINX_SRC" ]; then
       log "nginx 配置已是软链，跳过替换"
     else
       NGINX_BAK="/etc/nginx/agritime.conf.bak-$(date +%s)"
@@ -158,6 +162,11 @@ if [ -n "$NGINX_BAK" ] && [ -f "$NGINX_BAK" ]; then
   systemctl reload nginx >/dev/null 2>&1 || true
   log "已回滚替换前的 nginx 配置"
 fi
+# 回滚会丢弃工作区；先把本地未提交改动和当前 HEAD 留痕，便于找回。
+WIP_TAG="pre-deploy-rollback-$(date +%s)"
+git stash push -u -m "$WIP_TAG" >/dev/null 2>&1 || true
+git tag -f "$WIP_TAG" HEAD >/dev/null 2>&1 || true
+log "回滚前已留痕：stash/tag $WIP_TAG"
 git reset --hard "$PREV" >/dev/null 2>&1 || true
 rm -rf "$BACKEND_DIR/build/classes"
 [ -d "$BACKEND_DIR/build/classes.prev" ] && mv "$BACKEND_DIR/build/classes.prev" "$BACKEND_DIR/build/classes"

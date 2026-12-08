@@ -172,7 +172,11 @@
       var btn = el('button', 'f05-btn f05-btn-' + pair[0], pair[1]);
       btn.type = 'button';
       if (rec && rec.status === pair[0]) btn.classList.add('on');
+      var submitting = false;
       btn.addEventListener('click', function () {
+        if (submitting) return;
+        submitting = true;
+        row.querySelectorAll('.f05-btn').forEach(function (b) { b.disabled = true; });
         var payload = {
           key: key, nodeId: nodeId, status: pair[0], crop: crop, sowDate: sowDate,
           plannedDate: date, actualDate: date, reason: '', shiftDays: 0,
@@ -181,6 +185,8 @@
         if (pair[0] === 'delayed') {
           openDelayForm(row, payload, function (finalPayload) {
             post(finalPayload, function (r, httpStatus) {
+              submitting = false;
+              row.querySelectorAll('.f05-btn').forEach(function (b) { b.disabled = false; });
               if (httpStatus === 401) { status.textContent = '请先登录后回填'; return; }
               if (r) { rec = r.record; setStatus('delayed'); renderStats(); }
             });
@@ -188,6 +194,8 @@
           return;
         }
         post(payload, function (r, httpStatus) {
+          submitting = false;
+          row.querySelectorAll('.f05-btn').forEach(function (b) { b.disabled = false; });
           if (httpStatus === 401) { status.textContent = '请先登录后回填'; return; }
           if (!r) { status.textContent = '保存失败'; return; }
           rec = r.record;

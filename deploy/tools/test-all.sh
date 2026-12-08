@@ -42,7 +42,8 @@ else
   else
     # 后端按 backend/ 作为工作目录读取 var/ 与 application.properties，
     # 从仓库根启动会让注册表落到 ROOT/var 并导致注册接口异常。
-    ( cd backend && java -cp build/classes com.cropcalendar.Server ) &
+    # 线上默认关闭注册；冒烟要建两个临时账号，这里显式打开。
+    ( cd backend && AUTH_ALLOW_REGISTER=true java -cp build/classes com.cropcalendar.Server ) &
     SMOKE_PID=$!
     trap 'kill "$SMOKE_PID" 2>/dev/null || true' EXIT
     curl -sf --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:8080/health >/dev/null

@@ -145,8 +145,12 @@ public class DiseaseHandler implements HttpHandler {
             Map<String, Object> reg = registration(str(d.get("id")));
             boolean covered = reg != null && isTrue(reg.get("covered"));
             String categoryLabel = covered ? joinCategories(reg) : null;
+            // safetyInterval 缺失时用统一默认 7 天；显式写 0（生理性病害无农药）则尊重 0。
+            Object rawInterval = d.get("safetyInterval");
             int interval = covered ? clampDays(dbl(reg.get("intervalDays"), 0))
-                    : clampDays(dbl(d.get("safetyInterval"), 0));  // bugfix：防溢出/NaN
+                    : (rawInterval == null
+                        ? clampDays(dbl(sprayRules().get("defaultIntervalDays"), 7))
+                        : clampDays(dbl(rawInterval, 0)));  // bugfix：防溢出/NaN
             int minInterval = clampDays(dbl(sprayRules().get("minIntervalDays"), 3));
             if (interval > 0 && interval < minInterval) interval = minInterval;
             String earliest = interval > 0 ? AppTime.today().plusDays(interval).toString() : null;

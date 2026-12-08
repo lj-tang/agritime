@@ -1,14 +1,15 @@
 /**
  * 拍照识别与人工确认组件（含确认弹层）
- * 流程：拍照/上传 → 识别请求（≤800ms）→ 候选 + 置信度 → 人工确认 → 回填品种
+ * 流程：拍照/上传 → 识别请求（≤25s，覆盖后端 20s 桥接超时）→ 候选 + 置信度 → 人工确认 → 回填品种
  * 双通道：拍照（capture=environment）与上传/选图（无 capture）复用同一识别流程。
  * 识别只缩小范围不做决定：未点确认不进入时间线生成；失败/超时回落搜索框，流程不中断。
  */
 (function () {
-  var FALLBACK_TIMEOUT_MS = 800;
+  // 后端桥接超时默认 20s；这里必须比它长，否则每次都会先 abort 成"服务不可用"。
+  var FALLBACK_TIMEOUT_MS = 25000;
 
 
-  var state = { onConfirm: null, controller: null };
+  var state = { onConfirm: null, controller: null, seq: 0 };
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -123,9 +124,9 @@
           quality = Math.max(0.35, quality - 0.15);
           out = canvas.toDataURL('image/jpeg', quality);
         }
-        cb(out);
+        cb(out, true);
       };
-      img.onerror = function () { cb(dataUrl); };
+      img.onerror = function () { cb(dataUrl, false); };
       img.src = dataUrl;
     }
 
@@ -135,7 +136,12 @@
       var reader = new FileReader();
       reader.onload = function () {
         // 后端 body 上限 512KB，base64 会膨胀 1/3；手机原图必须先压到上限内。
-        shrinkDataUrl(reader.result, 1024, 0.72, function (small) {
+        shrinkDataUrl(reader.result, 1024, 0.72, function (small, decoded) {
+          if (!decoded && String(small).length > 500000) {
+            status.textContent = '图片格式不支持或超过 512KB，请换一张 JPG/PNG';
+            showFallback('也可手动搜索作物品种', fallbackBox, state.onConfirm);
+            return;
+          }
           runRecognition(small, status, candidatesBox, fallbackBox, actionBtns);
         });
       };
@@ -207,6 +213,7 @@
     setDisabled(actionBtns, true);
 
     if (state.controller) state.controller.abort();  // 新识别开始，旧候选不能再渲染
+    var seq = ++state.seq;
     var controller = new AbortController();
     state.controller = controller;
     var timer = setTimeout(function () { controller.abort(); }, FALLBACK_TIMEOUT_MS);
@@ -220,19 +227,26 @@
       .then(function (res) { if (!res.ok) throw new Error('识别服务返回 ' + res.status); return res.json(); })
       .then(function (data) {
         clearTimeout(timer);
+        if (seq !== state.seq) return;
         setDisabled(actionBtns, false);
         if (!data.candidates || data.candidates.length === 0) {
           status.textContent = data.message || '未识别出品种，请手动搜索';
           showFallback('未识别出品种，请手动搜索', fallbackBox, state.onConfirm);
           return;
         }
-        status.textContent = '请点一下确认品种（识别只缩小范围，替你做的决定不做数）';
+        if (data.degraded) {
+          status.textContent = '本地兜底候选，非真实识别；请务必人工确认';
+        } else {
+          status.textContent = '请点一下确认品种（识别只缩小范围，替你做的决定不做数）';
+        }
         renderCandidates(data.candidates, candidatesBox, state.onConfirm);
       })
-      .catch(function () {
+      .catch(function (err) {
         clearTimeout(timer);
+        if (seq !== state.seq) return;
         setDisabled(actionBtns, false);
-        status.textContent = '该功能需要后端服务支持，暂不可用';
+        var aborted = err && err.name === 'AbortError';
+        status.textContent = aborted ? '识别超时，请重试或手动搜索' : '该功能需要后端服务支持，暂不可用';
         showFallback('也可手动搜索作物品种', fallbackBox, state.onConfirm);
       });
   }

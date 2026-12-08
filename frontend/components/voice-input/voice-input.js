@@ -75,6 +75,7 @@
     function hideStatus() { if (status) status.hidden = true; }
 
     btn.addEventListener('click', function () {
+      var errorShown = false;
       if (isRecording) {
         if (recognition) recognition.stop();
         return;
@@ -128,12 +129,18 @@
         }
       };
 
-      recognition.onerror = function () {
+      recognition.onerror = function (e) {
         btn.classList.remove('voice-btn--active');
         btn.setAttribute('aria-label', '语音输入');
         btn.innerHTML = micIcon();
         isRecording = false;
-        hideStatus();
+        var code = e && e.error;
+        var msg = code === 'not-allowed' || code === 'service-not-allowed'
+          ? '请授权麦克风后重试'
+          : code === 'network' ? '离线时语音不可用，可直接打字'
+            : '语音识别失败，请重试或打字输入';
+        showStatus(msg);
+        errorShown = true;
       };
 
       recognition.onend = function () {
@@ -141,7 +148,8 @@
         btn.setAttribute('aria-label', '语音输入');
         btn.innerHTML = micIcon();
         isRecording = false;
-        hideStatus();
+        if (errorShown) setTimeout(hideStatus, 3500);
+        else hideStatus();
       };
 
       try {

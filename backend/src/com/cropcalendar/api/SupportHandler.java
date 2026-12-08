@@ -171,9 +171,17 @@ public class SupportHandler implements HttpHandler {
             lock.readLock().unlock();
         }
 
-        // 当前身份可见的工单：超管全部，用户只看自己的，匿名看不到列表（前端用本地 id 逐个查详情）
+        // 当前身份可见的工单：超管全部，用户只看自己的，匿名凭 X-Visitor-Id 看自己的。
+        String anonOwner = anonymous ? "anon_" + visitorId(ex) : null;
         List<Map<String, Object>> visible = new ArrayList<>();
-        if (!anonymous) {
+        if (anonymous) {
+            if (anonOwner != null && !anonOwner.equals("anon_null")) {
+                for (int i = all.size() - 1; i >= 0; i--) {
+                    Map<String, Object> t = all.get(i);
+                    if (anonOwner.equals(str(t.get("userId")))) visible.add(t);
+                }
+            }
+        } else {
             for (int i = all.size() - 1; i >= 0; i--) {
                 Map<String, Object> t = all.get(i);
                 boolean mine = u != null && str(t.get("userId")).equals(u.id());
@@ -233,7 +241,9 @@ public class SupportHandler implements HttpHandler {
     // ---------- 工单详情（查看即清当前身份的未读） ----------
     @SuppressWarnings("unchecked")
     private void detail(HttpExchange ex) throws IOException {
-        String id = HttpSupport.trimToNull(HttpSupport.query(ex.getRequestURI().getRawQuery()).get("id"));
+        Map<String, String> q = HttpSupport.query(ex.getRequestURI().getRawQuery());
+        String id = HttpSupport.trimToNull(q.get("id"));
+        boolean markRead = !"0".equals(q.get("markRead"));
         if (id == null) {
             HttpSupport.write(ex, 400, HttpSupport.error(400, "缺少 id"));
             return;
@@ -256,13 +266,15 @@ public class SupportHandler implements HttpHandler {
             return;
         }
 
-        lock.writeLock().lock();
-        try {
-            if (admin) t.put("unreadForAdmin", false);
-            else t.put("unreadForUser", false);
-            persist(store());
-        } finally {
-            lock.writeLock().unlock();
+        if (markRead) {
+            lock.writeLock().lock();
+            try {
+                if (admin) t.put("unreadForAdmin", false);
+                else t.put("unreadForUser", false);
+                persist(store());
+            } finally {
+                lock.writeLock().unlock();
+            }
         }
         HttpSupport.write(ex, 200, HttpSupport.ok(ticketJson(t, admin)));
     }
@@ -505,7 +517,10 @@ public class SupportHandler implements HttpHandler {
     @SuppressWarnings("unchecked")
     public static void purgeUser(String userId) {
         if (userId == null || userId.isBlank()) return;
-        SupportHandler h = new SupportHandler();
+        // 必须复用正在服务的实例：它有同一把锁和同一份 store 缓存。
+        // 临时 new 一个会写同一个 tickets.json.tmp，破坏互斥并冻结 admin 统计快照。
+        SupportHandler h = instance;
+        if (h == null) h = new SupportHandler();
         h.lock.writeLock().lock();
         try {
             Map<String, Object> s = h.store();
@@ -671,7 +686,7 @@ public class SupportHandler implements HttpHandler {
     private static volatile SupportHandler instance;
 
     public SupportHandler() {
-        instance = this;
+        if (instance == null) instance = this;
     }
 
     /**

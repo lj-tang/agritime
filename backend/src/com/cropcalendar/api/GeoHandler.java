@@ -234,12 +234,10 @@ public class GeoHandler implements HttpHandler {
                 Object lonObj = m.containsKey("lon") ? m.get("lon") : m.get("lng");
                 lo = dbl(lonObj);
             } else if (o instanceof List<?> pt && pt.size() >= 2) {
-                la = dbl(pt.get(0));
-                lo = dbl(pt.get(1));
-                // 兼容 GeoJSON [lon,lat]：中国经度常 >90，纬度不会。
-                if (la != null && lo != null && Math.abs(la) > 90 && Math.abs(lo) <= 90) {
-                    double tmp = la; la = lo; lo = tmp;
-                }
+                // 数组一律按 GeoJSON [lon,lat] 处理。前端自用地块用显式 {lat,lng} 对象，
+                // 不再猜"经度>90 才交换"，否则乌鲁木齐/喀什（经度 75~90）会被整个镜像到境外。
+                lo = dbl(pt.get(0));
+                la = dbl(pt.get(1));
             }
             if (la == null || lo == null || !valid(la, lo)) {
                 HttpSupport.write(ex, 400, err(400, "polygon 含非法经纬度"));

@@ -34,6 +34,12 @@ function request(method, path, data) {
       data: isGet ? undefined : (data || {}),
       success: function (res) {
         if (res.statusCode >= 200 && res.statusCode < 300 && res.data) {
+          // 202 表示规程还在生成，res.data.nodes 为空；不能当成功渲染成空日历。
+          var code = String(res.data.code === undefined ? 0 : res.data.code);
+          if (code !== '0') {
+            reject(new Error(res.data.message || '服务繁忙，请稍后重试'));
+            return;
+          }
           resolve(res.data);
           return;
         }
@@ -63,8 +69,8 @@ module.exports = {
   get: get,
   post: post,
   TIMEOUT_MS: TIMEOUT_MS,
-  timeline: function (crop, sowDate, lat, lon) {
-    return get('/api/timeline', { crop: crop, sowDate: sowDate, lat: lat, lon: lon });
+  timeline: function (crop, sowDate, lat, lon, location) {
+    return get('/api/timeline', { crop: crop, sowDate: sowDate, lat: lat, lon: lon, location: location });
   },
   crops: function (q) {
     return get('/api/crops', q ? { q: q } : {});

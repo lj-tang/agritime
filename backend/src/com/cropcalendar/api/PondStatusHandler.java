@@ -100,8 +100,11 @@ public class PondStatusHandler implements HttpHandler {
         Double measuredDo = dblOrNull(q.get("dissolvedOxygen"));
         Double measuredTemp = dblOrNull(q.get("waterTemp"));
 
-        String key = "pond:" + Math.round(lat * 100) + ":" + Math.round(lon * 100) + ":" + species
-                + ":" + Math.round(areaMu * 10) + ":" + Math.round(density) + ":" + Math.round(avgWeightG)
+        // 实测水质必须进缓存 key，否则 ph=9.9 的请求会污染 ph=5.5 的结论；
+        // 坐标也不再四舍五入，避免相邻塘口串数据。
+        String key = "pond:" + lat + ":" + lon + ":" + species
+                + ":" + areaMu + ":" + density + ":" + avgWeightG
+                + ":ph=" + ph + ":nh3=" + ammonia + ":do=" + measuredDo + ":temp=" + measuredTemp
                 + ":" + AppTime.today();
         String cached = CACHE.get(key, String.class);
         if (cached != null) {

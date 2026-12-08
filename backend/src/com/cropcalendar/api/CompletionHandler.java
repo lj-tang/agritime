@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -30,6 +31,7 @@ import java.util.Map;
  * 记录按用户隔离，不落敏感坐标。
  */
 public class CompletionHandler implements HttpHandler {
+    private static final Object LOCK = new Object();
 
     @Override
     public void handle(HttpExchange ex) throws IOException {
@@ -120,15 +122,23 @@ public class CompletionHandler implements HttpHandler {
         rec.put("actualDate", str(body.get("actualDate")));
         rec.put("status", status);
         rec.put("reason", str(body.get("reason")));
-        rec.put("shiftDays", body.get("shiftDays") == null ? 0 : body.get("shiftDays"));
+        double shiftDays = HttpSupport.parseDouble(str(body.get("shiftDays")), 0);
+        if (!Double.isFinite(shiftDays) || shiftDays < 0 || shiftDays > 3650) {
+            HttpSupport.write(ex, 400, HttpSupport.error(400, "shiftDays 必须是 0~3650 的数字"));
+            return;
+        }
+        rec.put("shiftDays", (long) shiftDays);
         rec.put("avoidedBadWeather", Boolean.TRUE.equals(body.get("avoidedBadWeather")));
         rec.put("updatedAt", AppTime.now().toString());
 
         final String recordKey = key;
-        List<Map<String, Object>> all = readAll();
-        all.removeIf(r -> recordKey.equals(str(r.get("key"))) && me.id().equals(str(r.get("userId"))));
-        all.add(rec);
-        writeAll(all);
+        // 读-改-写必须整体加锁，否则两个并发回填会互相覆盖，list 也可能读到半写文件。
+        synchronized (LOCK) {
+            List<Map<String, Object>> all = readAll();
+            all.removeIf(r -> recordKey.equals(str(r.get("key"))) && me.id().equals(str(r.get("userId"))));
+            all.add(rec);
+            writeAll(all);
+        }
         HttpSupport.write(ex, 200, HttpSupport.ok(Json.obj("record", Json.stringify(publicRecord(rec)))));
     }
 
@@ -151,8 +161,12 @@ public class CompletionHandler implements HttpHandler {
         return p;
     }
 
-    @SuppressWarnings("unchecked")
     private static List<Map<String, Object>> readAll() throws IOException {
+        synchronized (LOCK) { return readAllUnlocked(); }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<Map<String, Object>> readAllUnlocked() throws IOException {
         Path path = storePath();
         if (!Files.isReadable(path)) return new ArrayList<>();
         try {
@@ -175,7 +189,14 @@ public class CompletionHandler implements HttpHandler {
     private static void writeAll(List<Map<String, Object>> all) throws IOException {
         List<String> items = new ArrayList<>();
         for (Map<String, Object> r : all) items.add(Json.stringify(r));
-        Files.writeString(storePath(), Json.obj("records", Json.arr(items)), StandardCharsets.UTF_8);
+        Path p = storePath();
+        Path tmp = p.resolveSibling(p.getFileName() + ".tmp");
+        Files.writeString(tmp, Json.obj("records", Json.arr(items)), StandardCharsets.UTF_8);
+        try {
+            Files.move(tmp, p, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        } catch (IOException e) {
+            Files.move(tmp, p, StandardCopyOption.REPLACE_EXISTING);
+        }
     }
 
     private static String str(Object o) {

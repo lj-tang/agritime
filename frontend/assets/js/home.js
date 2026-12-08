@@ -721,10 +721,10 @@
 /* ==== pages/photo-capture.js ==== */
 
 (function () {
-  var FALLBACK_TIMEOUT_MS = 800;
+  var FALLBACK_TIMEOUT_MS = 25000;
 
 
-  var state = { onConfirm: null, controller: null };
+  var state = { onConfirm: null, controller: null, seq: 0 };
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -836,9 +836,9 @@
           quality = Math.max(0.35, quality - 0.15);
           out = canvas.toDataURL('image/jpeg', quality);
         }
-        cb(out);
+        cb(out, true);
       };
-      img.onerror = function () { cb(dataUrl); };
+      img.onerror = function () { cb(dataUrl, false); };
       img.src = dataUrl;
     }
 
@@ -847,7 +847,12 @@
       if (!file) return;
       var reader = new FileReader();
       reader.onload = function () {
-        shrinkDataUrl(reader.result, 1024, 0.72, function (small) {
+        shrinkDataUrl(reader.result, 1024, 0.72, function (small, decoded) {
+          if (!decoded && String(small).length > 500000) {
+            status.textContent = '图片格式不支持或超过 512KB，请换一张 JPG/PNG';
+            showFallback('也可手动搜索作物品种', fallbackBox, state.onConfirm);
+            return;
+          }
           runRecognition(small, status, candidatesBox, fallbackBox, actionBtns);
         });
       };
@@ -919,6 +924,7 @@
     setDisabled(actionBtns, true);
 
     if (state.controller) state.controller.abort();  // 新识别开始，旧候选不能再渲染
+    var seq = ++state.seq;
     var controller = new AbortController();
     state.controller = controller;
     var timer = setTimeout(function () { controller.abort(); }, FALLBACK_TIMEOUT_MS);
@@ -932,19 +938,26 @@
       .then(function (res) { if (!res.ok) throw new Error('识别服务返回 ' + res.status); return res.json(); })
       .then(function (data) {
         clearTimeout(timer);
+        if (seq !== state.seq) return;
         setDisabled(actionBtns, false);
         if (!data.candidates || data.candidates.length === 0) {
           status.textContent = data.message || '未识别出品种，请手动搜索';
           showFallback('未识别出品种，请手动搜索', fallbackBox, state.onConfirm);
           return;
         }
-        status.textContent = '请点一下确认品种（识别只缩小范围，替你做的决定不做数）';
+        if (data.degraded) {
+          status.textContent = '本地兜底候选，非真实识别；请务必人工确认';
+        } else {
+          status.textContent = '请点一下确认品种（识别只缩小范围，替你做的决定不做数）';
+        }
         renderCandidates(data.candidates, candidatesBox, state.onConfirm);
       })
-      .catch(function () {
+      .catch(function (err) {
         clearTimeout(timer);
+        if (seq !== state.seq) return;
         setDisabled(actionBtns, false);
-        status.textContent = '该功能需要后端服务支持，暂不可用';
+        var aborted = err && err.name === 'AbortError';
+        status.textContent = aborted ? '识别超时，请重试或手动搜索' : '该功能需要后端服务支持，暂不可用';
         showFallback('也可手动搜索作物品种', fallbackBox, state.onConfirm);
       });
   }
@@ -5637,6 +5650,7 @@
         .then(function (data) { if (seq === requestSeq) render(data); })
         .catch(function (err) {
           clearTimeout(timer);
+          if (seq !== requestSeq) return;
           var msg = err && err.name === 'AbortError' ? '查询超时' : '查询失败：' + (err.message || '网络异常');
           if (window.UiState) {
             window.UiState.error(resultBox, {
@@ -7321,7 +7335,8 @@
     total: 0,
     totalPages: 1,
     unread: 0,
-    anonymous: false
+    anonymous: false,
+    seq: 0
   };
 
   function init() {
@@ -7372,9 +7387,11 @@
 
     var url = API + '/tickets?status=' + encodeURIComponent(state.status)
       + '&page=' + state.page + '&pageSize=' + state.pageSize;
+    var req = ++state.seq;
 
     get(url)
       .then(function (body) {
+        if (req !== state.seq) return;
         var d = body.data;
         if (Array.isArray(d)) {
           d = {
@@ -7401,6 +7418,7 @@
         renderList(items);
       })
       .catch(function (e) {
+        if (req !== state.seq) return;
         if (window.UiState) {
           window.UiState.error(listBox, {
             text: '工单加载失败：' + (e.message || '网络异常'),
@@ -7454,7 +7472,7 @@
     var mine = myIds();
     if (!mine.length) { renderEmpty(); return; }
     Promise.all(mine.map(function (id) {
-      return get(API + '/ticket?id=' + encodeURIComponent(id)).then(function (d) {
+      return get(API + '/ticket?id=' + encodeURIComponent(id) + '&markRead=0').then(function (d) {
         return d.data;
       }).catch(function () { return null; });
     })).then(function (rows) {
@@ -9561,6 +9579,7 @@
     function hideStatus() { if (status) status.hidden = true; }
 
     btn.addEventListener('click', function () {
+      var errorShown = false;
       if (isRecording) {
         if (recognition) recognition.stop();
         return;
@@ -9612,12 +9631,18 @@
         }
       };
 
-      recognition.onerror = function () {
+      recognition.onerror = function (e) {
         btn.classList.remove('voice-btn--active');
         btn.setAttribute('aria-label', '语音输入');
         btn.innerHTML = micIcon();
         isRecording = false;
-        hideStatus();
+        var code = e && e.error;
+        var msg = code === 'not-allowed' || code === 'service-not-allowed'
+          ? '请授权麦克风后重试'
+          : code === 'network' ? '离线时语音不可用，可直接打字'
+            : '语音识别失败，请重试或打字输入';
+        showStatus(msg);
+        errorShown = true;
       };
 
       recognition.onend = function () {
@@ -9625,7 +9650,8 @@
         btn.setAttribute('aria-label', '语音输入');
         btn.innerHTML = micIcon();
         isRecording = false;
-        hideStatus();
+        if (errorShown) setTimeout(hideStatus, 3500);
+        else hideStatus();
       };
 
       try {
@@ -10312,6 +10338,14 @@
         var serverItems = Array.isArray(data.items) ? data.items : [];
         var localItems = state.items.slice();
         var localSettings = Object.assign({}, state.settings);
+        if (serverItems.length > 0 && localItems.length > 0) {
+          var ids = {};
+          serverItems.forEach(function (it) { ids[String(it.id)] = true; });
+          localItems.forEach(function (it) {
+            if (!ids[String(it.id)]) { serverItems.push(it); ids[String(it.id)] = true; }
+          });
+          data = Object.assign({}, data, { items: serverItems });
+        }
         if (serverItems.length === 0 && localItems.length > 0) {
           state.items = localItems;
           state.settings = localSettings;
@@ -10664,6 +10698,15 @@
 
   function init() {
     if (!window.__reminderCenterNoEntry) mountEntry();
+    window.addEventListener('storage', function (e) {
+      if (e.key !== KEY || !e.newValue) return;
+      var local = readLocal();
+      state.items = local.items;
+      state.settings = local.settings;
+      renderEntry();
+      if (state.panelBody && state.panel && !state.panel.hidden) renderPanel(state.panelBody);
+      if (state.inlineHost) renderPanel(state.inlineHost);
+    });
   }
 
   var api = {
@@ -11330,7 +11373,14 @@
 
   function pull() {
     return fetch(API, { method: 'GET' })
-      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (res) {
+        if (res.status === 401) {
+          enabled = false;
+          setStatus('error', '登录已过期，请重新登录后再同步');
+          return null;
+        }
+        return res.ok ? res.json() : null;
+      })
       .then(function (d) {
         if (!d || !d.data) return;
         var remote = d.data;
@@ -11374,10 +11424,16 @@
       body: JSON.stringify(snapshot())
     })
       .then(function (res) {
+        if (res.status === 401) {
+          enabled = false;
+          setStatus('error', '登录已过期，请重新登录后再同步');
+          return;
+        }
         if (!res.ok) throw new Error('HTTP ' + res.status);
         setStatus('synced');
       })
-      .catch(function () {
+      .catch(function (e) {
+        if (!enabled) return;
         setStatus('error');
         retryTimer = setTimeout(push, RETRY_MS);
       })
@@ -11823,6 +11879,18 @@
     } else {
       window.addEventListener('load', register);
     }
+
+    var notified = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (notified) return;
+      notified = true;
+      var bar = document.createElement('div');
+      bar.setAttribute('role', 'status');
+      bar.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;'
+        + 'background:#1f2937;color:#fff;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px #0003;font:14px system-ui';
+      bar.innerHTML = '知农时已更新，<a href="javascript:location.reload()" style="color:#fff;text-decoration:underline">点此刷新</a>';
+      document.body.appendChild(bar);
+    });
   }
 })();
 

@@ -85,6 +85,7 @@ ssl_block = """    listen 443 ssl http2;
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_session_cache shared:SSL:10m;
     ssl_session_timeout 1d;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 """ % (domain, cert, cert)
 txt = txt.replace("    listen 80;\n", "    listen 80;\n" + ssl_block, 1)
 open(conf, "w", encoding="utf-8").write(txt)
@@ -103,7 +104,8 @@ log "已重载 nginx"
 
 # ---------- 5. 验证与续期 ----------
 sleep 2
-CODE="$(curl -s -o /dev/null -w '%{http_code}' --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/" || true)"
+# 站点根会 302 到 /auth.html，必须跟随跳转；直接取状态码会永远误判失败。
+CODE="$(curl -sL -o /dev/null -w '%{http_code}' --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/" || true)"
 log "HTTPS 自测返回 $CODE"
 if [ "$CODE" != "200" ]; then
   die "HTTPS 自测未返回 200，请检查证书、域名解析与安全组"

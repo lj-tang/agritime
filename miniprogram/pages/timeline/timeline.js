@@ -46,7 +46,7 @@ function toView(n, index) {
 
 // I4：先取真实定位；失败（拒绝授权 / 系统关闭 / 模拟器）回退到与后端一致的默认坐标。
 // 同时把"坐标来自哪里"回传给用户，避免默认坐标被误当成用户所在地。
-function resolveLocation() {
+function resolveLocation(requestedName) {
   return new Promise(function (resolve) {
     wx.getLocation({
       type: 'gcj02',
@@ -55,7 +55,7 @@ function resolveLocation() {
           lat: res.latitude,
           lon: res.longitude,
           source: 'gps',
-          note: '已按你的当前位置计算'
+          note: requestedName ? ('已按「' + requestedName + '」计算（坐标取当前定位）') : '已按你的当前位置计算'
         });
       },
       fail: function () {
@@ -63,7 +63,9 @@ function resolveLocation() {
           lat: config.defaultLat,
           lon: config.defaultLon,
           source: 'default',
-          note: '未获取到定位，按默认地点计算（可在系统设置中允许位置权限）'
+          note: requestedName
+            ? ('已按「' + requestedName + '」计算（未获取到定位，坐标用默认值）')
+            : '未获取到定位，按默认地点计算（可在系统设置中允许位置权限）'
         });
       }
     });
@@ -82,17 +84,19 @@ Page({
 
   onLoad: function (options) {
     const self = this;
-    const crop = decodeURIComponent(options.crop || '');
-    const sowDate = decodeURIComponent(options.sowDate || '');
+    // 微信已经把 query 解码一次，不能再 decodeURIComponent，否则含 % 的作物名会抛 URIError。
+    const crop = options.crop || '';
+    const sowDate = options.sowDate || '';
+    const requestedLocation = options.location || '';
     if (!crop || !sowDate) {
       this.setData({ loading: false, error: '缺少作物或播种日期' });
       return;
     }
     wx.setNavigationBarTitle({ title: crop + ' · 农事日历' });
 
-    resolveLocation().then(function (loc) {
+    resolveLocation(requestedLocation).then(function (loc) {
       self.setData({ locationNote: loc.note });
-      return api.timeline(crop, sowDate, loc.lat, loc.lon).then(function (data) {
+      return api.timeline(crop, sowDate, loc.lat, loc.lon, requestedLocation || undefined).then(function (data) {
         const nodes = (data.nodes || []).map(toView);
         const p = data.cropProperties || null;
         const propsText = p

@@ -13,8 +13,8 @@
   <link rel="manifest" href="/manifest.json" />
   <!-- W01 性能：首页 18 个样式文件打包成 home.css（tools/build-home-bundle.py 生成，改源文件后要重新生成）。
        包内顺序与逐个引入完全一致，主题深色兜底/装饰层仍排在最后；leaflet 仍由 location-picker 按需引入 -->
-  <link rel="stylesheet" href="../assets/css/home.css?v=20261212" />
-  <link rel="stylesheet" href="../assets/css/home-layout.css?v=20261212" />
+  <link rel="stylesheet" href="../assets/css/home.css?v=20261215" />
+  <link rel="stylesheet" href="../assets/css/home-layout.css?v=20261215" />
   <!-- leaflet 的 css/js 由 location-picker 在首次打开地图时按需注入，首屏不加载（省约 160KB） -->
   <style>
     /* 页头退出登录入口：与长辈模式按钮同一行，未登录时不占位 */
@@ -621,7 +621,7 @@
   <!-- W01 性能：首页 36 个脚本 + pwa.js + home-hero.js 打包成 home.js（tools/build-home-bundle.py 生成）。
        执行顺序与原来逐个引入完全一致；页内 2000+ 行的业务逻辑仍是内联脚本，紧跟在本包之后执行 -->
   <script src="../assets/js/aqua-catalog.js"></script>
-  <script src="../assets/js/home.js?v=20261212"></script>
+  <script src="../assets/js/home.js?v=20261215"></script>
   <script>
     /* 页头「退出登录」：复用会话 Cookie，退出后回到登录页 */
     (function () {
@@ -1015,9 +1015,11 @@
       var suggestTimer = null;
 
       // 病害诊断的作物下拉：以 /api/crops 为准，静态 8 项只作离线兜底。
+      var diseaseCropsLoaded = false;
       function loadDiseaseCrops() {
         var sel = document.getElementById('disease-crop');
-        if (!sel) return;
+        if (!sel || diseaseCropsLoaded) return;
+        diseaseCropsLoaded = true;
         fetch('/api/crops', { credentials: 'same-origin' })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (body) {
@@ -1037,7 +1039,11 @@
           })
           .catch(function () { /* 离线时保留静态兜底选项 */ });
       }
-      loadDiseaseCrops();
+      // 400 作物下拉 ~152KB，首屏不需要；第一次进入病害页或悬停时再拉。
+      var diseaseNav = document.querySelector('.sidebar-item[data-module="disease"]');
+      if (diseaseNav) diseaseNav.addEventListener('click', loadDiseaseCrops, { once: true });
+      var diseasePane = document.getElementById('disease-pane');
+      if (diseasePane) diseasePane.addEventListener('mouseenter', loadDiseaseCrops, { once: true });
 
       /** 水域模式下品种这一格填的是鱼虾名，下拉不能再给作物表 */
       function inAquaMode() { return !!window.__homeAquaMode; }

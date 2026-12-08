@@ -14,12 +14,14 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Set;
 import java.util.Map;
 
 /**
@@ -449,7 +451,14 @@ public class AdminHandler implements HttpHandler {
         if ("GET".equalsIgnoreCase(method)) {
             String dir = q.getOrDefault("path", "/");
             List<String> items = new ArrayList<>();
-            for (AdminFiles.Entry e : AdminFiles.list(dir)) {
+            List<AdminFiles.Entry> entries;
+            try {
+                entries = AdminFiles.list(dir);
+            } catch (IOException e) {
+                HttpSupport.write(ex, 400, HttpSupport.error(400, "目录不存在或不可读"));
+                return;
+            }
+            for (AdminFiles.Entry e : entries) {
                 items.add(Json.obj(
                         "name", Json.str(e.name()),
                         "path", Json.str(e.path()),
@@ -503,6 +512,16 @@ public class AdminHandler implements HttpHandler {
                 return;
             }
             if ("PUT".equalsIgnoreCase(method) || "POST".equalsIgnoreCase(method)) {
+                // 这些 JSON 都有内存缓存/写回线程，文件编辑器直写会被旧缓存覆盖，
+                // 或让后台统计永远停在旧快照。要改必须通过对应管理接口。
+                String rel = AdminFiles.rel(AdminFiles.resolve(target));
+                String name = Path.of(rel).getFileName() == null ? "" : Path.of(rel).getFileName().toString();
+                if (rel.startsWith("backend/var/") && Set.of(
+                        "users.json", "settings.json", "tickets.json", "completion.json",
+                        "records.json", "protocol-reviews.json").contains(name)) {
+                    HttpSupport.write(ex, 400, HttpSupport.error(400, "运行时数据文件请通过对应的管理接口修改"));
+                    return;
+                }
                 String content = HttpSupport.body(ex);
                 AdminFiles.write(target, content);
                 AdminAudit.log(meName(ex), "改文件", target, content.length() + " 字符");

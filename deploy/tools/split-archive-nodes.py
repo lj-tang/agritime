@@ -12,8 +12,9 @@ dayOffset 常固定在 270~420。时间线把它们当真实农事排到未来�
 """
 import json
 import sys
+from pathlib import Path
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else "/agritime"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[2])
 PROTO = f"{ROOT}/backend/crop-protocols.json"
 PROPS = f"{ROOT}/data/crop-base/properties.json"
 

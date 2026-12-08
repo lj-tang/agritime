@@ -13,8 +13,9 @@ import importlib.util
 import json
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else "/agritime"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[2])
 TZ = timezone(timedelta(hours=8))
 NOW = datetime.now(TZ).isoformat(timespec="seconds")
 

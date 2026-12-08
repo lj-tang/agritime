@@ -29,7 +29,8 @@
     total: 0,
     totalPages: 1,
     unread: 0,
-    anonymous: false
+    anonymous: false,
+    seq: 0
   };
 
   function init() {
@@ -82,9 +83,11 @@
 
     var url = API + '/tickets?status=' + encodeURIComponent(state.status)
       + '&page=' + state.page + '&pageSize=' + state.pageSize;
+    var req = ++state.seq;
 
     get(url)
       .then(function (body) {
+        if (req !== state.seq) return;
         var d = body.data;
         // 兼容旧接口：直接返回数组
         if (Array.isArray(d)) {
@@ -112,6 +115,7 @@
         renderList(items);
       })
       .catch(function (e) {
+        if (req !== state.seq) return;
         if (window.UiState) {
           window.UiState.error(listBox, {
             text: '工单加载失败：' + (e.message || '网络异常'),
@@ -166,7 +170,8 @@
     var mine = myIds();
     if (!mine.length) { renderEmpty(); return; }
     Promise.all(mine.map(function (id) {
-      return get(API + '/ticket?id=' + encodeURIComponent(id)).then(function (d) {
+      // 列详情只看元数据，不能在这里清未读；未读要等用户真正点开详情再清。
+      return get(API + '/ticket?id=' + encodeURIComponent(id) + '&markRead=0').then(function (d) {
         return d.data;
       }).catch(function () { return null; });
     })).then(function (rows) {

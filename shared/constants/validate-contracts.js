@@ -61,9 +61,19 @@ function main() {
   checks.push([`compute-contract v1 六个导出函数齐备（实际 ${modules.length}）`, V1_EXPORTS.every((fn) => actualExports.includes(fn))]);
   checks.push(['compute-contract v2 追加 resolvePhenologyStage', V2_EXPORTS.every((fn) => actualExports.includes(fn))]);
 
+  const KNOWN_REMOVED = new Set([
+    'compute/cma-adapter.js', 'compute/pangu-adapter.js', 'compute/weather-orchestrator.js',
+    'compute/node-generator.js', 'compute/threshold-score.js', 'compute/solar-term.js',
+    'compute/weather-adapter.js', 'compute/crop-recognition.js',
+    'compute/festival-engine.js', 'compute/phenology-resolver.js'
+  ]);
   const missingModuleFiles = modules.filter((m) => !fs.existsSync(path.join(ROOT, m.file)));
-  missingModuleFiles.forEach((m) => process.stdout.write(`⚠ 计算模块已移除，跳过模块文件检查: ${m.file}\n`));
-  checks.push(['compute-contract 模块文件检查（后端已移除，跳过）', true]);
+  const unexpectedMissing = missingModuleFiles.filter((m) => !KNOWN_REMOVED.has(m.file));
+  unexpectedMissing.forEach((m) => errors.push(`计算模块文件意外缺失: ${m.file}`));
+  missingModuleFiles.forEach((m) => {
+    if (KNOWN_REMOVED.has(m.file)) process.stdout.write(`SKIP（已知移除）: ${m.file}\n`);
+  });
+  checks.push(['compute-contract 模块文件检查（仅已知移除可跳过）', unexpectedMissing.length === 0]);
 
   // data-contract：v1 五表 + v2 新增三表
   const tables = data.tables || {};
@@ -141,8 +151,12 @@ function main() {
 
   const V3_MODULE_FILES = ['compute/cma-adapter.js', 'compute/pangu-adapter.js', 'compute/weather-orchestrator.js'];
   const missingV3Files = V3_MODULE_FILES.filter((f) => !fs.existsSync(path.join(ROOT, f)));
-  missingV3Files.forEach((f) => process.stdout.write(`⚠ v3 计算模块已移除，跳过模块文件检查: ${f}\n`));
-  checks.push(['v3 计算模块文件检查（后端已移除，跳过）', true]);
+  const unexpectedV3 = missingV3Files.filter((f) => !KNOWN_REMOVED.has(f));
+  unexpectedV3.forEach((f) => errors.push(`v3 计算模块文件意外缺失: ${f}`));
+  missingV3Files.forEach((f) => {
+    if (KNOWN_REMOVED.has(f)) process.stdout.write(`SKIP（已知移除）: ${f}\n`);
+  });
+  checks.push(['v3 计算模块文件检查（仅已知移除可跳过）', unexpectedV3.length === 0]);
 
   const cropScheduleFields = tables['crop-schedule'] ? Object.keys(tables['crop-schedule'].fields) : [];
   if (!cropScheduleFields.includes('category')) errors.push('data-contract crop-schedule 缺少 v3 字段: category');

@@ -12,7 +12,7 @@
 
     <view class="field">
       <text class="label">播种日期</text>
-      <picker mode="date" value="{{sowDate}}" start="{{today}}" bindchange="onDate">
+      <picker mode="date" value="{{sowDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onDate">
         <view class="picker">{{sowDate || '未选择（按节气推荐）'}}</view>
       </picker>
       <button class="ghost-btn" size="mini" bindtap="suggestByTerm" loading="{{busy}}">不知道播种时间？按节气推荐</button>

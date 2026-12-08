@@ -9,8 +9,9 @@ match 只放标准名，避免「黄豆芽→大豆」「葡萄柚→柑橘」�
 import json
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else "/agritime"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[2])
 PROPS = f"{ROOT}/data/crop-base/properties.json"
 SUIT = f"{ROOT}/data/crop-base/suitability-profiles.json"
 TZ = timezone(timedelta(hours=8))

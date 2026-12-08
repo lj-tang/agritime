@@ -76,7 +76,8 @@ tar -czf "$TARBALL" -C / \
   agritime/backend/application.properties \
   agritime/deploy/nginx/agritime.conf \
   etc/agritime.env \
-  etc/nginx/sites-enabled/agritime
+  etc/nginx/sites-enabled/agritime \
+  etc/nginx/sites-available
 chmod 600 "$TARBALL"
 
 # 2) MySQL 全量备份：账号密码从敏感环境文件读取，不回显、

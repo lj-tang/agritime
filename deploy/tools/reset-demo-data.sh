@@ -106,6 +106,18 @@ fi
 
 echo "[reset] 停止服务"
 systemctl stop "$SERVICE"
+# DB 失败也不能把服务留在停机状态；脚本任何位置退出都尝试恢复。
+SERVICE_STOPPED=1
+trap 'if [ "${SERVICE_STOPPED:-0}" = "1" ]; then systemctl start "$SERVICE" 2>/dev/null || true; fi' EXIT
+
+# 先删数据库行（幂等），再改 users.json。否则 DB 失败后二次运行会以为已干净。
+if [ -n "$DB_USER" ] && [ -n "$DB_PASS" ]; then
+  IDS_SQL="$(printf "'%s'," $REMOVE_IDS | sed 's/,$//')"
+  for t in userdata reminders plot_history sensors; do
+    mysql --protocol=socket -u root -e "DELETE FROM agritime.$t WHERE k IN ($IDS_SQL)"
+    echo "  $t: 已删除 $REMOVE_IDS 对应的行"
+  done
+fi
 
 python3 - "$USERS_FILE" "$KEEP_IDS" <<'PY'
 import json, os, sys
@@ -135,16 +147,9 @@ done
 rm -f "$VAR_DIR/support/tickets.json"
 echo "[reset] 已清理用户数据文件与工单"
 
-if [ -n "$DB_USER" ] && [ -n "$DB_PASS" ]; then
-  IDS_SQL="$(printf "'%s'," $REMOVE_IDS | sed 's/,$//')"
-  for t in userdata reminders plot_history sensors; do
-    mysql --protocol=socket -u root -e "DELETE FROM agritime.$t WHERE k IN ($IDS_SQL)"
-    echo "  $t: 已删除 $REMOVE_IDS 对应的行"
-  done
-fi
-
 echo "[reset] 启动服务"
 systemctl start "$SERVICE"
+SERVICE_STOPPED=0
 for _ in $(seq 1 30); do
   if curl -sf -o /dev/null http://127.0.0.1:8080/health; then
     echo "[reset] 服务已恢复（/health 200）"

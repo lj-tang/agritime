@@ -21,7 +21,8 @@
     total: 0,
     totalPages: 1,
     unread: 0,
-    currentId: null
+    currentId: null,
+    seq: 0
   };
   var everLoaded = false;
 
@@ -125,9 +126,11 @@
 
     // 首次进入或切换状态才显示加载态；翻页/刷新时保留旧行，避免整表闪烁
     if (fresh) showState('loading');
+    var req = ++state.seq;
 
     get(url)
       .then(function (body) {
+        if (req !== state.seq) return;
         everLoaded = true;
         var d = body.data || {};
         state.total = Number(d.total) || 0;
@@ -140,6 +143,7 @@
         renderPager();
       })
       .catch(function (e) {
+        if (req !== state.seq) return;
         everLoaded = true;
         showError(e.message || '加载失败');
       });
@@ -366,7 +370,8 @@
 
   function sendReply() {
     var content = replyInput ? replyInput.value.trim() : '';
-    if (!content || !state.currentId) return;
+    if (!content || !state.currentId || state.replying) return;
+    state.replying = true;
     if (replyBtn) replyBtn.disabled = true;
     post(API + '/reply', { ticketId: state.currentId, content: content })
       .then(function (body) {
@@ -374,7 +379,10 @@
         load(state.page, state.status);
       })
       .catch(function (e) { toast('回复失败：' + e.message, 'error'); })
-      .then(function () { if (replyBtn) replyBtn.disabled = false; });
+      .then(function () {
+        state.replying = false;
+        if (replyBtn) replyBtn.disabled = false;
+      });
   }
 
   function showDetail() {
