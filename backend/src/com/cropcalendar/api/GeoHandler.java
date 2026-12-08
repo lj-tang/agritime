@@ -250,8 +250,8 @@ public class GeoHandler implements HttpHandler {
         double[] center = GeoResolver.ringCentroid(ring);
         java.util.List<double[]> samples = samplePoints(ring, center);
 
-        // 并行采样：5 个点各要打一次 Photon，串行会拖到 10s+，并行后 2~3s
-        java.util.List<GeoResolver.Classification> classes = samples.parallelStream()
+        // Photon 免费接口限流约 1 req/s；并发采样会拿到 429/unknown，反而更慢更不准。
+        java.util.List<GeoResolver.Classification> classes = samples.stream()
                 .map(pt -> GeoResolver.classify(pt[0], pt[1]))
                 .collect(java.util.stream.Collectors.toList());
 
@@ -275,15 +275,22 @@ public class GeoHandler implements HttpHandler {
         }
 
         String status;
-        // 水域绝不能算可耕地：全是水体时按不适宜处理；有城市建成区也不适宜。
-        if (urban > 0 || (water > 0 && farm == 0 && green == 0)) status = "unsuitable";
-        else if (green > 0) status = "caution";
-        else if (farm > 0) status = "suitable";
-        else if (water > 0) status = "caution";
-        else status = "unknown";
+        int total = Math.max(1, samples.size());
+        // 单个城市样本不能一票否决；但多数为建成区或全部为水域必须拦住。
+        if ((water > 0 && farm == 0 && green == 0) || (urban > farm && urban > green && urban * 2 >= total)) {
+            status = "unsuitable";
+        } else if (green > 0 && green >= farm) {
+            status = "caution";
+        } else if (farm > 0) {
+            status = "suitable";
+        } else if (green > 0 || water > 0) {
+            status = "caution";
+        } else {
+            status = "unknown";
+        }
 
         String reason = switch (status) {
-            case "unsuitable" -> "该区域包含城市建成区或全部为水域，明显不适合农业种植，请重新框选地块。";
+            case "unsuitable" -> "该区域大部分为城市建成区或全部为水域，明显不适合农业种植，请重新框选地块。";
             case "caution" -> "该区域为城市绿地（公园/花园等），可尝试种植，但请确认您拥有合法的使用与管理权限。";
             case "suitable" -> "该区域土地类型适宜农业种植。";
             default -> "未能识别该区域土地类型，请自行判断是否符合种植与用地规定。";

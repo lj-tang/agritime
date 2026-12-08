@@ -1403,8 +1403,8 @@ test('第四轮修复：400 适宜性档案、单一鱼种表与运维脚本健�
   const bundle = readSrc('frontend/assets/js/home.js');
   assert.ok(bundle.includes('==== shared/utils/timeline-logic.js ===='), 'bundle 应实际包含 timeline-logic');
   assert.ok(bundle.includes('analyzeSeq'), 'bundle 应包含地块分析竞态保护');
-  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v15'"), '缓存版本应随 bundle 更新');
-  assert.ok(readSrc('frontend/pages/index.html').includes('20261215'), '静态资源 cache-busting 应更新');
+  assert.ok(readSrc('frontend/pages/sw.js').includes("VERSION = 'v16'"), '缓存版本应随 bundle 更新');
+  assert.ok(readSrc('frontend/pages/index.html').includes('20261216'), '静态资源 cache-busting 应更新');
   assert.ok(bundle.includes('==== assets/js/api.js ===='), '首页必须打包 api.js，否则 POST 会被发成 [object Object]');
   assert.ok(serviceJs.includes("JSON.stringify(init.body)"),
     '即使没有 window.Api，fetch 兜底也要序列化 JSON 请求体');
@@ -1590,6 +1590,39 @@ test('第十八轮：上线安全与回归修复点', () => {
   assert.ok(readSrc('deploy/tools/test-all.ps1').includes('8/9 登录态接口冒烟'), 'Windows 测试入口要与 shell 版对齐');
   assert.ok(readSrc('README.md').includes('29 条数据集来源'), 'README 数据数量要与实际一致');
   assert.ok(readSrc('frontend/pages/index.html').includes('diseaseNav.addEventListener'), '400 作物下拉要懒加载');
+});
+
+test('第十九轮：遗留观察项复审修复点', () => {
+  const readSrc = (rel) => read(path.resolve(__dirname, '..', '..', rel));
+  assert.ok(readSrc('backend/src/com/cropcalendar/api/RecognitionHandler.java').includes('Future<String> future'),
+    '桥接读取必须可超时，不能先 readAll 卡死');
+  const geo = readSrc('backend/src/com/cropcalendar/api/GeoHandler.java');
+  assert.ok(geo.includes('samples.stream()') && !geo.includes('samples.parallelStream()'),
+    'Photon 限流下要串行采样');
+  assert.ok(geo.includes('urban > farm && urban > green'), '单个城市样本不能再一票否决');
+  const sensor = readSrc('backend/src/com/cropcalendar/service/sensor/SensorStore.java');
+  const mutate = sensor.slice(sensor.indexOf('public static void mutatePlot'), sensor.indexOf('public static void mutatePlot') + 700);
+  assert.ok(mutate.includes('synchronized (LOCK)') && mutate.includes('fn.accept(state);')
+    && mutate.indexOf('synchronized (LOCK)') < mutate.indexOf('fn.accept(state);')
+    && mutate.indexOf('synchronized (LOCK)', mutate.indexOf('fn.accept(state);')) === -1,
+  '传感器读-改-写要同一把锁');
+  assert.ok(readSrc('frontend/assets/js/admin-console.js').includes('function isGate(d)'),
+    '管理端子页要识别 401/403 gate');
+  assert.ok(readSrc('frontend/assets/js/a11y.js').includes('var visible = elder ?'),
+    '无障碍按钮 accessible name 要含可见文字');
+  assert.ok(readSrc('frontend/assets/js/ui-state.js').includes("setAttribute('role', 'status')"),
+    '加载骨架要有独立 live region');
+  assert.ok(readSrc('frontend/pages/timeline.html').includes('明天及之后没有待办农活'),
+    '没有未来节点时不能把最后一次采收当明天的活');
+  ['admin.html', 'admin-tickets.html', 'history.html', '404.html'].forEach(function (f) {
+    assert.ok(readSrc('frontend/pages/' + f).includes('skip-link'), f + ' 应有跳转主内容链接');
+  });
+  assert.ok(readSrc('frontend/components/floating-ball/floating-ball.js').includes('onChatKey'),
+    '问答面板要有焦点陷阱');
+  assert.ok(readSrc('frontend/assets/js/evidence-drawer.js').includes('closeDrawer'),
+    '证据抽屉要恢复焦点');
+  assert.ok(readSrc('docs/服务器登录须知.md').includes('StrictHostKeyChecking=accept-new'),
+    'SSH 手册不能再关闭主机校验');
 });
 
 test('数据一致性：时间线节点不越界，档案节点单独存放', () => {

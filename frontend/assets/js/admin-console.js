@@ -168,6 +168,12 @@
       .catch(function (e) { showGate('后台数据加载失败：' + e.message); });
   }
 
+  function isGate(d) {
+    if (!d || !d.gate) return false;
+    showGate(d.gate);
+    return true;
+  }
+
   function showGate(msg) {
     gateTextEl.textContent = msg;
     gateEl.hidden = false;
@@ -212,6 +218,7 @@
   function loadUsers() {
     get(API + '/users')
       .then(function (d) {
+        if (isGate(d)) return;
         var items = (d.data && d.data.items) || [];
         usersCount.textContent = '共 ' + items.length + ' 个';
         usersBody.innerHTML = '';
@@ -324,6 +331,7 @@
   function loadAudit() {
     get(API + '/audit?limit=200')
       .then(function (d) {
+        if (isGate(d)) return;
         var items = (d.data && d.data.items) || [];
         auditEl.innerHTML = '';
         if (!items.length) {
@@ -453,6 +461,7 @@
   function loadFiles() {
     get(API + '/files?path=' + encodeURIComponent(currentPath))
       .then(function (d) {
+        if (isGate(d)) return;
         var data = d.data || {};
         currentPath = data.path || '/';
         fsRootEl.textContent = '根目录 ' + (data.root || '');
@@ -572,6 +581,7 @@
   function loadSettings() {
     get(API + '/settings')
       .then(function (d) {
+        if (isGate(d)) return;
         swSearch.checked = !!(d.data && d.data.searchEnabled);
         swLlm.checked = !!(d.data && d.data.llmEnabled);
       })

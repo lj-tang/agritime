@@ -75,7 +75,13 @@
     var title = el('strong', 'ev-title', titleText);
     var close = el('button', 'ev-close', '关闭');
     close.type = 'button';
-    close.addEventListener('click', function () { mask.remove(); });
+    var lastFocus = document.activeElement;
+    var closeDrawer = function () {
+      document.removeEventListener('keydown', onKey);
+      mask.remove();
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    };
+    close.addEventListener('click', closeDrawer);
     head.appendChild(title);
     head.appendChild(close);
     drawer.appendChild(head);
@@ -83,13 +89,21 @@
     var body = el('div', 'ev-body');
     drawer.appendChild(body);
     mask.appendChild(drawer);
-    mask.addEventListener('click', function (e) { if (e.target === mask) mask.remove(); });
+    mask.addEventListener('click', function (e) { if (e.target === mask) closeDrawer(); });
     document.body.appendChild(mask);
 
     var onKey = function (e) {
-      if (e.key === 'Escape') { mask.remove(); document.removeEventListener('keydown', onKey); }
+      if (e.key === 'Escape') { closeDrawer(); return; }
+      if (e.key !== 'Tab') return;
+      var focusables = drawer.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
     document.addEventListener('keydown', onKey);
+    close.focus();
     return { mask: mask, body: body };
   }
 

@@ -2086,8 +2086,12 @@
         var node = clearBox(box);
         if (!node) return null;
         var skel = buildSkeleton('text', 3);
-        skel.setAttribute('aria-label', COPY.loading);
+        var status = el('div', 'ui-loading-status');
+        status.setAttribute('role', 'status');
+        status.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+        status.textContent = COPY.loading;
         node.appendChild(skel);
+        node.appendChild(status);
         return skel;
       }
       return mountLegacy(box, 'loading', { text: text, icon: '⏳' });
@@ -8125,7 +8129,7 @@
     panel.setAttribute('aria-label', '农事问答');
     panel.innerHTML = '<div class="chat-header"><span>农事问答</span><button type="button" class="chat-close" id="chat-close" aria-label="关闭问答">×</button></div><div class="chat-messages" id="chat-messages"></div><div class="chat-input-area"><input type="text" id="chat-input" placeholder="询问功能或农事问题…" /><button type="button" id="chat-send">发送</button></div>';
     document.body.appendChild(panel);
-    document.getElementById('chat-close').addEventListener('click', function () { panel.classList.remove('chat-panel--open'); });
+    document.getElementById('chat-close').addEventListener('click', closeChat);
     document.getElementById('chat-send').addEventListener('click', sendMessage);
     document.getElementById('chat-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') sendMessage(); });
     window.addEventListener('resize', function () { applyPosition(dock, readPosition()); positionPanel(); });
@@ -8134,12 +8138,31 @@
     setCollapsed(readCollapsed());
   }
 
+  var lastChatFocus = null;
+  function onChatKey(e) {
+    var panel = document.getElementById('chat-panel');
+    if (!panel || !panel.classList.contains('chat-panel--open')) return;
+    if (e.key === 'Escape') { closeChat(); return; }
+    if (e.key !== 'Tab') return;
+    var focusables = panel.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  function closeChat() {
+    var panel = document.getElementById('chat-panel');
+    if (panel) panel.classList.remove('chat-panel--open');
+    document.removeEventListener('keydown', onChatKey);
+    if (lastChatFocus && typeof lastChatFocus.focus === 'function') lastChatFocus.focus();
+    lastChatFocus = null;
+  }
+
   function setEnabled(enabled) {
     document.body.classList.toggle('assistant-disabled', !enabled);
-    if (!enabled) {
-      var panel = document.getElementById('chat-panel');
-      if (panel) panel.classList.remove('chat-panel--open');
-    }
+    if (!enabled) closeChat();
   }
 
   function setCollapsed(collapsed) {
@@ -8147,21 +8170,23 @@
     var tab = document.querySelector('.chat-tab');
     if (dock) dock.classList.toggle('is-hidden', collapsed);
     if (tab) tab.classList.toggle('is-shown', collapsed);
-    if (collapsed) {
-      var panel = document.getElementById('chat-panel');
-      if (panel) panel.classList.remove('chat-panel--open');
-    }
+    if (collapsed) closeChat();
     saveCollapsed(collapsed);
   }
 
   function toggleChat() {
     var panel = document.getElementById('chat-panel');
     if (!panel) return;
+    var opening = !panel.classList.contains('chat-panel--open');
     panel.classList.toggle('chat-panel--open');
     positionPanel();
-    if (panel.classList.contains('chat-panel--open')) {
+    if (opening) {
+      lastChatFocus = document.activeElement;
+      document.addEventListener('keydown', onChatKey);
       var input = document.getElementById('chat-input');
       if (input) input.focus();
+    } else {
+      closeChat();
     }
   }
 
@@ -11758,11 +11783,14 @@
 
     function paint() {
       var elder = window.FontScale.get() === 'large';
+      var visible = elder ? '标准字' : '大字';
       btn.setAttribute('aria-pressed', elder ? 'true' : 'false');
-      btn.setAttribute('aria-label', elder ? '长辈模式已打开，点一下恢复标准字号' : '长辈模式：把全站字放大');
+      btn.setAttribute('aria-label', visible + (elder
+        ? '，长辈模式已打开，点击恢复标准字号'
+        : '，点击放大全站文字'));
       btn.title = btn.getAttribute('aria-label');
       var label = btn.querySelector('[data-font-label]');
-      if (label) label.textContent = elder ? '标准字' : '大字';
+      if (label) label.textContent = visible;
     }
     btn.addEventListener('click', function () {
       var mode = window.FontScale.toggle();

@@ -12,6 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/common-logo.svg" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/common.css" />
+  <link rel="stylesheet" href="../assets/css/a11y.css" />
   <link rel="stylesheet" href="../assets/css/state.css" />
   <link rel="stylesheet" href="../assets/css/admin-console.css" />
   <link rel="stylesheet" href="../assets/css/service.css" />
@@ -20,6 +21,7 @@
   <link rel="stylesheet" href="../assets/css/theme-decor.css" />
 </head>
 <body class="admin-body">
+<a class="skip-link" href="#admin-main">跳到主要内容</a>
 
   <header class="admin-header">
     <div class="admin-brand">
@@ -32,7 +34,7 @@
     <button type="button" class="admin-back" id="admin-logout-small" style="margin-left:auto;">退出登录</button>
   </header>
 
-  <main class="admin-main">
+  <main class="admin-main" id="admin-main">
 
     <section class="admin-gate" id="ticket-gate" hidden>
       <h1>需要管理员权限</h1>

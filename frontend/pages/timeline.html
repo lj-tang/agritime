@@ -420,7 +420,9 @@
             pick = future.length ? [future[0]] : [];
           }
           if (!pick.length) {
-            pick = nodes.slice(-1);
+            out.hidden = false;
+            out.textContent = '明天及之后没有待办农活，不用派活。';
+            return;
           }
           var limited = [];
           for (var pi = 0; pi < pick.length && limited.length < 3; pi++) limited.push(pick[pi]);

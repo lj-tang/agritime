@@ -19,6 +19,9 @@ import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -131,10 +134,27 @@ public class RecognitionHandler implements HttpHandler {
             pb.redirectError(new File(tmp.toString() + ".err"));
             Process proc = pb.start();
 
-            String stdout = readAll(proc.getInputStream());
-            if (!proc.waitFor(AppConfig.multimodalTimeoutMs(), TimeUnit.MILLISECONDS)) {
+            // 不能先 readAll()：桥接脚本若静默挂起，stdout 不 EOF，waitFor 的超时永远轮不到。
+            // 放到独立线程读，主线程按配置超时等待进程和读取结果。
+            ExecutorService reader = Executors.newSingleThreadExecutor();
+            Future<String> future = reader.submit(() -> readAll(proc.getInputStream()));
+            String stdout;
+            try {
+                if (!proc.waitFor(AppConfig.multimodalTimeoutMs(), TimeUnit.MILLISECONDS)) {
+                    proc.destroyForcibly();
+                    future.cancel(true);
+                    return new BridgeResult(List.of(), true, "多模态桥接超时，已降级", "image");
+                }
+                stdout = future.get(1, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
                 proc.destroyForcibly();
-                return new BridgeResult(List.of(), true, "多模态桥接超时，已降级", "image");
+                return new BridgeResult(List.of(), true, "多模态桥接被中断，已降级", "image");
+            } catch (Exception e) {
+                proc.destroyForcibly();
+                return new BridgeResult(List.of(), true, "多模态桥接读取失败，已降级", "image");
+            } finally {
+                reader.shutdownNow();
             }
             if (proc.exitValue() != 0) {
                 return new BridgeResult(List.of(), true, "多模态桥接退出码 " + proc.exitValue(), "image");

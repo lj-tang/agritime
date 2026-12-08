@@ -125,7 +125,7 @@
     panel.setAttribute('aria-label', '农事问答');
     panel.innerHTML = '<div class="chat-header"><span>农事问答</span><button type="button" class="chat-close" id="chat-close" aria-label="关闭问答">×</button></div><div class="chat-messages" id="chat-messages"></div><div class="chat-input-area"><input type="text" id="chat-input" placeholder="询问功能或农事问题…" /><button type="button" id="chat-send">发送</button></div>';
     document.body.appendChild(panel);
-    document.getElementById('chat-close').addEventListener('click', function () { panel.classList.remove('chat-panel--open'); });
+    document.getElementById('chat-close').addEventListener('click', closeChat);
     document.getElementById('chat-send').addEventListener('click', sendMessage);
     document.getElementById('chat-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') sendMessage(); });
     window.addEventListener('resize', function () { applyPosition(dock, readPosition()); positionPanel(); });
@@ -134,12 +134,31 @@
     setCollapsed(readCollapsed());
   }
 
+  var lastChatFocus = null;
+  function onChatKey(e) {
+    var panel = document.getElementById('chat-panel');
+    if (!panel || !panel.classList.contains('chat-panel--open')) return;
+    if (e.key === 'Escape') { closeChat(); return; }
+    if (e.key !== 'Tab') return;
+    var focusables = panel.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  function closeChat() {
+    var panel = document.getElementById('chat-panel');
+    if (panel) panel.classList.remove('chat-panel--open');
+    document.removeEventListener('keydown', onChatKey);
+    if (lastChatFocus && typeof lastChatFocus.focus === 'function') lastChatFocus.focus();
+    lastChatFocus = null;
+  }
+
   function setEnabled(enabled) {
     document.body.classList.toggle('assistant-disabled', !enabled);
-    if (!enabled) {
-      var panel = document.getElementById('chat-panel');
-      if (panel) panel.classList.remove('chat-panel--open');
-    }
+    if (!enabled) closeChat();
   }
 
   function setCollapsed(collapsed) {
@@ -147,21 +166,23 @@
     var tab = document.querySelector('.chat-tab');
     if (dock) dock.classList.toggle('is-hidden', collapsed);
     if (tab) tab.classList.toggle('is-shown', collapsed);
-    if (collapsed) {
-      var panel = document.getElementById('chat-panel');
-      if (panel) panel.classList.remove('chat-panel--open');
-    }
+    if (collapsed) closeChat();
     saveCollapsed(collapsed);
   }
 
   function toggleChat() {
     var panel = document.getElementById('chat-panel');
     if (!panel) return;
+    var opening = !panel.classList.contains('chat-panel--open');
     panel.classList.toggle('chat-panel--open');
     positionPanel();
-    if (panel.classList.contains('chat-panel--open')) {
+    if (opening) {
+      lastChatFocus = document.activeElement;
+      document.addEventListener('keydown', onChatKey);
       var input = document.getElementById('chat-input');
       if (input) input.focus();
+    } else {
+      closeChat();
     }
   }
 

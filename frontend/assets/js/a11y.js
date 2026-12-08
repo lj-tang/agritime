@@ -167,11 +167,15 @@
 
     function paint() {
       var elder = window.FontScale.get() === 'large';
+      var visible = elder ? '标准字' : '大字';
       btn.setAttribute('aria-pressed', elder ? 'true' : 'false');
-      btn.setAttribute('aria-label', elder ? '长辈模式已打开，点一下恢复标准字号' : '长辈模式：把全站字放大');
+      // 语音用户说可见文字要能命中 accessible name（WCAG 2.5.3）。
+      btn.setAttribute('aria-label', visible + (elder
+        ? '，长辈模式已打开，点击恢复标准字号'
+        : '，点击放大全站文字'));
       btn.title = btn.getAttribute('aria-label');
       var label = btn.querySelector('[data-font-label]');
-      if (label) label.textContent = elder ? '标准字' : '大字';
+      if (label) label.textContent = visible;
     }
     btn.addEventListener('click', function () {
       var mode = window.FontScale.toggle();

@@ -2,7 +2,7 @@
  * 目标：弱网/离线下页面壳与静态资源可用，接口数据一律不缓存（避免看到隔夜天气与旧时间线）。
  * 版本号只在需要强制刷新缓存时递增。
  */
-var VERSION = 'v15';  // 删页面下方历史盒子后递增  // W09：样式/脚本改动后递增，客户端才会换新缓存
+var VERSION = 'v16';  // 删页面下方历史盒子后递增  // W09：样式/脚本改动后递增，客户端才会换新缓存
 var SHELL_CACHE = 'agritime-shell-' + VERSION;
 var ASSET_CACHE = 'agritime-asset-' + VERSION;
 
@@ -42,9 +42,9 @@ var SHELL = [
   '/assets/js/a11y.js',
   '/assets/js/file-guard.js',
   // 首页是独立 bundle：不预缓存这 3 个文件，离线打开 index.html 会是无样式空壳。
-  '/assets/css/home.css?v=20261215',
-  '/assets/css/home-layout.css?v=20261215',
-  '/assets/js/home.js?v=20261215',
+  '/assets/css/home.css?v=20261216',
+  '/assets/css/home-layout.css?v=20261216',
+  '/assets/js/home.js?v=20261216',
   '/assets/js/aqua-catalog.js',
   '/assets/js/pwa.js',
   '/assets/img/common-logo.svg',

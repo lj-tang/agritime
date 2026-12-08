@@ -459,8 +459,13 @@
         var node = clearBox(box);
         if (!node) return null;
         var skel = buildSkeleton('text', 3);
-        skel.setAttribute('aria-label', COPY.loading);
+        // 骨架本身 aria-hidden，label 不会被读屏念出来；补一个独立 live region。
+        var status = el('div', 'ui-loading-status');
+        status.setAttribute('role', 'status');
+        status.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+        status.textContent = COPY.loading;
         node.appendChild(skel);
+        node.appendChild(status);
         return skel;
       }
       return mountLegacy(box, 'loading', { text: text, icon: '⏳' });
