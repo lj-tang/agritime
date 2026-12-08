@@ -1638,6 +1638,8 @@ test('农事助手口吻：先给办法再补边界', () => {
     '问答要有独立短超时');
   assert.ok(readSrc('backend/src/com/cropcalendar/compute/LlmService.java').includes('AppConfig.llmChatTimeoutMs()'),
     '问答调用必须使用短超时');
+  assert.ok(readSrc('backend/src/com/cropcalendar/compute/LlmService.java').includes('chatLlmAvailable'),
+    '大模型连续超时后应熔断，不能直接走规则答案');
   const ball = readSrc('frontend/components/floating-ball/floating-ball.js');
   assert.ok(ball.includes('AbortController') && ball.includes('10000'), '前端问答要有 10s 兜底超时');
   assert.ok(!ball.includes('问答服务暂不可用'), '超时不能再甩一句笼统的暂不可用');

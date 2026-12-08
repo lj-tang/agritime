@@ -197,7 +197,8 @@ def main():
     lake = [{"lat": 30.58, "lng": 114.28}, {"lat": 30.58, "lng": 114.32},
             {"lat": 30.62, "lng": 114.32}, {"lat": 30.62, "lng": 114.28}]
     code, body = call(client(), "POST", "/api/geo/suitability", {"polygon": lake})
-    must(code == 200 and (body.get("data") or {}).get("status") in ("unsuitable", "caution"),
+    # 无地图 key 时样本会落到 unknown；只要不是 suitable 就没把水域误判成可耕地。
+    must(code == 200 and (body.get("data") or {}).get("status") != "suitable",
          "全水域不应判为宜农地：" + str(body)[:200])
     check += 1
 

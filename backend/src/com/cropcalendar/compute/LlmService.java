@@ -24,6 +24,30 @@ import java.util.Map;
  */
 public final class LlmService {
 
+    /** 问答熔断：连续超时就暂时不再打大模型，直接回规则答案，避免每个用户都等 5 秒。 */
+    private static final int CHAT_FAIL_THRESHOLD = 2;
+    private static final long CHAT_COOLDOWN_MS = 10 * 60 * 1000L;
+    private static int chatFailures = 0;
+    private static long chatSkipUntil = 0L;
+
+    private static synchronized boolean chatLlmAvailable() {
+        return System.currentTimeMillis() >= chatSkipUntil;
+    }
+
+    private static synchronized void chatLlmFailed() {
+        chatFailures++;
+        if (chatFailures >= CHAT_FAIL_THRESHOLD) {
+            chatSkipUntil = System.currentTimeMillis() + CHAT_COOLDOWN_MS;
+            chatFailures = 0;
+            System.err.println("[llm] 问答连续超时，熔断 10 分钟，期间直接走规则答案");
+        }
+    }
+
+    private static synchronized void chatLlmOk() {
+        chatFailures = 0;
+        chatSkipUntil = 0L;
+    }
+
     private static final String PROMPT_TEMPLATE = """
             你是农事专家。为"%s"生成农事规程，只返回纯JSON数组，不要任何解释、markdown 或代码块：
             [{"opType":"sowing","dayOffset":0,"title":"播种"}]
@@ -148,6 +172,7 @@ public final class LlmService {
         if (url.isEmpty() || key.isEmpty()) return null;
         if (!com.cropcalendar.service.SettingsStore.llmEnabled()) return null;
         if (question == null || question.isBlank()) return null;
+        if (!chatLlmAvailable()) return null;
 
         try {
             String body = buildChatRequestBody(question);
@@ -167,6 +192,7 @@ public final class LlmService {
             int code = conn.getResponseCode();
             if (code != 200) {
                 System.err.println("[llm] 问答 HTTP " + code);
+                chatLlmFailed();
                 return null;
             }
 
@@ -178,9 +204,12 @@ public final class LlmService {
                 System.err.println("[llm] 问答响应过大，已丢弃");
                 return null;
             }
-            return extractAnswerText(new String(resp, StandardCharsets.UTF_8));
+            String answer = extractAnswerText(new String(resp, StandardCharsets.UTF_8));
+            if (answer != null) chatLlmOk();
+            return answer;
         } catch (Exception e) {
             System.err.println("[llm] 问答失败：" + e.getMessage());
+            chatLlmFailed();
             return null;
         }
     }
