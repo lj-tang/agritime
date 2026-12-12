@@ -49,7 +49,7 @@
         anno: { type: 'raster', tiles: anno, tileSize: 256, maxzoom: 18 },
         dem: {
           type: 'raster-dem',
-          tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+          tiles: ['https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png'],
           encoding: 'terrarium',
           tileSize: 256,
           maxzoom: 14,

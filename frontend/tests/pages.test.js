@@ -4093,3 +4093,22 @@ test('本轮改造：助手可拖动、可开关，后端规则问答已注册',
   assert.ok(server.includes('"/api/chat"'));
   assert.ok(handler.includes('mode') && handler.includes('rules'));
 });
+
+test('地图加载：CSP 必须放行高德瓦片与可达的 DEM 域名', () => {
+  const conf = read(path.resolve(__dirname, '..', '..', 'deploy', 'nginx', 'agritime.conf'));
+  // 地图容器与 Leaflet 库都从 self 加载，但底图瓦片来自高德；CSP 的 img-src 若不含该域名，
+  // 页面看起来"地图加载不出来"（容器空白、无报错弹窗），是这类问题最难排查的形态。
+  assert.ok(/img-src[^;]*is\.autonavi\.com/.test(conf), 'CSP img-src 必须放行高德瓦片 *.is.autonavi.com');
+  assert.ok(/connect-src[^;]*open-meteo\.com/.test(conf), 'CSP connect-src 必须放行天气兜底 API');
+  assert.ok(/connect-src[^;]*ipinfo\.io/.test(conf), 'CSP connect-src 必须放行 IP 定位兜底');
+  // DEM 必须用虚拟主机式 URL：s3.amazonaws.com/<bucket>/... 在国内会被 connection reset，
+  // 等价的 <bucket>.s3.amazonaws.com/... 实测可达。
+  const plot3d = read(path.resolve(__dirname, '..', 'components', 'plot-3d', 'plot-3d.js'));
+  const bundle = read(path.resolve(__dirname, '..', 'assets', 'js', 'home.js'));
+  for (const src of [plot3d, bundle]) {
+    assert.ok(src.includes('elevation-tiles-prod.s3.amazonaws.com'), 'DEM 应使用可达的虚拟主机式 URL');
+    assert.ok(!src.includes('s3.amazonaws.com/elevation-tiles-prod'), 'DEM 不应使用被 reset 的路径式 URL');
+  }
+  assert.ok(/img-src[^;]*elevation-tiles-prod\.s3\.amazonaws\.com/.test(conf),
+    'CSP img-src 必须放行 DEM 域名');
+});
