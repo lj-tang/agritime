@@ -55,6 +55,10 @@
     return fetchIpApi('/api/geo/ip', 4000).then(function (r) {
       if (r) return r;
       return fetchIpApi('https://ipinfo.io/json', 5000);
+    }).then(function (r) {
+      // 必须打上来源：IP 只能定位到城市出口，绝不能被地图/推荐当成"设备当前位置"缓存下来
+      if (r) r.source = 'ip';
+      return r;
     });
   }
 
@@ -91,7 +95,9 @@
       if (window.Prefs && window.Prefs.get('location') === false) { getLocationByIP().then(resolve); return; }
       if (!navigator.geolocation) { getLocationByIP().then(resolve); return; }
       navigator.geolocation.getCurrentPosition(
-        function (pos) { resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }); },
+        function (pos) {
+          resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude, source: 'gps' });
+        },
         function () { getLocationByIP().then(resolve); },
         { timeout: 5000, maximumAge: 600000 }
       );
@@ -385,8 +391,12 @@
         // 卡片上显示的是什么地方，就把同一个地名交给首页预填，避免顶部写"南京"、表单写"济宁"
         if (loc) {
           var placeName = zhName || rawName || null;
-          window.__lastLocation = { lat: lat, lon: lon, name: placeName };
-          if (placeName) notifyLocated({ lat: lat, lon: lon, name: placeName });
+          // 只有设备定位才写入缓存；IP 粗定位（城市出口）只给天气卡用，
+          // 不能让地图/推荐一直"定位"到机房所在城市。
+          if (loc.source === 'gps') {
+            window.__lastLocation = { lat: lat, lon: lon, name: placeName, source: 'gps', ts: Date.now() };
+          }
+          if (placeName) notifyLocated({ lat: lat, lon: lon, name: placeName, source: loc.source });
         }
         ensureReady();
       });

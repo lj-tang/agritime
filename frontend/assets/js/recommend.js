@@ -113,7 +113,7 @@
       return;
     }
     setStatus('定位中…');
-    window.LocationPicker.getCurrentLocation(function (loc) {
+    window.LocationPicker.getCurrentLocation().then(function (loc) {
       if (loc && window.LocationPicker.validateLatLon && window.LocationPicker.validateLatLon(loc.lat, loc.lon)) {
         // source 用 locate 而不是 map：设备/网络定位只到小区，不能当成"亲手标的点"，
         // 否则用户在家点一下定位就会被判成"在城镇建成区里"
@@ -121,10 +121,14 @@
         latInput.value = loc.lat.toFixed(4);
         lonInput.value = loc.lon.toFixed(4);
         locInput.value = locState.name;
-        setStatus('已使用当前位置：' + locState.name, 'ok');
+        setStatus(loc.source === 'ip'
+          ? '已按网络位置定位到城市，精度有限；可点地图选更准确的地点'
+          : '已使用当前位置：' + locState.name, 'ok');
       } else {
         setStatus('定位失败，请手动填写地点后点「解析地点」', 'error');
       }
+    }).catch(function () {
+      setStatus('定位失败，请手动填写地点后点「解析地点」', 'error');
     });
   }
 

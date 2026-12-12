@@ -4112,3 +4112,22 @@ test('地图加载：CSP 必须放行高德瓦片与可达的 DEM 域名', () =>
   assert.ok(/img-src[^;]*elevation-tiles-prod\.s3\.amazonaws\.com/.test(conf),
     'CSP img-src 必须放行 DEM 域名');
 });
+
+test('定位修复：缓存只认有效设备定位，定位接口兼容 Promise/回调', () => {
+  const picker = read(path.resolve(__dirname, '..', 'components', 'location-picker', 'location-picker.js'));
+  const weather = read(path.resolve(__dirname, '..', 'assets', 'js', 'weather-visual.js'));
+  const recommend = read(path.resolve(__dirname, '..', 'assets', 'js', 'recommend.js'));
+
+  for (const src of [picker, homeJs]) {
+    assert.ok(src.includes("c.source !== 'gps'"), '定位缓存必须校验来源为设备定位');
+    assert.ok(src.includes('LOCATE_CACHE_MS'), '设备定位缓存必须有有效期');
+    assert.ok(src.includes("typeof callback === 'function'"), '定位接口需兼容回调式旧调用');
+    assert.ok(!src.includes("source: 'cache'"), '不能再返回没有来源标记的缓存定位');
+  }
+  for (const src of [weather, homeJs]) {
+    assert.ok(src.includes("if (loc.source === 'gps')"), '天气卡只能缓存设备定位，不能固化 IP 城市');
+    assert.ok(src.includes("r.source = 'ip'"), 'IP 粗定位必须标记来源');
+  }
+  assert.ok(recommend.includes('getCurrentLocation().then'), '推荐模块应走 Promise 回填');
+  assert.ok(!recommend.includes('getCurrentLocation(function'), '不能把 Promise 当回调用，否则定位按钮无响应');
+});

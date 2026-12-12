@@ -211,16 +211,42 @@
     });
   }
 
-  function getCurrentLocation() {
-    return new Promise(function (resolve) {
-      if (window.__lastLocation && validateLatLon(window.__lastLocation.lat, window.__lastLocation.lon)) {
-        resolve({ lat: window.__lastLocation.lat, lon: window.__lastLocation.lon, source: 'cache' });
+  var LOCATE_CACHE_MS = 5 * 60 * 1000;   // 设备定位只在 5 分钟内可复用
+
+  /**
+   * 只认带 gps 来源且没过期的缓存。
+   * 旧实现把天气卡写下的 IP 定位（机房出口，例如武汉）当成"当前位置"永久缓存，
+   * 于是用户换地方、刷新页面，地图上还一直落在同一座城市 —— 这正是定位不准的主因。
+   */
+  function freshGpsCache() {
+    var c = window.__lastLocation;
+    if (!c || c.source !== 'gps' || !validateLatLon(c.lat, c.lon)) return null;
+    if (typeof c.ts !== 'number' || Date.now() - c.ts > LOCATE_CACHE_MS) return null;
+    return c;
+  }
+
+  /**
+   * 返回 Promise；也兼容旧调用方 getCurrentLocation(cb) 的写法。
+   * 之前这里只返回 Promise，推荐模块却按回调式传函数，函数被直接丢弃，
+   * 结果就是点了"定位"永远停在"定位中…"、坐标和地名都不回填。
+   */
+  function getCurrentLocation(callback) {
+    var p = new Promise(function (resolve) {
+      var cached = freshGpsCache();
+      if (cached) {
+        resolve({ lat: cached.lat, lon: cached.lon, name: cached.name || null, source: 'gps' });
         return;
       }
       if (navigator.geolocation && !(window.Prefs && window.Prefs.get('location') === false)) {
         navigator.geolocation.getCurrentPosition(
           function (pos) {
-            resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude, source: 'gps' });
+            var loc = { lat: pos.coords.latitude, lon: pos.coords.longitude, source: 'gps' };
+            window.__lastLocation = {
+              lat: loc.lat, lon: loc.lon,
+              name: (cached && cached.name) || null,
+              source: 'gps', ts: Date.now()
+            };
+            resolve(loc);
           },
           function () { getLocationByIP().then(resolve); },
           { enableHighAccuracy: true, timeout: 6000, maximumAge: 300000 }
@@ -229,6 +255,8 @@
         getLocationByIP().then(resolve);
       }
     });
+    if (typeof callback === 'function') p.then(callback);
+    return p;
   }
 
   function getLocationByIP() {

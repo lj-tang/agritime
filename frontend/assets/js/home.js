@@ -1022,6 +1022,9 @@
     return fetchIpApi('/api/geo/ip', 4000).then(function (r) {
       if (r) return r;
       return fetchIpApi('https://ipinfo.io/json', 5000);
+    }).then(function (r) {
+      if (r) r.source = 'ip';
+      return r;
     });
   }
 
@@ -1056,7 +1059,9 @@
       if (window.Prefs && window.Prefs.get('location') === false) { getLocationByIP().then(resolve); return; }
       if (!navigator.geolocation) { getLocationByIP().then(resolve); return; }
       navigator.geolocation.getCurrentPosition(
-        function (pos) { resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }); },
+        function (pos) {
+          resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude, source: 'gps' });
+        },
         function () { getLocationByIP().then(resolve); },
         { timeout: 5000, maximumAge: 600000 }
       );
@@ -1323,8 +1328,10 @@
         }
         if (loc) {
           var placeName = zhName || rawName || null;
-          window.__lastLocation = { lat: lat, lon: lon, name: placeName };
-          if (placeName) notifyLocated({ lat: lat, lon: lon, name: placeName });
+          if (loc.source === 'gps') {
+            window.__lastLocation = { lat: lat, lon: lon, name: placeName, source: 'gps', ts: Date.now() };
+          }
+          if (placeName) notifyLocated({ lat: lat, lon: lon, name: placeName, source: loc.source });
         }
         ensureReady();
       });
@@ -6811,16 +6818,20 @@
       return;
     }
     setStatus('定位中…');
-    window.LocationPicker.getCurrentLocation(function (loc) {
+    window.LocationPicker.getCurrentLocation().then(function (loc) {
       if (loc && window.LocationPicker.validateLatLon && window.LocationPicker.validateLatLon(loc.lat, loc.lon)) {
         locState = { lat: loc.lat, lon: loc.lon, name: loc.name || '当前位置', source: 'locate' };
         latInput.value = loc.lat.toFixed(4);
         lonInput.value = loc.lon.toFixed(4);
         locInput.value = locState.name;
-        setStatus('已使用当前位置：' + locState.name, 'ok');
+        setStatus(loc.source === 'ip'
+          ? '已按网络位置定位到城市，精度有限；可点地图选更准确的地点'
+          : '已使用当前位置：' + locState.name, 'ok');
       } else {
         setStatus('定位失败，请手动填写地点后点「解析地点」', 'error');
       }
+    }).catch(function () {
+      setStatus('定位失败，请手动填写地点后点「解析地点」', 'error');
     });
   }
 
@@ -8418,16 +8429,32 @@
     });
   }
 
-  function getCurrentLocation() {
-    return new Promise(function (resolve) {
-      if (window.__lastLocation && validateLatLon(window.__lastLocation.lat, window.__lastLocation.lon)) {
-        resolve({ lat: window.__lastLocation.lat, lon: window.__lastLocation.lon, source: 'cache' });
+  var LOCATE_CACHE_MS = 5 * 60 * 1000;   // 设备定位只在 5 分钟内可复用
+
+  function freshGpsCache() {
+    var c = window.__lastLocation;
+    if (!c || c.source !== 'gps' || !validateLatLon(c.lat, c.lon)) return null;
+    if (typeof c.ts !== 'number' || Date.now() - c.ts > LOCATE_CACHE_MS) return null;
+    return c;
+  }
+
+  function getCurrentLocation(callback) {
+    var p = new Promise(function (resolve) {
+      var cached = freshGpsCache();
+      if (cached) {
+        resolve({ lat: cached.lat, lon: cached.lon, name: cached.name || null, source: 'gps' });
         return;
       }
       if (navigator.geolocation && !(window.Prefs && window.Prefs.get('location') === false)) {
         navigator.geolocation.getCurrentPosition(
           function (pos) {
-            resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude, source: 'gps' });
+            var loc = { lat: pos.coords.latitude, lon: pos.coords.longitude, source: 'gps' };
+            window.__lastLocation = {
+              lat: loc.lat, lon: loc.lon,
+              name: (cached && cached.name) || null,
+              source: 'gps', ts: Date.now()
+            };
+            resolve(loc);
           },
           function () { getLocationByIP().then(resolve); },
           { enableHighAccuracy: true, timeout: 6000, maximumAge: 300000 }
@@ -8436,6 +8463,8 @@
         getLocationByIP().then(resolve);
       }
     });
+    if (typeof callback === 'function') p.then(callback);
+    return p;
   }
 
   function getLocationByIP() {
